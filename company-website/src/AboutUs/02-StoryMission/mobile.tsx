@@ -1,3 +1,4 @@
+import FlagOutlinedIcon from "@mui/icons-material/FlagOutlined";
 import { assetUrl } from "../../components/data/siteData";
 import {
   missionPillars,
@@ -13,7 +14,10 @@ export default function StoryMissionMobile() {
     >
       <div className="relative z-10 mx-auto w-full px-5">
         <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-white/90 px-3.5 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.09em] text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
-          <span className="h-2 w-2 rounded-full bg-[#0D9488]" aria-hidden="true" />
+          <FlagOutlinedIcon
+            sx={{ fontSize: 15, color: "#0D9488" }}
+            aria-hidden="true"
+          />
           <span>{storyMissionHeader.badge}</span>
         </div>
 
@@ -28,7 +32,7 @@ export default function StoryMissionMobile() {
           {storyMissionHeader.subtitle}
         </p>
 
-        <div className="liquid-glass mt-5 overflow-hidden rounded-[10px] p-2">
+        <div className="liquid-glass mt-5 overflow-hidden rounded-[8px] p-2">
           <img
             src={assetUrl(storyMissionHeader.careImage)}
             alt={storyMissionHeader.careImageAlt}
@@ -40,7 +44,7 @@ export default function StoryMissionMobile() {
           {visionMottos.map((item) => (
             <article
               key={item.id}
-              className="liquid-glass rounded-[10px] p-5"
+              className="liquid-glass rounded-[8px] p-5"
               style={{ borderTopWidth: "3px", borderTopColor: item.accent }}
             >
               <span
@@ -61,9 +65,9 @@ export default function StoryMissionMobile() {
 
         <div className="mt-5 space-y-4">
           {missionPillars.map((pillar) => (
-            <div key={pillar.id} className="liquid-glass rounded-[10px] p-5">
+            <div key={pillar.id} className="liquid-glass rounded-[8px] p-5">
               <div className="flex items-center gap-3.5">
-                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-[10px] border border-[#CBD5E1]/70 bg-white p-0.5">
+                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-[8px] border border-[#CBD5E1]/70 bg-white p-0.5">
                   <img
                     src={assetUrl(pillar.iconImg)}
                     alt={pillar.title}

@@ -29,7 +29,7 @@ function LeadershipTabletCard({
         onMouseLeave={() => setIsHovered(false)}
         onClick={() => setIsHovered((prev) => !prev)}
         whileHover={{ y: -6 }}
-        className="group liquid-glass relative flex h-full cursor-pointer flex-col items-center rounded-[10px] px-7 pt-9 pb-7 text-center"
+        className="group liquid-glass relative flex h-full cursor-pointer flex-col items-center rounded-[8px] px-7 pt-9 pb-7 text-center"
         style={{
           borderTopWidth: "2px",
           borderTopColor: member.borderTopColor,

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import HandshakeOutlinedIcon from "@mui/icons-material/HandshakeOutlined";
 import PauseIcon from "@mui/icons-material/Pause";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import { assetUrl, clientLogos, clientsCopy } from "./data";
@@ -13,7 +14,10 @@ export default function ClientsMobile() {
     >
       <div className="mx-auto mb-6 w-full px-5 text-center">
         <div className="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0F172A] dark:text-slate-100">
-          <span className="h-2 w-2 rounded-full bg-[#0F766E]" aria-hidden="true" />
+          <HandshakeOutlinedIcon
+            sx={{ fontSize: 15, color: "#0F766E" }}
+            aria-hidden="true"
+          />
           <span>{clientsCopy.badge}</span>
         </div>
 

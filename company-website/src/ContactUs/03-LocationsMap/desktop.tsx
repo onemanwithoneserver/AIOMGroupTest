@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
+import PublicOutlinedIcon from "@mui/icons-material/PublicOutlined";
 import ScrollReveal from "../../components/animations/ScrollReveal";
 import { HoverArrow } from "../../components/ui/HoverArrow";
 import { contactOffices, locationsMapHeader } from "./data";
@@ -23,7 +24,10 @@ export default function LocationsMapDesktop() {
       <div className="relative z-10 mx-auto max-w-[1360px] px-[clamp(20px,3.5vw,48px)]">
         <ScrollReveal className="max-w-[760px]">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-[#F7FAFE] px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.09em] text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
-            <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" aria-hidden="true" />
+            <PublicOutlinedIcon
+              sx={{ fontSize: 16, color: "#1D4ED8" }}
+              aria-hidden="true"
+            />
             <span>{locationsMapHeader.badge}</span>
           </div>
 
@@ -49,7 +53,7 @@ export default function LocationsMapDesktop() {
                   whileHover={{ y: -4 }}
                   transition={{ type: "spring", stiffness: 320, damping: 24 }}
                   onClick={() => setSelectedId(office.id)}
-                  className={`group liquid-glass flex h-full cursor-pointer flex-col rounded-[10px] p-6 transition-all ${
+                  className={`group liquid-glass glass-spotlight flex h-full cursor-pointer flex-col rounded-[8px] p-6 transition-all ${
                     isSelected
                       ? "ring-2 ring-[#1D4ED8]/45 dark:ring-sky-400/55"
                       : "hover:ring-1 hover:ring-[#CBD5E1]"
@@ -145,7 +149,7 @@ export default function LocationsMapDesktop() {
 
         {/* Detailed Interactive Map & Active Office Info Panel */}
         <ScrollReveal delay={0.14}>
-          <div className="liquid-glass mt-7 overflow-hidden rounded-[12px] p-4">
+          <div className="liquid-glass mt-7 overflow-hidden rounded-[8px] p-4">
             <div className="grid grid-cols-12 items-stretch gap-5">
               <div className="col-span-7 overflow-hidden rounded-[8px] border border-[#CBD5E1]/75 dark:border-slate-700">
                 <iframe

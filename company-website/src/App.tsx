@@ -130,7 +130,7 @@ export default function App() {
     <SmoothScroll>
       <a
         href="#main-content"
-        className="fixed -top-24 left-4 z-50 rounded-lg bg-[#2563eb] px-4 py-2 text-sm font-semibold text-white transition-all focus:top-4"
+        className="fixed -top-24 left-4 z-50 rounded-[8px] bg-[#2563eb] px-4 py-2 text-sm font-semibold text-white transition-all focus:top-4"
       >
         Skip to main content
       </a>

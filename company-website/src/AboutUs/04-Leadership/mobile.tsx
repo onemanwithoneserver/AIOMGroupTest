@@ -25,7 +25,7 @@ function LeadershipMobileCard({
     <ScrollReveal delay={delay}>
       <article
         onClick={() => setActive((prev) => !prev)}
-        className="group liquid-glass relative flex cursor-pointer flex-col items-center rounded-[10px] px-6 pt-8 pb-6 text-center"
+        className="group liquid-glass relative flex cursor-pointer flex-col items-center rounded-[8px] px-6 pt-8 pb-6 text-center"
         style={{
           borderTopWidth: "2px",
           borderTopColor: member.borderTopColor,

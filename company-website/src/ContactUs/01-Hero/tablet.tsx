@@ -1,3 +1,4 @@
+import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
 import { assetUrl } from "../../components/data/siteData";
 import { contactHeroData, type ContactHeroProps } from "./data";
 
@@ -32,7 +33,10 @@ export default function ContactHeroTablet({ onNavigate }: ContactHeroProps) {
         </nav>
 
         <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/75 bg-white/90 px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.09em] text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
-          <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" aria-hidden="true" />
+          <SupportAgentOutlinedIcon
+            sx={{ fontSize: 16, color: "#1D4ED8" }}
+            aria-hidden="true"
+          />
           <span>{contactHeroData.badge}</span>
         </div>
 
@@ -70,7 +74,7 @@ export default function ContactHeroTablet({ onNavigate }: ContactHeroProps) {
           </a>
         </div>
 
-        <div className="liquid-glass relative mt-7 overflow-hidden rounded-[12px] p-2.5">
+        <div className="liquid-glass relative mt-7 overflow-hidden rounded-[8px] p-2.5">
           <div className="relative overflow-hidden rounded-[8px]">
             <img
               src={assetUrl(contactHeroData.image)}
@@ -86,7 +90,7 @@ export default function ContactHeroTablet({ onNavigate }: ContactHeroProps) {
                 <img
                   src={assetUrl(contactHeroData.trustIcon)}
                   alt="Trusted partnership"
-                  className="h-full w-full rounded-[6px] object-cover"
+                  className="h-full w-full rounded-[4px] object-cover"
                 />
               </div>
               <div>

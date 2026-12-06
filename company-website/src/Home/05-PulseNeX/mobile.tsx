@@ -1,6 +1,8 @@
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import MedicalServicesOutlinedIcon from "@mui/icons-material/MedicalServicesOutlined";
 import ScrollReveal from "../../components/animations/ScrollReveal";
+import { assetUrl } from "../../components/data/siteData";
+import { HoverArrow } from "../../components/ui/HoverArrow";
 import { Icon3D, type Icon3DName } from "../../components/ui/Icon3D";
 import {
   pulsenexData,
@@ -12,7 +14,7 @@ const MODULE_ICON_MAP: Record<PulseNeXModuleItem["icon"], Icon3DName> = {
   hospital: "hospital",
   ehr: "ehr",
   video: "video",
-  ai: "spark",
+  ai: "agent",
   pharmacy: "pharmacy",
   lims: "lims",
 };
@@ -29,15 +31,25 @@ export default function PulseNeXMobile() {
   return (
     <section
       id="pulseneX"
-      className="pulseneX-premium relative overflow-hidden bg-[#020617] py-14 text-[#f8fafc]"
+      className="pulseneX-premium relative overflow-x-clip bg-[#020617] py-14 text-[#f8fafc]"
     >
-      <span id="pulsenex" className="pointer-events-none absolute -top-24 left-0" aria-hidden="true" />
-      <span id="products" className="pointer-events-none absolute -top-24 left-0" aria-hidden="true" />
-
-      <div
-        className="pointer-events-none absolute -top-[120px] -left-[120px] h-[360px] w-[360px] rounded-full bg-[#2563EB] opacity-20 blur-3xl"
+      <span
+        id="pulsenex"
+        className="pointer-events-none absolute -top-24 left-0"
         aria-hidden="true"
       />
+      <span
+        id="products"
+        className="pointer-events-none absolute -top-24 left-0"
+        aria-hidden="true"
+      />
+
+      <div
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      >
+        <div className="absolute -top-[120px] -left-[120px] h-[360px] w-[360px] rounded-full bg-[#2563EB] opacity-20 blur-3xl" />
+      </div>
 
       <div className="relative z-10 mx-auto w-full px-5">
         <ScrollReveal className="liquid-glass-dark rounded-[8px] p-6">
@@ -60,19 +72,14 @@ export default function PulseNeXMobile() {
 
           <a
             href={pulsenexData.ctaHref}
-            className="inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0D9488_100%)] px-6 text-[14.5px] font-bold text-white shadow-lg"
+            className="group inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0D9488_100%)] px-6 text-[14.5px] font-bold text-white shadow-lg"
           >
-            <MedicalServicesOutlinedIcon sx={{ fontSize: 18 }} aria-hidden="true" />
+            <MedicalServicesOutlinedIcon
+              sx={{ fontSize: 18 }}
+              aria-hidden="true"
+            />
             <span>{pulsenexData.ctaLabel}</span>
-            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path
-                d="M4.167 10h11.666m-4.583-4.583L15.833 10l-4.583 4.583"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <HoverArrow size={17} />
           </a>
 
           <div className="mt-6 flex flex-col gap-3 border-t border-white/12 pt-5">
@@ -90,6 +97,9 @@ export default function PulseNeXMobile() {
 
         <div className="mt-8">
           <div className="mb-5">
+            <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#5EEAD4]">
+              Connected Clinical Suite
+            </p>
             <h3 className="font-display text-[21px] font-extrabold text-white">
               {pulsenexData.ecosystemHeading}
             </h3>
@@ -99,20 +109,33 @@ export default function PulseNeXMobile() {
             {pulsenexData.apps.map((app) => (
               <div
                 key={app.name}
-                className="liquid-glass-dark relative flex flex-col gap-3 overflow-hidden rounded-[8px] p-5"
+                className="liquid-glass-dark relative flex flex-col gap-3.5 overflow-hidden rounded-[8px] p-4"
                 style={{ borderColor: app.borderColor }}
               >
                 <div
                   className="pointer-events-none absolute inset-x-0 top-0 h-[3px]"
                   style={{ background: app.topBarGradient }}
                 />
-                <div className="flex items-center gap-3.5">
-                  <Icon3D name={APP_ICON_MAP[app.icon]} size={40} />
-                  <h4 className="font-display text-[1.1rem] font-bold text-white">
+
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-white/12 bg-[#050C1F]">
+                  <img
+                    src={assetUrl(app.image)}
+                    alt={app.imageAlt}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                  <span className="absolute top-2 right-2 rounded-full border border-white/18 bg-[#020617]/75 px-2.5 py-0.5 text-[10px] font-semibold text-[#E2E8F0] backdrop-blur-md">
+                    {app.tag}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <Icon3D name={APP_ICON_MAP[app.icon]} size={36} />
+                  <h4 className="font-display text-[1.08rem] font-bold text-white">
                     {app.name}
                   </h4>
                 </div>
-                <p className="text-[14px] leading-[1.65] text-[#E2E8F0]">
+                <p className="text-[13.5px] leading-[1.65] text-[#CBD5E1]">
                   {app.desc}
                 </p>
               </div>

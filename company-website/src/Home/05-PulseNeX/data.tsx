@@ -6,7 +6,10 @@ export interface PulseNeXModuleItem {
 
 export interface PulseNeXEcosystemApp {
   name: string;
+  tag: string;
   desc: string;
+  image: string;
+  imageAlt: string;
   fullWidth?: boolean;
   borderColor: string;
   topBarGradient: string;
@@ -60,8 +63,11 @@ export const pulsenexData = {
   apps: [
     {
       name: "Medisys",
+      tag: "Hospital OS",
       desc: "Comprehensive practice & hospital management - dynamic scheduling, automated billing, and real-time multi-site synchronization.",
-      borderColor: "rgba(59, 130, 246, 0.3)",
+      image: "/images/products/medisys.jpg",
+      imageAlt: "Medisys hospital operations dashboard showing multi-site scheduling and billing sync",
+      borderColor: "rgba(59, 130, 246, 0.34)",
       topBarGradient:
         "linear-gradient(90deg, #2563eb, #38bdf8, #60a5fa, #2563eb)",
       iconBgGradient: "linear-gradient(135deg, #2563eb 0%, #38bdf8 100%)",
@@ -69,8 +75,11 @@ export const pulsenexData = {
     },
     {
       name: "EasyDoc",
+      tag: "Clinic EMR",
       desc: "Lightweight, intuitive EMR for clinics featuring fast e-prescription capabilities and immediate teleconsultation hooks.",
-      borderColor: "rgba(45, 212, 191, 0.3)",
+      image: "/images/products/easydoc.jpg",
+      imageAlt: "EasyDoc clinic EMR workspace with patient vitals, e-prescription, and live teleconsultation",
+      borderColor: "rgba(45, 212, 191, 0.34)",
       topBarGradient:
         "linear-gradient(90deg, #0d9488, #2dd4bf, #14b8a6, #0d9488)",
       iconBgGradient: "linear-gradient(135deg, #0d9488 0%, #2dd4bf 100%)",
@@ -78,8 +87,11 @@ export const pulsenexData = {
     },
     {
       name: "LATA Connect",
+      tag: "Claims Gateway",
       desc: "Direct insurance gateway integration providing seamless end-to-end medical claim processing and verification.",
-      borderColor: "rgba(167, 139, 250, 0.3)",
+      image: "/images/products/lata-connect.jpg",
+      imageAlt: "LATA Connect insurance claims verification pipeline and automated throughput dashboard",
+      borderColor: "rgba(167, 139, 250, 0.34)",
       topBarGradient:
         "linear-gradient(90deg, #7c3aed, #c084fc, #a855f7, #7c3aed)",
       iconBgGradient: "linear-gradient(135deg, #7c3aed 0%, #a855f7 100%)",
@@ -87,8 +99,11 @@ export const pulsenexData = {
     },
     {
       name: "Medi Vault",
+      tag: "Encrypted Vault",
       desc: "Bank-grade secure patient record vaulting with military-level encryption, dynamic consent management, and strict audit trails.",
-      borderColor: "rgba(251, 146, 60, 0.3)",
+      image: "/images/products/medi-vault.jpg",
+      imageAlt: "Medi Vault zero-knowledge patient record encryption and dynamic consent controls",
+      borderColor: "rgba(251, 146, 60, 0.34)",
       topBarGradient:
         "linear-gradient(90deg, #ea580c, #fb923c, #f97316, #ea580c)",
       iconBgGradient: "linear-gradient(135deg, #ea580c 0%, #f97316 100%)",
@@ -96,9 +111,12 @@ export const pulsenexData = {
     },
     {
       name: "Insight Health",
+      tag: "Predictive BI",
       desc: "Advanced data analytics & population-health insights, customizable clinical dashboards, and AI-driven predictive modeling for better patient outcomes.",
+      image: "/images/products/insight-health.jpg",
+      imageAlt: "Insight Health population health analytics dashboard with predictive outcome trends and AI insights",
       fullWidth: true,
-      borderColor: "rgba(244, 114, 182, 0.3)",
+      borderColor: "rgba(244, 114, 182, 0.34)",
       topBarGradient:
         "linear-gradient(90deg, #db2777, #f472b6, #ec4899, #db2777)",
       iconBgGradient: "linear-gradient(135deg, #db2777 0%, #ec4899 100%)",

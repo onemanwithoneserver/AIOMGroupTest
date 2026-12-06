@@ -1,5 +1,7 @@
 import { motion } from "motion/react";
+import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
 import { assetUrl } from "../../components/data/siteData";
+import { ParallaxFrame } from "../../components/animations/LiquidPrimitives";
 import { HoverArrow } from "../../components/ui/HoverArrow";
 import { contactHeroData, type ContactHeroProps } from "./data";
 
@@ -50,7 +52,10 @@ export default function ContactHeroDesktop({ onNavigate }: ContactHeroProps) {
             transition={{ duration: 0.48, ease: "easeOut" }}
           >
             <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/75 bg-white/90 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-[#0F172A] shadow-2xs dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
-              <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" aria-hidden="true" />
+              <SupportAgentOutlinedIcon
+                sx={{ fontSize: 16, color: "#1D4ED8" }}
+                aria-hidden="true"
+              />
               <span>{contactHeroData.badge}</span>
             </div>
 
@@ -94,41 +99,43 @@ export default function ContactHeroDesktop({ onNavigate }: ContactHeroProps) {
           </motion.div>
 
           {/* Right: Human-Centered Consultation Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.52, delay: 0.08, ease: "easeOut" }}
-            className="liquid-glass relative overflow-hidden rounded-[14px] p-3"
-          >
-            <div className="relative overflow-hidden rounded-[10px]">
-              <img
-                src={assetUrl(contactHeroData.image)}
-                alt={contactHeroData.imageAlt}
-                className="h-[320px] w-full object-cover object-center"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_48%,rgba(11,37,69,0.88)_100%)]"
-              />
-              <div className="absolute inset-x-4 bottom-4 flex items-center gap-3.5 rounded-[10px] border border-white/20 bg-slate-950/60 p-3.5 text-white backdrop-blur-md">
-                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-[8px] border border-white/25 bg-white p-0.5">
-                  <img
-                    src={assetUrl(contactHeroData.trustIcon)}
-                    alt="Trusted partnership"
-                    className="h-full w-full rounded-[6px] object-cover"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <div className="font-display text-[15px] font-bold text-[#5EEAD4]">
-                    {contactHeroData.slaBadge}
+          <ParallaxFrame offset={16}>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.52, delay: 0.08, ease: "easeOut" }}
+              className="liquid-glass relative overflow-hidden rounded-[8px] p-3"
+            >
+              <div className="relative overflow-hidden rounded-[8px]">
+                <img
+                  src={assetUrl(contactHeroData.image)}
+                  alt={contactHeroData.imageAlt}
+                  className="h-[320px] w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_48%,rgba(11,37,69,0.88)_100%)]"
+                />
+                <div className="absolute inset-x-4 bottom-4 flex items-center gap-3.5 rounded-[8px] border border-white/20 bg-slate-950/60 p-3.5 text-white backdrop-blur-md">
+                  <div className="h-11 w-11 shrink-0 overflow-hidden rounded-[8px] border border-white/25 bg-white p-0.5">
+                    <img
+                      src={assetUrl(contactHeroData.trustIcon)}
+                      alt="Trusted partnership"
+                      className="h-full w-full rounded-[4px] object-cover"
+                    />
                   </div>
-                  <p className="truncate text-[12.5px] text-slate-200">
-                    {contactHeroData.slaDetail}
-                  </p>
+                  <div className="min-w-0">
+                    <div className="font-display text-[15px] font-bold text-[#5EEAD4]">
+                      {contactHeroData.slaBadge}
+                    </div>
+                    <p className="truncate text-[12.5px] text-slate-200">
+                      {contactHeroData.slaDetail}
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </ParallaxFrame>
         </div>
       </div>
     </section>

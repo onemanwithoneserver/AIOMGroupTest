@@ -1,3 +1,4 @@
+import InsightsOutlinedIcon from "@mui/icons-material/InsightsOutlined";
 import {
   AnimatedStatValue,
   impactStats,
@@ -14,7 +15,11 @@ export default function ImpactStatsMobile() {
       <div className="relative z-10 mx-auto w-full px-5">
         <div className="mb-5">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#5EEAD4]">
-            {impactStatsHeader.badge}
+            <InsightsOutlinedIcon
+              sx={{ fontSize: 14, color: "#5EEAD4" }}
+              aria-hidden="true"
+            />
+            <span>{impactStatsHeader.badge}</span>
           </span>
           <p className="mt-2 font-display text-[16px] font-semibold text-white">
             {impactStatsHeader.title}
@@ -25,7 +30,7 @@ export default function ImpactStatsMobile() {
           {impactStats.map((stat) => (
             <div
               key={stat.label}
-              className="liquid-glass-dark rounded-[10px] border-t-2 border-t-[#5EEAD4] p-5"
+              className="liquid-glass-dark rounded-[8px] border-t-2 border-t-[#5EEAD4] p-5"
             >
               <AnimatedStatValue raw={stat.number} />
               <div className="mt-2 text-[15px] font-bold text-white">

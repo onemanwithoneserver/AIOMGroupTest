@@ -1,21 +1,20 @@
 import { useCallback, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import CloseIcon from "@mui/icons-material/Close";
-import { HoverArrow } from "../../components/ui/HoverArrow";
 import ContactForm from "../../components/forms/ContactForm";
 import {
   contactOffices,
   floatingContactContent,
-  quickDirectChannels,
   useContactDialogLifecycle,
   type FloatingContactProps,
 } from "./data";
 
-type DialogTab = "locations" | "message";
+type DialogTab = "message" | "locations";
 
-export function ContactMobile({ onNavigate }: FloatingContactProps) {
+export function ContactMobile(_props: FloatingContactProps) {
+  void _props;
   const [open, setOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<DialogTab>("locations");
+  const [activeTab, setActiveTab] = useState<DialogTab>("message");
   const [selectedOfficeId, setSelectedOfficeId] = useState(contactOffices[0].id);
 
   const closeDialog = useCallback(() => setOpen(false), []);
@@ -23,11 +22,6 @@ export function ContactMobile({ onNavigate }: FloatingContactProps) {
 
   const activeOffice =
     contactOffices.find((o) => o.id === selectedOfficeId) ?? contactOffices[0];
-
-  function openFullContactPage() {
-    setOpen(false);
-    if (onNavigate) onNavigate("contact");
-  }
 
   return (
     <>
@@ -63,7 +57,7 @@ export function ContactMobile({ onNavigate }: FloatingContactProps) {
         </button>
       </div>
 
-      {/* Mobile Contact Dialog Sheet */}
+      {/* Compact Mobile Contact Dialog Sheet */}
       <AnimatePresence>
         {open && (
           <div
@@ -81,12 +75,12 @@ export function ContactMobile({ onNavigate }: FloatingContactProps) {
             />
 
             <motion.div
-              initial={{ opacity: 0, y: 28 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 28 }}
+              exit={{ opacity: 0, y: 24 }}
               transition={{ duration: 0.22 }}
               data-lenis-prevent
-              className="relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden rounded-[16px] border border-[#CBD5E1]/80 bg-[#F8FBFF] shadow-2xl dark:border-slate-700 dark:bg-[#0B1224]"
+              className="relative z-10 flex w-full flex-col overflow-hidden rounded-[8px] border border-[#CBD5E1]/80 bg-[#F8FBFF] shadow-2xl dark:border-slate-700 dark:bg-[#0B1224]"
             >
               <div
                 aria-hidden="true"
@@ -96,45 +90,29 @@ export function ContactMobile({ onNavigate }: FloatingContactProps) {
                 }}
               />
 
-              <div className="flex items-center justify-between gap-2 border-b border-[#E1E9F5] bg-white px-4 py-3.5 dark:border-slate-800 dark:bg-slate-900">
-                <div className="min-w-0">
-                  <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#1D4ED8] dark:text-sky-300">
-                    {floatingContactContent.dialogBadge}
-                  </div>
-                  <h2
-                    id="contact-dialog-mob-title"
-                    className="truncate font-display text-[17.5px] font-extrabold text-[#0F172A] dark:text-white"
-                  >
-                    {floatingContactContent.dialogTitle}
-                  </h2>
-                </div>
+              <div className="flex items-center justify-between gap-2 border-b border-[#E1E9F5] bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
+                <h2
+                  id="contact-dialog-mob-title"
+                  className="truncate font-display text-[17px] font-extrabold text-[#0F172A] dark:text-white"
+                >
+                  {floatingContactContent.dialogTitle}
+                </h2>
 
                 <button
                   type="button"
                   onClick={closeDialog}
                   aria-label="Close contact dialog"
-                  className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full border border-[#CBD5E1] bg-white text-[#334155] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                  className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-full border border-[#CBD5E1] bg-white text-[#334155] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                 >
-                  <CloseIcon sx={{ fontSize: 18 }} aria-hidden="true" />
+                  <CloseIcon sx={{ fontSize: 17 }} aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="flex gap-2 border-b border-[#E1E9F5] bg-white/85 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-900/75">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("locations")}
-                  className={`min-h-[34px] flex-1 cursor-pointer rounded-full text-[12.5px] font-bold ${
-                    activeTab === "locations"
-                      ? "bg-[#1D4ED8] text-white"
-                      : "border border-[#CBD5E1] bg-white text-[#334155] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-                  }`}
-                >
-                  Locations &amp; Map
-                </button>
+              <div className="flex gap-2 border-b border-[#E1E9F5] bg-white/85 px-4 py-2 dark:border-slate-800 dark:bg-slate-900/75">
                 <button
                   type="button"
                   onClick={() => setActiveTab("message")}
-                  className={`min-h-[34px] flex-1 cursor-pointer rounded-full text-[12.5px] font-bold ${
+                  className={`min-h-[32px] flex-1 cursor-pointer rounded-full text-[12px] font-bold ${
                     activeTab === "message"
                       ? "bg-[#1D4ED8] text-white"
                       : "border border-[#CBD5E1] bg-white text-[#334155] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
@@ -142,12 +120,27 @@ export function ContactMobile({ onNavigate }: FloatingContactProps) {
                 >
                   Send Message
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("locations")}
+                  className={`min-h-[32px] flex-1 cursor-pointer rounded-full text-[12px] font-bold ${
+                    activeTab === "locations"
+                      ? "bg-[#1D4ED8] text-white"
+                      : "border border-[#CBD5E1] bg-white text-[#334155] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                  }`}
+                >
+                  Locations
+                </button>
               </div>
 
-              <div className="overflow-y-auto p-4">
-                {activeTab === "locations" ? (
-                  <div className="space-y-3.5">
-                    <div className="flex flex-wrap gap-1.5">
+              <div className="overflow-hidden p-4">
+                {activeTab === "message" ? (
+                  <div className="rounded-[8px] border border-[#CBD5E1]/80 bg-white p-4 dark:border-slate-700 dark:bg-slate-900/80">
+                    <ContactForm idPrefix="home-dialog-mob" compact />
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    <div className="grid grid-cols-4 gap-1.5">
                       {contactOffices.map((office) => {
                         const active = office.id === activeOffice.id;
                         return (
@@ -156,13 +149,13 @@ export function ContactMobile({ onNavigate }: FloatingContactProps) {
                             type="button"
                             onClick={() => setSelectedOfficeId(office.id)}
                             aria-pressed={active}
-                            className={`min-h-[32px] cursor-pointer rounded-full px-3 text-[11.5px] font-bold ${
+                            className={`min-h-[30px] cursor-pointer rounded-[4px] px-1.5 text-[11px] font-bold ${
                               active
                                 ? "bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] text-white"
                                 : "border border-[#CBD5E1] bg-white text-[#334155] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                             }`}
                           >
-                            {office.code} · {office.country.split(" ")[0]}
+                            {office.code}
                           </button>
                         );
                       })}
@@ -173,7 +166,7 @@ export function ContactMobile({ onNavigate }: FloatingContactProps) {
                         key={activeOffice.id}
                         title={`AIOM ${activeOffice.country} Map`}
                         src={activeOffice.mapEmbedUrl}
-                        className="h-[185px] w-full rounded-[6px] border-0"
+                        className="h-[190px] w-full rounded-[4px] border-0"
                         allowFullScreen
                         loading="lazy"
                         referrerPolicy="no-referrer-when-downgrade"
@@ -187,56 +180,33 @@ export function ContactMobile({ onNavigate }: FloatingContactProps) {
                         borderLeftColor: activeOffice.accent,
                       }}
                     >
-                      <h3 className="font-display text-[15.5px] font-bold text-[#0F172A] dark:text-white">
-                        {activeOffice.country} — {activeOffice.role}
-                      </h3>
-                      <p className="mt-1 text-[12.5px] leading-relaxed text-[#334155] dark:text-slate-200">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="font-display text-[15px] font-bold text-[#0F172A] dark:text-white">
+                          {activeOffice.country}
+                        </h3>
+                        <a
+                          href={activeOffice.directionsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[11.5px] font-bold text-[#1D4ED8] dark:text-sky-400"
+                        >
+                          Directions ↗
+                        </a>
+                      </div>
+                      <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-[#475569] dark:text-slate-300">
                         {activeOffice.address}
                       </p>
-                      <div className="mt-2 text-[12px] text-[#475569] dark:text-slate-300">
-                        {activeOffice.hours}
-                      </div>
-                      <a
-                        href={activeOffice.directionsUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-2.5 inline-flex items-center gap-1 text-[12px] font-bold text-[#1D4ED8] dark:text-sky-400"
-                      >
-                        <span>Open in Google Maps ↗</span>
-                      </a>
-                    </div>
-
-                    <div className="space-y-2">
-                      {quickDirectChannels.map((ch) => (
+                      {activeOffice.phone && (
                         <a
-                          key={ch.id}
-                          href={ch.href}
-                          className="flex items-center justify-between rounded-[8px] border border-[#CBD5E1]/75 bg-white px-3.5 py-2.5 text-[12.5px] dark:border-slate-700 dark:bg-slate-900/75"
+                          href={`tel:${activeOffice.phone.replace(/\s+/g, "")}`}
+                          className="mt-1.5 inline-block text-[12px] font-bold text-[#1D4ED8] dark:text-sky-400"
                         >
-                          <span className="font-bold text-[var(--text-muted)]">
-                            {ch.label}
-                          </span>
-                          <span className="font-bold text-[#0F172A] dark:text-white">
-                            {ch.value}
-                          </span>
+                          {activeOffice.phone}
                         </a>
-                      ))}
+                      )}
                     </div>
-                  </div>
-                ) : (
-                  <div className="rounded-[8px] border border-[#CBD5E1]/80 bg-white p-4 dark:border-slate-700 dark:bg-slate-900/80">
-                    <ContactForm idPrefix="home-dialog-mob" compact />
                   </div>
                 )}
-
-                <button
-                  type="button"
-                  onClick={openFullContactPage}
-                  className="group mt-4 inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-4 text-[13.5px] font-semibold text-white"
-                >
-                  <span>Open {floatingContactContent.fullPageCta}</span>
-                  <HoverArrow size={16} />
-                </button>
               </div>
             </motion.div>
           </div>

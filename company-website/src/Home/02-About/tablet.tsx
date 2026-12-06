@@ -1,3 +1,4 @@
+import BusinessOutlinedIcon from "@mui/icons-material/BusinessOutlined";
 import ScrollReveal from "../../components/animations/ScrollReveal";
 import { assetUrl } from "../../components/data/siteData";
 import { HoverArrow } from "../../components/ui/HoverArrow";
@@ -28,10 +29,10 @@ export default function AboutTablet({ onNavigate }: AboutSectionProps) {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[960px] px-7">
-        <ScrollReveal className="liquid-glass rounded-[10px] p-7">
+        <ScrollReveal className="liquid-glass rounded-[8px] p-7">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-white/90 px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
-            <span
-              className="h-2 w-2 rounded-full bg-[#1D4ED8]"
+            <BusinessOutlinedIcon
+              sx={{ fontSize: 16, color: "#1D4ED8" }}
               aria-hidden="true"
             />
             <span>{homeAboutOverview.badge}</span>
@@ -63,7 +64,7 @@ export default function AboutTablet({ onNavigate }: AboutSectionProps) {
                 }}
                 className="flex flex-col rounded-[8px] border border-[#CBD5E1]/70 bg-white/80 p-4 transition-colors hover:border-[#1D4ED8]/40 dark:border-slate-700/70 dark:bg-slate-900/65"
               >
-                <div className="h-11 w-11 overflow-hidden rounded-[10px] border border-[#CBD5E1]/70 bg-white p-0.5 shadow-2xs">
+                <div className="h-11 w-11 overflow-hidden rounded-[8px] border border-[#CBD5E1]/70 bg-white p-0.5 shadow-2xs">
                   <img
                     src={assetUrl(item.iconImg)}
                     alt={item.title}

@@ -1,5 +1,6 @@
 export type Icon3DName =
   | "spark"
+  | "agent"
   | "eye"
   | "flag"
   | "shield"
@@ -34,7 +35,7 @@ export type Icon3DName =
 interface Icon3DProps {
   name: Icon3DName;
   size?: number;
-  rounded?: "8px" | "full";
+  rounded?: "4px" | "8px" | "full";
   hoverGradient?: string;
   bgGradient?: string;
   glowColor?: string;
@@ -42,37 +43,38 @@ interface Icon3DProps {
 }
 
 const ICON_GRADIENTS: Record<Icon3DName, [string, string, string]> = {
-  spark: ["#60A5FA", "#2563EB", "#1E3A8A"],
-  eye: ["#2DD4BF", "#0F766E", "#115E59"],
-  flag: ["#34D399", "#047857", "#064E3B"],
-  shield: ["#38BDF8", "#0284C7", "#075985"],
-  code: ["#818CF8", "#4F46E5", "#312E81"],
-  cloud: ["#38BDF8", "#0284C7", "#0369A1"],
-  phone: ["#2DD4BF", "#0D9488", "#115E59"],
-  browser: ["#60A5FA", "#1D4ED8", "#1E40AF"],
-  pen: ["#F472B6", "#DB2777", "#9D174D"],
-  database: ["#A78BFA", "#7C3AED", "#5B21B6"],
-  heart: ["#FB7185", "#E11D48", "#9F1239"],
-  building: ["#34D399", "#059669", "#065F46"],
-  government: ["#22D3EE", "#0891B2", "#155E75"],
-  card: ["#60A5FA", "#2563EB", "#1D4ED8"],
-  cart: ["#FBBF24", "#D97706", "#92400E"],
-  education: ["#2DD4BF", "#0F766E", "#134E4A"],
-  mail: ["#60A5FA", "#2563EB", "#1E3A8A"],
-  location: ["#34D399", "#059669", "#064E3B"],
-  call: ["#2DD4BF", "#0F766E", "#115E59"],
-  crown: ["#FBBF24", "#2563EB", "#1E3A8A"],
-  star: ["#60A5FA", "#2563EB", "#1E40AF"],
-  rocket: ["#34D399", "#059669", "#065F46"],
-  users: ["#60A5FA", "#1D4ED8", "#1E3A8A"],
-  hospital: ["#60A5FA", "#2563EB", "#1E3A8A"],
-  ehr: ["#2DD4BF", "#0D9488", "#115E59"],
-  video: ["#A78BFA", "#7C3AED", "#5B21B6"],
-  pharmacy: ["#F472B6", "#DB2777", "#9D174D"],
-  lims: ["#FBBF24", "#D97706", "#92400E"],
-  network: ["#A78BFA", "#7C3AED", "#4C1D95"],
-  lock: ["#FB923C", "#EA580C", "#9A3412"],
-  chart: ["#F472B6", "#DB2777", "#831843"],
+  spark: ["#67E8F9", "#2563EB", "#1E1B4B"],
+  agent: ["#67E8F9", "#0D9488", "#1E3A8A"],
+  eye: ["#5EEAD4", "#0D9488", "#134E4A"],
+  flag: ["#6EE7B7", "#059669", "#064E3B"],
+  shield: ["#7DD3FC", "#0284C7", "#0C4A6E"],
+  code: ["#A5B4FC", "#4F46E5", "#1E1B4B"],
+  cloud: ["#67E8F9", "#0EA5E9", "#0369A1"],
+  phone: ["#5EEAD4", "#14B8A6", "#115E59"],
+  browser: ["#93C5FD", "#2563EB", "#1E3A8A"],
+  pen: ["#F9A8D4", "#EC4899", "#831843"],
+  database: ["#C4B5FD", "#7C3AED", "#3B0764"],
+  heart: ["#FDA4AF", "#F43F5E", "#881337"],
+  building: ["#6EE7B7", "#10B981", "#064E3B"],
+  government: ["#67E8F9", "#0891B2", "#164E63"],
+  card: ["#93C5FD", "#3B82F6", "#1D4ED8"],
+  cart: ["#FDE68A", "#F59E0B", "#92400E"],
+  education: ["#5EEAD4", "#0F766E", "#134E4A"],
+  mail: ["#93C5FD", "#2563EB", "#1E3A8A"],
+  location: ["#6EE7B7", "#10B981", "#064E3B"],
+  call: ["#5EEAD4", "#0D9488", "#115E59"],
+  crown: ["#FDE047", "#3B82F6", "#1E3A8A"],
+  star: ["#7DD3FC", "#2563EB", "#1E3A8A"],
+  rocket: ["#6EE7B7", "#10B981", "#065F46"],
+  users: ["#93C5FD", "#2563EB", "#1E3A8A"],
+  hospital: ["#7DD3FC", "#2563EB", "#1E3A8A"],
+  ehr: ["#5EEAD4", "#0D9488", "#115E59"],
+  video: ["#C4B5FD", "#7C3AED", "#4C1D95"],
+  pharmacy: ["#F9A8D4", "#EC4899", "#9D174D"],
+  lims: ["#FDE68A", "#F59E0B", "#92400E"],
+  network: ["#C4B5FD", "#7C3AED", "#3B0764"],
+  lock: ["#FDBA74", "#EA580C", "#7C2D12"],
+  chart: ["#F9A8D4", "#DB2777", "#831843"],
 };
 
 export function Icon3D({
@@ -86,21 +88,25 @@ export function Icon3D({
 }: Icon3DProps) {
   const [c1, c2, c3] = ICON_GRADIENTS[name];
   const glyphSize = Math.round(size * 0.52);
-  const shadowColor = glowColor ?? `${c2}66`;
+  const shadowColor = glowColor ?? `${c2}70`;
+  const radiusClass =
+    rounded === "full"
+      ? "rounded-full"
+      : rounded === "4px"
+        ? "rounded-[4px]"
+        : "rounded-[8px]";
 
   return (
     <span
-      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 ${
-        rounded === "full" ? "rounded-full" : "rounded-[8px]"
-      } ${className}`}
+      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5 group-hover:scale-[1.07] ${radiusClass} ${className}`}
       style={{
         width: size,
         height: size,
         background:
           bgGradient ??
-          `linear-gradient(145deg, ${c1} 0%, ${c2} 54%, ${c3} 100%)`,
-        boxShadow: `0 8px 18px -4px ${shadowColor}, inset 0 1.5px 1px rgba(255,255,255,0.52), inset 0 -2px 4px rgba(0,0,0,0.25)`,
-        border: "1px solid rgba(255, 255, 255, 0.28)",
+          `linear-gradient(140deg, ${c1} 0%, ${c2} 52%, ${c3} 100%)`,
+        boxShadow: `0 10px 22px -6px ${shadowColor}, 0 2px 6px -1px rgba(15,23,42,0.18), inset 0 2px 2px rgba(255,255,255,0.62), inset 0 -3px 5px rgba(0,0,0,0.28), inset 1px 0 1px rgba(255,255,255,0.35)`,
+        border: "1px solid rgba(255, 255, 255, 0.36)",
       }}
       aria-hidden="true"
     >
@@ -110,11 +116,30 @@ export function Icon3D({
           style={{ background: hoverGradient }}
         />
       )}
+
+      {/* Blender-style top-left softbox specular reflection dome */}
       <span
-        className="pointer-events-none absolute inset-x-0 top-0 h-1/2"
+        className="pointer-events-none absolute -top-1/4 -left-1/4 h-3/4 w-3/4 rounded-full"
         style={{
           background:
-            "linear-gradient(180deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0) 100%)",
+            "radial-gradient(circle, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.12) 48%, rgba(255,255,255,0) 74%)",
+        }}
+      />
+
+      {/* Crisp top glass rim */}
+      <span
+        className="pointer-events-none absolute inset-x-0 top-0 h-[44%]"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 100%)",
+        }}
+      />
+
+      {/* Bottom ambient bounce rim light */}
+      <span
+        className="pointer-events-none absolute inset-x-1 bottom-0 h-[24%] rounded-full"
+        style={{
+          background: `radial-gradient(ellipse at 50% 100%, ${c1}55 0%, transparent 72%)`,
         }}
       />
 
@@ -124,8 +149,11 @@ export function Icon3D({
         viewBox="0 0 24 24"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="relative z-10"
-        style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.22))" }}
+        className="relative z-10 transition-transform duration-300 group-hover:scale-105"
+        style={{
+          filter:
+            "drop-shadow(0 2px 3px rgba(0,0,0,0.26)) drop-shadow(0 0 6px rgba(255,255,255,0.24))",
+        }}
       >
         {renderWhiteIconPath(name)}
       </svg>
@@ -139,17 +167,64 @@ function renderWhiteIconPath(name: Icon3DName) {
 
   switch (name) {
     case "spark":
+    case "agent":
       return (
         <>
+          {/* Neural node antenna */}
+          <path d="M12 2.4V5" stroke={stroke} strokeWidth="1.9" strokeLinecap="round" />
+          <circle cx="12" cy="2.3" r="1.35" fill={fill} />
+          {/* Side audio / sensor pods */}
           <path
-            d="M12 2.5L14.4 9.6L21.5 12L14.4 14.4L12 21.5L9.6 14.4L2.5 12L9.6 9.6L12 2.5Z"
-            fill={fill}
-            fillOpacity="0.22"
+            d="M3.2 10.6V14.4M20.8 10.6V14.4"
             stroke={stroke}
-            strokeWidth="2"
-            strokeLinejoin="round"
+            strokeWidth="2.1"
+            strokeLinecap="round"
           />
-          <circle cx="12" cy="12" r="2" fill={fill} />
+          {/* Rounded AI agent head & visor */}
+          <rect
+            x="4.8"
+            y="5.2"
+            width="14.4"
+            height="14.2"
+            rx="4.8"
+            fill={fill}
+            fillOpacity="0.24"
+            stroke={stroke}
+            strokeWidth="1.9"
+          />
+          {/* Inner dark visor glass */}
+          <rect
+            x="6.8"
+            y="8.2"
+            width="10.4"
+            height="8.4"
+            rx="3.1"
+            fill="#07152E"
+            fillOpacity="0.58"
+            stroke={stroke}
+            strokeOpacity="0.55"
+            strokeWidth="1.1"
+          />
+          {/* Expressive glowing AI agent eyes */}
+          <path
+            d="M8.7 12C9 11.15 10.1 11.15 10.4 12"
+            stroke={stroke}
+            strokeWidth="1.85"
+            strokeLinecap="round"
+          />
+          <path
+            d="M13.6 12C13.9 11.15 15 11.15 15.3 12"
+            stroke={stroke}
+            strokeWidth="1.85"
+            strokeLinecap="round"
+          />
+          {/* Friendly agent smile */}
+          <path
+            d="M10.4 14.2C10.9 14.95 13.1 14.95 13.6 14.2"
+            stroke={stroke}
+            strokeWidth="1.75"
+            strokeLinecap="round"
+          />
         </>
       );
     case "eye":

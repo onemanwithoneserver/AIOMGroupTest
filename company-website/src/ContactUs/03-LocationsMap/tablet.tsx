@@ -1,5 +1,6 @@
 import { useState } from "react";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
+import PublicOutlinedIcon from "@mui/icons-material/PublicOutlined";
 import ScrollReveal from "../../components/animations/ScrollReveal";
 import { HoverArrow } from "../../components/ui/HoverArrow";
 import { contactOffices, locationsMapHeader } from "./data";
@@ -17,7 +18,10 @@ export default function LocationsMapTablet() {
       <div className="relative z-10 mx-auto max-w-[960px] px-7">
         <ScrollReveal className="mb-7">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-[#F7FAFE] px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.09em] text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
-            <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" aria-hidden="true" />
+            <PublicOutlinedIcon
+              sx={{ fontSize: 16, color: "#1D4ED8" }}
+              aria-hidden="true"
+            />
             <span>{locationsMapHeader.badge}</span>
           </div>
 
@@ -39,7 +43,7 @@ export default function LocationsMapTablet() {
               <article
                 key={office.id}
                 onClick={() => setSelectedId(office.id)}
-                className={`liquid-glass flex cursor-pointer flex-col rounded-[10px] p-5 text-left transition-all ${
+                className={`liquid-glass flex cursor-pointer flex-col rounded-[8px] p-5 text-left transition-all ${
                   isSelected ? "ring-2 ring-[#1D4ED8]/45 dark:ring-sky-400/55" : ""
                 }`}
                 style={{
@@ -130,7 +134,7 @@ export default function LocationsMapTablet() {
           })}
         </div>
 
-        <div className="liquid-glass mt-6 overflow-hidden rounded-[12px] p-3.5">
+        <div className="liquid-glass mt-6 overflow-hidden rounded-[8px] p-3.5">
           <div className="overflow-hidden rounded-[8px] border border-[#CBD5E1]/75 dark:border-slate-700">
             <iframe
               key={activeOffice.id}

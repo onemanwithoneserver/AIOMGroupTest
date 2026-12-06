@@ -1,4 +1,5 @@
 import { useState } from "react";
+import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
 import ScrollReveal from "../../components/animations/ScrollReveal";
 import { techLogoItems, techStackHeader, type TechLogoItem } from "./data";
 
@@ -6,7 +7,7 @@ function TechLogoTile({ item }: { item: TechLogoItem }) {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <div className="liquid-glass group flex h-[112px] w-[166px] shrink-0 flex-col items-center justify-center gap-2.5 rounded-[8px] px-4 py-3 text-center transition-transform duration-200 hover:-translate-y-1">
+    <div className="liquid-glass glass-spotlight group flex h-[112px] w-[166px] shrink-0 flex-col items-center justify-center gap-2.5 rounded-[8px] px-4 py-3 text-center transition-transform duration-200 hover:-translate-y-1">
       {!imgFailed ? (
         <img
           src={item.logoUrl}
@@ -40,7 +41,10 @@ export default function TechStackDesktop() {
       <div className="relative z-10 mx-auto w-full max-w-[1360px] px-[clamp(20px,3.5vw,48px)]">
         <ScrollReveal className="mx-auto mb-14 max-w-2xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E1E9F5] bg-[#F4F8FD] px-3.5 py-1.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#111827] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
-            <span className="h-2 w-2 rounded-full bg-[#0E7490]" aria-hidden="true" />
+            <LayersOutlinedIcon
+              sx={{ fontSize: 16, color: "#0E7490" }}
+              aria-hidden="true"
+            />
             <span>{techStackHeader.badge}</span>
           </div>
 

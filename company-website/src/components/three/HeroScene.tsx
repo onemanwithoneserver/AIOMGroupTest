@@ -146,9 +146,8 @@ export default function HeroScene() {
       style={{ ["--stage-accent" as string]: currentRobot.accent }}
       className="relative mx-auto flex w-[320px] flex-col sm:w-[460px] lg:w-[540px]"
     >
-      {/* Liquid Glass Message Card: Cleanly Centered Above the Robot (Zero Overlap) */}
-      <div className="relative z-20 mx-auto mb-2.5 w-full max-w-[460px]">
-        <div className="liquid-glass-card relative flex min-h-[68px] items-center overflow-hidden rounded-[22px] px-4 pt-3 pb-3.5">
+      <div className="relative z-20 mx-auto mb-5 w-full max-w-[460px]">
+        <div className="liquid-glass-card relative flex min-h-[72px] items-center overflow-hidden rounded-[4px] px-4 pt-3 pb-4">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={currentRobot.id}
@@ -175,21 +174,36 @@ export default function HeroScene() {
               </span>
             </motion.div>
           </AnimatePresence>
+        </div>
 
-          {/* Animated 5s progress bar with subtle liquid glow */}
-          <motion.div
+        {/* Larger Rounded Speech-Bubble Triangle + Progress Line Traveling Through the Triangle Tip */}
+        <svg
+          viewBox="0 0 460 22"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-[15px] left-0 z-20 h-[22px] w-full overflow-visible"
+        >
+          <path
+            d="M 210 2 L 226 17 Q 230 21 234 17 L 250 2 Z"
+            className="fill-[#F6FAFF]/95 stroke-white/85 dark:fill-[#121D3A]/95 dark:stroke-white/20"
+            strokeWidth="1.2"
+          />
+          <motion.path
             key={`progress-${currentRobot.id}`}
-            initial={{ width: `${safeIdx * 20}%` }}
-            animate={{ width: `${(safeIdx + 1) * 20}%` }}
+            d="M 4 2 L 210 2 L 226 17 Q 230 21 234 17 L 250 2 L 456 2"
+            fill="none"
+            stroke={currentRobot.accent}
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={{ pathLength: safeIdx * 0.2 }}
+            animate={{ pathLength: (safeIdx + 1) * 0.2 }}
             transition={{ duration: 5, ease: "linear" }}
             style={{
-              backgroundColor: currentRobot.accent,
-              boxShadow: `0 0 12px ${currentRobot.accent}`,
+              filter: `drop-shadow(0 0 8px ${currentRobot.accent})`,
             }}
-            className="pointer-events-none absolute bottom-0 left-0 z-10 h-[3px]"
-            aria-hidden="true"
           />
-        </div>
+        </svg>
       </div>
 
       {/* Interactive 3D Robot + White Glass Hologram Pedestal Stage (Clear Headroom for All 5 Poses) */}

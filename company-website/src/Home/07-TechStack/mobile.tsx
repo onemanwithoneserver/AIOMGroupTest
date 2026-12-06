@@ -1,4 +1,5 @@
 import { useState } from "react";
+import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
 import ScrollReveal from "../../components/animations/ScrollReveal";
 import { techLogoItems, techStackHeader, type TechLogoItem } from "./data";
 
@@ -36,7 +37,10 @@ export default function TechStackMobile() {
       <div className="mx-auto w-full px-5">
         <ScrollReveal className="mb-8 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E1E9F5] bg-[#F4F8FD] px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#111827] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
-            <span className="h-2 w-2 rounded-full bg-[#0E7490]" aria-hidden="true" />
+            <LayersOutlinedIcon
+              sx={{ fontSize: 15, color: "#0E7490" }}
+              aria-hidden="true"
+            />
             <span>{techStackHeader.badge}</span>
           </div>
 

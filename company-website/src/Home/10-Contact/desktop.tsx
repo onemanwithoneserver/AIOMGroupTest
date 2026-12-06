@@ -1,17 +1,16 @@
 import { useCallback, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import CloseIcon from "@mui/icons-material/Close";
-import { HoverArrow } from "../../components/ui/HoverArrow";
 import ContactForm from "../../components/forms/ContactForm";
 import {
   contactOffices,
   floatingContactContent,
-  quickDirectChannels,
   useContactDialogLifecycle,
   type FloatingContactProps,
 } from "./data";
 
-export function ContactDesktop({ onNavigate }: FloatingContactProps) {
+export function ContactDesktop(_props: FloatingContactProps) {
+  void _props;
   const [open, setOpen] = useState(false);
   const [selectedOfficeId, setSelectedOfficeId] = useState(contactOffices[0].id);
 
@@ -20,13 +19,6 @@ export function ContactDesktop({ onNavigate }: FloatingContactProps) {
 
   const activeOffice =
     contactOffices.find((o) => o.id === selectedOfficeId) ?? contactOffices[0];
-
-  function openFullContactPage(hash?: string) {
-    setOpen(false);
-    if (onNavigate) {
-      onNavigate("contact", hash);
-    }
-  }
 
   return (
     <>
@@ -74,11 +66,11 @@ export function ContactDesktop({ onNavigate }: FloatingContactProps) {
         </motion.button>
       </div>
 
-      {/* Contact Dialog Popup */}
+      {/* Compact No-Scroll Contact Dialog */}
       <AnimatePresence>
         {open && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center p-5"
             role="dialog"
             aria-modal="true"
             aria-labelledby="contact-dialog-title"
@@ -95,12 +87,12 @@ export function ContactDesktop({ onNavigate }: FloatingContactProps) {
 
             {/* Modal Container */}
             <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.97 }}
+              initial={{ opacity: 0, y: 18, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.97 }}
+              exit={{ opacity: 0, y: 14, scale: 0.97 }}
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
               data-lenis-prevent
-              className="relative z-10 flex max-h-[90vh] w-full max-w-[1060px] flex-col overflow-hidden rounded-[16px] border border-[#CBD5E1]/80 bg-[#F8FBFF] shadow-[0_32px_90px_-16px_rgba(15,23,42,0.45)] dark:border-slate-700/80 dark:bg-[#0B1224]"
+              className="relative z-10 flex w-full max-w-[980px] flex-col overflow-hidden rounded-[8px] border border-[#CBD5E1]/80 bg-[#F8FBFF] shadow-[0_32px_90px_-16px_rgba(15,23,42,0.45)] dark:border-slate-700/80 dark:bg-[#0B1224]"
             >
               {/* Top Gradient Accent */}
               <div
@@ -111,82 +103,65 @@ export function ContactDesktop({ onNavigate }: FloatingContactProps) {
                 }}
               />
 
-              {/* Dialog Header */}
-              <div className="flex items-center justify-between gap-4 border-b border-[#E1E9F5] bg-white/85 px-7 py-5 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/85">
-                <div>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-[#F7FAFE] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-[#1D4ED8] dark:border-slate-700 dark:bg-slate-800 dark:text-sky-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#0D9488]" />
-                    <span>{floatingContactContent.dialogBadge}</span>
-                  </div>
+              {/* Compact Dialog Header */}
+              <div className="flex items-center justify-between gap-4 border-b border-[#E1E9F5] bg-white/90 px-6 py-3.5 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90">
+                <div className="flex items-center gap-3">
                   <h2
                     id="contact-dialog-title"
-                    className="mt-1.5 font-display text-[24px] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white"
+                    className="font-display text-[20px] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white"
                   >
                     {floatingContactContent.dialogTitle}
                   </h2>
+                  <span className="hidden items-center gap-1.5 rounded-full border border-[#CBD5E1]/75 bg-[#F7FAFE] px-3 py-0.5 text-[11px] font-semibold text-[#0F766E] xl:inline-flex dark:border-slate-700 dark:bg-slate-800 dark:text-teal-300">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#0D9488]" />
+                    <span>24h response · NDA ready</span>
+                  </span>
                 </div>
 
-                <div className="flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => openFullContactPage()}
-                    className="group inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-4 text-[13px] font-semibold text-white shadow-sm transition-transform hover:-translate-y-0.5"
-                  >
-                    <span>{floatingContactContent.fullPageCta}</span>
-                    <HoverArrow size={16} />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={closeDialog}
-                    aria-label="Close contact dialog"
-                    className="grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-[#CBD5E1] bg-white text-[#334155] transition-colors hover:border-[#1D4ED8]/40 hover:text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:text-white"
-                  >
-                    <CloseIcon sx={{ fontSize: 20 }} aria-hidden="true" />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={closeDialog}
+                  aria-label="Close contact dialog"
+                  className="grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-[#CBD5E1] bg-white text-[#334155] transition-colors hover:border-[#1D4ED8]/45 hover:text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:text-white"
+                >
+                  <CloseIcon sx={{ fontSize: 19 }} aria-hidden="true" />
+                </button>
               </div>
 
-              {/* Dialog Body */}
-              <div className="grid grid-cols-12 gap-6 overflow-y-auto p-7">
-                {/* Left Column: Locations, Detailed Map & Direct Contact Info */}
-                <div className="col-span-6 flex flex-col gap-4">
-                  {/* Office Switcher Pills */}
-                  <div>
-                    <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--text-muted)]">
-                      Global Office Locations
-                    </div>
-                    <div className="grid grid-cols-4 gap-2">
-                      {contactOffices.map((office) => {
-                        const active = office.id === activeOffice.id;
-                        return (
-                          <button
-                            key={office.id}
-                            type="button"
-                            onClick={() => setSelectedOfficeId(office.id)}
-                            aria-pressed={active}
-                            className={`flex min-h-[38px] cursor-pointer items-center justify-center gap-1.5 rounded-[8px] px-2.5 text-[12px] font-bold transition-all ${
-                              active
-                                ? "bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] text-white shadow-sm"
-                                : "border border-[#CBD5E1]/80 bg-white text-[#334155] hover:border-[#1D4ED8]/40 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200"
-                            }`}
-                          >
-                            <span>{office.code}</span>
-                            <span className="truncate">{office.country.split(" ")[0]}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
+              {/* Dialog Body — Compact, Balanced, Zero Scroll */}
+              <div className="grid grid-cols-12 items-stretch gap-5 overflow-hidden p-5">
+                {/* Left Column: Compact Office Switcher, Map & Summary */}
+                <div className="col-span-5 flex flex-col gap-3">
+                  <div className="grid grid-cols-4 gap-1.5">
+                    {contactOffices.map((office) => {
+                      const active = office.id === activeOffice.id;
+                      return (
+                        <button
+                          key={office.id}
+                          type="button"
+                          onClick={() => setSelectedOfficeId(office.id)}
+                          aria-pressed={active}
+                          className={`flex min-h-[34px] cursor-pointer items-center justify-center gap-1 rounded-[4px] px-2 text-[11.5px] font-bold transition-all ${
+                            active
+                              ? "bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] text-white shadow-xs"
+                              : "border border-[#CBD5E1]/80 bg-white text-[#334155] hover:border-[#1D4ED8]/40 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200"
+                          }`}
+                        >
+                          <span>{office.code}</span>
+                          <span className="truncate">{office.country.split(" ")[0]}</span>
+                        </button>
+                      );
+                    })}
                   </div>
 
-                  {/* Interactive Detailed Map */}
-                  <div className="overflow-hidden rounded-[10px] border border-[#CBD5E1]/80 bg-white p-1.5 shadow-xs dark:border-slate-700 dark:bg-slate-900">
-                    <div className="overflow-hidden rounded-[6px]">
+                  {/* Interactive Map */}
+                  <div className="overflow-hidden rounded-[8px] border border-[#CBD5E1]/80 bg-white p-1 shadow-2xs dark:border-slate-700 dark:bg-slate-900">
+                    <div className="overflow-hidden rounded-[4px]">
                       <iframe
                         key={activeOffice.id}
                         title={`AIOM ${activeOffice.country} Location Map`}
                         src={activeOffice.mapEmbedUrl}
-                        className="h-[205px] w-full border-0"
+                        className="h-[225px] w-full border-0"
                         allowFullScreen
                         loading="lazy"
                         referrerPolicy="no-referrer-when-downgrade"
@@ -194,22 +169,22 @@ export function ContactDesktop({ onNavigate }: FloatingContactProps) {
                     </div>
                   </div>
 
-                  {/* Active Office Details Card */}
+                  {/* Compact Office Details Card */}
                   <div
-                    className="rounded-[10px] border border-[#CBD5E1]/80 bg-white p-4 shadow-2xs dark:border-slate-700 dark:bg-slate-900/80"
+                    className="flex flex-1 flex-col justify-between rounded-[8px] border border-[#CBD5E1]/80 bg-white p-3.5 shadow-2xs dark:border-slate-700 dark:bg-slate-900/80"
                     style={{
-                      borderLeftWidth: "4px",
+                      borderLeftWidth: "3px",
                       borderLeftColor: activeOffice.accent,
                     }}
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <h3 className="font-display text-[16px] font-bold text-[#0F172A] dark:text-white">
-                            {activeOffice.country} — {activeOffice.city}
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex min-w-0 items-center gap-2">
+                          <h3 className="truncate font-display text-[15px] font-bold text-[#0F172A] dark:text-white">
+                            {activeOffice.country}
                           </h3>
                           <span
-                            className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                            className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${
                               activeOffice.isExpanding
                                 ? "bg-amber-500/12 text-amber-700 dark:text-amber-300"
                                 : "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300"
@@ -218,80 +193,46 @@ export function ContactDesktop({ onNavigate }: FloatingContactProps) {
                             {activeOffice.status}
                           </span>
                         </div>
-                        <div
-                          className="text-[12px] font-bold"
-                          style={{ color: activeOffice.accent }}
+                        <a
+                          href={activeOffice.directionsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="shrink-0 rounded-full border border-[#CBD5E1] bg-[#F8FBFF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8] transition-colors hover:border-[#1D4ED8]/50 dark:border-slate-700 dark:bg-slate-800 dark:text-sky-300"
                         >
-                          {activeOffice.role}
-                        </div>
+                          Directions ↗
+                        </a>
                       </div>
 
-                      <a
-                        href={activeOffice.directionsUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#CBD5E1] bg-[#F8FBFF] px-3 py-1 text-[11.5px] font-bold text-[#1D4ED8] transition-colors hover:border-[#1D4ED8]/50 dark:border-slate-700 dark:bg-slate-800 dark:text-sky-300"
-                      >
-                        <span>Directions ↗</span>
-                      </a>
+                      <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-[1.5] text-[#475569] dark:text-slate-300">
+                        {activeOffice.address}
+                      </p>
                     </div>
 
-                    <p className="mt-2 text-[13px] leading-[1.55] text-[#334155] dark:text-slate-200">
-                      {activeOffice.address}
-                    </p>
-
-                    <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-[#475569] dark:text-slate-300">
-                      <span>{activeOffice.hours}</span>
+                    <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-[#E2E8F0]/70 pt-2 text-[12px] dark:border-slate-800">
+                      <span className="truncate text-[#64748B] dark:text-slate-400">
+                        {activeOffice.city}
+                      </span>
                       {activeOffice.phone && (
                         <a
                           href={`tel:${activeOffice.phone.replace(/\s+/g, "")}`}
-                          className="font-bold text-[#1D4ED8] hover:underline dark:text-sky-400"
+                          className="shrink-0 font-bold text-[#1D4ED8] hover:underline dark:text-sky-400"
                         >
                           {activeOffice.phone}
                         </a>
                       )}
                     </div>
-
-                    <div className="mt-1.5 text-[11.5px] text-[#64748B] dark:text-slate-400">
-                      Focus: {activeOffice.focus}
-                    </div>
-                  </div>
-
-                  {/* Direct Contact Channels Strip */}
-                  <div className="grid grid-cols-3 gap-2.5">
-                    {quickDirectChannels.map((ch) => (
-                      <a
-                        key={ch.id}
-                        href={ch.href}
-                        className="rounded-[8px] border border-[#CBD5E1]/75 bg-white/90 px-3 py-2.5 transition-colors hover:border-[#1D4ED8]/45 dark:border-slate-700 dark:bg-slate-900/75"
-                      >
-                        <div className="text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--text-muted)]">
-                          {ch.label}
-                        </div>
-                        <div className="mt-0.5 truncate text-[12px] font-bold text-[#0F172A] dark:text-white">
-                          {ch.value}
-                        </div>
-                      </a>
-                    ))}
                   </div>
                 </div>
 
-                {/* Right Column: Quick Inquiry Form */}
-                <div className="col-span-6 flex flex-col justify-between rounded-[10px] border border-[#CBD5E1]/80 bg-white p-6 shadow-2xs dark:border-slate-700 dark:bg-slate-900/80">
-                  <div>
-                    <div className="mb-4 flex items-center justify-between gap-2">
-                      <div>
-                        <h3 className="font-display text-[18px] font-bold text-[#0F172A] dark:text-white">
-                          Send a Quick Message
-                        </h3>
-                        <p className="text-[12.5px] text-[#475569] dark:text-slate-300">
-                          {floatingContactContent.responseSla}
-                        </p>
-                      </div>
-                    </div>
-
-                    <ContactForm idPrefix="home-dialog" compact />
+                {/* Right Column: Compact Quick Message Form */}
+                <div className="col-span-7 flex flex-col justify-center rounded-[8px] border border-[#CBD5E1]/80 bg-white p-5 shadow-2xs dark:border-slate-700 dark:bg-slate-900/80">
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <h3 className="font-display text-[17px] font-bold text-[#0F172A] dark:text-white">
+                      Send a Quick Message
+                    </h3>
                   </div>
+
+                  <ContactForm idPrefix="home-dialog" compact />
                 </div>
               </div>
             </motion.div>

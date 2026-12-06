@@ -7,6 +7,8 @@ export interface ExactServiceCardItem {
   desc: string;
   bullets: string[];
   icon: Icon3DName;
+  iconBgGradient: string;
+  iconGlowColor: string;
   topGradient: string;
 }
 
@@ -28,6 +30,8 @@ export const exactServiceCards: ExactServiceCardItem[] = [
       "Legacy Modernization",
     ],
     icon: "code",
+    iconBgGradient: "linear-gradient(140deg, #A5B4FC 0%, #4F46E5 52%, #1E1B4B 100%)",
+    iconGlowColor: "rgba(79, 70, 229, 0.45)",
     topGradient: "linear-gradient(90deg, #38bdf8, #818cf8, #34d399, #38bdf8)",
   },
   {
@@ -40,7 +44,9 @@ export const exactServiceCards: ExactServiceCardItem[] = [
       "Automated Decision Making",
       "Custom LLM Training",
     ],
-    icon: "spark",
+    icon: "agent",
+    iconBgGradient: "linear-gradient(140deg, #5EEAD4 0%, #0D9488 52%, #115E59 100%)",
+    iconGlowColor: "rgba(13, 148, 136, 0.45)",
     topGradient: "linear-gradient(90deg, #a78bfa, #f472b6, #fb923c, #a78bfa)",
   },
   {
@@ -50,6 +56,8 @@ export const exactServiceCards: ExactServiceCardItem[] = [
     desc: "Comprehensive AWS, Azure, and GCP architecture, seamless cloud migration, resilient DevOps pipelines, and managed 24/7 cloud operations.",
     bullets: ["Serverless Computing", "CI/CD Automation", "Cost Optimization"],
     icon: "cloud",
+    iconBgGradient: "linear-gradient(140deg, #67E8F9 0%, #0284C7 52%, #0C4A6E 100%)",
+    iconGlowColor: "rgba(2, 132, 199, 0.45)",
     topGradient: "linear-gradient(90deg, #2dd4bf, #38bdf8, #818cf8, #2dd4bf)",
   },
   {
@@ -63,6 +71,8 @@ export const exactServiceCards: ExactServiceCardItem[] = [
       "IoT Connectivity",
     ],
     icon: "phone",
+    iconBgGradient: "linear-gradient(140deg, #FDBA74 0%, #EA580C 52%, #7C2D12 100%)",
+    iconGlowColor: "rgba(234, 88, 12, 0.45)",
     topGradient: "linear-gradient(90deg, #fb923c, #fb7185, #c084fc, #fb923c)",
   },
   {
@@ -76,6 +86,8 @@ export const exactServiceCards: ExactServiceCardItem[] = [
       "E-commerce Solutions",
     ],
     icon: "browser",
+    iconBgGradient: "linear-gradient(140deg, #93C5FD 0%, #2563EB 52%, #1E3A8A 100%)",
+    iconGlowColor: "rgba(37, 99, 235, 0.45)",
     topGradient: "linear-gradient(90deg, #818cf8, #c084fc, #38bdf8, #818cf8)",
   },
   {
@@ -89,6 +101,8 @@ export const exactServiceCards: ExactServiceCardItem[] = [
       "Interaction Design",
     ],
     icon: "pen",
+    iconBgGradient: "linear-gradient(140deg, #F9A8D4 0%, #EC4899 52%, #831843 100%)",
+    iconGlowColor: "rgba(236, 72, 153, 0.45)",
     topGradient: "linear-gradient(90deg, #34d399, #38bdf8, #a78bfa, #34d399)",
   },
   {
@@ -102,6 +116,8 @@ export const exactServiceCards: ExactServiceCardItem[] = [
       "Incident Response",
     ],
     icon: "shield",
+    iconBgGradient: "linear-gradient(140deg, #FDA4AF 0%, #E11D48 52%, #881337 100%)",
+    iconGlowColor: "rgba(225, 29, 72, 0.45)",
     topGradient: "linear-gradient(90deg, #f43f5e, #fb7185, #fb923c, #f43f5e)",
   },
   {
@@ -115,6 +131,8 @@ export const exactServiceCards: ExactServiceCardItem[] = [
       "Data Governance",
     ],
     icon: "database",
+    iconBgGradient: "linear-gradient(140deg, #C4B5FD 0%, #7C3AED 52%, #3B0764 100%)",
+    iconGlowColor: "rgba(124, 58, 237, 0.45)",
     topGradient: "linear-gradient(90deg, #06b6d4, #3b82f6, #8b5cf6, #06b6d4)",
   },
 ];

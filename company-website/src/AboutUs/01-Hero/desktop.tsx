@@ -1,5 +1,7 @@
 import { motion } from "motion/react";
+import BusinessOutlinedIcon from "@mui/icons-material/BusinessOutlined";
 import { assetUrl } from "../../components/data/siteData";
+import { ParallaxFrame } from "../../components/animations/LiquidPrimitives";
 import { HoverArrow } from "../../components/ui/HoverArrow";
 import {
   aboutHeroData,
@@ -56,7 +58,10 @@ export default function AboutHeroDesktop({ onNavigate }: AboutHeroProps) {
             transition={{ duration: 0.5, ease: "easeOut" }}
           >
             <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/75 bg-white/90 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-[#0F172A] shadow-2xs dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
-              <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" aria-hidden="true" />
+              <BusinessOutlinedIcon
+                sx={{ fontSize: 16, color: "#1D4ED8" }}
+                aria-hidden="true"
+              />
               <span>{aboutHeroData.badge}</span>
             </div>
 
@@ -105,35 +110,37 @@ export default function AboutHeroDesktop({ onNavigate }: AboutHeroProps) {
           </motion.div>
 
           {/* Right Column: Human-Centered Team Visual */}
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08, ease: "easeOut" }}
-            className="liquid-glass relative overflow-hidden rounded-[14px] p-3"
-          >
-            <div className="relative overflow-hidden rounded-[10px]">
-              <img
-                src={assetUrl(aboutHeroData.image)}
-                alt={aboutHeroData.imageAlt}
-                className="h-[360px] w-full object-cover object-center"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_52%,rgba(11,37,69,0.82)_100%)]"
-              />
-              <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-[8px] border border-white/20 bg-slate-950/55 px-4 py-3 text-white backdrop-blur-md">
-                <div className="flex items-center gap-2.5">
-                  <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#5EEAD4]" />
-                  <span className="text-[13px] font-semibold">
-                    “{aboutHeroData.motto}”
+          <ParallaxFrame offset={16}>
+            <motion.div
+              initial={{ opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.08, ease: "easeOut" }}
+              className="liquid-glass relative overflow-hidden rounded-[8px] p-3"
+            >
+              <div className="relative overflow-hidden rounded-[8px]">
+                <img
+                  src={assetUrl(aboutHeroData.image)}
+                  alt={aboutHeroData.imageAlt}
+                  className="h-[360px] w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_52%,rgba(11,37,69,0.82)_100%)]"
+                />
+                <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-[8px] border border-white/20 bg-slate-950/55 px-4 py-3 text-white backdrop-blur-md">
+                  <div className="flex items-center gap-2.5">
+                    <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#5EEAD4]" />
+                    <span className="text-[13px] font-semibold">
+                      “{aboutHeroData.motto}”
+                    </span>
+                  </div>
+                  <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.08em] text-[#5EEAD4]">
+                    AIOM People
                   </span>
                 </div>
-                <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.08em] text-[#5EEAD4]">
-                  AIOM People
-                </span>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </ParallaxFrame>
         </div>
 
         {/* Section Quick-Jump Bar */}

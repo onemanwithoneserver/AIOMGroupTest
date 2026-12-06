@@ -1,3 +1,4 @@
+import BusinessOutlinedIcon from "@mui/icons-material/BusinessOutlined";
 import { assetUrl } from "../../components/data/siteData";
 import { HoverArrow } from "../../components/ui/HoverArrow";
 import {
@@ -22,10 +23,10 @@ export default function AboutMobile({ onNavigate }: AboutSectionProps) {
       className="relative overflow-hidden bg-[#F7FAFE] py-12 dark:bg-[var(--bg)]"
     >
       <div className="relative z-10 mx-auto w-full px-5">
-        <div className="liquid-glass rounded-[10px] p-6">
+        <div className="liquid-glass rounded-[8px] p-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-white/90 px-3.5 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
-            <span
-              className="h-2 w-2 rounded-full bg-[#1D4ED8]"
+            <BusinessOutlinedIcon
+              sx={{ fontSize: 15, color: "#1D4ED8" }}
               aria-hidden="true"
             />
             <span>{homeAboutOverview.badge}</span>
@@ -53,7 +54,7 @@ export default function AboutMobile({ onNavigate }: AboutSectionProps) {
                 }}
                 className="flex items-center gap-3.5 rounded-[8px] border border-[#CBD5E1]/70 bg-white/85 p-3.5 dark:border-slate-700/70 dark:bg-slate-900/65"
               >
-                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-[10px] border border-[#CBD5E1]/70 bg-white p-0.5 shadow-2xs">
+                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-[8px] border border-[#CBD5E1]/70 bg-white p-0.5 shadow-2xs">
                   <img
                     src={assetUrl(item.iconImg)}
                     alt={item.title}

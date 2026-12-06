@@ -214,7 +214,7 @@ export const aboutData = {
       id: "ecosystem",
       title: "AI & Health Ecosystem",
       detail: "Creators of PulseNeX, Campus-X, BIOGATE & NexDrift",
-      icon: "spark" as const,
+      icon: "agent" as const,
     },
     {
       id: "presence",

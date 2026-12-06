@@ -46,7 +46,12 @@ export default function ServicesTablet() {
                 />
 
                 <div className="mb-3.5 flex items-center gap-3.5">
-                  <Icon3D name={service.icon} size={40} />
+                  <Icon3D
+                    name={service.icon}
+                    size={40}
+                    bgGradient={service.iconBgGradient}
+                    glowColor={service.iconGlowColor}
+                  />
                   <h4 className="font-display text-[18px] font-bold leading-snug text-[#0F172A] dark:text-white">
                     {service.title}
                   </h4>

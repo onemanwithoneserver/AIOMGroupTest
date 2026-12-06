@@ -50,7 +50,7 @@ export default function ServicesDesktop() {
                 onClick={(e) => handleServiceInquiry(e, service.title)}
                 whileHover={{ y: -8, scale: 1.015 }}
                 transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                className="group liquid-glass relative flex h-full flex-col items-start overflow-hidden rounded-[8px] border border-[#e2e8f0] p-6 pb-[70px] dark:border-white/15"
+                className="group liquid-glass glass-spotlight relative flex h-full flex-col items-start overflow-hidden rounded-[8px] border border-[#e2e8f0] p-6 pb-[70px] dark:border-white/15"
               >
                 <div
                   className="pointer-events-none absolute inset-x-0 top-0 h-[3px] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -59,7 +59,12 @@ export default function ServicesDesktop() {
 
                 <div className="mb-4 flex items-center gap-4">
                   <div className="transition-transform duration-300 group-hover:scale-105 group-hover:rotate-[4deg]">
-                    <Icon3D name={service.icon} size={42} />
+                    <Icon3D
+                    name={service.icon}
+                    size={42}
+                    bgGradient={service.iconBgGradient}
+                    glowColor={service.iconGlowColor}
+                  />
                   </div>
                   <h4 className="font-display text-[17.5px] font-bold leading-snug tracking-[-0.015em] text-[#0F172A] dark:text-white">
                     {service.title}

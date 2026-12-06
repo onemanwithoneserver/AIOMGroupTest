@@ -99,9 +99,14 @@ export const certificationsList: CertificationItem[] = [
 
 export const aboutCtaBanner = {
   eyebrow: "LET'S BUILD WHAT'S NEXT",
-  title: "Ready to transform your enterprise or healthcare ecosystem?",
-  description:
-    "Connect with our Kuala Lumpur, Hyderabad, and regional teams to discuss PulseNeX, bespoke AI engineering, or cloud modernization.",
+  title: "Ready to Transform Your Business?",
+  fixedPrefix: "Ready",
+  rotatingSuffixes: [
+    "to Transform Your Business?",
+    "to Modernize Your Enterprise?",
+    "to Drive Innovation at Scale?",
+    "to Transform Your Digital Ecosystem?",
+  ] as const,
   primaryLabel: "Contact Our Team",
   secondaryLabel: "Explore Capabilities",
   email: contactChannels.email,

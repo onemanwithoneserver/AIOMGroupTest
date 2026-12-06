@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import BusinessOutlinedIcon from "@mui/icons-material/BusinessOutlined";
 import ScrollReveal from "../../components/animations/ScrollReveal";
 import { assetUrl } from "../../components/data/siteData";
 import { HoverArrow } from "../../components/ui/HoverArrow";
@@ -33,13 +34,13 @@ export default function AboutDesktop({ onNavigate }: AboutSectionProps) {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1360px] px-[clamp(20px,3.5vw,48px)]">
-        <ScrollReveal className="liquid-glass rounded-[10px] p-9">
+        <ScrollReveal className="liquid-glass glass-spotlight rounded-[8px] p-9">
           <div className="grid grid-cols-[1.12fr_0.88fr] items-center gap-10">
             {/* Left: Concise Company Overview */}
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-white/90 px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
-                <span
-                  className="h-2 w-2 rounded-full bg-[#1D4ED8]"
+                <BusinessOutlinedIcon
+                  sx={{ fontSize: 16, color: "#1D4ED8" }}
                   aria-hidden="true"
                 />
                 <span>{homeAboutOverview.badge}</span>
@@ -110,7 +111,7 @@ export default function AboutDesktop({ onNavigate }: AboutSectionProps) {
                   transition={{ type: "spring", stiffness: 360, damping: 26 }}
                   className="group flex items-center gap-4 rounded-[8px] border border-[#CBD5E1]/70 bg-white/80 p-4 shadow-2xs transition-colors hover:border-[#1D4ED8]/40 hover:bg-white dark:border-slate-700/70 dark:bg-slate-900/65 dark:hover:border-sky-400/40"
                 >
-                  <div className="h-12 w-12 shrink-0 overflow-hidden rounded-[10px] border border-[#CBD5E1]/70 bg-white p-0.5 shadow-2xs">
+                  <div className="h-12 w-12 shrink-0 overflow-hidden rounded-[8px] border border-[#CBD5E1]/70 bg-white p-0.5 shadow-2xs">
                     <img
                       src={assetUrl(item.iconImg)}
                       alt={item.title}

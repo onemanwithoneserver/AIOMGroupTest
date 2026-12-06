@@ -1,3 +1,4 @@
+import WorkspacePremiumOutlinedIcon from "@mui/icons-material/WorkspacePremiumOutlined";
 import ScrollReveal from "../../components/animations/ScrollReveal";
 import { competitiveAdvantages, valuesAdvantageHeader } from "./data";
 
@@ -10,7 +11,10 @@ export default function ValuesAdvantageTablet() {
       <div className="relative z-10 mx-auto w-full max-w-[960px] px-7">
         <ScrollReveal>
           <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-[#F7FAFE] px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.09em] text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
-            <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" aria-hidden="true" />
+            <WorkspacePremiumOutlinedIcon
+              sx={{ fontSize: 16, color: "#1D4ED8" }}
+              aria-hidden="true"
+            />
             <span>{valuesAdvantageHeader.badge}</span>
           </div>
 
@@ -42,7 +46,7 @@ export default function ValuesAdvantageTablet() {
           {competitiveAdvantages.map((adv) => (
             <article
               key={adv.number}
-              className="liquid-glass rounded-[10px] p-5"
+              className="liquid-glass rounded-[8px] p-5"
               style={{ borderTopWidth: "3px", borderTopColor: adv.accent }}
             >
               <span

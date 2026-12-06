@@ -8,6 +8,7 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import LocalHospitalIcon from "@mui/icons-material/LocalHospital";
+import { HoverArrow } from "../ui/HoverArrow";
 import {
   assetUrl,
   enterpriseProducts,
@@ -542,7 +543,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             transition={{ duration: 0.2, ease: "easeOut" }}
             onMouseEnter={() => openDropdown(openMenu)}
             onMouseLeave={scheduleCloseDropdown}
-            className="liquid-glass-card relative mx-auto mt-2.5 hidden max-w-[960px] overflow-hidden rounded-[24px] p-5 shadow-[0_26px_64px_-16px_rgba(15,23,42,0.22)] lg:block"
+            className="liquid-glass-card relative mx-auto mt-2.5 hidden max-w-[960px] overflow-hidden rounded-[8px] p-5 shadow-[0_26px_64px_-16px_rgba(15,23,42,0.22)] lg:block"
           >
             {openMenu === "services" ? (
               <div>
@@ -556,10 +557,10 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   <button
                     type="button"
                     onClick={() => handleNavClick("services", "#services")}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#1D4ED8]/8 px-3 py-1 text-xs font-bold text-[#1D4ED8] transition-colors hover:bg-[#1D4ED8]/14 dark:bg-sky-400/12 dark:text-sky-300"
+                    className="group inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#1D4ED8]/8 px-3 py-1 text-xs font-bold text-[#1D4ED8] transition-colors hover:bg-[#1D4ED8]/14 dark:bg-sky-400/12 dark:text-sky-300"
                   >
                     <span>Explore all capabilities</span>
-                    <ArrowForwardIcon sx={{ fontSize: 14 }} />
+                    <HoverArrow size={14} />
                   </button>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
@@ -571,9 +572,9 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                         e.preventDefault();
                         handleNavClick("services", "#services");
                       }}
-                      className="group flex items-center gap-3.5 rounded-2xl border border-[#CBD5E1]/60 bg-white/80 p-3.5 transition-all hover:-translate-y-0.5 hover:border-[#1D4ED8]/35 hover:bg-white hover:shadow-md dark:border-slate-700/70 dark:bg-slate-900/70 dark:hover:border-sky-400/40 dark:hover:bg-slate-800/90"
+                      className="group flex items-center gap-3.5 rounded-[8px] border border-[#CBD5E1]/60 bg-white/80 p-3.5 transition-all hover:-translate-y-0.5 hover:border-[#1D4ED8]/35 hover:bg-white hover:shadow-md dark:border-slate-700/70 dark:bg-slate-900/70 dark:hover:border-sky-400/40 dark:hover:bg-slate-800/90"
                     >
-                      <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[var(--border)] bg-white p-1 shadow-2xs transition-transform duration-200 group-hover:scale-105 dark:bg-slate-900">
+                      <div className="grid h-12 w-12 shrink-0 place-items-center rounded-[8px] border border-[var(--border)] bg-white p-1 shadow-2xs transition-transform duration-200 group-hover:scale-105 dark:bg-slate-900">
                         <img
                           src={assetUrl(service.robotImg)}
                           alt={service.title}
@@ -590,10 +591,9 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                           {service.subtitle}
                         </p>
                       </div>
-                      <ArrowForwardIcon
-                        sx={{ fontSize: 15 }}
-                        className="shrink-0 text-[var(--text-muted)] opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[#1D4ED8] group-hover:opacity-100 dark:group-hover:text-sky-300"
-                        aria-hidden="true"
+                      <HoverArrow
+                        size={15}
+                        className="text-[var(--text-muted)] transition-colors group-hover:text-[#1D4ED8] dark:group-hover:text-sky-300"
                       />
                     </a>
                   ))}
@@ -616,10 +616,10 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                     onClick={() =>
                       handleNavClick("products", "#products", "all")
                     }
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#1D4ED8]/8 px-3 py-1 text-xs font-bold text-[#1D4ED8] transition-colors hover:bg-[#1D4ED8]/14 dark:bg-sky-400/12 dark:text-sky-300"
+                    className="group inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#1D4ED8]/8 px-3 py-1 text-xs font-bold text-[#1D4ED8] transition-colors hover:bg-[#1D4ED8]/14 dark:bg-sky-400/12 dark:text-sky-300"
                   >
                     <span>View full platform suite</span>
-                    <ArrowForwardIcon sx={{ fontSize: 14 }} />
+                    <HoverArrow size={14} />
                   </button>
                 </div>
 
@@ -631,7 +631,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                       e.preventDefault();
                       handleNavClick("products", "#products", "healthcare");
                     }}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-emerald-500/25 bg-[linear-gradient(145deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] p-5 text-white shadow-lg transition-all hover:-translate-y-0.5 hover:border-teal-300/50 hover:shadow-xl"
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-[8px] border border-emerald-500/25 bg-[linear-gradient(145deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] p-5 text-white shadow-lg transition-all hover:-translate-y-0.5 hover:border-teal-300/50 hover:shadow-xl"
                   >
                     <div
                       aria-hidden="true"
@@ -669,7 +669,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                         ].map((app) => (
                           <div
                             key={app}
-                            className="flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/8 px-2.5 py-1.5 text-[11px] font-semibold text-white/95 backdrop-blur-xs"
+                            className="flex items-center gap-1.5 rounded-[4px] border border-white/12 bg-white/8 px-2.5 py-1.5 text-[11px] font-semibold text-white/95 backdrop-blur-xs"
                           >
                             <span
                               className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#5EEAD4]"
@@ -682,9 +682,9 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                     </div>
 
                     <div className="relative z-10 mt-5 flex items-center justify-between border-t border-white/15 pt-3.5">
-                      <span className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#5EEAD4] transition-transform group-hover:translate-x-0.5">
+                      <span className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#5EEAD4]">
                         <span>Explore PulseNeX Ecosystem</span>
-                        <ArrowForwardIcon sx={{ fontSize: 15 }} />
+                        <HoverArrow size={15} />
                       </span>
                       <span className="text-[11px] font-semibold text-slate-300">
                         ABHA Ready
@@ -713,10 +713,10 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                               "enterprise"
                             );
                           }}
-                          className="group flex flex-1 items-center gap-3.5 rounded-2xl border border-[#CBD5E1]/70 bg-white/88 p-3.5 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-[#1D4ED8]/35 hover:bg-white hover:shadow-md dark:border-slate-700/75 dark:bg-slate-900/75 dark:hover:border-sky-400/45 dark:hover:bg-slate-800/90"
+                          className="group flex flex-1 items-center gap-3.5 rounded-[8px] border border-[#CBD5E1]/70 bg-white/88 p-3.5 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-[#1D4ED8]/35 hover:bg-white hover:shadow-md dark:border-slate-700/75 dark:bg-slate-900/75 dark:hover:border-sky-400/45 dark:hover:bg-slate-800/90"
                         >
                           <div
-                            className={`grid h-12 w-[72px] shrink-0 place-items-center rounded-xl px-2 transition-transform duration-200 group-hover:scale-105 ${
+                            className={`grid h-12 w-[72px] shrink-0 place-items-center rounded-[8px] px-2 transition-transform duration-200 group-hover:scale-105 ${
                               prod.logoOnDark
                                 ? "bg-[#0d3b66] shadow-xs"
                                 : "border border-[#CBD5E1]/70 bg-white shadow-2xs"
@@ -752,10 +752,10 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                           </div>
 
                           <span
-                            className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[#CBD5E1]/70 bg-[#F8FBFF] text-[#475569] transition-all duration-200 group-hover:translate-x-0.5 group-hover:border-transparent group-hover:bg-[#1D4ED8] group-hover:text-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                            className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[#CBD5E1]/70 bg-[#F8FBFF] text-[#475569] transition-all duration-200 group-hover:border-transparent group-hover:bg-[#1D4ED8] group-hover:text-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
                             aria-hidden="true"
                           >
-                            <ArrowForwardIcon sx={{ fontSize: 14 }} />
+                            <HoverArrow size={14} />
                           </span>
                         </a>
                       );
@@ -785,7 +785,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.2 }}
               aria-label="Mobile navigation"
-              className="liquid-glass-card relative z-50 mx-3 mt-2.5 flex flex-col gap-1 rounded-3xl p-3.5 sm:mx-6 lg:hidden"
+              className="liquid-glass-card relative z-50 mx-3 mt-2.5 flex flex-col gap-1 rounded-[8px] p-3.5 sm:mx-6 lg:hidden"
             >
               {navItems.map((item) => {
                 const isActive =
@@ -802,7 +802,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                       e.preventDefault();
                       handleNavClick(item.id, item.href);
                     }}
-                    className={`rounded-2xl px-4 py-3 text-sm font-semibold transition-colors ${
+                    className={`rounded-[8px] px-4 py-3 text-sm font-semibold transition-colors ${
                       isActive
                         ? "bg-[var(--primary-soft)] text-[#1D4ED8] dark:text-sky-300"
                         : "text-[var(--text-secondary)] hover:bg-[var(--bg-muted)]"

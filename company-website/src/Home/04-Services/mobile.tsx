@@ -44,7 +44,12 @@ export default function ServicesMobile() {
                 />
 
                 <div className="mb-3 flex items-center gap-3.5">
-                  <Icon3D name={service.icon} size={38} />
+                  <Icon3D
+                    name={service.icon}
+                    size={38}
+                    bgGradient={service.iconBgGradient}
+                    glowColor={service.iconGlowColor}
+                  />
                   <h4 className="font-display text-[17.5px] font-bold leading-snug text-[#0F172A] dark:text-white">
                     {service.title}
                   </h4>

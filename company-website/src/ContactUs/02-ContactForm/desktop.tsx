@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import ForumOutlinedIcon from "@mui/icons-material/ForumOutlined";
 import ScrollReveal from "../../components/animations/ScrollReveal";
 import ContactForm from "../../components/forms/ContactForm";
 import { Icon3D } from "../../components/ui/Icon3D";
@@ -22,7 +23,10 @@ export default function ContactFormSectionDesktop() {
       <div className="relative z-10 mx-auto max-w-[1360px] px-[clamp(20px,3.5vw,48px)]">
         <ScrollReveal className="mb-10 max-w-[720px]">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-white/90 px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.09em] text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
-            <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" aria-hidden="true" />
+            <ForumOutlinedIcon
+              sx={{ fontSize: 16, color: "#1D4ED8" }}
+              aria-hidden="true"
+            />
             <span>{contactFormSectionHeader.badge}</span>
           </div>
 
@@ -43,7 +47,7 @@ export default function ContactFormSectionDesktop() {
             <motion.div
               whileHover={{ y: -2 }}
               transition={{ type: "spring", stiffness: 280, damping: 24 }}
-              className="liquid-glass relative overflow-hidden rounded-[10px] p-9"
+              className="liquid-glass glass-spotlight relative overflow-hidden rounded-[8px] p-9"
             >
               <div
                 className="pointer-events-none absolute inset-x-0 top-0 h-[3px]"
@@ -63,7 +67,12 @@ export default function ContactFormSectionDesktop() {
                     className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-80 transition-opacity group-hover:opacity-100"
                     style={{ background: card.accentBar }}
                   />
-                  <Icon3D name={card.icon} size={42} />
+                  <Icon3D
+                    name={card.icon}
+                    size={42}
+                    bgGradient={card.iconBgGradient}
+                    glowColor={card.iconGlowColor}
+                  />
                   <div className="min-w-0 flex-1">
                     <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#475569] dark:text-slate-300">
                       {card.label}
@@ -91,12 +100,12 @@ export default function ContactFormSectionDesktop() {
                       }
                       whileHover={{ y: -3, scale: 1.008 }}
                       transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                      className="group liquid-glass relative flex items-center gap-4 overflow-hidden rounded-[10px] p-5"
+                      className="group liquid-glass relative flex items-center gap-4 overflow-hidden rounded-[8px] p-5"
                     >
                       {inner}
                     </motion.a>
                   ) : (
-                    <div className="group liquid-glass relative flex items-center gap-4 overflow-hidden rounded-[10px] p-5">
+                    <div className="group liquid-glass relative flex items-center gap-4 overflow-hidden rounded-[8px] p-5">
                       {inner}
                     </div>
                   )}
@@ -105,7 +114,7 @@ export default function ContactFormSectionDesktop() {
             })}
 
             <ScrollReveal delay={0.24}>
-              <div className="rounded-[10px] bg-[linear-gradient(135deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] p-6 text-white shadow-lg">
+              <div className="rounded-[8px] bg-[linear-gradient(135deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] p-6 text-white shadow-lg">
                 <h3 className="font-display text-[17px] font-bold text-[#5EEAD4]">
                   {consultationChecklist.title}
                 </h3>

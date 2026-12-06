@@ -1,4 +1,6 @@
+import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
 import { Icon3D } from "../../components/ui/Icon3D";
+import { RotatingCtaTitle } from "./RotatingCtaTitle";
 import {
   aboutCtaBanner,
   certificationsHeader,
@@ -16,7 +18,10 @@ export default function CertificationsMobile({
     >
       <div className="relative z-10 mx-auto w-full px-5">
         <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-[#F7FAFE] px-3.5 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.09em] text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
-          <span className="h-2 w-2 rounded-full bg-[#0D9488]" aria-hidden="true" />
+          <VerifiedUserOutlinedIcon
+            sx={{ fontSize: 15, color: "#0D9488" }}
+            aria-hidden="true"
+          />
           <span>{certificationsHeader.badge}</span>
         </div>
 
@@ -46,7 +51,7 @@ export default function CertificationsMobile({
           {certificationsList.map((cert) => (
             <article
               key={cert.id}
-              className="liquid-glass rounded-[10px] p-5"
+              className="liquid-glass rounded-[8px] p-5"
               style={{ borderTopWidth: "2px", borderTopColor: cert.accent }}
             >
               <div className="flex items-center justify-between gap-3">
@@ -83,16 +88,15 @@ export default function CertificationsMobile({
           ))}
         </div>
 
-        <div className="mt-6 rounded-[12px] bg-[linear-gradient(135deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] p-6 text-white">
+        <div className="mt-6 rounded-[8px] bg-[linear-gradient(135deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] p-6 text-white">
           <span className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#5EEAD4]">
             {aboutCtaBanner.eyebrow}
           </span>
-          <h3 className="mt-1.5 font-display text-[21px] font-bold leading-[1.25]">
-            {aboutCtaBanner.title}
-          </h3>
-          <p className="mt-2 text-[14px] leading-[1.6] text-[#E2E8F0]">
-            {aboutCtaBanner.description}
-          </p>
+          <RotatingCtaTitle
+            prefix={aboutCtaBanner.fixedPrefix}
+            suffixes={aboutCtaBanner.rotatingSuffixes}
+            className="mt-1.5 font-display text-[21px] font-bold leading-[1.25] text-white"
+          />
           <div className="mt-4 flex flex-col gap-2.5">
             <a
               href="/contact"

@@ -1,7 +1,11 @@
 import { motion } from "motion/react";
+import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
 import ScrollReveal from "../../components/animations/ScrollReveal";
+import { GlassSpotlightCard } from "../../components/animations/LiquidPrimitives";
+import { assetUrl } from "../../components/data/siteData";
 import { HoverArrow } from "../../components/ui/HoverArrow";
 import { Icon3D } from "../../components/ui/Icon3D";
+import { RotatingCtaTitle } from "./RotatingCtaTitle";
 import {
   aboutCtaBanner,
   certificationsHeader,
@@ -26,7 +30,10 @@ export default function CertificationsDesktop({
         <ScrollReveal className="flex items-end justify-between gap-10">
           <div className="max-w-[740px]">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-[#F7FAFE] px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.09em] text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
-              <span className="h-2 w-2 rounded-full bg-[#0D9488]" aria-hidden="true" />
+              <VerifiedUserOutlinedIcon
+                sx={{ fontSize: 16, color: "#0D9488" }}
+                aria-hidden="true"
+              />
               <span>{certificationsHeader.badge}</span>
             </div>
 
@@ -57,10 +64,8 @@ export default function CertificationsDesktop({
         <div className="mt-10 grid grid-cols-3 gap-6">
           {certificationsList.map((cert, idx) => (
             <ScrollReveal key={cert.id} delay={idx * 0.06}>
-              <motion.article
-                whileHover={{ y: -4 }}
-                transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                className="liquid-glass flex h-full flex-col rounded-[10px] p-7"
+              <GlassSpotlightCard
+                className="group flex h-full flex-col p-7"
                 style={{ borderTopWidth: "2px", borderTopColor: cert.accent }}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -96,29 +101,34 @@ export default function CertificationsDesktop({
                     </span>
                   ))}
                 </div>
-              </motion.article>
+              </GlassSpotlightCard>
             </ScrollReveal>
           ))}
         </div>
 
         {/* Bottom CTA Banner */}
         <ScrollReveal delay={0.14}>
-          <div className="mt-12 overflow-hidden rounded-[12px] bg-[linear-gradient(135deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] p-9 text-white shadow-xl">
+          <div className="mt-12 overflow-hidden rounded-[8px] bg-[linear-gradient(135deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] p-9 text-white shadow-xl">
             <div className="flex items-center justify-between gap-8">
               <div className="flex items-start gap-5">
-                <div className="shrink-0">
-                  <Icon3D name="mail" size={50} />
+                <div className="h-[76px] w-[76px] shrink-0  rounded-[8px] p-1 shadow-[0_12px_28px_-6px_rgba(2,6,23,0.45)]">
+                  <img
+                    src={assetUrl("/images/about/icon-human-team.jpg")}
+                    alt="AIOM Collaboration & Partnership"
+                    width={72}
+                    height={72}
+                    className="h-full w-full rounded-[4px] object-cover"
+                  />
                 </div>
                 <div className="max-w-[660px]">
                   <span className="text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-[#5EEAD4]">
                     {aboutCtaBanner.eyebrow}
                   </span>
-                  <h3 className="mt-2 font-display text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-white">
-                    {aboutCtaBanner.title}
-                  </h3>
-                  <p className="mt-2 text-[15px] leading-[1.65] text-[#E2E8F0]">
-                    {aboutCtaBanner.description}
-                  </p>
+                  <RotatingCtaTitle
+                    prefix={aboutCtaBanner.fixedPrefix}
+                    suffixes={aboutCtaBanner.rotatingSuffixes}
+                    className="mt-2 font-display text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-white"
+                  />
                 </div>
               </div>
 
@@ -151,13 +161,6 @@ export default function CertificationsDesktop({
                     {aboutCtaBanner.secondaryLabel}
                   </a>
                 </div>
-
-                <a
-                  href={`mailto:${aboutCtaBanner.email}`}
-                  className="text-[13px] font-semibold text-[#99F6E4] hover:underline"
-                >
-                  {aboutCtaBanner.email} · {aboutCtaBanner.website}
-                </a>
               </div>
             </div>
           </div>

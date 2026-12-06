@@ -1,5 +1,6 @@
 import { useState } from "react";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
+import PublicOutlinedIcon from "@mui/icons-material/PublicOutlined";
 import { HoverArrow } from "../../components/ui/HoverArrow";
 import { contactOffices, locationsMapHeader } from "./data";
 
@@ -15,7 +16,10 @@ export default function LocationsMapMobile() {
     >
       <div className="relative z-10 mx-auto w-full px-5">
         <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-[#F7FAFE] px-3.5 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.09em] text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
-          <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" aria-hidden="true" />
+          <PublicOutlinedIcon
+            sx={{ fontSize: 15, color: "#1D4ED8" }}
+            aria-hidden="true"
+          />
           <span>{locationsMapHeader.badge}</span>
         </div>
 
@@ -38,7 +42,7 @@ export default function LocationsMapMobile() {
               <article
                 key={office.id}
                 onClick={() => setSelectedId(office.id)}
-                className={`liquid-glass cursor-pointer rounded-[10px] p-5 transition-all ${
+                className={`liquid-glass cursor-pointer rounded-[8px] p-5 transition-all ${
                   isSelected ? "ring-2 ring-[#1D4ED8]/45 dark:ring-sky-400/55" : ""
                 }`}
                 style={{ borderTopWidth: "3px", borderTopColor: office.accent }}
@@ -129,8 +133,8 @@ export default function LocationsMapMobile() {
         </div>
 
         {/* Detailed Map */}
-        <div className="liquid-glass mt-5 overflow-hidden rounded-[10px] p-3">
-          <div className="overflow-hidden rounded-[6px] border border-[#CBD5E1]/75 dark:border-slate-700">
+        <div className="liquid-glass mt-5 overflow-hidden rounded-[8px] p-3">
+          <div className="overflow-hidden rounded-[4px] border border-[#CBD5E1]/75 dark:border-slate-700">
             <iframe
               key={activeOffice.id}
               title={`AIOM ${activeOffice.country} Map`}

@@ -1,5 +1,6 @@
-import { motion } from "motion/react";
+import WorkspacePremiumOutlinedIcon from "@mui/icons-material/WorkspacePremiumOutlined";
 import ScrollReveal from "../../components/animations/ScrollReveal";
+import { GlassSpotlightCard } from "../../components/animations/LiquidPrimitives";
 import { competitiveAdvantages, valuesAdvantageHeader } from "./data";
 
 export default function ValuesAdvantageDesktop() {
@@ -17,7 +18,10 @@ export default function ValuesAdvantageDesktop() {
         <ScrollReveal className="flex items-end justify-between gap-10">
           <div className="max-w-[700px]">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-[#F7FAFE] px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.09em] text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
-              <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" aria-hidden="true" />
+              <WorkspacePremiumOutlinedIcon
+                sx={{ fontSize: 16, color: "#1D4ED8" }}
+                aria-hidden="true"
+              />
               <span>{valuesAdvantageHeader.badge}</span>
             </div>
 
@@ -49,10 +53,8 @@ export default function ValuesAdvantageDesktop() {
         <div className="mt-10 grid grid-cols-4 gap-5">
           {competitiveAdvantages.map((adv, idx) => (
             <ScrollReveal key={adv.number} delay={idx * 0.07}>
-              <motion.article
-                whileHover={{ y: -4 }}
-                transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                className="liquid-glass flex h-full flex-col rounded-[10px] p-6"
+              <GlassSpotlightCard
+                className="flex h-full flex-col p-6"
                 style={{ borderTopWidth: "3px", borderTopColor: adv.accent }}
               >
                 <div className="flex items-center justify-between">
@@ -74,7 +76,7 @@ export default function ValuesAdvantageDesktop() {
                 <p className="mt-2 text-[14px] leading-[1.65] text-[#334155] dark:text-slate-200">
                   {adv.desc}
                 </p>
-              </motion.article>
+              </GlassSpotlightCard>
             </ScrollReveal>
           ))}
         </div>

@@ -227,14 +227,14 @@ function LeadershipDesktopCard({
           boxShadow: member.hoverShadow,
         }}
         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        className="group liquid-glass relative flex h-full flex-col items-center rounded-[10px] px-7 pt-9 pb-7 text-center"
+        className="group liquid-glass relative flex h-full flex-col items-center rounded-[8px] px-7 pt-9 pb-7 text-center"
         style={{
           borderTopWidth: "2px",
           borderTopColor: member.borderTopColor,
           zIndex: isHovered ? 30 : 1,
         }}
       >
-        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[10px]">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[8px]">
           <div
             className="absolute inset-x-0 top-0 z-10 h-[3px] origin-center scale-x-0 opacity-0 transition-all duration-400 group-hover:scale-x-100 group-hover:opacity-100"
             style={{ background: member.topBeamGradient }}

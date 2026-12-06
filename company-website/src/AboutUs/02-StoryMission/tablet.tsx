@@ -1,3 +1,4 @@
+import FlagOutlinedIcon from "@mui/icons-material/FlagOutlined";
 import ScrollReveal from "../../components/animations/ScrollReveal";
 import { assetUrl } from "../../components/data/siteData";
 import {
@@ -15,7 +16,10 @@ export default function StoryMissionTablet() {
       <div className="relative z-10 mx-auto w-full max-w-[960px] px-7">
         <ScrollReveal>
           <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-white/90 px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.09em] text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
-            <span className="h-2 w-2 rounded-full bg-[#0D9488]" aria-hidden="true" />
+            <FlagOutlinedIcon
+              sx={{ fontSize: 16, color: "#0D9488" }}
+              aria-hidden="true"
+            />
             <span>{storyMissionHeader.badge}</span>
           </div>
           <h2 className="mt-4 font-display text-[36px] font-bold leading-[1.08] tracking-[-0.02em] text-[#0F172A] dark:text-white">
@@ -33,7 +37,7 @@ export default function StoryMissionTablet() {
           {visionMottos.map((item) => (
             <article
               key={item.id}
-              className="liquid-glass rounded-[10px] p-6"
+              className="liquid-glass rounded-[8px] p-6"
               style={{ borderTopWidth: "3px", borderTopColor: item.accent }}
             >
               <span
@@ -52,7 +56,7 @@ export default function StoryMissionTablet() {
           ))}
         </div>
 
-        <div className="liquid-glass relative mt-6 overflow-hidden rounded-[12px] p-2.5">
+        <div className="liquid-glass relative mt-6 overflow-hidden rounded-[8px] p-2.5">
           <div className="relative overflow-hidden rounded-[8px]">
             <img
               src={assetUrl(storyMissionHeader.careImage)}
@@ -76,8 +80,8 @@ export default function StoryMissionTablet() {
 
         <div className="mt-6 grid grid-cols-3 gap-5">
           {missionPillars.map((pillar) => (
-            <div key={pillar.id} className="liquid-glass rounded-[10px] p-5">
-              <div className="h-12 w-12 overflow-hidden rounded-[10px] border border-[#CBD5E1]/70 bg-white p-0.5 shadow-xs">
+            <div key={pillar.id} className="liquid-glass rounded-[8px] p-5">
+              <div className="h-12 w-12 overflow-hidden rounded-[8px] border border-[#CBD5E1]/70 bg-white p-0.5 shadow-xs">
                 <img
                   src={assetUrl(pillar.iconImg)}
                   alt={pillar.title}
