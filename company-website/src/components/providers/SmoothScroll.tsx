@@ -1,7 +1,7 @@
 import { ReactLenis, type LenisRef } from "lenis/react";
 import { useEffect, useRef, type ReactNode } from "react";
-import { ensureGsapRegistered, gsap, ScrollTrigger } from "../../lib/gsap";
-import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { ensureGsapRegistered, gsap, ScrollTrigger } from "../lib/gsap";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   const lenisRef = useRef<LenisRef | null>(null);

@@ -2,15 +2,8 @@ import { useEffect } from "react";
 import SmoothScroll from "./components/providers/SmoothScroll";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
-import Hero from "./components/sections/Hero";
-import About from "./components/sections/About";
-import Clients from "./components/sections/Clients";
-import Services from "./components/sections/Services";
-import PulseNeX from "./components/sections/PulseNeX";
-import Products from "./components/sections/Products";
-import Team from "./components/sections/Team";
-import Contact from "./components/sections/Contact";
-import { useAppStore, type PageView } from "./store/useAppStore";
+import Home, { Contact } from "./Home";
+import { useAppStore, type PageView } from "./components/store/useAppStore";
 
 export default function App() {
   const page = useAppStore((s) => s.page);
@@ -57,23 +50,10 @@ export default function App() {
       <Navbar onNavigate={handleNavigate} />
 
       <main id="main-content" className={page === "contact" ? "pt-16" : ""}>
-        {page === "contact" ? (
-          <Contact />
-        ) : (
-          <>
-            <Hero />
-            <About />
-            <Clients />
-            <Services />
-            <PulseNeX />
-            <Products />
-            <Team />
-            <Contact />
-          </>
-        )}
+        {page === "contact" ? <Contact /> : <Home />}
       </main>
 
-      <Footer onOpenContactPage={() => handleNavigate("contact")} />
+      <Footer />
     </SmoothScroll>
   );
 }

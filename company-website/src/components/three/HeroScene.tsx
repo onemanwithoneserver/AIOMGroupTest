@@ -7,10 +7,10 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { assetUrl, robotSquad } from "../../data/siteData";
-import { useReducedMotion } from "../../hooks/useReducedMotion";
-import { useAppStore } from "../../store/useAppStore";
-import { playRobotWaveSound } from "../../lib/sound";
+import { assetUrl, robotSquad } from "../data/siteData";
+import { useReducedMotion } from "../hooks/useReducedMotion";
+import { useAppStore } from "../store/useAppStore";
+import { playRobotWaveSound } from "../lib/sound";
 
 const HeroHoloCanvas = lazy(() => import("./HeroHoloCanvas"));
 
@@ -374,7 +374,7 @@ export default function HeroScene() {
             filter={`url(#${blur14Id})`}
           />
 
-          {/* 4 Slim Cables Plugged into Sides of Base — Fully Inside Frame */}
+          {/* 4 Slim Cables Plugged into Sides of Base â€” Fully Inside Frame */}
           <path
             d="M 86 159 C 54 158 44 128 12 118"
             fill="none"
@@ -546,7 +546,7 @@ export default function HeroScene() {
           <rect x="544" y="169" width="14" height="10" rx="3" fill="#5B6B8A" />
         </svg>
 
-        {/* 1200 x 1200 Transparent Robot PNG — Centered, Feet Touching Top Pedestal Ring */}
+        {/* 1200 x 1200 Transparent Robot PNG â€” Centered, Feet Touching Top Pedestal Ring */}
         <motion.div
           role="button"
           tabIndex={0}
@@ -557,7 +557,7 @@ export default function HeroScene() {
               selectRobot((safeIdx + 1) % robotSquad.length);
             }
           }}
-          aria-label={`${currentRobot.name} (${currentRobot.domain}) — click to view next robot`}
+          aria-label={`${currentRobot.name} (${currentRobot.domain}) â€” click to view next robot`}
           style={{
             rotateX: reducedMotion ? 0 : rotateX,
             rotateY: reducedMotion ? 0 : rotateY,
@@ -571,7 +571,7 @@ export default function HeroScene() {
             <motion.img
               key={currentRobot.id}
               src={assetUrl(currentRobot.image)}
-              alt={`${currentRobot.name} — ${currentRobot.domain}`}
+              alt={`${currentRobot.name} â€” ${currentRobot.domain}`}
               width={1200}
               height={1200}
               draggable={false}

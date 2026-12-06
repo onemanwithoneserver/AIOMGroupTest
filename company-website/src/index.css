@@ -355,13 +355,6 @@ section {
   -webkit-text-fill-color: transparent;
 }
 
-.gradient-text-accent {
-  background: var(--gradient-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
 .hero-surface {
   background: var(--gradient-hero);
 }

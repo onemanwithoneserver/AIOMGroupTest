@@ -1,15 +1,13 @@
 import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import SendIcon from "@mui/icons-material/Send";
 import {
   contactFormSchema,
   contactServices,
   type ContactFormValues,
-} from "../../lib/validation";
-import { contactChannels } from "../../data/siteData";
-import { useAppStore } from "../../store/useAppStore";
-import { playRobotWaveSound } from "../../lib/sound";
+} from "../lib/validation";
+import { contactChannels } from "../data/siteData";
+import { useAppStore } from "../store/useAppStore";
+import { playRobotWaveSound } from "../lib/sound";
 
 type FieldErrors = Partial<Record<keyof ContactFormValues, string>>;
 
@@ -46,9 +44,13 @@ export default function ContactForm() {
     playRobotWaveSound(soundEnabled);
 
     const { name, company, email, phone, service, message } = parsed.data;
-    const subject = encodeURIComponent(`[AIOM Inquiry] ${service} — ${name}`);
+    const chosenService =
+      service === "Select a specific service" ? "General Inquiry" : service;
+    const subject = encodeURIComponent(
+      `[AIOM Inquiry] ${chosenService} â€” ${name}`
+    );
     const body = encodeURIComponent(
-      `Name: ${name}\nCompany: ${company || "N/A"}\nEmail: ${email}\nPhone: ${phone || "N/A"}\nService Interest: ${service}\n\nProject Details:\n${message}`
+      `Name: ${name}\nCompany: ${company || "N/A"}\nEmail: ${email}\nPhone: ${phone || "N/A"}\nService Interest: ${chosenService}\n\nProject Details:\n${message}`
     );
     window.location.href = `mailto:${contactChannels.email}?subject=${subject}&body=${body}`;
   }
@@ -59,9 +61,9 @@ export default function ContactForm() {
         <div>
           <label
             htmlFor="cf-name"
-            className="mb-1.5 block text-sm font-semibold text-[var(--text-secondary)]"
+            className="mb-1.5 block text-[13.5px] font-semibold text-[#111827] dark:text-[var(--text-secondary)]"
           >
-            Full Name *
+            Full Name
           </label>
           <input
             id="cf-name"
@@ -69,8 +71,8 @@ export default function ContactForm() {
             value={values.name}
             onChange={(e) => setValues({ ...values, name: e.target.value })}
             aria-invalid={Boolean(errors.name)}
-            placeholder="e.g. John Doe"
-            className="w-full rounded-xl border border-[var(--border-hover)] bg-[var(--bg-subtle)] px-4 py-3 text-sm text-[var(--text)] outline-none transition-all focus:border-[#2563eb] focus:bg-[var(--surface)] focus:ring-3 focus:ring-blue-600/15"
+            placeholder="John Doe"
+            className="min-h-[44px] w-full rounded-xl border-[1.5px] border-[#CBD5E1] bg-white px-4 py-2.5 text-[14.5px] text-[#111827] outline-none transition-colors focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100"
           />
           {errors.name && (
             <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
@@ -82,7 +84,7 @@ export default function ContactForm() {
         <div>
           <label
             htmlFor="cf-company"
-            className="mb-1.5 block text-sm font-semibold text-[var(--text-secondary)]"
+            className="mb-1.5 block text-[13.5px] font-semibold text-[#111827] dark:text-[var(--text-secondary)]"
           >
             Company
           </label>
@@ -91,8 +93,8 @@ export default function ContactForm() {
             type="text"
             value={values.company}
             onChange={(e) => setValues({ ...values, company: e.target.value })}
-            placeholder="e.g. Acme Corp"
-            className="w-full rounded-xl border border-[var(--border-hover)] bg-[var(--bg-subtle)] px-4 py-3 text-sm text-[var(--text)] outline-none transition-all focus:border-[#2563eb] focus:bg-[var(--surface)] focus:ring-3 focus:ring-blue-600/15"
+            placeholder="Acme Corp"
+            className="min-h-[44px] w-full rounded-xl border-[1.5px] border-[#CBD5E1] bg-white px-4 py-2.5 text-[14.5px] text-[#111827] outline-none transition-colors focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100"
           />
         </div>
       </div>
@@ -101,9 +103,9 @@ export default function ContactForm() {
         <div>
           <label
             htmlFor="cf-email"
-            className="mb-1.5 block text-sm font-semibold text-[var(--text-secondary)]"
+            className="mb-1.5 block text-[13.5px] font-semibold text-[#111827] dark:text-[var(--text-secondary)]"
           >
-            Email Address *
+            Email Address
           </label>
           <input
             id="cf-email"
@@ -112,7 +114,7 @@ export default function ContactForm() {
             onChange={(e) => setValues({ ...values, email: e.target.value })}
             aria-invalid={Boolean(errors.email)}
             placeholder="you@company.com"
-            className="w-full rounded-xl border border-[var(--border-hover)] bg-[var(--bg-subtle)] px-4 py-3 text-sm text-[var(--text)] outline-none transition-all focus:border-[#2563eb] focus:bg-[var(--surface)] focus:ring-3 focus:ring-blue-600/15"
+            className="min-h-[44px] w-full rounded-xl border-[1.5px] border-[#CBD5E1] bg-white px-4 py-2.5 text-[14.5px] text-[#111827] outline-none transition-colors focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100"
           />
           {errors.email && (
             <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
@@ -124,7 +126,7 @@ export default function ContactForm() {
         <div>
           <label
             htmlFor="cf-phone"
-            className="mb-1.5 block text-sm font-semibold text-[var(--text-secondary)]"
+            className="mb-1.5 block text-[13.5px] font-semibold text-[#111827] dark:text-[var(--text-secondary)]"
           >
             Phone Number
           </label>
@@ -134,7 +136,7 @@ export default function ContactForm() {
             value={values.phone}
             onChange={(e) => setValues({ ...values, phone: e.target.value })}
             placeholder="+60 11-2662 5411"
-            className="w-full rounded-xl border border-[var(--border-hover)] bg-[var(--bg-subtle)] px-4 py-3 text-sm text-[var(--text)] outline-none transition-all focus:border-[#2563eb] focus:bg-[var(--surface)] focus:ring-3 focus:ring-blue-600/15"
+            className="min-h-[44px] w-full rounded-xl border-[1.5px] border-[#CBD5E1] bg-white px-4 py-2.5 text-[14.5px] text-[#111827] outline-none transition-colors focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100"
           />
         </div>
       </div>
@@ -142,7 +144,7 @@ export default function ContactForm() {
       <div>
         <label
           htmlFor="cf-service"
-          className="mb-1.5 block text-sm font-semibold text-[var(--text-secondary)]"
+          className="mb-1.5 block text-[13.5px] font-semibold text-[#111827] dark:text-[var(--text-secondary)]"
         >
           Service Interest
         </label>
@@ -155,7 +157,7 @@ export default function ContactForm() {
               service: e.target.value as ContactFormValues["service"],
             })
           }
-          className="w-full rounded-xl border border-[var(--border-hover)] bg-[var(--bg-subtle)] px-4 py-3 text-sm text-[var(--text)] outline-none transition-all focus:border-[#2563eb] focus:bg-[var(--surface)] focus:ring-3 focus:ring-blue-600/15"
+          className="min-h-[44px] w-full rounded-xl border-[1.5px] border-[#CBD5E1] bg-white px-4 py-2.5 text-[14.5px] text-[#111827] outline-none transition-colors focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100"
         >
           {contactServices.map((s) => (
             <option key={s} value={s}>
@@ -168,18 +170,18 @@ export default function ContactForm() {
       <div>
         <label
           htmlFor="cf-message"
-          className="mb-1.5 block text-sm font-semibold text-[var(--text-secondary)]"
+          className="mb-1.5 block text-[13.5px] font-semibold text-[#111827] dark:text-[var(--text-secondary)]"
         >
-          Project Details *
+          Project Details
         </label>
         <textarea
           id="cf-message"
-          rows={5}
+          rows={4}
           value={values.message}
           onChange={(e) => setValues({ ...values, message: e.target.value })}
           aria-invalid={Boolean(errors.message)}
-          placeholder="Tell us about your project scale, challenges, or specific requirements..."
-          className="w-full resize-y rounded-xl border border-[var(--border-hover)] bg-[var(--bg-subtle)] px-4 py-3 text-sm text-[var(--text)] outline-none transition-all focus:border-[#2563eb] focus:bg-[var(--surface)] focus:ring-3 focus:ring-blue-600/15"
+          placeholder="Tell us about your project timeline, goals, or requirements..."
+          className="w-full resize-y rounded-xl border-[1.5px] border-[#CBD5E1] bg-white px-4 py-3 text-[14.5px] text-[#111827] outline-none transition-colors focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100"
         />
         {errors.message && (
           <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
@@ -191,11 +193,25 @@ export default function ContactForm() {
       <motion.button
         type="submit"
         whileHover={{ y: -2 }}
-        whileTap={{ scale: 0.98 }}
-        className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[linear-gradient(135deg,#2563eb_0%,#7c3aed_100%)] px-6 py-3.5 text-sm font-semibold text-white shadow-[var(--shadow-glow)] transition-shadow hover:shadow-[var(--shadow-lg)]"
+        whileTap={{ scale: 0.985 }}
+        transition={{ type: "spring", stiffness: 360, damping: 24 }}
+        className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(15,118,110,0.28)] transition-shadow hover:shadow-[0_14px_30px_rgba(15,118,110,0.36)]"
       >
-        <SendIcon sx={{ fontSize: 17 }} aria-hidden="true" />
         <span>Send Message</span>
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14" />
+          <path d="M13 6l6 6-6 6" />
+        </svg>
       </motion.button>
 
       <AnimatePresence>
@@ -206,12 +222,23 @@ export default function ContactForm() {
             exit={{ opacity: 0 }}
             role="status"
             aria-live="polite"
-            className="flex items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-[var(--emerald-soft)] p-3.5 text-xs font-medium text-emerald-800 dark:text-emerald-300"
+            className="flex items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs font-medium text-emerald-800 dark:text-emerald-300"
           >
-            <CheckCircleIcon
-              sx={{ fontSize: 18, mt: "1px" }}
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="mt-0.5 shrink-0"
               aria-hidden="true"
-            />
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M8.5 12.2l2.3 2.3 4.7-4.8" />
+            </svg>
             <span>
               Your email draft has been opened for{" "}
               <strong>{contactChannels.email}</strong>. Thank you for reaching

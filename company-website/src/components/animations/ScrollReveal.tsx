@@ -1,7 +1,7 @@
 import { useRef, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
-import { ensureGsapRegistered, gsap } from "../../lib/gsap";
-import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { ensureGsapRegistered, gsap } from "../lib/gsap";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 
 interface ScrollRevealProps {
   children: ReactNode;

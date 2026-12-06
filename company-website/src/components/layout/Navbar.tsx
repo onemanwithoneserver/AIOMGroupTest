@@ -5,6 +5,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import LocalHospitalIcon from "@mui/icons-material/LocalHospital";
 import {
@@ -12,12 +13,12 @@ import {
   enterpriseProducts,
   navItems,
   serviceCards,
-} from "../../data/siteData";
+} from "../data/siteData";
 import {
   useAppStore,
   type PageView,
   type ProductFilter,
-} from "../../store/useAppStore";
+} from "../store/useAppStore";
 
 interface NavbarProps {
   onNavigate: (page: PageView, hash?: string) => void;
@@ -157,7 +158,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             <motion.a
               layoutId="aiomBrandLogo"
               href="#home"
-              title="AIOM Group — Home"
+              title="AIOM Group â€” Home"
               whileHover={{ scale: 1.035 }}
               whileTap={{ scale: 0.97 }}
               transition={{ type: "spring", stiffness: 360, damping: 28 }}
@@ -282,7 +283,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
           {/* Mobile centered logo (always visible below lg) */}
           <a
             href="#home"
-            title="AIOM Group — Home"
+            title="AIOM Group â€” Home"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick("home", "#home");
@@ -415,7 +416,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             <motion.a
               layoutId="aiomBrandLogo"
               href="#home"
-              title="AIOM Group — Home"
+              title="AIOM Group â€” Home"
               whileHover={{ scale: 1.035 }}
               whileTap={{ scale: 0.97 }}
               transition={{ type: "spring", stiffness: 360, damping: 28 }}
@@ -502,11 +503,19 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             className="shimmer-btn liquid-glass-cta group relative hidden min-h-[40px] items-center gap-1.5 overflow-hidden rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-5 text-[13.5px] font-semibold text-white transition-shadow sm:inline-flex"
           >
             <span className="relative z-10">Book a Demo</span>
-            <ArrowForwardIcon
-              sx={{ fontSize: 15 }}
-              className="relative z-10 transition-transform duration-200 group-hover:translate-x-0.5"
+            <span
+              className="relative z-10 inline-flex h-[16px] w-[16px] items-center justify-center"
               aria-hidden="true"
-            />
+            >
+              <ChevronRightIcon
+                sx={{ fontSize: 18 }}
+                className="absolute transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-0"
+              />
+              <ArrowForwardIcon
+                sx={{ fontSize: 15 }}
+                className="absolute -translate-x-1.5 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+              />
+            </span>
           </motion.a>
         </div>
       </div>
@@ -607,7 +616,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                         <span>Healthcare AI Ecosystem</span>
                       </div>
                       <h4 className="mt-2 font-display text-lg font-extrabold text-[var(--text)]">
-                        PulseNeX &amp; MEDISYS™
+                        PulseNeX &amp; MEDISYSâ„¢
                       </h4>
                       <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
                         Connected hospital OS, LATA insurance automation,
@@ -716,10 +725,22 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick("contact", "#contact");
                 }}
-                className="mt-2 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-5 text-sm font-semibold text-white shadow-md"
+                className="group mt-2 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-5 text-sm font-semibold text-white shadow-md"
               >
                 <span>Book a Demo</span>
-                <ArrowForwardIcon sx={{ fontSize: 16 }} aria-hidden="true" />
+                <span
+                  className="relative inline-flex h-[16px] w-[16px] items-center justify-center"
+                  aria-hidden="true"
+                >
+                  <ChevronRightIcon
+                    sx={{ fontSize: 18 }}
+                    className="absolute transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-0"
+                  />
+                  <ArrowForwardIcon
+                    sx={{ fontSize: 16 }}
+                    className="absolute -translate-x-1.5 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+                  />
+                </span>
               </a>
             </motion.nav>
           </>

@@ -1,166 +1,94 @@
-import { assetUrl, contactChannels, navItems } from "../../data/siteData";
+import { footerColumns } from "../data/siteData";
 
-interface FooterProps {
-  onOpenContactPage: () => void;
-}
-
-export default function Footer({ onOpenContactPage }: FooterProps) {
+export default function Footer() {
   return (
-    <footer className="border-t border-[var(--border)] bg-[var(--bg-subtle)] py-14">
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-6">
-        <div className="grid gap-10 border-b border-[var(--border)] pb-10 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="relative overflow-hidden bg-[#0B2545] pt-16 pb-10 text-white">
+      {/* Faint Mint Glow at Top Right */}
+      <div
+        className="pointer-events-none -top-24 -right-24 absolute h-80 w-80 rounded-full bg-[#5EEAD4]/14 blur-3xl"
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-[1312px] px-[clamp(20px,4.5vw,64px)]">
+        {/* Top Row: Brand on left, 3 link columns on right */}
+        <div className="grid grid-cols-1 gap-10 border-b border-white/12 pb-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <a
               href="#home"
-              className="inline-flex items-center gap-2.5"
-              aria-label="AIOM Group Home"
+              className="inline-flex min-h-[44px] items-center gap-3"
+              aria-label="AIOM Home"
             >
-              <span className="grid h-9 w-9 place-items-center rounded-[10px] border border-[var(--border)] bg-[var(--surface)]">
-                <img
-                  src={assetUrl("/Logo.png")}
-                  alt="AIOM Logo"
-                  width={24}
-                  height={24}
-                  className="h-6 w-6 object-contain"
-                />
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-[linear-gradient(135deg,#1D4ED8_0%,#0D9488_100%)] shadow-md">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 19L12 5L19 19"
+                    stroke="#FFFFFF"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M7.5 14.5H16.5"
+                    stroke="#FFFFFF"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                  />
+                </svg>
               </span>
-              <span
-                className="font-display text-2xl font-black tracking-wider"
-                aria-hidden="true"
-              >
-                <span className="logo-a">A</span>
-                <span className="logo-i">I</span>
-                <span className="logo-o">O</span>
-                <span className="logo-m">M</span>
+              <span className="font-display text-[22px] font-bold tracking-[0.04em] text-white">
+                AIOM
               </span>
             </a>
-            <p className="mt-3 max-w-xs text-sm text-[var(--text-muted)]">
-              AIOM Group &mdash; Innovative IT &amp; Health Eco System solutions
-              driving efficiency, digital transformation, and growth.
+
+            <p className="mt-4 max-w-xs text-[14.5px] leading-[1.65] text-white/80">
+              {footerColumns.description}
             </p>
-            <span className="mt-3 inline-flex items-center rounded-full border border-dashed border-amber-500/60 bg-[var(--orange-soft)] px-2.5 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-300">
-              Social media links not in PDFs
-            </span>
           </div>
 
-          <div>
-            <h3 className="mb-3.5 text-sm font-bold uppercase tracking-wider text-[var(--text)]">
-              Navigation
-            </h3>
-            <ul className="space-y-2 text-sm text-[var(--text-muted)]">
-              {navItems.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={item.href}
-                    className="inline-block transition-all hover:translate-x-1 hover:text-[#2563eb]"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <button
-                  type="button"
-                  onClick={onOpenContactPage}
-                  className="cursor-pointer text-left transition-all hover:translate-x-1 hover:text-[#2563eb]"
-                >
-                  Contact Portal
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="mb-3.5 text-sm font-bold uppercase tracking-wider text-[var(--text)]">
-              Products
-            </h3>
-            <ul className="space-y-2 text-sm text-[var(--text-muted)]">
-              <li>
-                <a
-                  href="#products"
-                  className="inline-block transition-all hover:translate-x-1 hover:text-[#2563eb]"
-                >
-                  PulseNeX Ecosystem
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#products"
-                  className="inline-block transition-all hover:translate-x-1 hover:text-[#2563eb]"
-                >
-                  MEDISYS&trade; HMS
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#products"
-                  className="inline-block transition-all hover:translate-x-1 hover:text-[#2563eb]"
-                >
-                  LATA, EasyDoc &amp; ClinicPro
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#products"
-                  className="inline-block transition-all hover:translate-x-1 hover:text-[#2563eb]"
-                >
-                  Campus-X
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#products"
-                  className="inline-block transition-all hover:translate-x-1 hover:text-[#2563eb]"
-                >
-                  BIOGATE &amp; NexDrift
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="mb-3.5 text-sm font-bold uppercase tracking-wider text-[var(--text)]">
-              Contact
-            </h3>
-            <ul className="space-y-2 text-sm text-[var(--text-muted)]">
-              <li>
-                <a
-                  href={`mailto:${contactChannels.email}`}
-                  className="hover:text-[#2563eb]"
-                >
-                  {contactChannels.email}
-                </a>
-              </li>
-              <li>
-                <a href="tel:+601126625411" className="hover:text-[#2563eb]">
-                  MY: {contactChannels.malaysiaPhone}
-                </a>
-              </li>
-              <li>
-                <a href="tel:+919494797477" className="hover:text-[#2563eb]">
-                  IN: {contactChannels.indiaPhone}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`https://${contactChannels.website}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#2563eb]"
-                >
-                  {contactChannels.website}
-                </a>
-              </li>
-            </ul>
-          </div>
+          {footerColumns.columns.map((col) => (
+            <div key={col.title}>
+              <h3 className="mb-3 font-display text-[15px] font-semibold tracking-wide text-[#5EEAD4]">
+                {col.title}
+              </h3>
+              <ul>
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      className="flex min-h-[40px] items-center text-[14.5px] text-white/85 transition-colors hover:text-[#5EEAD4]"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-6 text-xs text-[var(--text-muted)]">
-          <p>&copy; 2026 AIOM. Copyright Reserved by AIOM.</p>
-          <p>
-            Built with React 19 + Vite + React Three Fiber + Zustand + Howler.js
-            + Tailwind CSS.
+        {/* Bottom Row: Copyright left, Legal links right */}
+        <div className="flex flex-col items-start justify-between gap-4 pt-7 sm:flex-row sm:items-center">
+          <p className="text-[13.5px] text-white/[0.78]">
+            {footerColumns.copyright}
           </p>
+
+          <div className="flex flex-wrap items-center gap-6">
+            {footerColumns.legalLinks.map((legal) => (
+              <a
+                key={legal.label}
+                href={legal.href}
+                className="inline-flex min-h-[40px] items-center text-[13.5px] text-white/80 transition-colors hover:text-[#5EEAD4]"
+              >
+                {legal.label}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </footer>
