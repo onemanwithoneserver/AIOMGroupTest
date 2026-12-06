@@ -18,7 +18,7 @@ export interface TeamLeaderItem {
   hoverBorderColor: string;
   hoverShadow: string;
   topBeamGradient: string;
-  badgeIcon: "crown" | "rocket" | "code";
+  badgeIcon: "crown" | "rocket" | "code" | "pen";
 }
 
 export const leadershipHeader = {
@@ -82,6 +82,6 @@ export const teamMembers: TeamLeaderItem[] = [
       "0 26px 54px -10px rgba(15, 23, 42, 0.14), 0 0 35px rgba(139, 92, 246, 0.28)",
     topBeamGradient:
       "linear-gradient(90deg, #7c3aed, #c084fc, #a855f7, #7c3aed)",
-    badgeIcon: "code",
+    badgeIcon: "pen",
   },
 ];

@@ -73,6 +73,7 @@ export function ProfileOrbitAvatar({
   const isRocket = member.badgeIcon === "rocket";
   const isCrown = member.badgeIcon === "crown";
   const isCode = member.badgeIcon === "code";
+  const isPen = member.badgeIcon === "pen";
   const isCompact = size < 105;
 
   const orbitAnimate = isHovered
@@ -88,6 +89,18 @@ export function ProfileOrbitAvatar({
               x: [0, 16, -37, -37, 0],
               y: [0, -46, -96, -96, 0],
             }
+        : isPen
+          ? isCompact
+            ? {
+                x: [0, 10, -10, 8, 0],
+                y: [0, -12, 8, -8, 0],
+                rotate: [0, 8, -8, 6, 0],
+              }
+            : {
+                x: [0, 18, -18, 12, 0],
+                y: [0, -18, 10, -10, 0],
+                rotate: [0, 10, -10, 6, 0],
+              }
         : isCode
           ? isCompact
             ? {
@@ -108,6 +121,12 @@ export function ProfileOrbitAvatar({
           times: [0, 0.16, 0.34, 0.54, 0.72, 0.88, 1],
           ease: "easeInOut" as const,
         }
+      : isPen
+        ? {
+            duration: 1.45,
+            times: [0, 0.25, 0.5, 0.75, 1],
+            ease: [0.22, 1, 0.36, 1] as const,
+          }
       : isCrown
         ? {
             duration: 1.8,
@@ -122,6 +141,8 @@ export function ProfileOrbitAvatar({
       ? { scale: [1, 1.24, 1], rotate: [0, -45, 0] }
       : isCrown
         ? { scale: [1, 1.25, 1.38, 1.38, 1], rotate: [0, 12, -8, 6, 0] }
+        : isPen
+          ? { scale: [1, 1.12, 1.18, 1.12, 1], rotate: [0, 8, -8, 5, 0] }
         : isCode
           ? {
               scale: [1, 1.45, 1.15, 1.6, 1.15, 1.35, 1],
@@ -198,6 +219,11 @@ export function ProfileOrbitAvatar({
             name={member.badgeIcon}
             size={badgeSize}
             rounded="full"
+            bgGradient={
+              isPen
+                ? "linear-gradient(140deg,#C4B5FD 0%,#7C3AED 52%,#3B0764 100%)"
+                : undefined
+            }
           />
         </motion.div>
       </motion.div>
