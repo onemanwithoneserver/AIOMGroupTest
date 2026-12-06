@@ -3,8 +3,10 @@ import SmoothScroll from "./components/providers/SmoothScroll";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import Hero from "./components/sections/Hero";
+import About from "./components/sections/About";
 import Clients from "./components/sections/Clients";
 import Services from "./components/sections/Services";
+import PulseNeX from "./components/sections/PulseNeX";
 import Products from "./components/sections/Products";
 import Team from "./components/sections/Team";
 import Contact from "./components/sections/Contact";
@@ -60,8 +62,10 @@ export default function App() {
         ) : (
           <>
             <Hero />
+            <About />
             <Clients />
             <Services />
+            <PulseNeX />
             <Products />
             <Team />
             <Contact />

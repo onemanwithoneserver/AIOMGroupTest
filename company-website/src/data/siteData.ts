@@ -41,6 +41,41 @@ export interface LifecycleStep {
   accent: string;
 }
 
+export interface AboutPillar {
+  id: string;
+  title: string;
+  desc: string;
+  color: string;
+  bgTint: string;
+  borderTint: string;
+  icon: "spark" | "eye" | "flag";
+}
+
+export interface ServiceOffering {
+  id: string;
+  title: string;
+  desc: string;
+  bullets: string[];
+  link: string;
+  color: string;
+  bgTint: string;
+  icon:
+    | "code"
+    | "spark"
+    | "cloud"
+    | "phone"
+    | "browser"
+    | "pen"
+    | "shield"
+    | "database";
+}
+
+export interface PulseNeXAppRow {
+  name: string;
+  desc: string;
+  barColor: string;
+}
+
 export interface PulseNeXModule {
   name: string;
   tag: string;
@@ -271,6 +306,216 @@ export const aiLifecycleSteps: LifecycleStep[] = [
     accent: "#f59e0b",
   },
 ];
+
+export const aboutData = {
+  badge: "ABOUT AIOM",
+  headlineLead: "Technology That",
+  headlineAccent: "Thinks Ahead",
+  paragraph1:
+    "Artificial Intelligence Operating Models Sdn Bhd (AIOM) is a global technology company engineering the next generation of enterprise software, AI platforms, and cloud-native applications.",
+  paragraph2:
+    "From dynamic startups to established Fortune 500 enterprises, we architect solutions that scale seamlessly and deliver measurable impact across every industry we serve.",
+  linkLabel: "Discover Our Story",
+  linkHref: "#services",
+  securityTitle: "Global Security Standards",
+  securityDesc:
+    "Strict international security, data privacy, and quality standards keep your data secure.",
+  securityTags: ["ISO 27001", "SOC 2", "HIPAA"],
+};
+
+export const aboutPillars: AboutPillar[] = [
+  {
+    id: "ai-first",
+    title: "AI-First Approach",
+    desc: "Every solution is designed with intelligent automation, predictive analytics, and advanced machine learning at its core, to future-proof your business.",
+    color: "#1D4ED8",
+    bgTint: "rgba(29, 78, 216, 0.08)",
+    borderTint: "rgba(29, 78, 216, 0.24)",
+    icon: "spark",
+  },
+  {
+    id: "vision",
+    title: "Our Vision",
+    desc: "Leading global digital transformation by setting new standards in software architecture and AI implementation.",
+    color: "#0F766E",
+    bgTint: "rgba(15, 118, 110, 0.08)",
+    borderTint: "rgba(15, 118, 110, 0.24)",
+    icon: "eye",
+  },
+  {
+    id: "mission",
+    title: "Our Mission",
+    desc: "Delivering highly scalable, intelligent, and cost-effective solutions for smarter operational ecosystems.",
+    color: "#047857",
+    bgTint: "rgba(4, 120, 87, 0.08)",
+    borderTint: "rgba(4, 120, 87, 0.24)",
+    icon: "flag",
+  },
+];
+
+// 8 End-to-End Technology Services (File 1 of 3 — cycling #1D4ED8, #0F766E, #047857, #0E7490)
+export const serviceOfferings: ServiceOffering[] = [
+  {
+    id: "software-development",
+    title: "Software Development",
+    desc: "Custom enterprise applications built on modern architectures: scalable, secure, and easy to maintain for long-term growth.",
+    bullets: [
+      "Microservices Architecture",
+      "API Integration",
+      "Legacy Modernization",
+    ],
+    link: "/services/software-development.html",
+    color: "#1D4ED8",
+    bgTint: "rgba(29, 78, 216, 0.09)",
+    icon: "code",
+  },
+  {
+    id: "ai-solutions",
+    title: "AI Solutions",
+    desc: "Machine learning, NLP, computer vision, and generative AI integrated into your core business workflows.",
+    bullets: [
+      "Predictive Analytics",
+      "Automated Decision Making",
+      "Custom LLM Training",
+    ],
+    link: "/services/ai-solutions.html",
+    color: "#0F766E",
+    bgTint: "rgba(15, 118, 110, 0.09)",
+    icon: "spark",
+  },
+  {
+    id: "cloud-services",
+    title: "Cloud Services",
+    desc: "AWS, Azure, and GCP architecture, seamless migration, resilient DevOps pipelines, and managed 24/7 cloud operations.",
+    bullets: [
+      "Serverless Computing",
+      "CI/CD Automation",
+      "Cost Optimization",
+    ],
+    link: "/services/cloud-infrastructure.html",
+    color: "#047857",
+    bgTint: "rgba(4, 120, 87, 0.09)",
+    icon: "cloud",
+  },
+  {
+    id: "mobile-app-development",
+    title: "Mobile App Development",
+    desc: "High-performance native iOS, Android, and React Native apps with polished UX and robust backend integrations.",
+    bullets: [
+      "Cross-Platform Development",
+      "Offline Synchronization",
+      "IoT Connectivity",
+    ],
+    link: "/services/mobile-apps.html",
+    color: "#0E7490",
+    bgTint: "rgba(14, 116, 144, 0.09)",
+    icon: "phone",
+  },
+  {
+    id: "web-development",
+    title: "Web Development",
+    desc: "Performant web portals, dynamic dashboards, and enterprise SaaS products built with React, Next.js, and modern stacks.",
+    bullets: [
+      "Progressive Web Apps (PWA)",
+      "Real-time Dashboards",
+      "E-commerce Solutions",
+    ],
+    link: "/services/web-development.html",
+    color: "#1D4ED8",
+    bgTint: "rgba(29, 78, 216, 0.09)",
+    icon: "browser",
+  },
+  {
+    id: "ui-ux-design",
+    title: "UI/UX Design",
+    desc: "Human-centered design systems, wireframes, and interactive prototypes that boost conversion and user delight.",
+    bullets: [
+      "User Research & Testing",
+      "Design Systems",
+      "Interaction Design",
+    ],
+    link: "/services/ui-ux-design.html",
+    color: "#0F766E",
+    bgTint: "rgba(15, 118, 110, 0.09)",
+    icon: "pen",
+  },
+  {
+    id: "cybersecurity",
+    title: "Cybersecurity",
+    desc: "Proactive threat detection, penetration testing, and compliance-driven frameworks to protect your digital assets.",
+    bullets: [
+      "Vulnerability Assessments",
+      "Data Encryption",
+      "Incident Response",
+    ],
+    link: "/services/cybersecurity.html",
+    color: "#047857",
+    bgTint: "rgba(4, 120, 87, 0.09)",
+    icon: "shield",
+  },
+  {
+    id: "data-engineering",
+    title: "Data Engineering",
+    desc: "Resilient data pipelines, scalable data lakes, and real-time warehousing that turn raw data into enterprise intelligence.",
+    bullets: [
+      "ETL / ELT Pipelines",
+      "Big Data Processing",
+      "Data Governance",
+    ],
+    link: "/services/data-engineering.html",
+    color: "#0E7490",
+    bgTint: "rgba(14, 116, 144, 0.09)",
+    icon: "database",
+  },
+];
+
+export const pulsenexShowcase = {
+  badge: "FLAGSHIP HEALTHCARE PLATFORM",
+  headlineLead: "PulseNeX Healthcare",
+  headlineAccent: "Ecosystem",
+  paragraph:
+    "A fully integrated, HIPAA-compliant, AI-powered digital health platform engineered for hospitals, clinics, and healthcare networks, built to redefine the future of clinical operations and patient care.",
+  ctaLabel: "Request a Demo",
+  ctaHref: "#contact",
+  features: [
+    "Complete Hospital Management",
+    "Next-Gen EHR / EMR",
+    "Integrated Telemedicine",
+    "AI Healthcare Analytics",
+    "Smart Pharmacy Integration",
+    "LIMS & Radiology Sync",
+  ],
+  cardTitle: "An ecosystem integrating multiple specialized applications",
+  cardSubtitle:
+    "We interoperate with industry-leading applications to extend clinical workflows across scheduling, secure records, patient management, and deep analytics.",
+  apps: [
+    {
+      name: "Medisys",
+      desc: "Practice and hospital management with dynamic scheduling, automated billing, and real-time multi-site sync.",
+      barColor: "#5EEAD4",
+    },
+    {
+      name: "EasyDoc",
+      desc: "Lightweight, intuitive EMR for clinics with fast e-prescriptions and teleconsultation hooks.",
+      barColor: "#60A5FA",
+    },
+    {
+      name: "LATA Connect",
+      desc: "Direct insurance gateway integration for end-to-end medical claim processing and verification.",
+      barColor: "#34D399",
+    },
+    {
+      name: "Medi Vault",
+      desc: "Secure patient record vaulting with strong encryption, consent management, and strict audit trails.",
+      barColor: "#22D3EE",
+    },
+    {
+      name: "Insight Health",
+      desc: "Population-health analytics, clinical dashboards, and AI-driven predictive modeling for better outcomes.",
+      barColor: "#86EFAC",
+    },
+  ] satisfies PulseNeXAppRow[],
+};
 
 export const pulsenexStandards = [
   "ABHA / ABDM",

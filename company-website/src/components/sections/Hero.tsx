@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { motion, useInView } from "motion/react";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import { ensureGsapRegistered, gsap } from "../../lib/gsap";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import SceneLoader from "../three/SceneLoader";
@@ -130,14 +131,22 @@ export default function Hero() {
                 whileHover={{ y: -2, scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: "spring", stiffness: 420, damping: 22 }}
-                className="shimmer-btn liquid-glass-cta relative inline-flex min-h-[48px] items-center justify-center gap-2.5 overflow-hidden rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[15px] font-semibold text-white transition-shadow max-sm:w-full"
+                className="shimmer-btn liquid-glass-cta group relative inline-flex min-h-[48px] items-center justify-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[15px] font-semibold text-white transition-shadow max-sm:w-full"
               >
                 <span className="relative z-10">Explore Platforms</span>
-                <ArrowForwardIcon
-                  sx={{ fontSize: 18 }}
-                  className="relative z-10"
+                <span
+                  className="relative z-10 inline-flex h-[18px] w-[18px] items-center justify-center"
                   aria-hidden="true"
-                />
+                >
+                  <ChevronRightIcon
+                    sx={{ fontSize: 19 }}
+                    className="absolute transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-0"
+                  />
+                  <ArrowForwardIcon
+                    sx={{ fontSize: 17 }}
+                    className="absolute -translate-x-1.5 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+                  />
+                </span>
               </motion.a>
 
               <motion.a
@@ -145,12 +154,12 @@ export default function Hero() {
                 whileHover={{ y: -2, scale: 1.015 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: "spring", stiffness: 420, damping: 22 }}
-                className="liquid-glass-pill relative inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold text-[var(--text)] transition-colors hover:text-[#1D4ED8] max-sm:w-full dark:hover:text-sky-300"
+                className="liquid-glass-pill group relative inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold text-[var(--text)] transition-colors hover:text-[#1D4ED8] max-sm:w-full dark:hover:text-sky-300"
               >
                 <span className="relative z-10">Schedule Consultation</span>
-                <ArrowOutwardIcon
-                  sx={{ fontSize: 16 }}
-                  className="relative z-10"
+                <TrendingUpIcon
+                  sx={{ fontSize: 18 }}
+                  className="relative z-10 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
               </motion.a>

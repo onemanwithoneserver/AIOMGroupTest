@@ -58,6 +58,10 @@ development server. Run `npm run lint` and `npm run build` to check the project.
 The installed home page is a starter; the remaining milestones below are not
 implemented yet.
 
+The dev server prints both a local URL and a network URL. Devices on the same
+network can use the network URL; the server is accessible to other devices on
+your network while it is running.
+
 To publish without a custom workflow, configure the repository's Pages source
 as **Deploy from a branch**, selecting `gh-pages` and `/ (root)`. From this
 directory, build and publish in PowerShell:

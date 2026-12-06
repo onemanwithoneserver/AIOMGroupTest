@@ -442,10 +442,27 @@ section {
   }
 }
 
+.marquee-container {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 38s linear infinite;
+  animation: marquee-scroll 36s linear infinite;
   will-change: transform;
 }
 
@@ -454,11 +471,14 @@ section {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .marquee-container {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
   .marquee-track {
     animation: none;
-    flex-wrap: wrap;
-    width: auto;
-    justify-content: center;
+    width: max-content;
   }
   .pedestal-cable-pulse,
   .pedestal-ring-ripple {
