@@ -1,19 +1,17 @@
-import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
-import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
-import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
-import ContactForm from "../../components/forms/ContactForm";
+import { motion } from "motion/react";
 import ScrollReveal from "../../components/animations/ScrollReveal";
-import { contactChannels, contactHeader } from "./data";
+import ContactForm from "../../components/forms/ContactForm";
+import { Icon3D } from "../../components/ui/Icon3D";
+import { contactHeader, contactInfoCards, mapEmbed } from "./data";
 
 export function ContactTablet() {
   return (
     <section
       id="contact"
-      className="relative py-20 bg-[#F4F8FD] overflow-hidden"
-      style={{ borderTop: "1px solid #E1E9F5" }}
+      className="relative overflow-hidden border-t border-[#E1E9F5] bg-[#F4F8FD] py-20 dark:border-slate-800 dark:bg-[var(--bg-subtle)]"
     >
       <div
-        className="pointer-events-none absolute -bottom-32 -left-32 w-[400px] h-[400px] rounded-full opacity-45 blur-3xl"
+        className="pointer-events-none absolute -bottom-32 -left-32 h-[400px] w-[400px] rounded-full opacity-45 blur-3xl"
         style={{
           background:
             "radial-gradient(circle, rgba(15, 118, 110, 0.22) 0%, rgba(15, 118, 110, 0) 70%)",
@@ -21,88 +19,95 @@ export function ContactTablet() {
         aria-hidden="true"
       />
 
-      <div className="relative max-w-[1312px] mx-auto px-[clamp(20px,4.5vw,64px)]">
-        <div className="grid grid-cols-1 gap-10 items-start">
+      <div className="relative mx-auto max-w-[900px] px-8">
+        <ScrollReveal className="mx-auto mb-10 max-w-[640px] text-center">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#E1E9F5] bg-white px-3.5 py-1.5 dark:border-slate-700 dark:bg-slate-900">
+            <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" />
+            <span className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#1D4ED8] dark:text-blue-400">
+              {contactHeader.badge}
+            </span>
+          </div>
+
+          <h2 className="mb-4 font-display text-[clamp(1.9rem,3.5vw,2.5rem)] font-bold leading-[1.12] tracking-[-0.02em] text-[#111827] dark:text-[var(--text)]">
+            {contactHeader.titleLine1}{" "}
+            <span className="bg-[linear-gradient(90deg,#1D4ED8,#0D9488)] bg-clip-text text-transparent">
+              {contactHeader.titleHighlight}
+            </span>
+          </h2>
+
+          <p className="text-[15.5px] leading-[1.65] text-[#4B5563] dark:text-[var(--text-muted)]">
+            {contactHeader.description}
+          </p>
+        </ScrollReveal>
+
+        <div className="grid grid-cols-1 gap-7">
           <ScrollReveal>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E1E9F5] mb-5">
-              <span className="w-2 h-2 rounded-full bg-[#1D4ED8]" />
-              <span className="text-[13px] font-semibold tracking-[0.06em] uppercase text-[#1D4ED8]">
-                {contactHeader.badge}
-              </span>
-            </div>
-
-            <h2 className="text-[clamp(1.85rem,3.5vw,2.5rem)] font-bold tracking-[-0.02em] text-[#111827] leading-[1.12] mb-4">
-              {contactHeader.titleLine1}{" "}
-              <span
+            <div className="liquid-glass relative overflow-hidden rounded-[8px] p-7">
+              <div
+                className="pointer-events-none absolute inset-x-0 top-0 h-[3px]"
                 style={{
-                  background: "linear-gradient(90deg, #1D4ED8, #0D9488)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
+                  background: "linear-gradient(90deg, #1D4ED8, #0D9488, #38BDF8)",
                 }}
-              >
-                {contactHeader.titleHighlight}
-              </span>
-            </h2>
-
-            <p className="text-[16px] text-[#4B5563] leading-[1.65] mb-6 max-w-[560px]">
-              {contactHeader.description}
-            </p>
-
-            <div className="grid grid-cols-3 gap-3.5">
-              <a
-                href={`mailto:${contactChannels.email}`}
-                className="flex items-center gap-3 p-4 rounded-2xl bg-white border border-[#E1E9F5] hover:border-[#BFD3EE] transition-colors min-h-[44px]"
-              >
-                <div className="w-10 h-10 rounded-xl bg-[#EEF2FF] text-[#1D4ED8] flex items-center justify-center shrink-0">
-                  <EmailOutlinedIcon fontSize="small" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6B7280] mb-0.5">
-                    EMAIL SUPPORT
-                  </div>
-                  <div className="text-[13.5px] font-semibold text-[#111827] truncate">
-                    {contactChannels.email}
-                  </div>
-                </div>
-              </a>
-
-              <a
-                href={`tel:${contactChannels.malaysiaPhone.replace(/\s+/g, "")}`}
-                className="flex items-center gap-3 p-4 rounded-2xl bg-white border border-[#E1E9F5] hover:border-[#BFD3EE] transition-colors min-h-[44px]"
-              >
-                <div className="w-10 h-10 rounded-xl bg-[#ECFDF5] text-[#0F766E] flex items-center justify-center shrink-0">
-                  <PhoneOutlinedIcon fontSize="small" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6B7280] mb-0.5">
-                    DIRECT PHONE
-                  </div>
-                  <div className="text-[13.5px] font-semibold text-[#111827] truncate">
-                    {contactChannels.malaysiaPhone}
-                  </div>
-                </div>
-              </a>
-
-              <div className="flex items-center gap-3 p-4 rounded-2xl bg-white border border-[#E1E9F5] min-h-[44px]">
-                <div className="w-10 h-10 rounded-xl bg-[#ECFDF5] text-[#047857] flex items-center justify-center shrink-0">
-                  <LocationOnOutlinedIcon fontSize="small" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6B7280] mb-0.5">
-                    HEADQUARTERS
-                  </div>
-                  <div className="text-[13.5px] font-semibold text-[#111827] truncate">
-                    {contactChannels.headquarters}
-                  </div>
-                </div>
-              </div>
+              />
+              <ContactForm />
             </div>
           </ScrollReveal>
 
-          <ScrollReveal delay={0.1}>
-            <div className="rounded-[24px] bg-white border border-[#E1E9F5] p-7">
-              <ContactForm />
+          <div className="grid grid-cols-3 gap-3.5">
+            {contactInfoCards.map((card, idx) => {
+              const inner = (
+                <>
+                  <div
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-80"
+                    style={{ background: card.accentBar }}
+                  />
+                  <Icon3D name={card.icon} size={24} />
+                  <div className="min-w-0">
+                    <div className="mb-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6B7280] dark:text-slate-400">
+                      {card.label}
+                    </div>
+                    <div className="truncate text-[13.5px] font-semibold text-[#111827] dark:text-[var(--text)]">
+                      {card.value}
+                    </div>
+                  </div>
+                </>
+              );
+
+              return (
+                <ScrollReveal key={card.id} delay={0.07 * idx}>
+                  {card.href ? (
+                    <motion.a
+                      href={card.href}
+                      whileHover={{ y: -2 }}
+                      className="group liquid-glass relative flex min-h-[44px] items-center gap-3 overflow-hidden rounded-[8px] p-4"
+                    >
+                      {inner}
+                    </motion.a>
+                  ) : (
+                    <motion.div
+                      whileHover={{ y: -2 }}
+                      className="group liquid-glass relative flex min-h-[44px] items-center gap-3 overflow-hidden rounded-[8px] p-4"
+                    >
+                      {inner}
+                    </motion.div>
+                  )}
+                </ScrollReveal>
+              );
+            })}
+          </div>
+
+          <ScrollReveal delay={0.2}>
+            <div className="liquid-glass overflow-hidden rounded-[8px] p-2">
+              <div className="overflow-hidden rounded-[4px] border border-[#E1E9F5]/80 dark:border-slate-700/70">
+                <iframe
+                  title={mapEmbed.title}
+                  src={mapEmbed.src}
+                  className="h-[220px] w-full border-0"
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
             </div>
           </ScrollReveal>
         </div>

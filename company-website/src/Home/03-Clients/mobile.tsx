@@ -22,7 +22,7 @@ export default function ClientsMobile() {
             <div
               key={client.file}
               title={client.name}
-              className="flex h-[64px] w-[164px] shrink-0 items-center justify-center rounded-2xl border border-[#E1E9F5] bg-white px-3.5 dark:border-slate-700/80 dark:bg-slate-900/90"
+              className="flex h-[64px] w-[164px] shrink-0 items-center justify-center px-3.5"
             >
               <img
                 src={assetUrl(`/images/clients/${client.file}`)}
@@ -41,7 +41,7 @@ export default function ClientsMobile() {
             <div
               key={`${client.file}-dup`}
               aria-hidden="true"
-              className="flex h-[64px] w-[164px] shrink-0 items-center justify-center rounded-2xl border border-[#E1E9F5] bg-white px-3.5 dark:border-slate-700/80 dark:bg-slate-900/90"
+              className="flex h-[64px] w-[164px] shrink-0 items-center justify-center px-3.5"
             >
               <img
                 src={assetUrl(`/images/clients/${client.file}`)}

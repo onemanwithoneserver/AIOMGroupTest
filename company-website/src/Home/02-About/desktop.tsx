@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import ScrollReveal from "../../components/animations/ScrollReveal";
-import { aboutData, aboutPillars, PillarIcon } from "./data";
+import { Icon3D } from "../../components/ui/Icon3D";
+import { aboutData, aboutPillars } from "./data";
 
 export default function AboutDesktop() {
   return (
@@ -47,13 +48,8 @@ export default function AboutDesktop() {
           <div className="grid grid-cols-3 divide-x divide-[#E1E9F5] dark:divide-slate-800">
             {aboutPillars.map((pillar, idx) => (
               <ScrollReveal key={pillar.id} delay={idx * 0.08}>
-                <div className={idx === 0 ? "pr-8" : idx === 1 ? "px-8" : "pl-8"}>
-                  <div
-                    className="grid h-12 w-12 place-items-center rounded-full border"
-                    style={{ backgroundColor: pillar.bgTint, borderColor: pillar.borderTint }}
-                  >
-                    <PillarIcon icon={pillar.icon} color={pillar.color} />
-                  </div>
+                <div className={idx === 0 ? "group pr-8" : idx === 1 ? "group px-8" : "group pl-8"}>
+                  <Icon3D name={pillar.icon} size={32} />
                   <h3 className="mt-5 font-display text-[20px] font-semibold tracking-[-0.02em] text-[#111827] dark:text-[var(--text)]">
                     {pillar.title}
                   </h3>
@@ -70,15 +66,10 @@ export default function AboutDesktop() {
           <motion.div
             whileHover={{ y: -2 }}
             transition={{ type: "spring", stiffness: 320, damping: 26 }}
-            className="mt-12 flex items-center justify-between gap-5 rounded-[24px] border border-[#E1E9F5] bg-[#F4F8FD] px-8 py-5 dark:border-slate-800 dark:bg-slate-900/75"
+            className="liquid-glass mt-12 flex items-center justify-between gap-5 rounded-[8px] px-8 py-5"
           >
             <div className="flex items-center gap-4">
-              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-[#E1E9F5] bg-white dark:border-slate-700 dark:bg-slate-800">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" />
-                  <path d="M9.5 12l1.8 1.8 3.7-3.8" />
-                </svg>
-              </div>
+              <Icon3D name="shield" size={32} />
               <div>
                 <h3 className="font-display text-[17px] font-semibold tracking-[-0.02em] text-[#111827] dark:text-[var(--text)]">
                   {aboutData.securityTitle}

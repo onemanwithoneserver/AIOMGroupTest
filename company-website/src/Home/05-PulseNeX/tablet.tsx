@@ -1,83 +1,173 @@
+import { motion } from "motion/react";
+import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
+import LocalHospitalOutlinedIcon from "@mui/icons-material/LocalHospitalOutlined";
+import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
+import VideocamOutlinedIcon from "@mui/icons-material/VideocamOutlined";
+import PsychologyOutlinedIcon from "@mui/icons-material/PsychologyOutlined";
+import MedicationOutlinedIcon from "@mui/icons-material/MedicationOutlined";
+import BiotechOutlinedIcon from "@mui/icons-material/BiotechOutlined";
+import MedicalServicesOutlinedIcon from "@mui/icons-material/MedicalServicesOutlined";
+import HubOutlinedIcon from "@mui/icons-material/HubOutlined";
+import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import ShowChartOutlinedIcon from "@mui/icons-material/ShowChartOutlined";
 import ScrollReveal from "../../components/animations/ScrollReveal";
-import { pulsenexShowcase } from "./data";
+import {
+  pulsenexData,
+  type PulseNeXEcosystemApp,
+  type PulseNeXModuleItem,
+} from "./data";
+
+function ModuleIcon({
+  icon,
+  color,
+}: {
+  icon: PulseNeXModuleItem["icon"];
+  color: string;
+}) {
+  const sx = { fontSize: 19, color };
+  switch (icon) {
+    case "hospital":
+      return <LocalHospitalOutlinedIcon sx={sx} aria-hidden="true" />;
+    case "ehr":
+      return <DescriptionOutlinedIcon sx={sx} aria-hidden="true" />;
+    case "video":
+      return <VideocamOutlinedIcon sx={sx} aria-hidden="true" />;
+    case "ai":
+      return <PsychologyOutlinedIcon sx={sx} aria-hidden="true" />;
+    case "pharmacy":
+      return <MedicationOutlinedIcon sx={sx} aria-hidden="true" />;
+    case "lims":
+      return <BiotechOutlinedIcon sx={sx} aria-hidden="true" />;
+  }
+}
+
+function AppCardIcon({ icon }: { icon: PulseNeXEcosystemApp["icon"] }) {
+  const sx = { fontSize: 24, color: "#FFFFFF" };
+  switch (icon) {
+    case "clinic":
+      return <LocalHospitalOutlinedIcon sx={sx} aria-hidden="true" />;
+    case "doc":
+      return <DescriptionOutlinedIcon sx={sx} aria-hidden="true" />;
+    case "network":
+      return <HubOutlinedIcon sx={sx} aria-hidden="true" />;
+    case "lock":
+      return <LockOutlinedIcon sx={sx} aria-hidden="true" />;
+    case "chart":
+      return <ShowChartOutlinedIcon sx={sx} aria-hidden="true" />;
+  }
+}
 
 export default function PulseNeXTablet() {
   return (
-    <section id="pulsenex" className="relative bg-white py-20 dark:bg-[var(--bg)]">
+    <section
+      id="pulseneX"
+      className="pulseneX-premium relative overflow-hidden bg-[#020617] py-20 text-[#f8fafc]"
+    >
+      <span id="pulsenex" className="pointer-events-none absolute -top-24 left-0" aria-hidden="true" />
       <span id="products" className="pointer-events-none absolute -top-24 left-0" aria-hidden="true" />
-      <div className="mx-auto w-full max-w-[900px] px-8">
+
+      <div
+        className="pointer-events-none absolute -top-[180px] -left-[180px] h-[640px] w-[640px] rounded-full bg-[#2563EB] opacity-15 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -right-[180px] -bottom-[300px] h-[640px] w-[640px] rounded-full bg-[#06B6D4] opacity-15 blur-3xl"
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-[900px] px-8">
         <ScrollReveal>
-          <div className="relative overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] p-10">
-            <div className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-[#1D4ED8]/35 blur-3xl" aria-hidden="true" />
-            <div className="pointer-events-none absolute -right-24 -bottom-24 h-80 w-80 rounded-full bg-[#5EEAD4]/22 blur-3xl" aria-hidden="true" />
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-1.5 text-[0.75rem] font-bold uppercase tracking-[0.1em] text-[#34d399] backdrop-blur-sm">
+            <FavoriteBorderIcon sx={{ fontSize: 16 }} aria-hidden="true" />
+            <span>{pulsenexData.badge}</span>
+          </div>
 
-            <div className="relative z-10 space-y-10">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-white">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M12 21s-7-4.5-9.2-8.8C1 8.8 3.2 5 6.8 5c2.1 0 3.9 1.1 5.2 2.8C13.3 6.1 15.1 5 17.2 5 20.8 5 23 8.8 21.2 12.2 19 16.5 12 21 12 21z" />
-                  </svg>
-                  <span>{pulsenexShowcase.badge}</span>
-                </div>
+          <h2 className="mb-4 font-display text-[42px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white">
+            {pulsenexData.titlePrefix}{" "}
+            <span className="bg-[linear-gradient(90deg,#60A5FA,#2DD4BF)] bg-clip-text text-transparent">
+              {pulsenexData.titleGradient}
+            </span>{" "}
+            {pulsenexData.titleSuffix}
+          </h2>
 
-                <h2 className="mt-5 font-display text-[40px] font-bold leading-[1.08] tracking-[-0.02em] text-white">
-                  {pulsenexShowcase.headlineLead}{" "}
-                  <span className="text-[#5EEAD4]">{pulsenexShowcase.headlineAccent}</span>
-                </h2>
+          <p className="mb-6 max-w-2xl text-[1rem] leading-[1.7] text-[#94a3b8]">
+            {pulsenexData.subtitle}
+          </p>
 
-                <p className="mt-4 text-[16px] leading-[1.7] text-white/[0.84]">
-                  {pulsenexShowcase.paragraph}
-                </p>
+          <a
+            href={pulsenexData.ctaHref}
+            className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0D9488_100%)] px-7 py-3 text-[15px] font-bold text-white shadow-lg"
+          >
+            <MedicalServicesOutlinedIcon sx={{ fontSize: 18 }} aria-hidden="true" />
+            <span>{pulsenexData.ctaLabel}</span>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M4.167 10h11.666m-4.583-4.583L15.833 10l-4.583 4.583"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </a>
 
-                <div className="mt-6">
-                  <a
-                    href={pulsenexShowcase.ctaHref}
-                    className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-7 text-[15px] font-bold text-[#0B2545] shadow-lg"
-                  >
-                    <span>{pulsenexShowcase.ctaLabel}</span>
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M5 12h14" />
-                      <path d="M13 6l6 6-6 6" />
-                    </svg>
-                  </a>
-                </div>
-
-                <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3">
-                  {pulsenexShowcase.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-2.5 text-[14.5px] font-medium text-white">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="shrink-0" aria-hidden="true">
-                        <circle cx="12" cy="12" r="9" />
-                        <path d="M8.5 12.2l2.3 2.3 4.7-4.8" />
-                      </svg>
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
+          <div className="mt-7 grid grid-cols-2 gap-x-6 gap-y-3.5">
+            {pulsenexData.modules.map((mod) => (
+              <div
+                key={mod.label}
+                className="flex items-center gap-3 text-[1rem] font-semibold text-[#e2e8f0]"
+              >
+                <span className="inline-flex w-6 shrink-0 items-center justify-center">
+                  <ModuleIcon icon={mod.icon} color={mod.color} />
+                </span>
+                <span>{mod.label}</span>
               </div>
-
-              <div className="rounded-[24px] border border-white/15 bg-white/[0.08] p-7 backdrop-blur-xl">
-                <h3 className="font-display text-[21px] font-semibold text-white">
-                  {pulsenexShowcase.cardTitle}
-                </h3>
-                <p className="mt-2 text-[14.5px] leading-[1.65] text-white/[0.82]">
-                  {pulsenexShowcase.cardSubtitle}
-                </p>
-
-                <div className="mt-5 space-y-3">
-                  {pulsenexShowcase.apps.map((app) => (
-                    <div key={app.name} className="flex items-stretch gap-3.5 rounded-2xl border border-white/12 bg-white/[0.06] p-4">
-                      <span className="w-1 shrink-0 rounded-full" style={{ backgroundColor: app.barColor }} aria-hidden="true" />
-                      <div className="min-w-0">
-                        <h4 className="font-display text-[15.5px] font-semibold text-white">{app.name}</h4>
-                        <p className="mt-0.5 text-[13.5px] leading-[1.55] text-white/[0.82]">{app.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </ScrollReveal>
+
+        <div className="mt-12">
+          <div className="mb-7">
+            <h3 className="mb-2.5 font-display text-[1.5rem] font-extrabold text-white">
+              {pulsenexData.ecosystemHeading}
+            </h3>
+            <p className="text-[1rem] leading-[1.65] text-[#94a3b8]">
+              {pulsenexData.ecosystemSubheading}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-5">
+            {pulsenexData.apps.map((app) => (
+              <motion.div
+                key={app.name}
+                whileHover={{ y: -4 }}
+                className={`group relative flex flex-col gap-4 overflow-hidden rounded-[8px] bg-slate-900/60 p-7 backdrop-blur-xl ${
+                  app.fullWidth ? "col-span-2" : ""
+                }`}
+                style={{ border: `1px solid ${app.borderColor}` }}
+              >
+                <div
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[3px]"
+                  style={{ background: app.topBarGradient }}
+                />
+                <div className="flex items-center gap-4">
+                  <div
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[8px] shadow-md"
+                    style={{ background: app.iconBgGradient }}
+                  >
+                    <AppCardIcon icon={app.icon} />
+                  </div>
+                  <h4 className="font-display text-[1.2rem] font-bold text-white">
+                    {app.name}
+                  </h4>
+                </div>
+                <p className="text-[0.925rem] leading-[1.65] text-white/90">
+                  {app.desc}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

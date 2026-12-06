@@ -5,10 +5,6 @@
   --font-display: "Outfit", system-ui, sans-serif;
 }
 
-/* =========================================================================
-   ULTRA-LUXURY DESIGN TOKENS — Matching AIOM index.html Palette with
-   Liquid-Glass Depth, Specular Hairlines & Obsidian/Pearl Surfaces
-   ========================================================================= */
 :root {
   --primary: #2563eb;
   --primary-hover: #1d4ed8;
@@ -148,9 +144,6 @@ section {
   -webkit-backdrop-filter: blur(22px) saturate(165%);
 }
 
-/* =========================================================================
-   OPTICAL LIQUID GLASS SYSTEM — Specular Meniscus, Edge Refraction & Sheen
-   ========================================================================= */
 .liquid-glass-bar {
   background: linear-gradient(
     180deg,
@@ -477,4 +470,62 @@ section {
   .pedestal-ring-ripple {
     animation: none;
   }
+}
+
+/* ── Liquid Glass Surfaces (Sections 02-10) ── */
+.liquid-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(244, 248, 253, 0.64) 100%
+  );
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 12px 32px -12px rgba(15, 23, 42, 0.08),
+    0 2px 8px -2px rgba(29, 78, 216, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.liquid-glass:hover {
+  border-color: rgba(29, 78, 216, 0.24);
+  box-shadow:
+    0 18px 40px -14px rgba(15, 23, 42, 0.12),
+    0 4px 14px -4px rgba(13, 148, 136, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+[data-theme="dark"] .liquid-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(15, 23, 45, 0.72) 0%,
+    rgba(15, 23, 42, 0.52) 100%
+  );
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow:
+    0 14px 36px -12px rgba(2, 6, 23, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .liquid-glass:hover {
+  border-color: rgba(94, 234, 212, 0.32);
+}
+
+.liquid-glass-dark {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 12px 32px -12px rgba(2, 6, 23, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }

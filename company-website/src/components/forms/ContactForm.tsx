@@ -1,5 +1,8 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import CheckIcon from "@mui/icons-material/Check";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import SendOutlinedIcon from "@mui/icons-material/SendOutlined";
 import {
   contactFormSchema,
   contactServices,
@@ -10,6 +13,9 @@ import { useAppStore } from "../store/useAppStore";
 import { playRobotWaveSound } from "../lib/sound";
 
 type FieldErrors = Partial<Record<keyof ContactFormValues, string>>;
+
+const INPUT_CLASS =
+  "min-h-[44px] w-full rounded-[4px] border border-[#CBD5E1]/85 bg-white/80 px-4 py-2.5 text-[14.5px] text-[#111827] backdrop-blur-md outline-none transition-all duration-200 placeholder:text-[#94A3B8] focus:border-[#1D4ED8] focus:bg-white focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700/80 dark:bg-slate-900/65 dark:text-slate-100 dark:focus:border-teal-400 dark:focus:bg-slate-900 dark:focus:ring-teal-400/20";
 
 export default function ContactForm() {
   const soundEnabled = useAppStore((s) => s.soundEnabled);
@@ -23,6 +29,28 @@ export default function ContactForm() {
   });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    function handleOutside(event: MouseEvent) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setDropdownOpen(false);
+      }
+    }
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setDropdownOpen(false);
+    }
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -47,7 +75,7 @@ export default function ContactForm() {
     const chosenService =
       service === "Select a specific service" ? "General Inquiry" : service;
     const subject = encodeURIComponent(
-      `[AIOM Inquiry] ${chosenService} â€” ${name}`
+      `[AIOM Inquiry] ${chosenService} - ${name}`
     );
     const body = encodeURIComponent(
       `Name: ${name}\nCompany: ${company || "N/A"}\nEmail: ${email}\nPhone: ${phone || "N/A"}\nService Interest: ${chosenService}\n\nProject Details:\n${message}`
@@ -71,14 +99,21 @@ export default function ContactForm() {
             value={values.name}
             onChange={(e) => setValues({ ...values, name: e.target.value })}
             aria-invalid={Boolean(errors.name)}
-            placeholder="John Doe"
-            className="min-h-[44px] w-full rounded-xl border-[1.5px] border-[#CBD5E1] bg-white px-4 py-2.5 text-[14.5px] text-[#111827] outline-none transition-colors focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100"
+            placeholder="e.g. John Doe"
+            className={INPUT_CLASS}
           />
-          {errors.name && (
-            <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
-              {errors.name}
-            </p>
-          )}
+          <AnimatePresence>
+            {errors.name && (
+              <motion.p
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400"
+              >
+                {errors.name}
+              </motion.p>
+            )}
+          </AnimatePresence>
         </div>
 
         <div>
@@ -93,8 +128,8 @@ export default function ContactForm() {
             type="text"
             value={values.company}
             onChange={(e) => setValues({ ...values, company: e.target.value })}
-            placeholder="Acme Corp"
-            className="min-h-[44px] w-full rounded-xl border-[1.5px] border-[#CBD5E1] bg-white px-4 py-2.5 text-[14.5px] text-[#111827] outline-none transition-colors focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100"
+            placeholder="e.g. Acme Corp"
+            className={INPUT_CLASS}
           />
         </div>
       </div>
@@ -114,13 +149,20 @@ export default function ContactForm() {
             onChange={(e) => setValues({ ...values, email: e.target.value })}
             aria-invalid={Boolean(errors.email)}
             placeholder="you@company.com"
-            className="min-h-[44px] w-full rounded-xl border-[1.5px] border-[#CBD5E1] bg-white px-4 py-2.5 text-[14.5px] text-[#111827] outline-none transition-colors focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100"
+            className={INPUT_CLASS}
           />
-          {errors.email && (
-            <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
-              {errors.email}
-            </p>
-          )}
+          <AnimatePresence>
+            {errors.email && (
+              <motion.p
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400"
+              >
+                {errors.email}
+              </motion.p>
+            )}
+          </AnimatePresence>
         </div>
 
         <div>
@@ -135,36 +177,84 @@ export default function ContactForm() {
             type="tel"
             value={values.phone}
             onChange={(e) => setValues({ ...values, phone: e.target.value })}
-            placeholder="+60 11-2662 5411"
-            className="min-h-[44px] w-full rounded-xl border-[1.5px] border-[#CBD5E1] bg-white px-4 py-2.5 text-[14.5px] text-[#111827] outline-none transition-colors focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100"
+            placeholder="+60 12-345 6789"
+            className={INPUT_CLASS}
           />
         </div>
       </div>
 
-      <div>
+      <div ref={dropdownRef} className="relative">
         <label
-          htmlFor="cf-service"
+          id="cf-service-label"
+          htmlFor="cf-service-trigger"
           className="mb-1.5 block text-[13.5px] font-semibold text-[#111827] dark:text-[var(--text-secondary)]"
         >
           Service Interest
         </label>
-        <select
-          id="cf-service"
-          value={values.service}
-          onChange={(e) =>
-            setValues({
-              ...values,
-              service: e.target.value as ContactFormValues["service"],
-            })
-          }
-          className="min-h-[44px] w-full rounded-xl border-[1.5px] border-[#CBD5E1] bg-white px-4 py-2.5 text-[14.5px] text-[#111827] outline-none transition-colors focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100"
+        <button
+          id="cf-service-trigger"
+          type="button"
+          role="combobox"
+          aria-labelledby="cf-service-label"
+          aria-expanded={dropdownOpen}
+          aria-controls="cf-service-listbox"
+          onClick={() => setDropdownOpen((prev) => !prev)}
+          className={`${INPUT_CLASS} flex cursor-pointer items-center justify-between text-left`}
         >
-          {contactServices.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
+          <span
+            className={
+              values.service === contactServices[0]
+                ? "text-[#64748B] dark:text-slate-400"
+                : "text-[#111827] dark:text-slate-100"
+            }
+          >
+            {values.service}
+          </span>
+          <motion.span
+            animate={{ rotate: dropdownOpen ? 180 : 0 }}
+            transition={{ duration: 0.2 }}
+            className="inline-flex text-[#64748B] dark:text-slate-400"
+          >
+            <KeyboardArrowDownIcon fontSize="small" />
+          </motion.span>
+        </button>
+
+        <AnimatePresence>
+          {dropdownOpen && (
+            <motion.ul
+              id="cf-service-listbox"
+              role="listbox"
+              initial={{ opacity: 0, y: -6, scale: 0.98 }}
+              animate={{ opacity: 1, y: 4, scale: 1 }}
+              exit={{ opacity: 0, y: -6, scale: 0.98 }}
+              transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              className="liquid-glass absolute z-30 mt-1 max-h-60 w-full overflow-auto rounded-[8px] p-1.5 shadow-xl"
+            >
+              {contactServices.map((option) => {
+                const selected = values.service === option;
+                return (
+                  <li
+                    key={option}
+                    role="option"
+                    aria-selected={selected}
+                    onClick={() => {
+                      setValues({ ...values, service: option });
+                      setDropdownOpen(false);
+                    }}
+                    className={`flex min-h-[38px] cursor-pointer items-center justify-between rounded-[4px] px-3 py-2 text-[14px] transition-colors ${
+                      selected
+                        ? "bg-[#1D4ED8]/10 font-semibold text-[#1D4ED8] dark:bg-teal-500/15 dark:text-teal-300"
+                        : "text-[#111827] hover:bg-[#1D4ED8]/5 dark:text-slate-200 dark:hover:bg-white/5"
+                    }`}
+                  >
+                    <span>{option}</span>
+                    {selected && <CheckIcon fontSize="inherit" />}
+                  </li>
+                );
+              })}
+            </motion.ul>
+          )}
+        </AnimatePresence>
       </div>
 
       <div>
@@ -176,42 +266,39 @@ export default function ContactForm() {
         </label>
         <textarea
           id="cf-message"
-          rows={4}
+          rows={5}
           value={values.message}
           onChange={(e) => setValues({ ...values, message: e.target.value })}
           aria-invalid={Boolean(errors.message)}
-          placeholder="Tell us about your project timeline, goals, or requirements..."
-          className="w-full resize-y rounded-xl border-[1.5px] border-[#CBD5E1] bg-white px-4 py-3 text-[14.5px] text-[#111827] outline-none transition-colors focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100"
+          placeholder="Tell us about your project scale, challenges, or specific requirements..."
+          className={`${INPUT_CLASS} min-h-[124px] resize-y py-3`}
         />
-        {errors.message && (
-          <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
-            {errors.message}
-          </p>
-        )}
+        <AnimatePresence>
+          {errors.message && (
+            <motion.p
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400"
+            >
+              {errors.message}
+            </motion.p>
+          )}
+        </AnimatePresence>
       </div>
 
       <motion.button
         type="submit"
-        whileHover={{ y: -2 }}
+        whileHover={{ y: -2, scale: 1.005 }}
         whileTap={{ scale: 0.985 }}
         transition={{ type: "spring", stiffness: 360, damping: 24 }}
-        className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(15,118,110,0.28)] transition-shadow hover:shadow-[0_14px_30px_rgba(15,118,110,0.36)]"
+        className="group inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(15,118,110,0.28)] transition-shadow hover:shadow-[0_14px_30px_rgba(15,118,110,0.38)]"
       >
+        <SendOutlinedIcon
+          fontSize="small"
+          className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        />
         <span>Send Message</span>
-        <svg
-          width="17"
-          height="17"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M5 12h14" />
-          <path d="M13 6l6 6-6 6" />
-        </svg>
       </motion.button>
 
       <AnimatePresence>
@@ -222,7 +309,7 @@ export default function ContactForm() {
             exit={{ opacity: 0 }}
             role="status"
             aria-live="polite"
-            className="flex items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs font-medium text-emerald-800 dark:text-emerald-300"
+            className="flex items-start gap-2.5 rounded-[4px] border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs font-medium text-emerald-800 dark:text-emerald-300"
           >
             <svg
               width="18"

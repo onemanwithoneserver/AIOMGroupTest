@@ -1,4 +1,5 @@
-import { aboutData, aboutPillars, PillarIcon } from "./data";
+import { Icon3D } from "../../components/ui/Icon3D";
+import { aboutData, aboutPillars } from "./data";
 
 export default function AboutMobile() {
   return (
@@ -37,13 +38,8 @@ export default function AboutMobile() {
 
         <div className="mt-10 space-y-7 border-t border-[#E1E9F5] pt-8 dark:border-slate-800">
           {aboutPillars.map((pillar) => (
-            <div key={pillar.id}>
-              <div
-                className="grid h-11 w-11 place-items-center rounded-full border"
-                style={{ backgroundColor: pillar.bgTint, borderColor: pillar.borderTint }}
-              >
-                <PillarIcon icon={pillar.icon} color={pillar.color} />
-              </div>
+            <div key={pillar.id} className="group">
+              <Icon3D name={pillar.icon} size={28} />
               <h3 className="mt-3.5 font-display text-[18px] font-semibold text-[#111827] dark:text-[var(--text)]">
                 {pillar.title}
               </h3>
@@ -54,14 +50,9 @@ export default function AboutMobile() {
           ))}
         </div>
 
-        <div className="mt-9 rounded-[24px] border border-[#E1E9F5] bg-[#F4F8FD] p-5 dark:border-slate-800 dark:bg-slate-900/75">
+        <div className="liquid-glass mt-9 rounded-[8px] p-5">
           <div className="flex items-start gap-3.5">
-            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#E1E9F5] bg-white dark:border-slate-700 dark:bg-slate-800">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" />
-                <path d="M9.5 12l1.8 1.8 3.7-3.8" />
-              </svg>
-            </div>
+            <Icon3D name="shield" size={28} />
             <div>
               <h3 className="font-display text-[16px] font-semibold text-[#111827] dark:text-[var(--text)]">
                 {aboutData.securityTitle}

@@ -1,5 +1,6 @@
 import ScrollReveal from "../../components/animations/ScrollReveal";
-import { aboutData, aboutPillars, PillarIcon } from "./data";
+import { Icon3D } from "../../components/ui/Icon3D";
+import { aboutData, aboutPillars } from "./data";
 
 export default function AboutTablet() {
   return (
@@ -42,13 +43,8 @@ export default function AboutTablet() {
 
         <div className="mt-12 grid grid-cols-3 divide-x divide-[#E1E9F5] border-t border-[#E1E9F5] pt-10 dark:divide-slate-800 dark:border-slate-800">
           {aboutPillars.map((pillar, idx) => (
-            <div key={pillar.id} className={idx === 0 ? "pr-5" : idx === 1 ? "px-5" : "pl-5"}>
-              <div
-                className="grid h-11 w-11 place-items-center rounded-full border"
-                style={{ backgroundColor: pillar.bgTint, borderColor: pillar.borderTint }}
-              >
-                <PillarIcon icon={pillar.icon} color={pillar.color} />
-              </div>
+            <div key={pillar.id} className={idx === 0 ? "group pr-5" : idx === 1 ? "group px-5" : "group pl-5"}>
+              <Icon3D name={pillar.icon} size={30} />
               <h3 className="mt-4 font-display text-[18px] font-semibold text-[#111827] dark:text-[var(--text)]">
                 {pillar.title}
               </h3>
@@ -59,14 +55,9 @@ export default function AboutTablet() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 rounded-[24px] border border-[#E1E9F5] bg-[#F4F8FD] p-6 dark:border-slate-800 dark:bg-slate-900/75">
+        <div className="liquid-glass mt-10 flex flex-col gap-4 rounded-[8px] p-6">
           <div className="flex items-center gap-4">
-            <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-[#E1E9F5] bg-white dark:border-slate-700 dark:bg-slate-800">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" />
-                <path d="M9.5 12l1.8 1.8 3.7-3.8" />
-              </svg>
-            </div>
+            <Icon3D name="shield" size={30} />
             <div>
               <h3 className="font-display text-[16.5px] font-semibold text-[#111827] dark:text-[var(--text)]">
                 {aboutData.securityTitle}

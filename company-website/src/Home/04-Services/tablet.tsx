@@ -1,8 +1,11 @@
+import { motion } from "motion/react";
+import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
+import CheckIcon from "@mui/icons-material/Check";
 import ScrollReveal from "../../components/animations/ScrollReveal";
+import { Icon3D } from "../../components/ui/Icon3D";
 import {
+  exactServiceCards,
   handleServiceInquiry,
-  serviceOfferings,
-  ServiceOutlineIcon,
   servicesHeader,
 } from "./data";
 
@@ -12,7 +15,10 @@ export default function ServicesTablet() {
       <div className="mx-auto w-full max-w-[900px] px-8">
         <ScrollReveal className="mx-auto mb-12 max-w-2xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E1E9F5] bg-[#F4F8FD] px-3.5 py-1.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#111827] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
-            <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" aria-hidden="true" />
+            <SettingsOutlinedIcon
+              sx={{ fontSize: 16, color: "#1D4ED8" }}
+              aria-hidden="true"
+            />
             <span>{servicesHeader.badge}</span>
           </div>
 
@@ -29,51 +35,65 @@ export default function ServicesTablet() {
         </ScrollReveal>
 
         <div className="grid grid-cols-2 gap-5">
-          {serviceOfferings.map((service) => (
-            <article
-              key={service.id}
-              className="flex h-full flex-col rounded-[24px] border border-[#E1E9F5] bg-[#F7FAFE] p-6 dark:border-slate-800 dark:bg-slate-900/70"
-            >
-              <div
-                className="grid h-12 w-12 place-items-center rounded-2xl border border-[#E1E9F5]/80 dark:border-slate-700/70"
-                style={{ backgroundColor: service.bgTint }}
+          {exactServiceCards.map((service, idx) => (
+            <ScrollReveal key={service.id} delay={(idx % 2) * 0.06}>
+              <motion.a
+                href={service.href}
+                onClick={(e) => handleServiceInquiry(e, service.title)}
+                whileHover={{ y: -5 }}
+                className="group liquid-glass relative flex h-full flex-col items-start overflow-hidden rounded-[8px] border border-[#e2e8f0] p-6 pb-[66px] dark:border-white/15"
               >
-                <ServiceOutlineIcon icon={service.icon} color={service.color} />
-              </div>
+                <div
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[3px] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  style={{ background: service.topGradient }}
+                />
 
-              <h3 className="mt-4 font-display text-[18.5px] font-semibold text-[#111827] dark:text-[var(--text)]">
-                {service.title}
-              </h3>
+                <div className="mb-3.5 flex items-center gap-3.5">
+                  <Icon3D name={service.icon} size={30} />
+                  <h4 className="font-display text-[18px] font-bold leading-snug text-[#111827] dark:text-[var(--text)]">
+                    {service.title}
+                  </h4>
+                </div>
 
-              <p className="mt-2 text-[14px] leading-[1.6] text-[#4B5563] dark:text-[var(--text-muted)]">
-                {service.desc}
-              </p>
+                <p className="text-[14px] leading-[1.6] text-[#4B5563] dark:text-[var(--text-secondary)]">
+                  {service.desc}
+                </p>
 
-              <ul className="mt-4 space-y-2 border-t border-[#E1E9F5] pt-4 text-[13.5px] font-medium text-[#111827] dark:border-slate-800 dark:text-slate-200">
-                {service.bullets.map((bullet) => (
-                  <li key={bullet} className="flex items-start gap-2.5">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0" aria-hidden="true">
-                      <path d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
+                <ul className="mt-4 mb-5 flex flex-col gap-2">
+                  {service.bullets.map((bullet) => (
+                    <li
+                      key={bullet}
+                      className="flex items-center gap-2 text-[0.875rem] font-medium text-[#334155] dark:text-slate-300"
+                    >
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600/10 text-[#2563EB] dark:bg-blue-600/20 dark:text-blue-300">
+                        <CheckIcon sx={{ fontSize: 13 }} aria-hidden="true" />
+                      </span>
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
 
-              <div className="mt-auto pt-4">
-                <a
-                  href={service.link}
-                  onClick={(e) => handleServiceInquiry(e, service.title)}
-                  className="inline-flex min-h-[44px] items-center gap-2 text-[14.5px] font-bold text-[#1D4ED8] dark:text-sky-400"
-                >
-                  <span>Get the Service</span>
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M5 12h14" />
-                    <path d="M13 6l6 6-6 6" />
+                <div className="absolute right-5 bottom-5 z-10 flex h-9 items-center justify-center rounded-full border border-[#E1E9F5] bg-white/90 px-3.5 text-[#2563EB] shadow-sm transition-colors group-hover:border-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white dark:border-slate-700 dark:bg-slate-800/90 dark:text-sky-400">
+                  <span className="mr-2 text-[0.82rem] font-semibold">
+                    Get the Service
+                  </span>
+                  <svg
+                    className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4.167 10h11.666m-4.583-4.583L15.833 10l-4.583 4.583"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
-                </a>
-              </div>
-            </article>
+                </div>
+              </motion.a>
+            </ScrollReveal>
           ))}
         </div>
       </div>

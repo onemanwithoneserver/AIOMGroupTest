@@ -1,89 +1,207 @@
-import { footerColumns } from "../data/siteData";
+import { assetUrl } from "../data/siteData";
+
+const COMPANY_LINKS = [
+  { label: "About Us", href: "#about" },
+  { label: "Our Leadership", href: "#team" },
+  { label: "Success Stories", href: "#casestudies" },
+  { label: "Careers & Culture", href: "#contact" },
+  { label: "Contact Support", href: "#contact" },
+];
+
+const SERVICE_LINKS = [
+  { label: "Software Engineering", href: "#services" },
+  { label: "AI & Machine Learning", href: "#services" },
+  { label: "Cloud Infrastructure", href: "#services" },
+  { label: "Mobile Applications", href: "#services" },
+  { label: "Digital Consulting", href: "#services" },
+];
+
+const PULSENEX_LINKS = [
+  { label: "Hospital Management (HMS)", href: "#pulseneX" },
+  { label: "Secure EHR / EMR", href: "#pulseneX" },
+  { label: "Telemedicine Gateway", href: "#pulseneX" },
+  { label: "Predictive AI Analytics", href: "#pulseneX" },
+  { label: "Patient Portal App", href: "#pulseneX" },
+];
+
+const LEGAL_LINKS = [
+  { label: "Privacy Policy", href: "/privacy-policy.html" },
+  { label: "Terms of Service", href: "/terms-of-service.html" },
+  { label: "Cookie Policy", href: "/cookie-policy.html" },
+];
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#0B2545] pt-16 pb-10 text-white">
-      {/* Faint Mint Glow at Top Right */}
+    <footer
+      role="contentinfo"
+      className="site-footer relative overflow-hidden border-t border-white/10 bg-[#0b1120]/95 pt-20 pb-6 text-[#f8fafc] backdrop-blur-xl"
+    >
       <div
-        className="pointer-events-none -top-24 -right-24 absolute h-80 w-80 rounded-full bg-[#5EEAD4]/14 blur-3xl"
         aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-40"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent, #2563eb, transparent)",
+        }}
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1312px] px-[clamp(20px,4.5vw,64px)]">
-        {/* Top Row: Brand on left, 3 link columns on right */}
-        <div className="grid grid-cols-1 gap-10 border-b border-white/12 pb-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid grid-cols-1 gap-8 text-center sm:grid-cols-2 sm:text-left lg:grid-cols-[2.5fr_1fr_1.2fr_1.2fr]">
           <div>
             <a
-              href="#home"
-              className="inline-flex min-h-[44px] items-center gap-3"
+              href="#"
               aria-label="AIOM Home"
+              className="mb-4 -ml-[5px] inline-flex items-center gap-2.5"
             >
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-[linear-gradient(135deg,#1D4ED8_0%,#0D9488_100%)] shadow-md">
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
+              <img
+                src={assetUrl("/Logo.png")}
+                alt="AIOM Logo"
+                className="brand-logo h-9 w-9 object-contain"
+              />
+              <span className="inline-flex items-center gap-[1.5px] font-display text-[1.65rem] font-black leading-none tracking-[-0.02em]">
+                <span className="text-[#c4b5fd]">A</span>
+                <span className="text-[#93c5fd]">I</span>
+                <span
+                  className="bg-clip-text text-transparent"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(180deg, #67e8f9 0%, #67e8f9 45%, transparent 45%, transparent 54%, #93c5fd 54%, #93c5fd 100%)",
+                  }}
                 >
-                  <path
-                    d="M5 19L12 5L19 19"
-                    stroke="#FFFFFF"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M7.5 14.5H16.5"
-                    stroke="#FFFFFF"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
-              <span className="font-display text-[22px] font-bold tracking-[0.04em] text-white">
-                AIOM
+                  O
+                </span>
+                <span className="text-[#6ee7b7]">M</span>
               </span>
             </a>
 
-            <p className="mt-4 max-w-xs text-[14.5px] leading-[1.65] text-white/80">
-              {footerColumns.description}
-            </p>
+            <div className="mx-auto mb-6 max-w-[320px] text-[0.95rem] leading-[1.7] text-[#94a3b8] sm:mx-0">
+              Artificial Intelligence Operating Models Sdn Bhd - Engineering
+              highly secure, intelligent technology solutions for the modern
+              enterprise and beyond.
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-3 sm:justify-start">
+              <a
+                href="#"
+                aria-label="LinkedIn"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-[#0a66c2] shadow-[0_4px_12px_rgba(0,0,0,0.25)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:border-[#0a66c2] hover:bg-[#0a66c2] hover:text-white hover:shadow-[0_8px_24px_rgba(10,102,194,0.5)]"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+                </svg>
+              </a>
+
+              <a
+                href="#"
+                aria-label="X (Twitter)"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-white shadow-[0_4px_12px_rgba(0,0,0,0.25)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:border-white/45 hover:bg-black hover:text-white hover:shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+
+              <a
+                href="#"
+                aria-label="Facebook"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-[#1877f2] shadow-[0_4px_12px_rgba(0,0,0,0.25)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:border-[#1877f2] hover:bg-[#1877f2] hover:text-white hover:shadow-[0_8px_24px_rgba(24,119,242,0.5)]"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                </svg>
+              </a>
+
+              <a
+                href="#"
+                aria-label="Instagram"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-[#e1306c] shadow-[0_4px_12px_rgba(0,0,0,0.25)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:border-transparent hover:bg-[linear-gradient(45deg,#f09433_0%,#e6683c_25%,#dc2743_50%,#cc2366_75%,#bc1888_100%)] hover:text-white hover:shadow-[0_8px_24px_rgba(225,48,108,0.5)]"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </a>
+
+              <a
+                href="#"
+                aria-label="YouTube"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-[#ff0000] shadow-[0_4px_12px_rgba(0,0,0,0.25)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:border-[#ff0000] hover:bg-[#ff0000] hover:text-white hover:shadow-[0_8px_24px_rgba(255,0,0,0.5)]"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+              </a>
+            </div>
           </div>
 
-          {footerColumns.columns.map((col) => (
-            <div key={col.title}>
-              <h3 className="mb-3 font-display text-[15px] font-semibold tracking-wide text-[#5EEAD4]">
-                {col.title}
-              </h3>
-              <ul>
-                {col.links.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="flex min-h-[40px] items-center text-[14.5px] text-white/85 transition-colors hover:text-[#5EEAD4]"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+          <div>
+            <div className="mb-5 text-[0.85rem] font-extrabold uppercase tracking-[0.1em] text-[#f8fafc]">
+              Company
             </div>
-          ))}
+            <ul className="space-y-3">
+              {COMPANY_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    className="inline-block text-[0.95rem] text-[#94a3b8] underline decoration-dotted underline-offset-4 transition-all duration-200 hover:translate-x-1.5 hover:text-white"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <div className="mb-5 text-[0.85rem] font-extrabold uppercase tracking-[0.1em] text-[#f8fafc]">
+              Services
+            </div>
+            <ul className="space-y-3">
+              {SERVICE_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    className="inline-block text-[0.95rem] text-[#94a3b8] underline decoration-dotted underline-offset-4 transition-all duration-200 hover:translate-x-1.5 hover:text-white"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <div className="mb-5 text-[0.85rem] font-extrabold uppercase tracking-[0.1em] text-[#f8fafc]">
+              PulseNeX
+            </div>
+            <ul className="space-y-3">
+              {PULSENEX_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    className="inline-block text-[0.95rem] text-[#94a3b8] underline decoration-dotted underline-offset-4 transition-all duration-200 hover:translate-x-1.5 hover:text-white"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        {/* Bottom Row: Copyright left, Legal links right */}
-        <div className="flex flex-col items-start justify-between gap-4 pt-7 sm:flex-row sm:items-center">
-          <p className="text-[13.5px] text-white/[0.78]">
-            {footerColumns.copyright}
-          </p>
+        <div className="mt-12 flex flex-col flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-center sm:flex-row sm:text-left">
+          <div className="text-[0.85rem] font-medium text-[#94a3b8]">
+            © 2026 Artificial Intelligence Operating Models Sdn Bhd. All rights
+            reserved. Registered in Malaysia.
+          </div>
 
-          <div className="flex flex-wrap items-center gap-6">
-            {footerColumns.legalLinks.map((legal) => (
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            {LEGAL_LINKS.map((legal) => (
               <a
                 key={legal.label}
                 href={legal.href}
-                className="inline-flex min-h-[40px] items-center text-[13.5px] text-white/80 transition-colors hover:text-[#5EEAD4]"
+                className="whitespace-nowrap text-[0.85rem] font-semibold text-[#94a3b8] underline underline-offset-4 transition-colors hover:text-white"
               >
                 {legal.label}
               </a>

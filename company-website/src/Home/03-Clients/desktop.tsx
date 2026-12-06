@@ -22,7 +22,7 @@ export default function ClientsDesktop() {
             <div
               key={client.file}
               title={client.name}
-              className="flex h-[72px] w-[200px] shrink-0 items-center justify-center rounded-2xl border border-[#E1E9F5] bg-white px-4 transition-colors duration-200 hover:border-[#1D4ED8]/40 dark:border-slate-700/80 dark:bg-slate-900/90"
+              className="flex h-[72px] w-[200px] shrink-0 items-center justify-center px-4"
             >
               <img
                 src={assetUrl(`/images/clients/${client.file}`)}
@@ -41,7 +41,7 @@ export default function ClientsDesktop() {
             <div
               key={`${client.file}-dup`}
               aria-hidden="true"
-              className="flex h-[72px] w-[200px] shrink-0 items-center justify-center rounded-2xl border border-[#E1E9F5] bg-white px-4 transition-colors duration-200 hover:border-[#1D4ED8]/40 dark:border-slate-700/80 dark:bg-slate-900/90"
+              className="flex h-[72px] w-[200px] shrink-0 items-center justify-center px-4"
             >
               <img
                 src={assetUrl(`/images/clients/${client.file}`)}
