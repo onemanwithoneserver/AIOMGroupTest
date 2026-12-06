@@ -62,7 +62,7 @@ export default function LocationsMapDesktop() {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className="grid h-10 w-10 place-items-center rounded-[8px] font-display text-[14px] font-black text-white shadow-sm"
+                      className="office-code-badge grid h-10 w-10 place-items-center rounded-[8px] font-display text-[14px] font-black text-white shadow-sm"
                       style={{ backgroundColor: office.accent }}
                     >
                       {office.code}
@@ -83,7 +83,7 @@ export default function LocationsMapDesktop() {
                     {office.country}
                   </h3>
                   <div
-                    className="mt-0.5 text-[12.5px] font-bold"
+                    className="office-role mt-0.5 text-[12.5px] font-bold"
                     style={{ color: office.accent }}
                   >
                     {office.role}
@@ -116,7 +116,7 @@ export default function LocationsMapDesktop() {
                       }}
                       aria-label={`Select ${office.country} on detailed map`}
                       aria-pressed={isSelected}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-full border px-3 py-1 text-[11.5px] font-bold transition-all"
+                      className="location-map-button inline-flex cursor-pointer items-center gap-1 rounded-full border px-3 py-1 text-[11.5px] font-bold transition-all"
                       style={
                         isSelected
                           ? {

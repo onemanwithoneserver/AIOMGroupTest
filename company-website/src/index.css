@@ -695,3 +695,23 @@ section {
 [data-theme="dark"] .liquid-glass-cta {
   background-image: linear-gradient(90deg, #1e40af 0%, #115e59 100%) !important;
 }
+
+[data-theme="dark"] .office-role {
+  color: #93c5fd !important;
+}
+
+[data-theme="dark"] .office-code-badge {
+  background: #16203d !important;
+  color: #f8fafc !important;
+  border: 1px solid #475569;
+}
+
+[data-theme="dark"] .location-map-button {
+  background: #16203d !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
+}
+
+[data-theme="dark"] .location-map-button svg {
+  color: #93c5fd !important;
+}
