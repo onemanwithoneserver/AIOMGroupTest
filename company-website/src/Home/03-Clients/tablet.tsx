@@ -29,7 +29,7 @@ export default function ClientsTablet() {
       </ScrollReveal>
 
       <div
-        className="marquee-container relative overflow-x-hidden py-1.5"
+        className="marquee-container relative mx-auto w-[calc(100%_-_56px)] max-w-[960px] overflow-x-hidden rounded-[10px] bg-[#020617]/[0.035] px-2 py-1.5 shadow-[inset_0_8px_24px_-18px_rgba(15,23,42,0.32)] dark:bg-black/25"
         style={{
           maskImage:
             "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
