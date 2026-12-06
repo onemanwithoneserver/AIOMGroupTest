@@ -1,4 +1,4 @@
-import { assetUrl } from "../data/siteData";
+import { assetUrl, enterpriseProducts } from "../data/siteData";
 import type { PageView } from "../store/useAppStore";
 
 interface FooterLinkItem {
@@ -8,28 +8,28 @@ interface FooterLinkItem {
   hash?: string;
 }
 
-const COMPANY_LINKS: FooterLinkItem[] = [
+const NAVIGATION_LINKS: FooterLinkItem[] = [
+  { label: "Home", href: "#home", page: "home", hash: "#home" },
+  { label: "Platforms", href: "#products", page: "home", hash: "#products" },
   { label: "About Us", href: "/about", page: "about" },
+  { label: "Contact", href: "/contact", page: "contact" },
+];
+
+const PLATFORM_LINKS: FooterLinkItem[] = [
+  { label: "PulseNeX & MEDISYS", href: "#products", page: "home", hash: "#products" },
+  ...enterpriseProducts.map((product) => ({
+    label: product.name,
+    href: "#products",
+    page: "home" as PageView,
+    hash: "#products",
+  })),
+];
+
+const CONTACT_LINKS: FooterLinkItem[] = [
+  { label: "Contact Support", href: "/contact", page: "contact" },
+  { label: "Global Presence", href: "/contact#locations-map", page: "contact", hash: "#locations-map" },
   { label: "Our Leadership", href: "/about#leadership", page: "about", hash: "#leadership" },
   { label: "Certifications", href: "/about#certifications", page: "about", hash: "#certifications" },
-  { label: "Global Presence", href: "/contact#locations-map", page: "contact", hash: "#locations-map" },
-  { label: "Contact Support", href: "/contact", page: "contact" },
-];
-
-const SERVICE_LINKS: FooterLinkItem[] = [
-  { label: "Software Engineering", href: "#services", page: "home", hash: "#services" },
-  { label: "AI & Machine Learning", href: "#services", page: "home", hash: "#services" },
-  { label: "Cloud Infrastructure", href: "#services", page: "home", hash: "#services" },
-  { label: "Mobile Applications", href: "#services", page: "home", hash: "#services" },
-  { label: "Digital Consulting", href: "#services", page: "home", hash: "#services" },
-];
-
-const PULSENEX_LINKS: FooterLinkItem[] = [
-  { label: "Hospital Management (HMS)", href: "#products", page: "home", hash: "#products" },
-  { label: "Secure EHR / EMR", href: "#products", page: "home", hash: "#products" },
-  { label: "Telemedicine Gateway", href: "#products", page: "home", hash: "#products" },
-  { label: "Predictive AI Analytics", href: "#products", page: "home", hash: "#products" },
-  { label: "Patient Portal App", href: "#products", page: "home", hash: "#products" },
 ];
 
 const LEGAL_LINKS = [
@@ -170,10 +170,10 @@ export default function Footer({ onNavigate }: FooterProps) {
 
           <div>
             <div className="mb-5 text-[0.85rem] font-extrabold uppercase tracking-[0.1em] text-[#f8fafc]">
-              Company
+              Navigation
             </div>
             <ul className="space-y-3">
-              {COMPANY_LINKS.map((item) => (
+              {NAVIGATION_LINKS.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
@@ -189,10 +189,10 @@ export default function Footer({ onNavigate }: FooterProps) {
 
           <div>
             <div className="mb-5 text-[0.85rem] font-extrabold uppercase tracking-[0.1em] text-[#f8fafc]">
-              Services
+              Platforms
             </div>
             <ul className="space-y-3">
-              {SERVICE_LINKS.map((item) => (
+              {PLATFORM_LINKS.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
@@ -208,10 +208,10 @@ export default function Footer({ onNavigate }: FooterProps) {
 
           <div>
             <div className="mb-5 text-[0.85rem] font-extrabold uppercase tracking-[0.1em] text-[#f8fafc]">
-              PulseNeX
+              Contact
             </div>
             <ul className="space-y-3">
-              {PULSENEX_LINKS.map((item) => (
+              {CONTACT_LINKS.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
