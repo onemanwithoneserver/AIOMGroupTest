@@ -47,35 +47,12 @@ export default function LocationsMapTablet() {
                 }}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="grid h-9 w-9 place-items-center rounded-[8px] font-display text-[13px] font-black text-white"
-                      style={{ backgroundColor: office.accent }}
-                    >
-                      {office.code}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedId(office.id);
-                      }}
-                      aria-label={`Show ${office.country} on map`}
-                      aria-pressed={isSelected}
-                      className="grid h-8 w-8 cursor-pointer place-items-center rounded-full border transition-all"
-                      style={{
-                        backgroundColor: isSelected
-                          ? office.accent
-                          : `${office.accent}14`,
-                        borderColor: isSelected
-                          ? office.accent
-                          : `${office.accent}35`,
-                        color: isSelected ? "#ffffff" : office.accent,
-                      }}
-                    >
-                      <LocationOnOutlinedIcon sx={{ fontSize: 17 }} aria-hidden="true" />
-                    </button>
-                  </div>
+                  <span
+                    className="grid h-9 w-9 place-items-center rounded-[8px] font-display text-[13px] font-black text-white"
+                    style={{ backgroundColor: office.accent }}
+                  >
+                    {office.code}
+                  </span>
                   <span
                     className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
                       office.isExpanding
@@ -114,19 +91,38 @@ export default function LocationsMapTablet() {
                       {office.city}
                     </span>
                   )}
-                  <a
-                    href={office.directionsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-1 rounded-full border border-[#CBD5E1]/80 bg-white/90 px-2.5 py-1 text-[11.5px] font-bold text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedId(office.id);
+                    }}
+                    aria-label={`Select ${office.country} on detailed map`}
+                    aria-pressed={isSelected}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-full border px-3 py-1 text-[11.5px] font-bold transition-all"
+                    style={
+                      isSelected
+                        ? {
+                            backgroundColor: office.accent,
+                            borderColor: office.accent,
+                            color: "#ffffff",
+                          }
+                        : {
+                            backgroundColor: "rgba(255, 255, 255, 0.9)",
+                            borderColor: "rgba(203, 213, 225, 0.85)",
+                            color: "#0F172A",
+                          }
+                    }
                   >
                     <LocationOnOutlinedIcon
-                      sx={{ fontSize: 14, color: office.accent }}
+                      sx={{
+                        fontSize: 14,
+                        color: isSelected ? "#ffffff" : office.accent,
+                      }}
                       aria-hidden="true"
                     />
                     <span>Map</span>
-                  </a>
+                  </button>
                 </div>
               </article>
             );

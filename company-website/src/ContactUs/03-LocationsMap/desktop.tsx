@@ -56,39 +56,12 @@ export default function LocationsMapDesktop() {
                   style={{ borderTopWidth: "3px", borderTopColor: office.accent }}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className="grid h-10 w-10 place-items-center rounded-[8px] font-display text-[14px] font-black text-white shadow-sm"
-                        style={{ backgroundColor: office.accent }}
-                      >
-                        {office.code}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedId(office.id);
-                        }}
-                        aria-label={`Show ${office.country} on detailed map`}
-                        aria-pressed={isSelected}
-                        title="Pin on map below"
-                        className="grid h-9 w-9 cursor-pointer place-items-center rounded-full border transition-all"
-                        style={{
-                          backgroundColor: isSelected
-                            ? office.accent
-                            : `${office.accent}14`,
-                          borderColor: isSelected
-                            ? office.accent
-                            : `${office.accent}35`,
-                          color: isSelected ? "#ffffff" : office.accent,
-                        }}
-                      >
-                        <LocationOnOutlinedIcon
-                          sx={{ fontSize: 19 }}
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </div>
+                    <span
+                      className="grid h-10 w-10 place-items-center rounded-[8px] font-display text-[14px] font-black text-white shadow-sm"
+                      style={{ backgroundColor: office.accent }}
+                    >
+                      {office.code}
+                    </span>
 
                     <span
                       className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
@@ -130,20 +103,38 @@ export default function LocationsMapDesktop() {
                       </span>
                     )}
 
-                    <a
-                      href={office.directionsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      aria-label={`Open ${office.country} location in Google Maps`}
-                      className="inline-flex items-center gap-1 rounded-full border border-[#CBD5E1]/80 bg-white/90 px-2.5 py-1 text-[11.5px] font-bold text-[#0F172A] transition-colors hover:border-[#1D4ED8]/50 hover:text-[#1D4ED8] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:text-sky-300"
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedId(office.id);
+                      }}
+                      aria-label={`Select ${office.country} on detailed map`}
+                      aria-pressed={isSelected}
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-full border px-3 py-1 text-[11.5px] font-bold transition-all"
+                      style={
+                        isSelected
+                          ? {
+                              backgroundColor: office.accent,
+                              borderColor: office.accent,
+                              color: "#ffffff",
+                            }
+                          : {
+                              backgroundColor: "rgba(255, 255, 255, 0.9)",
+                              borderColor: "rgba(203, 213, 225, 0.85)",
+                              color: "#0F172A",
+                            }
+                      }
                     >
                       <LocationOnOutlinedIcon
-                        sx={{ fontSize: 14, color: office.accent }}
+                        sx={{
+                          fontSize: 14,
+                          color: isSelected ? "#ffffff" : office.accent,
+                        }}
                         aria-hidden="true"
                       />
                       <span>Map</span>
-                    </a>
+                    </button>
                   </div>
                 </motion.article>
               </ScrollReveal>
@@ -212,15 +203,6 @@ export default function LocationsMapDesktop() {
                       </span>
                       <span className="font-semibold text-[#0F172A] dark:text-slate-100">
                         {activeOffice.hours}
-                      </span>
-                    </div>
-
-                    <div>
-                      <span className="font-bold uppercase tracking-[0.06em] text-[var(--text-muted)]">
-                        Primary Focus:{" "}
-                      </span>
-                      <span className="font-semibold text-[#0F172A] dark:text-slate-100">
-                        {activeOffice.focus}
                       </span>
                     </div>
                   </div>
