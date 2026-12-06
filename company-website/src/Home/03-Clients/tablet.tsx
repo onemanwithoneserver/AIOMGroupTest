@@ -45,13 +45,13 @@ export default function ClientsTablet() {
             <motion.div
               key={`${client.name}-${idx}`}
               whileHover={{ y: -2, scale: 1.05 }}
-              className="group flex h-[44px] w-[124px] shrink-0 items-center justify-center px-2"
+              className="group flex h-[52px] w-[148px] shrink-0 items-center justify-center px-2"
             >
               <img
                 src={assetUrl(`/images/clients/${client.file}`)}
                 alt={client.name}
                 loading="lazy"
-                className="max-h-[30px] max-w-[108px] object-contain opacity-80 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0 dark:brightness-110"
+                className="max-h-[38px] max-w-[132px] object-contain opacity-80 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0 dark:brightness-110"
               />
             </motion.div>
           ))}

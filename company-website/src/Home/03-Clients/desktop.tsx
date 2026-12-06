@@ -46,13 +46,13 @@ export default function ClientsDesktop() {
               key={`${client.name}-${idx}`}
               whileHover={{ y: -2, scale: 1.06 }}
               transition={{ type: "spring", stiffness: 380, damping: 24 }}
-              className="group flex h-[48px] w-[136px] shrink-0 items-center justify-center px-2"
+              className="group flex h-[56px] w-[160px] shrink-0 items-center justify-center px-2"
             >
               <img
                 src={assetUrl(`/images/clients/${client.file}`)}
                 alt={client.name}
                 loading="lazy"
-                className="max-h-[34px] max-w-[120px] object-contain opacity-80 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0 dark:brightness-110"
+                className="max-h-[46px] max-w-[144px] object-contain opacity-80 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0 dark:brightness-110"
               />
             </motion.div>
           ))}

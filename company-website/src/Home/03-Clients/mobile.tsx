@@ -42,13 +42,13 @@ export default function ClientsMobile() {
           {[...clientLogos, ...clientLogos].map((client, idx) => (
             <div
               key={`${client.name}-${idx}`}
-              className="flex h-[42px] w-[112px] shrink-0 items-center justify-center px-1.5"
+              className="flex h-[50px] w-[132px] shrink-0 items-center justify-center px-1.5"
             >
               <img
                 src={assetUrl(`/images/clients/${client.file}`)}
                 alt={client.name}
                 loading="lazy"
-                className="max-h-[28px] max-w-[100px] object-contain opacity-85 dark:brightness-110"
+                className="max-h-[36px] max-w-[120px] object-contain opacity-85 dark:brightness-110"
               />
             </div>
           ))}
