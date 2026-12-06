@@ -18,7 +18,7 @@ export const contactFormSectionHeader = {
   titleLead: "Tell Us About",
   titleAccent: "Your Project",
   subtitle:
-    "Share your goals, timelines, or platform requirements. Our solutions architects and regional delivery leads will respond within one business day.",
+    "Share your goals, timelines, or platform requirements. We reply within one business day.",
 };
 
 export const directContactCards: DirectContactCard[] = [
@@ -71,7 +71,7 @@ export const directContactCards: DirectContactCard[] = [
 export const consultationChecklist = {
   title: "What Happens Next?",
   steps: [
-    "Solutions architect reviews your inquiry within 24 business hours",
+    "We reply within one business day with a solutions architect review",
     "Optional NDA & architecture discovery session tailored to your sector",
     "Clear roadmap, PoC scope, or live PulseNeX / AI platform walkthrough",
   ],

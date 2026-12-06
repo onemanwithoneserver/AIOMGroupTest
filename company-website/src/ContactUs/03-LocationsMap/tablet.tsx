@@ -146,6 +146,19 @@ export default function LocationsMapTablet() {
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
+          <div className="mt-2 flex items-center justify-between px-1 text-[12px]">
+            <span className="text-[#64748B] dark:text-slate-400">
+              Showing {activeOffice.country} ({activeOffice.city})
+            </span>
+            <a
+              href={activeOffice.directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#1D4ED8] underline-offset-4 hover:underline dark:text-sky-400"
+            >
+              Open in Google Maps ↗
+            </a>
+          </div>
 
           <div className="mt-3.5 flex flex-wrap items-center justify-between gap-4 rounded-[8px] border border-[#CBD5E1]/70 bg-white/85 p-4 dark:border-slate-700 dark:bg-slate-900/70">
             <div className="max-w-[560px]">

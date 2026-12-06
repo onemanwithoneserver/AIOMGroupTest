@@ -114,7 +114,7 @@ export function ContactDesktop(_props: FloatingContactProps) {
                   </h2>
                   <span className="hidden items-center gap-1.5 rounded-full border border-[#CBD5E1]/75 bg-[#F7FAFE] px-3 py-0.5 text-[11px] font-semibold text-[#0F766E] xl:inline-flex dark:border-slate-700 dark:bg-slate-800 dark:text-teal-300">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#0D9488]" />
-                    <span>24h response · NDA ready</span>
+                    <span>We reply within one business day.</span>
                   </span>
                 </div>
 

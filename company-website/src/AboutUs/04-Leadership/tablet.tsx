@@ -90,8 +90,7 @@ export default function LeadershipTablet({
             <span>{leadershipHeader.badge}</span>
           </div>
 
-          <h2 className="mb-3 flex items-center justify-center gap-3 font-display text-[2.4rem] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#111827] dark:text-[var(--text)]">
-            <span className="text-[1.35rem]">✨</span>
+          <h2 className="mb-3 flex items-center justify-center font-display text-[2.4rem] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#111827] dark:text-[var(--text)]">
             <span>
               {leadershipHeader.titlePrefix}{" "}
               <span className="relative inline-block text-[#2563EB] dark:text-blue-400">
@@ -106,7 +105,6 @@ export default function LeadershipTablet({
                 />
               </span>
             </span>
-            <span className="text-[1.35rem]">✨</span>
           </h2>
 
           <p className="text-[14.5px] leading-[1.65] text-[#475569] dark:text-slate-300">

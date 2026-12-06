@@ -18,7 +18,7 @@ export const floatingContactContent = {
   dialogSubtitle:
     "Explore our regional offices & map, reach us directly, or send a quick message.",
   fullPageCta: "Full Contact Page",
-  responseSla: "Response within 24 business hours · NDA-ready consultations",
+  responseSla: "We reply within one business day.",
 };
 
 export const quickDirectChannels = [

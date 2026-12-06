@@ -50,7 +50,7 @@ export default function HeroScene() {
   const [isVisible, setIsVisible] = useState(true);
   const [tabVisible, setTabVisible] = useState(true);
   const [pulse, setPulse] = useState(false);
-  const [webglReady] = useState<boolean>(() => detectWebGL());
+  const [webglReady, setWebglReady] = useState(false);
 
   // Interactive 3D perspective tilt + cursor spotlight
   const mx = useMotionValue(0);
@@ -62,12 +62,35 @@ export default function HeroScene() {
   const rotateY = useTransform(smoothX, [-0.5, 0.5], [-12, 12]);
   const rotateX = useTransform(smoothY, [-0.5, 0.5], [8, -8]);
 
-  // Preload all 5 1200x1200 transparent robot PNGs
+  // Load the 3D hologram chunk after idle on desktop only, and preload remaining robot WebPs after first paint
   useEffect(() => {
-    robotSquad.forEach((r) => {
-      const img = new Image();
-      img.src = assetUrl(r.image);
-    });
+    const isDesktop =
+      typeof window !== "undefined" &&
+      window.matchMedia("(min-width: 768px)").matches;
+    const canWebGL = isDesktop && detectWebGL();
+
+    const loadDeferredAssets = () => {
+      if (canWebGL) setWebglReady(true);
+      robotSquad.slice(1).forEach((r) => {
+        const img = new Image();
+        img.src = assetUrl(r.image);
+      });
+    };
+
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (idleWindow.requestIdleCallback) {
+      const idleId = idleWindow.requestIdleCallback(loadDeferredAssets, {
+        timeout: 900,
+      });
+      return () => idleWindow.cancelIdleCallback?.(idleId);
+    }
+
+    const timer = window.setTimeout(loadDeferredAssets, 350);
+    return () => window.clearTimeout(timer);
   }, []);
 
   // Pause timers/3D when off-screen or hidden
@@ -585,9 +608,10 @@ export default function HeroScene() {
             <motion.img
               key={currentRobot.id}
               src={assetUrl(currentRobot.image)}
-              alt={`${currentRobot.name} â€” ${currentRobot.domain}`}
-              width={1200}
-              height={1200}
+              alt={`${currentRobot.name} — ${currentRobot.domain}`}
+              width={800}
+              height={800}
+              fetchPriority="high"
               draggable={false}
               initial={{
                 opacity: 0,

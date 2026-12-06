@@ -81,8 +81,13 @@ export default function CertificationsDesktop({
                   </span>
                 </div>
 
-                <div className="mt-4 text-[11.5px] font-bold uppercase tracking-[0.1em] text-[var(--text-muted)]">
-                  {cert.category}
+                <div className="mt-4 flex items-center justify-between gap-2">
+                  <span className="text-[11.5px] font-bold uppercase tracking-[0.1em] text-[var(--text-muted)]">
+                    {cert.category}
+                  </span>
+                  <span className="rounded-full border border-[#CBD5E1]/70 bg-white/90 px-2.5 py-0.5 text-[10.5px] font-bold text-[#0F766E] opacity-0 transition-all duration-200 group-hover:opacity-100 dark:border-slate-700 dark:bg-slate-800 dark:text-[#5EEAD4]">
+                    {cert.status}
+                  </span>
                 </div>
                 <h3 className="mt-1 font-display text-[19px] font-bold tracking-[-0.015em] text-[#0F172A] dark:text-white">
                   {cert.title}

@@ -86,8 +86,7 @@ export default function LeadershipMobile({
             <span>{leadershipHeader.badge}</span>
           </div>
 
-          <h2 className="mb-3 flex flex-wrap items-center justify-center gap-2.5 font-display text-[1.95rem] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#111827] dark:text-[var(--text)]">
-            <span className="text-[1.2rem]">✨</span>
+          <h2 className="mb-3 flex flex-wrap items-center justify-center font-display text-[1.95rem] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#111827] dark:text-[var(--text)]">
             <span>
               {leadershipHeader.titlePrefix}{" "}
               <span className="relative inline-block text-[#2563EB] dark:text-blue-400">
@@ -102,7 +101,6 @@ export default function LeadershipMobile({
                 />
               </span>
             </span>
-            <span className="text-[1.2rem]">✨</span>
           </h2>
 
           <p className="text-[14px] leading-[1.6] text-[#475569] dark:text-slate-300">

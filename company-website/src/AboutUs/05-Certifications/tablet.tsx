@@ -71,8 +71,13 @@ export default function CertificationsTablet({
                 </span>
               </div>
 
-              <div className="mt-3.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--text-muted)]">
-                {cert.category}
+              <div className="mt-3.5 flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--text-muted)]">
+                  {cert.category}
+                </span>
+                <span className="rounded-full border border-[#CBD5E1]/70 bg-white/90 px-2 py-0.5 text-[10px] font-bold text-[#0F766E] dark:border-slate-700 dark:bg-slate-800 dark:text-[#5EEAD4]">
+                  {cert.status}
+                </span>
               </div>
               <h3 className="mt-1 font-display text-[17.5px] font-bold text-[#0F172A] dark:text-white">
                 {cert.title}

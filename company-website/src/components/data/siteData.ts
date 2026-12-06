@@ -70,8 +70,8 @@ export const heroData = {
   description:
     "AIOM crafts bespoke AI systems, sovereign cloud infrastructure, and connected healthcare ecosystems for forward-thinking enterprises, hospitals, and governments.",
   metrics: [
-    { value: "30+", label: "Enterprise Clients" },
-    { value: "40+", label: "Delivered Programs" },
+    { value: "40+", label: "Enterprise Clients" },
+    { value: "30+", label: "Major Projects" },
     { value: "4", label: "Global Hubs" },
   ],
 };
@@ -84,7 +84,7 @@ export const robotSquad: RobotMascot[] = [
     domain: "Healthcare AI",
     tag: "HEALTHCARE AI",
     tagline: "Clinical AI and connected hospital ecosystems",
-    image: "/images/robot/robot-01-healthcare.png",
+    image: "/images/robot/robot-01-healthcare.webp",
     accent: "#22C58B",
     ink: "#047857",
     glow: "rgba(34, 197, 139, 0.22)",
@@ -95,7 +95,7 @@ export const robotSquad: RobotMascot[] = [
     domain: "IT & Software",
     tag: "IT & SOFTWARE",
     tagline: "Full-cycle enterprise software, SAP & API ecosystems",
-    image: "/images/robot/robot-02-it.png",
+    image: "/images/robot/robot-02-it.webp",
     accent: "#3B82F6",
     ink: "#1D4ED8",
     glow: "rgba(59, 130, 246, 0.22)",
@@ -106,7 +106,7 @@ export const robotSquad: RobotMascot[] = [
     domain: "Sovereign Cloud",
     tag: "SOVEREIGN CLOUD",
     tagline: "Sovereign cloud infrastructure for enterprises and governments",
-    image: "/images/robot/robot-03.png",
+    image: "/images/robot/robot-03.webp",
     accent: "#06B6D4",
     ink: "#0E7490",
     glow: "rgba(6, 182, 212, 0.22)",
@@ -117,7 +117,7 @@ export const robotSquad: RobotMascot[] = [
     domain: "AI & Automation",
     tag: "AI & AUTOMATION",
     tagline: "Custom neural models, NLP assistants & decision automation",
-    image: "/images/robot/robot-04-ai.png",
+    image: "/images/robot/robot-04-ai.webp",
     accent: "#14B8A6",
     ink: "#0F766E",
     glow: "rgba(20, 184, 166, 0.22)",
@@ -128,7 +128,7 @@ export const robotSquad: RobotMascot[] = [
     domain: "Biosecurity & CoE",
     tag: "BIOSECURITY & COE",
     tagline: "Contactless biosecurity, smart campuses & zero-trust governance",
-    image: "/images/robot/robot-05.png",
+    image: "/images/robot/robot-05.webp",
     accent: "#84CC16",
     ink: "#4D7C0F",
     glow: "rgba(132, 204, 22, 0.22)",
@@ -163,7 +163,7 @@ export const serviceCards: ServiceCard[] = [
     id: "cloud",
     title: "Cloud & Infrastructure",
     subtitle: "Azure  •  AWS  •  GCP  •  Firebase",
-    robotImg: "/images/robot/robot-03.png",
+    robotImg: "/images/robot/robot-03.webp",
     accent: "#06b6d4",
     summary:
       "Multi-region cloud architecture, Kubernetes orchestration, Azure SQL & CosmosDB, automated CI/CD, and enterprise disaster recovery.",
@@ -173,7 +173,7 @@ export const serviceCards: ServiceCard[] = [
     id: "ai",
     title: "AI Models & Automation",
     subtitle: "Computer Vision  •  NLP  •  Predictive BI",
-    robotImg: "/images/robot/robot-04-ai.png",
+    robotImg: "/images/robot/robot-04-ai.webp",
     accent: "#14b8a6",
     summary:
       "Custom machine learning pipelines, clinical & enterprise NLP assistants, computer vision diagnostics, and autonomous workflow intelligence.",
@@ -183,7 +183,7 @@ export const serviceCards: ServiceCard[] = [
     id: "software",
     title: "IT & CoE Engineering",
     subtitle: "Web  •  Mobile  •  SAP  •  Integration",
-    robotImg: "/images/robot/robot-02-it.png",
+    robotImg: "/images/robot/robot-02-it.webp",
     accent: "#2563eb",
     summary:
       "Full-cycle web & mobile engineering, SAP S/4HANA modernization, ESB/API orchestration, and ITIL/Agile Centers of Excellence.",
@@ -193,7 +193,7 @@ export const serviceCards: ServiceCard[] = [
     id: "healthcare",
     title: "Healthcare Modernization",
     subtitle: "HL7  •  FHIR  •  ABHA  •  HIPAA",
-    robotImg: "/images/robot/robot-01-healthcare.png",
+    robotImg: "/images/robot/robot-01-healthcare.webp",
     accent: "#10b981",
     summary:
       "End-to-end hospital, clinic, insurance, and public health platforms connecting every touchpoint from patient registration to discharge.",
@@ -240,7 +240,7 @@ export const impactStats: StatItem[] = [
   {
     number: "30+",
     label: "Major Projects Delivered",
-    desc: "With 100% success rate",
+    desc: "Delivered with end-to-end QA",
   },
   {
     number: "5+",
@@ -305,7 +305,7 @@ export const enterpriseProducts: EnterpriseProduct[] = [
 export const contactChannels = {
   email: "contactus@aiomgroup.com",
   website: "www.aiomgroup.com",
-  malaysiaPhone: "+60 11-2662 5411",
-  indiaPhone: "+91-9494797477",
+  malaysiaPhone: "+60 11 2662 5411",
+  indiaPhone: "+91 94947 97477",
   headquarters: "Kuala Lumpur, Malaysia",
 };

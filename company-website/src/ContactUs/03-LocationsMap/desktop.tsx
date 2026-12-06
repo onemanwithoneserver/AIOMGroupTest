@@ -151,16 +151,31 @@ export default function LocationsMapDesktop() {
         <ScrollReveal delay={0.14}>
           <div className="liquid-glass mt-7 overflow-hidden rounded-[8px] p-4">
             <div className="grid grid-cols-12 items-stretch gap-5">
-              <div className="col-span-7 overflow-hidden rounded-[8px] border border-[#CBD5E1]/75 dark:border-slate-700">
-                <iframe
-                  key={activeOffice.id}
-                  title={`AIOM ${activeOffice.country} - ${activeOffice.city} Map`}
-                  src={activeOffice.mapEmbedUrl}
-                  className="h-[340px] w-full border-0"
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+              <div className="col-span-7 flex flex-col gap-2">
+                <div className="overflow-hidden rounded-[8px] border border-[#CBD5E1]/75 dark:border-slate-700">
+                  <iframe
+                    key={activeOffice.id}
+                    title={`AIOM ${activeOffice.country} - ${activeOffice.city} Map`}
+                    src={activeOffice.mapEmbedUrl}
+                    className="h-[340px] w-full border-0"
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+                <div className="flex items-center justify-between px-1 text-[12px]">
+                  <span className="text-[#64748B] dark:text-slate-400">
+                    Showing {activeOffice.country} ({activeOffice.city})
+                  </span>
+                  <a
+                    href={activeOffice.directionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#1D4ED8] underline-offset-4 hover:underline dark:text-sky-400"
+                  >
+                    Open in Google Maps ↗
+                  </a>
+                </div>
               </div>
 
               <div className="col-span-5 flex flex-col justify-between rounded-[8px] border border-[#CBD5E1]/70 bg-white/85 p-6 dark:border-slate-700/70 dark:bg-slate-900/70">

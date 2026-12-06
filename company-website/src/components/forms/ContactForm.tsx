@@ -200,7 +200,7 @@ export default function ContactForm({
               </span>
             )}
             <span className="rounded-full border border-emerald-500/25 bg-white/85 px-3 py-1 text-[#0F766E] dark:border-teal-500/30 dark:bg-slate-800/80 dark:text-teal-300">
-              Response within 24h
+              We reply within one business day.
             </span>
           </div>
 
@@ -253,7 +253,7 @@ export default function ContactForm({
                 value={values.name}
                 onChange={(e) => setValues({ ...values, name: e.target.value })}
                 aria-invalid={Boolean(errors.name)}
-                placeholder="e.g. John Doe"
+                placeholder="Your name"
                 className={inputClass}
               />
               <AnimatePresence>
@@ -282,7 +282,7 @@ export default function ContactForm({
                 onChange={(e) =>
                   setValues({ ...values, company: e.target.value })
                 }
-                placeholder="e.g. Acme Corp"
+                placeholder="Company name"
                 className={inputClass}
               />
             </div>
@@ -344,7 +344,7 @@ export default function ContactForm({
                 onChange={(e) =>
                   setValues({ ...values, phone: e.target.value })
                 }
-                placeholder="+60 12-345 6789"
+                placeholder="+60 11 2662 5411"
                 className={inputClass}
               />
             </div>

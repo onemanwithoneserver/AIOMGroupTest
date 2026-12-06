@@ -145,6 +145,19 @@ export default function LocationsMapMobile() {
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
+          <div className="mt-2 flex items-center justify-between px-0.5 text-[11.5px]">
+            <span className="text-[#64748B] dark:text-slate-400">
+              {activeOffice.country} ({activeOffice.city})
+            </span>
+            <a
+              href={activeOffice.directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#1D4ED8] underline-offset-4 hover:underline dark:text-sky-400"
+            >
+              Open in Google Maps ↗
+            </a>
+          </div>
 
           <div className="mt-3 rounded-[8px] border border-[#CBD5E1]/70 bg-white/90 p-4 dark:border-slate-700 dark:bg-slate-900/70">
             <div className="flex items-center gap-2">

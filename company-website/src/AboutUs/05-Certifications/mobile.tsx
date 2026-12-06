@@ -67,9 +67,14 @@ export default function CertificationsMobile({
                 </span>
               </div>
 
-              <h3 className="mt-3 font-display text-[17px] font-bold text-[#0F172A] dark:text-white">
-                {cert.title}
-              </h3>
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <h3 className="font-display text-[17px] font-bold text-[#0F172A] dark:text-white">
+                  {cert.title}
+                </h3>
+                <span className="shrink-0 rounded-full border border-[#CBD5E1]/70 bg-white/90 px-2 py-0.5 text-[10px] font-bold text-[#0F766E] dark:border-slate-700 dark:bg-slate-800 dark:text-[#5EEAD4]">
+                  {cert.status}
+                </span>
+              </div>
               <p className="mt-1.5 text-[13.5px] leading-[1.6] text-[#334155] dark:text-slate-200">
                 {cert.desc}
               </p>

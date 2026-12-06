@@ -144,17 +144,14 @@ export default function Navbar({ onNavigate }: NavbarProps) {
         scrolled ? "px-3 pt-2.5 sm:px-6 sm:pt-3" : "px-0 pt-0"
       }`}
     >
-      {/* Yellow.ai-Inspired Enterprise AI Header:
-          - Default (top of page): Logo at start (left), Nav centered, Controls on right
-          - Scrolled: Compact floating glass pill with Logo smoothly gliding to dead-center */}
       <div
         className={`relative mx-auto grid grid-cols-[1fr_auto_1fr] items-center transition-all duration-300 ${
           scrolled
-            ? "liquid-glass-pill h-[60px] max-w-[1160px] rounded-full px-4 sm:px-6"
+            ? "h-[60px] max-w-[1160px] rounded-full border border-[#E1E9F5] bg-white/95 px-4 shadow-sm backdrop-blur-xl sm:px-6 dark:border-slate-700/80 dark:bg-slate-900/95"
             : "liquid-glass-bar h-[72px] w-full px-5 sm:px-8 lg:px-12"
         }`}
       >
-        {/* SLOT 1 (LEFT) */}
+        {/* SLOT 1 (LEFT): Mobile Menu Toggle + Desktop AIOM Logo (Always Left) */}
         <div className="flex items-center justify-start gap-1">
           <button
             type="button"
@@ -175,91 +172,41 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             )}
           </button>
 
-          {/* Default (top): AIOM Logo at Start (Left) on Desktop */}
-          {!scrolled && (
-            <motion.a
-              layoutId="aiomBrandLogo"
-              href="#home"
-              title="AIOM Group — Home"
-              whileHover={{ scale: 1.035 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ type: "spring", stiffness: 360, damping: 28 }}
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick("home", "#home");
-              }}
-              className="group hidden shrink-0 items-center gap-0.5 rounded-full py-1 pr-2 lg:inline-flex"
-              aria-label="AIOM Group Home"
-            >
-              <span className="grid h-8 w-7 place-items-center transition-transform duration-300 group-hover:-rotate-3">
-                <img
-                  src={assetUrl("/Logo.png")}
-                  alt="AIOM Logo"
-                  width={24}
-                  height={24}
-                  className="h-[23px] w-[23px] object-contain"
-                />
-              </span>
-              <span
-                className="-ml-0.5 font-display text-[21px] font-black tracking-[0.05em]"
-                aria-hidden="true"
-              >
-                <span className="logo-i">I</span>
-                <span className="logo-o">O</span>
-                <span className="logo-m">M</span>
-              </span>
-            </motion.a>
-          )}
-
-          {/* Scrolled: Primary Links move to Left Wing */}
-          {scrolled && (
-            <nav
-              className="hidden items-center gap-0.5 lg:flex"
-              aria-label="Primary navigation"
-            >
-              <div
-                onMouseEnter={() => openDropdown("products")}
-                className="relative"
-              >
-                <button
-                  type="button"
-                  aria-expanded={openMenu === "products"}
-                  onClick={() =>
-                    setOpenMenu((prev) =>
-                      prev === "products" ? null : "products"
-                    )
-                  }
-                  className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
-                    openMenu === "products" ||
-                    (page === "home" && activeSection === "products")
-                      ? "text-[#1D4ED8] dark:text-sky-300"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text)]"
-                  }`}
-                >
-                  <span>Platforms</span>
-                  <KeyboardArrowDownIcon
-                    sx={{ fontSize: 16 }}
-                    className={`transition-transform duration-200 ${
-                      openMenu === "products" ? "rotate-180" : ""
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-              </div>
-
-            </nav>
-          )}
-        </div>
-
-        {/* SLOT 2 (CENTER):
-            - Mobile: Logo always centered
-            - Desktop Default (top): Primary Nav centered
-            - Desktop Scrolled: AIOM Logo smoothly glides into Dead-Center */}
-        <div className="flex items-center justify-center justify-self-center">
-          {/* Mobile centered logo (always visible below lg) */}
           <a
             href="#home"
-            title="AIOM Group â€” Home"
+            title="AIOM Group — Home"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick("home", "#home");
+            }}
+            className="group hidden shrink-0 items-center gap-0.5 rounded-full py-1 pr-2 lg:inline-flex"
+            aria-label="AIOM Group Home"
+          >
+            <span className="grid h-8 w-7 place-items-center transition-transform duration-300 group-hover:-rotate-3">
+              <img
+                src={assetUrl("/Logo.png")}
+                alt="AIOM Logo"
+                width={24}
+                height={24}
+                className="h-[23px] w-[23px] object-contain"
+              />
+            </span>
+            <span
+              className="-ml-0.5 font-display text-[21px] font-black tracking-[0.05em]"
+              aria-hidden="true"
+            >
+              <span className="logo-i">I</span>
+              <span className="logo-o">O</span>
+              <span className="logo-m">M</span>
+            </span>
+          </a>
+        </div>
+
+        {/* SLOT 2 (CENTER): Mobile Logo + Consistent Centered Desktop Nav */}
+        <div className="flex items-center justify-center justify-self-center">
+          <a
+            href="#home"
+            title="AIOM Group — Home"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick("home", "#home");
@@ -286,149 +233,76 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             </span>
           </a>
 
-          {/* Desktop Top State: Centered Navigation Links */}
-          {!scrolled && (
-            <nav
-              className="hidden items-center gap-1 lg:flex"
-              aria-label="Primary navigation"
+          <nav
+            className="hidden items-center gap-1 lg:flex"
+            aria-label="Primary navigation"
+          >
+            <div
+              onMouseEnter={() => openDropdown("products")}
+              className="relative"
             >
-              <div
-                onMouseEnter={() => openDropdown("products")}
-                className="relative"
+              <button
+                type="button"
+                aria-expanded={openMenu === "products"}
+                onClick={() =>
+                  setOpenMenu((prev) =>
+                    prev === "products" ? null : "products"
+                  )
+                }
+                className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
+                  openMenu === "products" ||
+                  (page === "home" && activeSection === "products")
+                    ? "text-[#1D4ED8] dark:text-sky-300"
+                    : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
+                }`}
               >
-                <button
-                  type="button"
-                  aria-expanded={openMenu === "products"}
-                  onClick={() =>
-                    setOpenMenu((prev) =>
-                      prev === "products" ? null : "products"
-                    )
-                  }
-                  className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
-                    openMenu === "products" ||
-                    (page === "home" && activeSection === "products")
-                      ? "text-[#1D4ED8] dark:text-sky-300"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text)]"
+                <span>Platforms</span>
+                <KeyboardArrowDownIcon
+                  sx={{ fontSize: 16 }}
+                  className={`transition-transform duration-200 ${
+                    openMenu === "products" ? "rotate-180" : ""
                   }`}
-                >
-                  <span>Platforms</span>
-                  <KeyboardArrowDownIcon
-                    sx={{ fontSize: 16 }}
-                    className={`transition-transform duration-200 ${
-                      openMenu === "products" ? "rotate-180" : ""
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-              </div>
+                  aria-hidden="true"
+                />
+              </button>
+            </div>
 
-              <a
-                href="/about"
-                onMouseEnter={() => setOpenMenu(null)}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick("about", "/about");
-                }}
-                className={`relative rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
-                  page === "about"
-                    ? "text-[#1D4ED8] dark:text-sky-300"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text)]"
-                }`}
-              >
-                About Us
-              </a>
-
-              <a
-                href="/contact"
-                onMouseEnter={() => setOpenMenu(null)}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick("contact", "/contact");
-                }}
-                className={`relative rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
-                  page === "contact"
-                    ? "text-[#1D4ED8] dark:text-sky-300"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text)]"
-                }`}
-              >
-                Contact
-              </a>
-            </nav>
-          )}
-
-          {/* Desktop Scrolled State: AIOM Logo Dead-Centered with Framer layoutId Glide */}
-          {scrolled && (
-            <motion.a
-              layoutId="aiomBrandLogo"
-              href="#home"
-              title="AIOM Group — Home"
-              whileHover={{ scale: 1.035 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ type: "spring", stiffness: 360, damping: 28 }}
+            <a
+              href="/about"
+              onMouseEnter={() => setOpenMenu(null)}
               onClick={(e) => {
                 e.preventDefault();
-                handleNavClick("home", "#home");
+                handleNavClick("about", "/about");
               }}
-              className="group hidden shrink-0 items-center justify-center gap-0.5 rounded-full px-3 py-1 lg:inline-flex"
-              aria-label="AIOM Group Home"
+              className={`relative rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
+                page === "about"
+                  ? "text-[#1D4ED8] dark:text-sky-300"
+                  : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
+              }`}
             >
-              <span className="grid h-8 w-7 place-items-center transition-transform duration-300 group-hover:-rotate-3">
-                <img
-                  src={assetUrl("/Logo.png")}
-                  alt="AIOM Logo"
-                  width={24}
-                  height={24}
-                  className="h-[23px] w-[23px] object-contain"
-                />
-              </span>
-              <span
-                className="-ml-0.5 font-display text-[21px] font-black tracking-[0.05em]"
-                aria-hidden="true"
-              >
-                <span className="logo-i">I</span>
-                <span className="logo-o">O</span>
-                <span className="logo-m">M</span>
-              </span>
-            </motion.a>
-          )}
+              About Us
+            </a>
+
+            <a
+              href="/contact"
+              onMouseEnter={() => setOpenMenu(null)}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick("contact", "/contact");
+              }}
+              className={`relative rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
+                page === "contact"
+                  ? "text-[#1D4ED8] dark:text-sky-300"
+                  : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
+              }`}
+            >
+              Contact
+            </a>
+          </nav>
         </div>
 
-        {/* SLOT 3 (RIGHT): About Us + Contact (when scrolled) + Theme Toggle + Book a Demo CTA */}
+        {/* SLOT 3 (RIGHT): Theme Toggle + Book a Demo CTA */}
         <div className="flex items-center justify-end gap-2 sm:gap-2.5">
-          {scrolled && (
-            <div className="hidden items-center gap-0.5 lg:flex">
-              <a
-                href="/about"
-                onMouseEnter={() => setOpenMenu(null)}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick("about", "/about");
-                }}
-                className={`rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
-                  page === "about"
-                    ? "text-[#1D4ED8] dark:text-sky-300"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text)]"
-                }`}
-              >
-                About Us
-              </a>
-              <a
-                href="/contact"
-                onMouseEnter={() => setOpenMenu(null)}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick("contact", "/contact");
-                }}
-                className={`rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
-                  page === "contact"
-                    ? "text-[#1D4ED8] dark:text-sky-300"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text)]"
-                }`}
-              >
-                Contact
-              </a>
-            </div>
-          )}
 
           <motion.button
             type="button"
