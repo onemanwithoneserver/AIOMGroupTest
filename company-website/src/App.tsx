@@ -7,6 +7,7 @@ import AboutUs from "./AboutUs";
 import ContactUs from "./ContactUs";
 import { useAppStore, type PageView } from "./components/store/useAppStore";
 import { ScrollTrigger } from "./components/lib/gsap";
+import { useLenis } from "lenis/react";
 
 function getBasePath(): string {
   const base = import.meta.env.BASE_URL || "/";
@@ -26,10 +27,35 @@ export default function App() {
   const page = useAppStore((s) => s.page);
   const setPage = useAppStore((s) => s.setPage);
   const setActiveSection = useAppStore((s) => s.setActiveSection);
+  const lenis = useLenis();
+
+  const resetNativeScroll = useCallback(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, []);
+
+  const scrollToTop = useCallback(() => {
+    lenis?.scrollTo(0, { immediate: true, force: true });
+    resetNativeScroll();
+  }, [lenis, resetNativeScroll]);
+
+  const scrollToHash = useCallback(
+    (hash: string) => {
+      const element = document.querySelector(hash);
+      if (!element) return;
+      lenis?.scrollTo(element, {
+        offset: -80,
+        immediate: true,
+        force: true,
+      });
+      element.scrollIntoView({ block: "start", behavior: "auto" });
+    },
+    [lenis]
+  );
 
   const handleNavigate = useCallback(
     (nextPage: PageView, hash?: string) => {
-      const isSamePage = page === nextPage;
       const base = getBasePath();
       setPage(nextPage);
 
@@ -40,12 +66,12 @@ export default function App() {
         if (hash) {
           requestAnimationFrame(() => {
             requestAnimationFrame(() => {
-              document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
+              scrollToHash(hash);
               ScrollTrigger.refresh();
             });
           });
         } else {
-          window.scrollTo({ top: 0, behavior: isSamePage ? "smooth" : "auto" });
+          scrollToTop();
         }
         return;
       }
@@ -57,12 +83,12 @@ export default function App() {
         if (hash) {
           requestAnimationFrame(() => {
             requestAnimationFrame(() => {
-              document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
+              scrollToHash(hash);
               ScrollTrigger.refresh();
             });
           });
         } else {
-          window.scrollTo({ top: 0, behavior: isSamePage ? "smooth" : "auto" });
+          scrollToTop();
         }
         return;
       }
@@ -75,16 +101,45 @@ export default function App() {
       if (hash) {
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
-            document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
+            scrollToHash(hash);
             ScrollTrigger.refresh();
           });
         });
       } else {
-        window.scrollTo({ top: 0, behavior: isSamePage ? "smooth" : "auto" });
+        scrollToTop();
       }
     },
-    [page, setPage, setActiveSection]
+    [setPage, setActiveSection, scrollToTop, scrollToHash]
   );
+
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    return () => {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "auto";
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    const resetScroll = () => {
+      if (hash) {
+        scrollToHash(hash);
+      } else {
+        scrollToTop();
+      }
+      ScrollTrigger.refresh();
+    };
+
+    resetScroll();
+    requestAnimationFrame(resetScroll);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(resetScroll);
+    });
+  }, [page, scrollToTop, scrollToHash]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -93,18 +148,16 @@ export default function App() {
       setActiveSection(next === "home" ? "home" : next);
       requestAnimationFrame(() => {
         if (window.location.hash) {
-          document
-            .querySelector(window.location.hash)
-            ?.scrollIntoView({ behavior: "smooth" });
+          scrollToHash(window.location.hash);
         } else {
-          window.scrollTo({ top: 0, behavior: "auto" });
+          scrollToTop();
         }
         ScrollTrigger.refresh();
       });
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-  }, [setPage, setActiveSection]);
+  }, [setPage, setActiveSection, scrollToTop, scrollToHash]);
 
   useEffect(() => {
     const onDocumentClick = (e: MouseEvent) => {
