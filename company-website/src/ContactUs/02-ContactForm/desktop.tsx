@@ -47,7 +47,7 @@ export default function ContactFormSectionDesktop() {
             <motion.div
               whileHover={{ y: -2 }}
               transition={{ type: "spring", stiffness: 280, damping: 24 }}
-              className="liquid-glass glass-spotlight relative overflow-hidden rounded-[12px] p-9"
+              className="liquid-glass glass-spotlight relative overflow-hidden rounded-[4px] p-9"
             >
               <ContactForm idPrefix="contact-page" />
             </motion.div>

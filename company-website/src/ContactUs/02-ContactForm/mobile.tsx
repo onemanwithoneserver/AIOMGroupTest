@@ -33,7 +33,7 @@ export default function ContactFormSectionMobile() {
           {contactFormSectionHeader.subtitle}
         </p>
 
-        <div className="liquid-glass relative mt-6 overflow-hidden rounded-[12px] p-5">
+        <div className="liquid-glass relative mt-6 overflow-hidden rounded-[4px] p-5">
           <ContactForm idPrefix="contact-page-mob" />
         </div>
 

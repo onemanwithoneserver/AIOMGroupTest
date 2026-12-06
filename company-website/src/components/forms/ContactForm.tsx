@@ -163,7 +163,7 @@ export default function ContactForm({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: -8 }}
           transition={{ type: "spring", stiffness: 320, damping: 24 }}
-          className={`relative flex flex-col items-center justify-center overflow-hidden rounded-[12px] border-0 bg-[linear-gradient(155deg,rgba(240,253,250,0.96)_0%,rgba(239,246,255,0.94)_100%)] text-center shadow-[0_18px_42px_-16px_rgba(13,148,136,0.22)] dark:bg-[linear-gradient(155deg,rgba(13,34,54,0.92)_0%,rgba(11,22,42,0.96)_100%)] ${
+          className={`relative flex flex-col items-center justify-center overflow-hidden rounded-[4px] border-0 bg-[linear-gradient(155deg,rgba(240,253,250,0.96)_0%,rgba(239,246,255,0.94)_100%)] text-center shadow-[0_18px_42px_-16px_rgba(13,148,136,0.22)] dark:bg-[linear-gradient(155deg,rgba(13,34,54,0.92)_0%,rgba(11,22,42,0.96)_100%)] ${
             compact ? "min-h-[340px] px-6 py-7" : "min-h-[380px] px-8 py-10"
           }`}
         >
