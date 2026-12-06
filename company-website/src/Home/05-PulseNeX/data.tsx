@@ -65,7 +65,7 @@ export const pulsenexData = {
       name: "Medisys",
       tag: "Hospital OS",
       desc: "Comprehensive practice & hospital management - dynamic scheduling, automated billing, and real-time multi-site synchronization.",
-      image: "/images/products/medisys.jpg",
+      image: "/images/products/medisys.png",
       imageAlt: "Medisys hospital operations dashboard showing multi-site scheduling and billing sync",
       borderColor: "rgba(59, 130, 246, 0.34)",
       topBarGradient:
@@ -77,7 +77,7 @@ export const pulsenexData = {
       name: "EasyDoc",
       tag: "Clinic EMR",
       desc: "Lightweight, intuitive EMR for clinics featuring fast e-prescription capabilities and immediate teleconsultation hooks.",
-      image: "/images/products/easydoc.jpg",
+      image: "/images/products/easydoc.png",
       imageAlt: "EasyDoc clinic EMR workspace with patient vitals, e-prescription, and live teleconsultation",
       borderColor: "rgba(45, 212, 191, 0.34)",
       topBarGradient:
@@ -89,7 +89,7 @@ export const pulsenexData = {
       name: "LATA Connect",
       tag: "Claims Gateway",
       desc: "Direct insurance gateway integration providing seamless end-to-end medical claim processing and verification.",
-      image: "/images/products/lata-connect.jpg",
+      image: "/images/products/lata-connect.png",
       imageAlt: "LATA Connect insurance claims verification pipeline and automated throughput dashboard",
       borderColor: "rgba(167, 139, 250, 0.34)",
       topBarGradient:
@@ -101,7 +101,7 @@ export const pulsenexData = {
       name: "Medi Vault",
       tag: "Encrypted Vault",
       desc: "Bank-grade secure patient record vaulting with military-level encryption, dynamic consent management, and strict audit trails.",
-      image: "/images/products/medi-vault.jpg",
+      image: "/images/products/medi-vault.png",
       imageAlt: "Medi Vault zero-knowledge patient record encryption and dynamic consent controls",
       borderColor: "rgba(251, 146, 60, 0.34)",
       topBarGradient:
@@ -113,7 +113,7 @@ export const pulsenexData = {
       name: "Insight Health",
       tag: "Predictive BI",
       desc: "Advanced data analytics & population-health insights, customizable clinical dashboards, and AI-driven predictive modeling for better patient outcomes.",
-      image: "/images/products/insight-health.jpg",
+      image: "/images/products/insight-health.png",
       imageAlt: "Insight Health population health analytics dashboard with predictive outcome trends and AI insights",
       fullWidth: true,
       borderColor: "rgba(244, 114, 182, 0.34)",

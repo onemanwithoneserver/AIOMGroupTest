@@ -12,7 +12,7 @@ export const aboutHeroData = {
     "Artificial Intelligence Operating Models Sdn Bhd (AIOM) brings together enterprise software engineering, sovereign cloud architecture, and connected healthcare ecosystems—built around the people who use them every day.",
   introSecondary:
     "From hospitals and government agencies to Fortune 500 enterprises, our teams in Malaysia, India, and Sri Lanka partner closely with clients to deliver measurable, lasting impact.",
-  image: "/images/about/about-hero-team.jpg",
+  image: "/images/about/about-hero-team.png",
   imageAlt:
     "AIOM engineers and healthcare specialists collaborating together in a sunlit modern office",
   motto: "Paperless Office in a Borderless World",

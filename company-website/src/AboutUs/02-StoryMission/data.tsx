@@ -20,9 +20,9 @@ export const storyMissionHeader = {
   headlineAccent: "Around People",
   subtitle:
     "Rooted in engineering rigor and healthcare empathy, AIOM aligns enterprise strategy with human-friendly software, cloud, and AI delivery.",
-  careImage: "/images/about/about-care-human.jpg",
   careImageAlt:
     "Physician and healthcare specialist collaborating over a tablet in a modern hospital",
+  careImage: "/images/about/about-care-human.png",
   careCaptionTitle: "Human at the Center of Every Care Moment",
   careCaptionDesc:
     "PulseNeX and our enterprise platforms are designed to reduce friction for clinicians, teams, and end users.",

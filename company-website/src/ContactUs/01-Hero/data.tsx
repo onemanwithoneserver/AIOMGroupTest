@@ -12,7 +12,7 @@ export const contactHeroData = {
     "Connect with our Kuala Lumpur headquarters, Hyderabad engineering hub, or regional teams to schedule a PulseNeX demo, explore AI & cloud modernization, or discuss dedicated CoE engagements.",
   primaryCta: "Send a Message",
   secondaryCta: "Explore Global Offices",
-  image: "/images/about/about-hero-team.jpg",
+  image: "/images/about/about-hero-team.png",
   imageAlt: "AIOM solutions architects and engineering leads collaborating",
   slaBadge: "< 24 Hours Response SLA",
   slaDetail: "Direct solutions architect follow-up · NDA-ready consultations",
