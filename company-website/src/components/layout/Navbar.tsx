@@ -9,6 +9,7 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import LocalHospitalIcon from "@mui/icons-material/LocalHospital";
 import { HoverArrow } from "../ui/HoverArrow";
+import { Icon3D, type Icon3DName } from "../ui/Icon3D";
 import {
   assetUrl,
   enterpriseProducts,
@@ -26,6 +27,51 @@ interface NavbarProps {
 }
 
 type MegaMenuKey = "services" | "products" | null;
+
+const PRODUCT_FALLBACK_ICON: Record<string, Icon3DName> = {
+  "Campus-X": "education",
+  BIOGATE: "shield",
+  NexDrift: "code",
+};
+
+function ProductThumb({
+  logo,
+  name,
+  logoOnDark,
+}: {
+  logo: string;
+  name: string;
+  logoOnDark?: boolean;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <div className="grid h-14 w-[96px] shrink-0 place-items-center rounded-[8px] border border-[#CBD5E1]/70 bg-[#F8FBFF] dark:border-slate-700 dark:bg-slate-800">
+        <Icon3D name={PRODUCT_FALLBACK_ICON[name] ?? "code"} size={36} />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`grid h-14 w-[96px] shrink-0 place-items-center overflow-hidden rounded-[8px] px-2.5 py-2 transition-transform duration-200 group-hover:scale-[1.03] ${
+        logoOnDark
+          ? "border border-slate-800 bg-[#050810] shadow-xs"
+          : "border border-[#CBD5E1]/75 bg-white shadow-2xs"
+      }`}
+    >
+      <img
+        src={assetUrl(logo)}
+        alt={name}
+        width={80}
+        height={40}
+        onError={() => setFailed(true)}
+        className="max-h-9 w-auto max-w-full object-contain"
+      />
+    </div>
+  );
+}
 
 export default function Navbar({ onNavigate }: NavbarProps) {
   const theme = useAppStore((s) => s.theme);
@@ -147,11 +193,11 @@ export default function Navbar({ onNavigate }: NavbarProps) {
       <div
         className={`relative mx-auto grid grid-cols-[1fr_auto_1fr] items-center transition-all duration-300 ${
           scrolled
-            ? "h-[60px] max-w-[1160px] rounded-full border border-[#E1E9F5] bg-white/95 px-4 shadow-sm backdrop-blur-xl sm:px-6 dark:border-slate-700/80 dark:bg-slate-900/95"
+            ? "h-[60px] max-w-[980px] rounded-full border border-[#E1E9F5] bg-white/95 px-4 shadow-sm backdrop-blur-xl sm:px-6 dark:border-slate-700/80 dark:bg-slate-900/95"
             : "liquid-glass-bar h-[72px] w-full px-5 sm:px-8 lg:px-12"
         }`}
       >
-        {/* SLOT 1 (LEFT): Mobile Menu Toggle + Desktop AIOM Logo (Always Left) */}
+        {/* SLOT 1 (LEFT): Mobile Menu Toggle + Default AIOM Logo OR Scrolled Platforms */}
         <div className="flex items-center justify-start gap-1">
           <button
             type="button"
@@ -172,37 +218,80 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             )}
           </button>
 
-          <a
-            href="#home"
-            title="AIOM Group — Home"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick("home", "#home");
-            }}
-            className="group hidden shrink-0 items-center gap-0.5 rounded-full py-1 pr-2 lg:inline-flex"
-            aria-label="AIOM Group Home"
-          >
-            <span className="grid h-8 w-7 place-items-center transition-transform duration-300 group-hover:-rotate-3">
-              <img
-                src={assetUrl("/Logo.png")}
-                alt="AIOM Logo"
-                width={24}
-                height={24}
-                className="h-[23px] w-[23px] object-contain"
-              />
-            </span>
-            <span
-              className="-ml-0.5 font-display text-[21px] font-black tracking-[0.05em]"
-              aria-hidden="true"
+          {!scrolled && (
+            <motion.a
+              layoutId="aiomBrandLogo"
+              href="#home"
+              title="AIOM Group — Home"
+              whileHover={{ scale: 1.035 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: "spring", stiffness: 360, damping: 28 }}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick("home", "#home");
+              }}
+              className="group hidden shrink-0 items-center gap-0.5 rounded-full py-1 pr-2 lg:inline-flex"
+              aria-label="AIOM Group Home"
             >
-              <span className="logo-i">I</span>
-              <span className="logo-o">O</span>
-              <span className="logo-m">M</span>
-            </span>
-          </a>
+              <span className="grid h-8 w-7 place-items-center transition-transform duration-300 group-hover:-rotate-3">
+                <img
+                  src={assetUrl("/Logo.png")}
+                  alt="AIOM Logo"
+                  width={24}
+                  height={24}
+                  className="h-[23px] w-[23px] object-contain"
+                />
+              </span>
+              <span
+                className="-ml-0.5 font-display text-[21px] font-black tracking-[0.05em]"
+                aria-hidden="true"
+              >
+                <span className="logo-i">I</span>
+                <span className="logo-o">O</span>
+                <span className="logo-m">M</span>
+              </span>
+            </motion.a>
+          )}
+
+          {scrolled && (
+            <nav
+              className="hidden items-center gap-0.5 lg:flex"
+              aria-label="Platforms navigation"
+            >
+              <div
+                onMouseEnter={() => openDropdown("products")}
+                className="relative"
+              >
+                <button
+                  type="button"
+                  aria-expanded={openMenu === "products"}
+                  onClick={() =>
+                    setOpenMenu((prev) =>
+                      prev === "products" ? null : "products"
+                    )
+                  }
+                  className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
+                    openMenu === "products" ||
+                    (page === "home" && activeSection === "products")
+                      ? "text-[#1D4ED8] dark:text-sky-300"
+                      : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
+                  }`}
+                >
+                  <span>Platforms</span>
+                  <KeyboardArrowDownIcon
+                    sx={{ fontSize: 16 }}
+                    className={`transition-transform duration-200 ${
+                      openMenu === "products" ? "rotate-180" : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+            </nav>
+          )}
         </div>
 
-        {/* SLOT 2 (CENTER): Mobile Logo + Consistent Centered Desktop Nav */}
+        {/* SLOT 2 (CENTER): Mobile Logo + Default Desktop Nav OR Scrolled Centered Logo */}
         <div className="flex items-center justify-center justify-self-center">
           <a
             href="#home"
@@ -233,76 +322,147 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             </span>
           </a>
 
-          <nav
-            className="hidden items-center gap-1 lg:flex"
-            aria-label="Primary navigation"
-          >
-            <div
-              onMouseEnter={() => openDropdown("products")}
-              className="relative"
+          {!scrolled && (
+            <nav
+              className="hidden items-center gap-1 lg:flex"
+              aria-label="Primary navigation"
             >
-              <button
-                type="button"
-                aria-expanded={openMenu === "products"}
-                onClick={() =>
-                  setOpenMenu((prev) =>
-                    prev === "products" ? null : "products"
-                  )
-                }
-                className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
-                  openMenu === "products" ||
-                  (page === "home" && activeSection === "products")
+              <div
+                onMouseEnter={() => openDropdown("products")}
+                className="relative"
+              >
+                <button
+                  type="button"
+                  aria-expanded={openMenu === "products"}
+                  onClick={() =>
+                    setOpenMenu((prev) =>
+                      prev === "products" ? null : "products"
+                    )
+                  }
+                  className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
+                    openMenu === "products" ||
+                    (page === "home" && activeSection === "products")
+                      ? "text-[#1D4ED8] dark:text-sky-300"
+                      : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
+                  }`}
+                >
+                  <span>Platforms</span>
+                  <KeyboardArrowDownIcon
+                    sx={{ fontSize: 16 }}
+                    className={`transition-transform duration-200 ${
+                      openMenu === "products" ? "rotate-180" : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+
+              <a
+                href="/about"
+                onMouseEnter={() => setOpenMenu(null)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick("about", "/about");
+                }}
+                className={`relative rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
+                  page === "about"
                     ? "text-[#1D4ED8] dark:text-sky-300"
                     : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
                 }`}
               >
-                <span>Platforms</span>
-                <KeyboardArrowDownIcon
-                  sx={{ fontSize: 16 }}
-                  className={`transition-transform duration-200 ${
-                    openMenu === "products" ? "rotate-180" : ""
-                  }`}
-                  aria-hidden="true"
+                About Us
+              </a>
+
+              <a
+                href="/contact"
+                onMouseEnter={() => setOpenMenu(null)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick("contact", "/contact");
+                }}
+                className={`relative rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
+                  page === "contact"
+                    ? "text-[#1D4ED8] dark:text-sky-300"
+                    : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
+                }`}
+              >
+                Contact
+              </a>
+            </nav>
+          )}
+
+          {scrolled && (
+            <motion.a
+              layoutId="aiomBrandLogo"
+              href="#home"
+              title="AIOM Group — Home"
+              whileHover={{ scale: 1.035 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: "spring", stiffness: 360, damping: 28 }}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick("home", "#home");
+              }}
+              className="group hidden shrink-0 items-center justify-center gap-0.5 rounded-full px-3 py-1 lg:inline-flex"
+              aria-label="AIOM Group Home"
+            >
+              <span className="grid h-8 w-7 place-items-center transition-transform duration-300 group-hover:-rotate-3">
+                <img
+                  src={assetUrl("/Logo.png")}
+                  alt="AIOM Logo"
+                  width={24}
+                  height={24}
+                  className="h-[23px] w-[23px] object-contain"
                 />
-              </button>
-            </div>
-
-            <a
-              href="/about"
-              onMouseEnter={() => setOpenMenu(null)}
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick("about", "/about");
-              }}
-              className={`relative rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
-                page === "about"
-                  ? "text-[#1D4ED8] dark:text-sky-300"
-                  : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
-              }`}
-            >
-              About Us
-            </a>
-
-            <a
-              href="/contact"
-              onMouseEnter={() => setOpenMenu(null)}
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick("contact", "/contact");
-              }}
-              className={`relative rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
-                page === "contact"
-                  ? "text-[#1D4ED8] dark:text-sky-300"
-                  : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
-              }`}
-            >
-              Contact
-            </a>
-          </nav>
+              </span>
+              <span
+                className="-ml-0.5 font-display text-[21px] font-black tracking-[0.05em]"
+                aria-hidden="true"
+              >
+                <span className="logo-i">I</span>
+                <span className="logo-o">O</span>
+                <span className="logo-m">M</span>
+              </span>
+            </motion.a>
+          )}
         </div>
 
-        {/* SLOT 3 (RIGHT): Theme Toggle + Book a Demo CTA */}
+        {/* SLOT 3 (RIGHT): Scrolled Right Links + Theme Toggle + Book a Demo CTA */}
         <div className="flex items-center justify-end gap-2 sm:gap-2.5">
+          {scrolled && (
+            <div className="hidden items-center gap-0.5 lg:flex">
+              <a
+                href="/about"
+                onMouseEnter={() => setOpenMenu(null)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick("about", "/about");
+                }}
+                className={`rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
+                  page === "about"
+                    ? "text-[#1D4ED8] dark:text-sky-300"
+                    : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
+                }`}
+              >
+                About Us
+              </a>
+              <a
+                href="/contact"
+                onMouseEnter={() => setOpenMenu(null)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick("contact", "/contact");
+                }}
+                className={`rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
+                  page === "contact"
+                    ? "text-[#1D4ED8] dark:text-sky-300"
+                    : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
+                }`}
+              >
+                Contact
+              </a>
+            </div>
+          )}
 
           <motion.button
             type="button"
@@ -366,7 +526,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             transition={{ duration: 0.2, ease: "easeOut" }}
             onMouseEnter={() => openDropdown(openMenu)}
             onMouseLeave={scheduleCloseDropdown}
-            className="liquid-glass-card relative mx-auto mt-2.5 hidden max-w-[960px] overflow-hidden rounded-[8px] p-5 shadow-[0_26px_64px_-16px_rgba(15,23,42,0.22)] lg:block"
+            className="relative mx-auto mt-2.5 hidden max-w-[980px] overflow-hidden rounded-[8px] border border-[#E1E9F5] bg-white/95 p-5 shadow-[0_26px_64px_-16px_rgba(15,23,42,0.22)] backdrop-blur-xl lg:block dark:border-slate-700/80 dark:bg-slate-900/95"
           >
             {openMenu === "services" ? (
               <div>
@@ -538,21 +698,11 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                           }}
                           className="group flex flex-1 items-center gap-3.5 rounded-[8px] border border-[#CBD5E1]/70 bg-white/88 p-3.5 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-[#1D4ED8]/35 hover:bg-white hover:shadow-md dark:border-slate-700/75 dark:bg-slate-900/75 dark:hover:border-sky-400/45 dark:hover:bg-slate-800/90"
                         >
-                          <div
-                            className={`grid h-12 w-[72px] shrink-0 place-items-center rounded-[8px] px-2 transition-transform duration-200 group-hover:scale-105 ${
-                              prod.logoOnDark
-                                ? "bg-[#0d3b66] shadow-xs"
-                                : "border border-[#CBD5E1]/70 bg-white shadow-2xs"
-                            }`}
-                          >
-                            <img
-                              src={assetUrl(prod.logo)}
-                              alt={prod.name}
-                              width={56}
-                              height={28}
-                              className="max-h-7 w-auto object-contain"
-                            />
-                          </div>
+                          <ProductThumb
+                            logo={prod.logo}
+                            name={prod.name}
+                            logoOnDark={prod.logoOnDark}
+                          />
 
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2">
@@ -660,7 +810,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                                   "healthcare"
                                 )
                               }
-                              className="rounded-[6px] px-3 py-2.5 text-left text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-white/70 hover:text-[var(--text)] dark:hover:bg-slate-800"
+                              className="rounded-[4px] px-3 py-2.5 text-left text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-white/70 hover:text-[var(--text)] dark:hover:bg-slate-800"
                             >
                               PulseNeX &amp; MEDISYS
                             </button>
@@ -675,7 +825,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                                     "enterprise"
                                   )
                                 }
-                                className="rounded-[6px] px-3 py-2.5 text-left text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-white/70 hover:text-[var(--text)] dark:hover:bg-slate-800"
+                                className="rounded-[4px] px-3 py-2.5 text-left text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-white/70 hover:text-[var(--text)] dark:hover:bg-slate-800"
                               >
                                 {product.name}
                               </button>
