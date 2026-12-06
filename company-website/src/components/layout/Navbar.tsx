@@ -209,36 +209,6 @@ export default function Navbar({ onNavigate }: NavbarProps) {
               aria-label="Primary navigation"
             >
               <div
-                onMouseEnter={() => openDropdown("services")}
-                className="relative"
-              >
-                <button
-                  type="button"
-                  aria-expanded={openMenu === "services"}
-                  onClick={() =>
-                    setOpenMenu((prev) =>
-                      prev === "services" ? null : "services"
-                    )
-                  }
-                  className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
-                    openMenu === "services" ||
-                    (page === "home" && activeSection === "services")
-                      ? "text-[#1D4ED8] dark:text-sky-300"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text)]"
-                  }`}
-                >
-                  <span>Capabilities</span>
-                  <KeyboardArrowDownIcon
-                    sx={{ fontSize: 16 }}
-                    className={`transition-transform duration-200 ${
-                      openMenu === "services" ? "rotate-180" : ""
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-              </div>
-
-              <div
                 onMouseEnter={() => openDropdown("products")}
                 className="relative"
               >
@@ -313,36 +283,6 @@ export default function Navbar({ onNavigate }: NavbarProps) {
               className="hidden items-center gap-1 lg:flex"
               aria-label="Primary navigation"
             >
-              <div
-                onMouseEnter={() => openDropdown("services")}
-                className="relative"
-              >
-                <button
-                  type="button"
-                  aria-expanded={openMenu === "services"}
-                  onClick={() =>
-                    setOpenMenu((prev) =>
-                      prev === "services" ? null : "services"
-                    )
-                  }
-                  className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
-                    openMenu === "services" ||
-                    (page === "home" && activeSection === "services")
-                      ? "text-[#1D4ED8] dark:text-sky-300"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text)]"
-                  }`}
-                >
-                  <span>Capabilities</span>
-                  <KeyboardArrowDownIcon
-                    sx={{ fontSize: 16 }}
-                    className={`transition-transform duration-200 ${
-                      openMenu === "services" ? "rotate-180" : ""
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-              </div>
-
               <div
                 onMouseEnter={() => openDropdown("products")}
                 className="relative"

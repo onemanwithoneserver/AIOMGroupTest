@@ -10,89 +10,68 @@ export default function ClientsMobile() {
   return (
     <section
       aria-label="Our Clients"
-      className="relative overflow-hidden border-y border-[#E1E9F5] bg-white/70 py-11 backdrop-blur-md dark:border-slate-800 dark:bg-[var(--bg-subtle)]"
+      className="relative overflow-hidden py-6"
     >
-      <div className="mx-auto mb-6 w-full px-5 text-center">
-        <div className="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0F172A] dark:text-slate-100">
+      <div className="mx-auto mb-3.5 w-full px-5 text-center">
+        <div className="liquid-glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F172A] dark:text-slate-100">
           <HandshakeOutlinedIcon
-            sx={{ fontSize: 15, color: "#0F766E" }}
+            sx={{ fontSize: 14, color: "#0F766E" }}
             aria-hidden="true"
           />
           <span>{clientsCopy.badge}</span>
         </div>
 
-        <h2 className="mt-2.5 font-display text-[21px] font-bold leading-snug tracking-[-0.02em] text-[#0F172A] dark:text-white">
+        <h2 className="mt-2 font-display text-[18.5px] font-bold leading-snug tracking-[-0.02em] text-[#0F172A] dark:text-white">
           {clientsCopy.heading}
         </h2>
       </div>
 
-      <div className="marquee-container relative overflow-x-hidden py-3">
+      <div
+        className="marquee-container relative overflow-x-hidden py-1.5"
+        style={{
+          maskImage:
+            "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+        }}
+      >
         <div
-          className="marquee-track items-center gap-3 px-3"
-          style={!isPlaying ? { animationPlayState: "paused" } : undefined}
+          className="marquee-track flex items-center gap-5"
+          style={{ animationPlayState: isPlaying ? "running" : "paused" }}
         >
-          {clientLogos.map((client) => (
+          {[...clientLogos, ...clientLogos].map((client, idx) => (
             <div
-              key={client.file}
-              title={client.name}
-              className="flex h-[64px] w-[164px] shrink-0 items-center justify-center px-3.5"
+              key={`${client.name}-${idx}`}
+              className="flex h-[42px] w-[112px] shrink-0 items-center justify-center px-1.5"
             >
-              <span className="inline-flex items-center justify-center transition-all duration-300 ease-out active:-translate-y-1 active:scale-105 hover:-translate-y-1.5 hover:scale-110 hover:drop-shadow-[0_12px_16px_rgba(29,78,216,0.28)]">
-                <img
-                  src={assetUrl(`/images/clients/${client.file}`)}
-                  alt={client.name}
-                  width={136}
-                  height={46}
-                  loading="lazy"
-                  decoding="async"
-                  className={`max-h-[44px] w-auto max-w-[130px] object-contain ${
-                    client.darkBg ? "invert dark:invert-0" : ""
-                  }`}
-                />
-              </span>
-            </div>
-          ))}
-          {clientLogos.map((client) => (
-            <div
-              key={`${client.file}-dup`}
-              aria-hidden="true"
-              className="flex h-[64px] w-[164px] shrink-0 items-center justify-center px-3.5"
-            >
-              <span className="inline-flex items-center justify-center transition-all duration-300 ease-out active:-translate-y-1 active:scale-105 hover:-translate-y-1.5 hover:scale-110 hover:drop-shadow-[0_12px_16px_rgba(29,78,216,0.28)]">
-                <img
-                  src={assetUrl(`/images/clients/${client.file}`)}
-                  alt=""
-                  width={136}
-                  height={46}
-                  loading="lazy"
-                  decoding="async"
-                  className={`max-h-[44px] w-auto max-w-[130px] object-contain ${
-                    client.darkBg ? "invert dark:invert-0" : ""
-                  }`}
-                />
-              </span>
+              <img
+                src={assetUrl(`/images/clients/${client.file}`)}
+                alt={client.name}
+                loading="lazy"
+                className="max-h-[28px] max-w-[100px] object-contain opacity-85 dark:brightness-110"
+              />
             </div>
           ))}
         </div>
       </div>
 
-      <div className="mx-auto mt-1 flex w-full justify-end px-5">
+      <div className="mt-2.5 flex w-full justify-start px-5">
         <button
           type="button"
           onClick={() => setIsPlaying((prev) => !prev)}
-          aria-label={
-            isPlaying
-              ? "Pause client logos auto-scrolling"
-              : "Play client logos auto-scrolling"
-          }
           aria-pressed={!isPlaying}
-          title={isPlaying ? "Pause auto-scroll" : "Play auto-scroll"}
-          className="inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#CBD5E1] bg-white/90 text-[#0F172A] shadow-xs transition-all duration-200 hover:border-[#1D4ED8] hover:text-[#1D4ED8] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-sky-400 dark:hover:text-sky-400"
+          className="inline-flex min-h-[28px] cursor-pointer items-center gap-1.5 rounded-full border border-[#CBD5E1]/70 px-3 text-[11px] font-semibold text-[#334155] dark:border-slate-700 dark:text-slate-300"
         >
           {isPlaying ? (
-            <PauseIcon sx={{ fontSize: 12 }} aria-hidden="true" />
+            <>
+              <PauseIcon sx={{ fontSize: 13 }} aria-hidden="true" />
+              <span>Pause</span>
+            </>
           ) : (
-            <PlayArrowIcon sx={{ fontSize: 13 }} aria-hidden="true" />
+            <>
+              <PlayArrowIcon sx={{ fontSize: 13 }} aria-hidden="true" />
+              <span>Play</span>
+            </>
           )}
         </button>
       </div>

@@ -25,7 +25,7 @@ export default function ServicesDesktop() {
         className="pointer-events-none absolute -bottom-24 left-10 h-80 w-80 rounded-full bg-[#818CF8]/15 blur-3xl"
       />
       <div className="relative z-10 mx-auto w-full max-w-[1360px] px-[clamp(20px,3.5vw,48px)]">
-        <ScrollReveal className="mx-auto mb-14 max-w-2xl text-center">
+        <ScrollReveal className="mx-auto mb-14 max-w-4xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E1E9F5] bg-[#F4F8FD] px-3.5 py-1.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#111827] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
             <SettingsOutlinedIcon
               sx={{ fontSize: 16, color: "#1D4ED8" }}
@@ -34,7 +34,7 @@ export default function ServicesDesktop() {
             <span>{servicesHeader.badge}</span>
           </div>
 
-          <h2 className="mt-4 font-display text-[clamp(36px,4vw,52px)] font-bold leading-[1.08] tracking-[-0.02em] text-[#111827] dark:text-[var(--text)]">
+          <h2 className="mt-4 font-display text-[clamp(36px,3.8vw,50px)] font-bold leading-[1.08] tracking-[-0.02em] whitespace-nowrap text-[#111827] dark:text-[var(--text)]">
             {servicesHeader.headlineLead}{" "}
             <span className="bg-[linear-gradient(90deg,#1D4ED8,#0D9488)] bg-clip-text text-transparent">
               {servicesHeader.headlineAccent}
