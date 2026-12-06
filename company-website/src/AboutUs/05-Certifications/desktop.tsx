@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import ScrollReveal from "../../components/animations/ScrollReveal";
+import { HoverArrow } from "../../components/ui/HoverArrow";
 import { Icon3D } from "../../components/ui/Icon3D";
 import {
   aboutCtaBanner,
@@ -132,23 +133,10 @@ export default function CertificationsDesktop({
                       e.preventDefault();
                       onNavigate("contact");
                     }}
-                    className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-6 text-[14.5px] font-bold text-[#0F172A] shadow-md transition-colors hover:bg-[#F1F5F9]"
+                    className="group inline-flex min-h-[46px] items-center gap-1.5 rounded-full bg-white px-6 text-[14.5px] font-bold text-[#0F172A] shadow-md transition-colors hover:bg-[#F1F5F9]"
                   >
                     <span>{aboutCtaBanner.primaryLabel}</span>
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M5 12h14" />
-                      <path d="M13 6l6 6-6 6" />
-                    </svg>
+                    <HoverArrow />
                   </motion.a>
 
                   <a

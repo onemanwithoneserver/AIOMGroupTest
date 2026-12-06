@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import ScrollReveal from "../../components/animations/ScrollReveal";
+import { HoverArrow } from "../../components/ui/HoverArrow";
 import { contactOffices, locationsMapHeader } from "./data";
 
 export default function LocationsMapDesktop() {
@@ -231,11 +232,11 @@ export default function LocationsMapDesktop() {
                     href={activeOffice.directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-4 text-[13px] font-semibold text-white shadow-sm transition-opacity hover:opacity-95"
+                    className="group inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-4 text-[13px] font-semibold text-white shadow-sm transition-opacity hover:opacity-95"
                   >
                     <LocationOnOutlinedIcon sx={{ fontSize: 16 }} aria-hidden="true" />
                     <span>Get Directions</span>
-                    <span aria-hidden="true">↗</span>
+                    <HoverArrow />
                   </a>
                 </div>
               </div>

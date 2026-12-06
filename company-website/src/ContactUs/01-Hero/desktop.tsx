@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { assetUrl } from "../../components/data/siteData";
+import { HoverArrow } from "../../components/ui/HoverArrow";
 import { contactHeroData, type ContactHeroProps } from "./data";
 
 export default function ContactHeroDesktop({ onNavigate }: ContactHeroProps) {
@@ -73,24 +74,10 @@ export default function ContactHeroDesktop({ onNavigate }: ContactHeroProps) {
                   e.preventDefault();
                   scrollToAnchor("#contact-form");
                 }}
-                className="shimmer-btn liquid-glass-cta relative inline-flex min-h-[46px] items-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[14.5px] font-semibold text-white"
+                className="shimmer-btn liquid-glass-cta group relative inline-flex min-h-[46px] items-center gap-1.5 overflow-hidden rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[14.5px] font-semibold text-white"
               >
                 <span className="relative z-10">{contactHeroData.primaryCta}</span>
-                <svg
-                  width="17"
-                  height="17"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="relative z-10"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14" />
-                  <path d="M13 6l6 6-6 6" />
-                </svg>
+                <HoverArrow />
               </motion.a>
 
               <a
