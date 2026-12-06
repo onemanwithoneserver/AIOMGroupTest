@@ -1,5 +1,6 @@
 import WorkspacePremiumOutlinedIcon from "@mui/icons-material/WorkspacePremiumOutlined";
 import ScrollReveal from "../../components/animations/ScrollReveal";
+import { Icon3D } from "../../components/ui/Icon3D";
 import { competitiveAdvantages, valuesAdvantageHeader } from "./data";
 
 export default function ValuesAdvantageTablet() {
@@ -49,12 +50,21 @@ export default function ValuesAdvantageTablet() {
               className="liquid-glass rounded-[8px] p-5"
               style={{ borderTopWidth: "3px", borderTopColor: adv.accent }}
             >
-              <span
-                className="font-display text-[24px] font-black leading-none"
-                style={{ color: adv.accent }}
-              >
-                {adv.number}
-              </span>
+              <div className="flex items-center justify-between">
+                <span
+                  className="font-display text-[24px] font-black leading-none"
+                  style={{ color: adv.accent }}
+                >
+                  {adv.number}
+                </span>
+                <Icon3D
+                  name={adv.icon}
+                  size={40}
+                  rounded="full"
+                  bgGradient={adv.iconGradient}
+                  glowColor={`${adv.accent}55`}
+                />
+              </div>
               <h3 className="mt-3 font-display text-[18px] font-bold text-[#0F172A] dark:text-white">
                 {adv.title}
               </h3>

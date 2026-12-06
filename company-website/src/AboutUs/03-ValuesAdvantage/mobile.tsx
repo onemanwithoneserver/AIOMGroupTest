@@ -1,4 +1,5 @@
 import WorkspacePremiumOutlinedIcon from "@mui/icons-material/WorkspacePremiumOutlined";
+import { Icon3D } from "../../components/ui/Icon3D";
 import { competitiveAdvantages, valuesAdvantageHeader } from "./data";
 
 export default function ValuesAdvantageMobile() {
@@ -46,16 +47,25 @@ export default function ValuesAdvantageMobile() {
               className="liquid-glass rounded-[8px] p-5"
               style={{ borderTopWidth: "3px", borderTopColor: adv.accent }}
             >
-              <div className="flex items-center gap-2.5">
-                <span
-                  className="font-display text-[22px] font-black leading-none"
-                  style={{ color: adv.accent }}
-                >
-                  {adv.number}
-                </span>
-                <h3 className="font-display text-[17px] font-bold text-[#0F172A] dark:text-white">
-                  {adv.title}
-                </h3>
+              <div className="flex items-center justify-between gap-2.5">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className="font-display text-[22px] font-black leading-none"
+                    style={{ color: adv.accent }}
+                  >
+                    {adv.number}
+                  </span>
+                  <h3 className="font-display text-[17px] font-bold text-[#0F172A] dark:text-white">
+                    {adv.title}
+                  </h3>
+                </div>
+                <Icon3D
+                  name={adv.icon}
+                  size={38}
+                  rounded="full"
+                  bgGradient={adv.iconGradient}
+                  glowColor={`${adv.accent}55`}
+                />
               </div>
               <p className="mt-2 text-[13.5px] leading-[1.6] text-[#334155] dark:text-slate-200">
                 {adv.desc}

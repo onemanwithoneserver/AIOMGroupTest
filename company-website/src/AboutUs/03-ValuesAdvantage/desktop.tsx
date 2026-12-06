@@ -1,6 +1,7 @@
 import WorkspacePremiumOutlinedIcon from "@mui/icons-material/WorkspacePremiumOutlined";
 import ScrollReveal from "../../components/animations/ScrollReveal";
 import { GlassSpotlightCard } from "../../components/animations/LiquidPrimitives";
+import { Icon3D } from "../../components/ui/Icon3D";
 import { competitiveAdvantages, valuesAdvantageHeader } from "./data";
 
 export default function ValuesAdvantageDesktop() {
@@ -64,10 +65,12 @@ export default function ValuesAdvantageDesktop() {
                   >
                     {adv.number}
                   </span>
-                  <span
-                    className="h-2.5 w-2.5 rounded-full"
-                    style={{ backgroundColor: adv.accent }}
-                    aria-hidden="true"
+                  <Icon3D
+                    name={adv.icon}
+                    size={44}
+                    rounded="full"
+                    bgGradient={adv.iconGradient}
+                    glowColor={`${adv.accent}55`}
                   />
                 </div>
                 <h3 className="mt-4 font-display text-[19px] font-bold text-[#0F172A] dark:text-white">
