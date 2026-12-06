@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import CheckIcon from "@mui/icons-material/Check";
 import ScrollReveal from "../../components/animations/ScrollReveal";
+import { HoverArrow } from "../../components/ui/HoverArrow";
 import { Icon3D } from "../../components/ui/Icon3D";
 import {
   exactServiceCards,
@@ -87,21 +88,7 @@ export default function ServicesDesktop() {
                   <span className="mr-0 max-w-0 overflow-hidden whitespace-nowrap text-[0.85rem] font-semibold opacity-0 transition-all duration-400 group-hover:mr-2 group-hover:max-w-[150px] group-hover:opacity-100">
                     Get the Service
                   </span>
-                  <svg
-                    className="h-[1.1rem] w-[1.1rem] shrink-0 transition-transform duration-400 group-hover:translate-x-1"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M4.167 10h11.666m-4.583-4.583L15.833 10l-4.583 4.583"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <HoverArrow size={17} />
                 </div>
               </motion.a>
             </ScrollReveal>
