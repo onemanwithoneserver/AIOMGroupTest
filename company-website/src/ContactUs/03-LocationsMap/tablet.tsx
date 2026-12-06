@@ -172,7 +172,7 @@ export default function LocationsMapTablet() {
             >
               <LocationOnOutlinedIcon sx={{ fontSize: 16 }} aria-hidden="true" />
               <span>Get Directions</span>
-              <HoverArrow />
+              <HoverArrow size={15} />
             </a>
           </div>
         </div>

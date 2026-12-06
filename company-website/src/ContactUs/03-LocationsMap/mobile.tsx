@@ -1,5 +1,6 @@
 import { useState } from "react";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
+import { HoverArrow } from "../../components/ui/HoverArrow";
 import { contactOffices, locationsMapHeader } from "./data";
 
 export default function LocationsMapMobile() {
@@ -162,11 +163,11 @@ export default function LocationsMapMobile() {
               href={activeOffice.directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3.5 inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-4 text-[13px] font-semibold text-white"
+              className="group mt-3.5 inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-4 text-[13px] font-semibold text-white"
             >
               <LocationOnOutlinedIcon sx={{ fontSize: 16 }} aria-hidden="true" />
               <span>Open in Google Maps</span>
-              <span aria-hidden="true">↗</span>
+              <HoverArrow size={15} />
             </a>
           </div>
         </div>

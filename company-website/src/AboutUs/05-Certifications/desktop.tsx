@@ -133,10 +133,10 @@ export default function CertificationsDesktop({
                       e.preventDefault();
                       onNavigate("contact");
                     }}
-                    className="group inline-flex min-h-[46px] items-center gap-1.5 rounded-full bg-white px-6 text-[14.5px] font-bold text-[#0F172A] shadow-md transition-colors hover:bg-[#F1F5F9]"
+                    className="group inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-6 text-[14.5px] font-bold text-[#0F172A] shadow-md transition-colors hover:bg-[#F1F5F9]"
                   >
                     <span>{aboutCtaBanner.primaryLabel}</span>
-                    <HoverArrow />
+                    <HoverArrow size={16} />
                   </motion.a>
 
                   <a

@@ -1,4 +1,5 @@
 import { assetUrl } from "../../components/data/siteData";
+import { HoverArrow } from "../../components/ui/HoverArrow";
 import {
   homeAboutHighlights,
   homeAboutOverview,
@@ -80,23 +81,10 @@ export default function AboutMobile({ onNavigate }: AboutSectionProps) {
                 e.preventDefault();
                 openPage("about");
               }}
-              className="liquid-glass-cta inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-5 text-[14.5px] font-semibold text-white"
+              className="group liquid-glass-cta inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-5 text-[14.5px] font-semibold text-white"
             >
               <span>{homeAboutOverview.ctaLabel}</span>
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14" />
-                <path d="M13 6l6 6-6 6" />
-              </svg>
+              <HoverArrow size={16} />
             </a>
           </div>
         </div>

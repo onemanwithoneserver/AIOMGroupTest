@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import CloseIcon from "@mui/icons-material/Close";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import { HoverArrow } from "../../components/ui/HoverArrow";
 import ContactForm from "../../components/forms/ContactForm";
 import {
   contactOffices,
@@ -232,10 +232,10 @@ export function ContactMobile({ onNavigate }: FloatingContactProps) {
                 <button
                   type="button"
                   onClick={openFullContactPage}
-                  className="mt-4 inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-4 text-[13.5px] font-semibold text-white"
+                  className="group mt-4 inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-4 text-[13.5px] font-semibold text-white"
                 >
                   <span>Open {floatingContactContent.fullPageCta}</span>
-                  <ArrowForwardIcon sx={{ fontSize: 16 }} aria-hidden="true" />
+                  <HoverArrow size={16} />
                 </button>
               </div>
             </motion.div>

@@ -75,7 +75,7 @@ export default function AboutDesktop({ onNavigate }: AboutSectionProps) {
                   <span className="relative z-10">
                     {homeAboutOverview.ctaLabel}
                   </span>
-                  <HoverArrow />
+                  <HoverArrow size={17} className="relative z-10" />
                 </motion.a>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -127,21 +127,10 @@ export default function AboutDesktop({ onNavigate }: AboutSectionProps) {
                       {item.detail}
                     </p>
                   </div>
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="shrink-0 text-[#64748B] transition-all duration-200 group-hover:translate-x-1 group-hover:text-[#1D4ED8] dark:text-slate-400 dark:group-hover:text-sky-400"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14" />
-                    <path d="M13 6l6 6-6 6" />
-                  </svg>
+                  <HoverArrow
+                    size={16}
+                    className="text-[#64748B] transition-colors group-hover:text-[#1D4ED8] dark:text-slate-400 dark:group-hover:text-sky-400"
+                  />
                 </motion.a>
               ))}
             </div>

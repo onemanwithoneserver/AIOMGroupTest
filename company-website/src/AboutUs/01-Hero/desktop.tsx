@@ -85,10 +85,10 @@ export default function AboutHeroDesktop({ onNavigate }: AboutHeroProps) {
                   e.preventDefault();
                   onNavigate("contact");
                 }}
-                className="shimmer-btn liquid-glass-cta group relative inline-flex min-h-[46px] items-center gap-1.5 overflow-hidden rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[14.5px] font-semibold text-white"
+                className="shimmer-btn liquid-glass-cta group relative inline-flex min-h-[46px] items-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[14.5px] font-semibold text-white"
               >
                 <span className="relative z-10">{aboutHeroData.primaryCta}</span>
-                <HoverArrow />
+                <HoverArrow size={17} className="relative z-10" />
               </motion.a>
 
               <a
