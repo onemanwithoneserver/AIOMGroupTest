@@ -37,6 +37,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobilePlatformsOpen, setMobilePlatformsOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<MegaMenuKey>(null);
   const closeTimerRef = useRef<number | null>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -50,6 +51,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
       if (e.key === "Escape") {
         setOpenMenu(null);
         setMobileOpen(false);
+        setMobilePlatformsOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -57,6 +59,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
     const onClickOutside = (e: MouseEvent) => {
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
         setOpenMenu(null);
+        setMobilePlatformsOpen(false);
       }
     };
     document.addEventListener("mousedown", onClickOutside);
@@ -111,6 +114,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
     if (filter) setProductFilter(filter);
     setOpenMenu(null);
     setMobileOpen(false);
+    setMobilePlatformsOpen(false);
     if (id === "about" || href === "/about") {
       onNavigate("about");
       return;
@@ -154,7 +158,12 @@ export default function Navbar({ onNavigate }: NavbarProps) {
         <div className="flex items-center justify-start gap-1">
           <button
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
+            onClick={() =>
+              setMobileOpen((prev) => {
+                if (prev) setMobilePlatformsOpen(false);
+                return !prev;
+              })
+            }
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             className="liquid-glass-chip grid h-9 w-9 cursor-pointer place-items-center rounded-full text-[var(--text)] lg:hidden"
@@ -452,7 +461,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             whileHover={{ scale: 1.03, y: -1 }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: "spring", stiffness: 420, damping: 24 }}
-            className="shimmer-btn liquid-glass-cta group relative hidden min-h-[40px] items-center gap-1.5 overflow-hidden rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-5 text-[13.5px] font-semibold text-white transition-shadow sm:inline-flex"
+            className="shimmer-btn liquid-glass-cta group relative hidden min-h-[36px] max-w-[112px] items-center justify-center gap-1 overflow-hidden rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-2.5 text-[11.5px] font-semibold whitespace-nowrap text-white transition-shadow sm:inline-flex lg:min-h-[40px] lg:max-w-none lg:px-5 lg:text-[13.5px]"
           >
             <span className="relative z-10">Book a Demo</span>
             <span
@@ -727,31 +736,100 @@ export default function Navbar({ onNavigate }: NavbarProps) {
               aria-label="Mobile navigation"
               className="liquid-glass-card relative z-50 mx-3 mt-2.5 flex flex-col gap-1 rounded-[8px] p-3.5 sm:mx-6 lg:hidden"
             >
-              {navItems.map((item) => {
-                const isActive =
-                  item.id === "about"
-                    ? page === "about"
-                    : item.id === "contact"
-                      ? page === "contact"
-                      : page === "home" && activeSection === item.id;
-                return (
-                  <a
-                    key={item.id}
-                    href={item.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(item.id, item.href);
-                    }}
-                    className={`rounded-[8px] px-4 py-3 text-sm font-semibold transition-colors ${
-                      isActive
-                        ? "bg-[var(--primary-soft)] text-[#1D4ED8] dark:text-sky-300"
-                        : "text-[var(--text-secondary)] hover:bg-[var(--bg-muted)]"
-                    }`}
-                  >
-                    {item.label}
-                  </a>
-                );
-              })}
+              {navItems
+                .filter((item) => item.id !== "services")
+                .map((item) => {
+                  const isActive =
+                    item.id === "about"
+                      ? page === "about"
+                      : item.id === "contact"
+                        ? page === "contact"
+                        : page === "home" && activeSection === item.id;
+
+                  if (item.id === "products") {
+                    return (
+                      <div key={item.id} className="flex flex-col">
+                        <button
+                          type="button"
+                          aria-expanded={mobilePlatformsOpen}
+                          onClick={() =>
+                            setMobilePlatformsOpen((open) => !open)
+                          }
+                          className={`flex w-full items-center justify-between rounded-[8px] px-4 py-3 text-sm font-semibold transition-colors ${
+                            isActive
+                              ? "bg-[var(--primary-soft)] text-[#1D4ED8] dark:text-sky-300"
+                              : "text-[var(--text-secondary)] hover:bg-[var(--bg-muted)]"
+                          }`}
+                        >
+                          <span>Platforms</span>
+                          <KeyboardArrowDownIcon
+                            sx={{ fontSize: 18 }}
+                            className={`transition-transform duration-200 ${
+                              mobilePlatformsOpen ? "rotate-180" : ""
+                            }`}
+                            aria-hidden="true"
+                          />
+                        </button>
+                        {mobilePlatformsOpen && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: "auto" }}
+                            exit={{ opacity: 0, height: 0 }}
+                            className="mx-2 mb-1 flex flex-col overflow-hidden rounded-[8px] border border-[var(--border)] bg-[var(--bg-muted)]/60 p-1"
+                          >
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleNavClick(
+                                  "products",
+                                  "#products",
+                                  "healthcare"
+                                )
+                              }
+                              className="rounded-[6px] px-3 py-2.5 text-left text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-white/70 hover:text-[var(--text)] dark:hover:bg-slate-800"
+                            >
+                              PulseNeX &amp; MEDISYS
+                            </button>
+                            {enterpriseProducts.map((product) => (
+                              <button
+                                key={product.name}
+                                type="button"
+                                onClick={() =>
+                                  handleNavClick(
+                                    "products",
+                                    "#products",
+                                    "enterprise"
+                                  )
+                                }
+                                className="rounded-[6px] px-3 py-2.5 text-left text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-white/70 hover:text-[var(--text)] dark:hover:bg-slate-800"
+                              >
+                                {product.name}
+                              </button>
+                            ))}
+                          </motion.div>
+                        )}
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <a
+                      key={item.id}
+                      href={item.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavClick(item.id, item.href);
+                      }}
+                      className={`rounded-[8px] px-4 py-3 text-sm font-semibold transition-colors ${
+                        isActive
+                          ? "bg-[var(--primary-soft)] text-[#1D4ED8] dark:text-sky-300"
+                          : "text-[var(--text-secondary)] hover:bg-[var(--bg-muted)]"
+                      }`}
+                    >
+                      {item.label}
+                    </a>
+                  );
+                })}
 
               <a
                 href="/contact"
@@ -759,7 +837,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick("contact", "/contact");
                 }}
-                className="group mt-2 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-5 text-sm font-semibold text-white shadow-md"
+                className="group mt-2 inline-flex min-h-[44px] self-center items-center justify-center gap-1.5 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-4 text-sm font-semibold whitespace-nowrap text-white shadow-md sm:px-5"
               >
                 <span>Book a Demo</span>
                 <span
