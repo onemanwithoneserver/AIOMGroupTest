@@ -17,7 +17,15 @@ type FieldErrors = Partial<Record<keyof ContactFormValues, string>>;
 const INPUT_CLASS =
   "min-h-[44px] w-full rounded-[4px] border border-[#CBD5E1]/85 bg-white/80 px-4 py-2.5 text-[14.5px] text-[#111827] backdrop-blur-md outline-none transition-all duration-200 placeholder:text-[#94A3B8] focus:border-[#1D4ED8] focus:bg-white focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700/80 dark:bg-slate-900/65 dark:text-slate-100 dark:focus:border-teal-400 dark:focus:bg-slate-900 dark:focus:ring-teal-400/20";
 
-export default function ContactForm() {
+interface ContactFormProps {
+  idPrefix?: string;
+  compact?: boolean;
+}
+
+export default function ContactForm({
+  idPrefix = "cf",
+  compact = false,
+}: ContactFormProps) {
   const soundEnabled = useAppStore((s) => s.soundEnabled);
   const [values, setValues] = useState<ContactFormValues>({
     name: "",
@@ -84,17 +92,17 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} noValidate className={compact ? "space-y-3" : "space-y-4"}>
+      <div className={compact ? "grid gap-3 sm:grid-cols-2" : "grid gap-4 sm:grid-cols-2"}>
         <div>
           <label
-            htmlFor="cf-name"
+            htmlFor={`${idPrefix}-name`}
             className="mb-1.5 block text-[13.5px] font-semibold text-[#111827] dark:text-[var(--text-secondary)]"
           >
             Full Name
           </label>
           <input
-            id="cf-name"
+            id={`${idPrefix}-name`}
             type="text"
             value={values.name}
             onChange={(e) => setValues({ ...values, name: e.target.value })}
@@ -118,13 +126,13 @@ export default function ContactForm() {
 
         <div>
           <label
-            htmlFor="cf-company"
+            htmlFor={`${idPrefix}-company`}
             className="mb-1.5 block text-[13.5px] font-semibold text-[#111827] dark:text-[var(--text-secondary)]"
           >
             Company
           </label>
           <input
-            id="cf-company"
+            id={`${idPrefix}-company`}
             type="text"
             value={values.company}
             onChange={(e) => setValues({ ...values, company: e.target.value })}
@@ -134,16 +142,16 @@ export default function ContactForm() {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className={compact ? "grid gap-3 sm:grid-cols-2" : "grid gap-4 sm:grid-cols-2"}>
         <div>
           <label
-            htmlFor="cf-email"
+            htmlFor={`${idPrefix}-email`}
             className="mb-1.5 block text-[13.5px] font-semibold text-[#111827] dark:text-[var(--text-secondary)]"
           >
             Email Address
           </label>
           <input
-            id="cf-email"
+            id={`${idPrefix}-email`}
             type="email"
             value={values.email}
             onChange={(e) => setValues({ ...values, email: e.target.value })}
@@ -167,13 +175,13 @@ export default function ContactForm() {
 
         <div>
           <label
-            htmlFor="cf-phone"
+            htmlFor={`${idPrefix}-phone`}
             className="mb-1.5 block text-[13.5px] font-semibold text-[#111827] dark:text-[var(--text-secondary)]"
           >
             Phone Number
           </label>
           <input
-            id="cf-phone"
+            id={`${idPrefix}-phone`}
             type="tel"
             value={values.phone}
             onChange={(e) => setValues({ ...values, phone: e.target.value })}
@@ -185,19 +193,19 @@ export default function ContactForm() {
 
       <div ref={dropdownRef} className="relative">
         <label
-          id="cf-service-label"
-          htmlFor="cf-service-trigger"
+          id={`${idPrefix}-service-label`}
+          htmlFor={`${idPrefix}-service-trigger`}
           className="mb-1.5 block text-[13.5px] font-semibold text-[#111827] dark:text-[var(--text-secondary)]"
         >
           Service Interest
         </label>
         <button
-          id="cf-service-trigger"
+          id={`${idPrefix}-service-trigger`}
           type="button"
           role="combobox"
-          aria-labelledby="cf-service-label"
+          aria-labelledby={`${idPrefix}-service-label`}
           aria-expanded={dropdownOpen}
-          aria-controls="cf-service-listbox"
+          aria-controls={`${idPrefix}-service-listbox`}
           onClick={() => setDropdownOpen((prev) => !prev)}
           className={`${INPUT_CLASS} flex cursor-pointer items-center justify-between text-left`}
         >
@@ -222,7 +230,7 @@ export default function ContactForm() {
         <AnimatePresence>
           {dropdownOpen && (
             <motion.ul
-              id="cf-service-listbox"
+              id={`${idPrefix}-service-listbox`}
               role="listbox"
               initial={{ opacity: 0, y: -6, scale: 0.98 }}
               animate={{ opacity: 1, y: 4, scale: 1 }}
@@ -259,19 +267,19 @@ export default function ContactForm() {
 
       <div>
         <label
-          htmlFor="cf-message"
+          htmlFor={`${idPrefix}-message`}
           className="mb-1.5 block text-[13.5px] font-semibold text-[#111827] dark:text-[var(--text-secondary)]"
         >
           Project Details
         </label>
         <textarea
-          id="cf-message"
-          rows={5}
+          id={`${idPrefix}-message`}
+          rows={compact ? 3 : 5}
           value={values.message}
           onChange={(e) => setValues({ ...values, message: e.target.value })}
           aria-invalid={Boolean(errors.message)}
           placeholder="Tell us about your project scale, challenges, or specific requirements..."
-          className={`${INPUT_CLASS} min-h-[124px] resize-y py-3`}
+          className={`${INPUT_CLASS} ${compact ? "min-h-[84px]" : "min-h-[124px]"} resize-y py-3`}
         />
         <AnimatePresence>
           {errors.message && (

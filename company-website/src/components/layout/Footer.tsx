@@ -1,27 +1,35 @@
 import { assetUrl } from "../data/siteData";
+import type { PageView } from "../store/useAppStore";
 
-const COMPANY_LINKS = [
-  { label: "About Us", href: "#about" },
-  { label: "Our Leadership", href: "#team" },
-  { label: "Success Stories", href: "#casestudies" },
-  { label: "Careers & Culture", href: "#contact" },
-  { label: "Contact Support", href: "#contact" },
+interface FooterLinkItem {
+  label: string;
+  href: string;
+  page?: PageView;
+  hash?: string;
+}
+
+const COMPANY_LINKS: FooterLinkItem[] = [
+  { label: "About Us", href: "/about", page: "about" },
+  { label: "Our Leadership", href: "/about#leadership", page: "about", hash: "#leadership" },
+  { label: "Certifications", href: "/about#certifications", page: "about", hash: "#certifications" },
+  { label: "Global Presence", href: "/contact#locations-map", page: "contact", hash: "#locations-map" },
+  { label: "Contact Support", href: "/contact", page: "contact" },
 ];
 
-const SERVICE_LINKS = [
-  { label: "Software Engineering", href: "#services" },
-  { label: "AI & Machine Learning", href: "#services" },
-  { label: "Cloud Infrastructure", href: "#services" },
-  { label: "Mobile Applications", href: "#services" },
-  { label: "Digital Consulting", href: "#services" },
+const SERVICE_LINKS: FooterLinkItem[] = [
+  { label: "Software Engineering", href: "#services", page: "home", hash: "#services" },
+  { label: "AI & Machine Learning", href: "#services", page: "home", hash: "#services" },
+  { label: "Cloud Infrastructure", href: "#services", page: "home", hash: "#services" },
+  { label: "Mobile Applications", href: "#services", page: "home", hash: "#services" },
+  { label: "Digital Consulting", href: "#services", page: "home", hash: "#services" },
 ];
 
-const PULSENEX_LINKS = [
-  { label: "Hospital Management (HMS)", href: "#pulseneX" },
-  { label: "Secure EHR / EMR", href: "#pulseneX" },
-  { label: "Telemedicine Gateway", href: "#pulseneX" },
-  { label: "Predictive AI Analytics", href: "#pulseneX" },
-  { label: "Patient Portal App", href: "#pulseneX" },
+const PULSENEX_LINKS: FooterLinkItem[] = [
+  { label: "Hospital Management (HMS)", href: "#products", page: "home", hash: "#products" },
+  { label: "Secure EHR / EMR", href: "#products", page: "home", hash: "#products" },
+  { label: "Telemedicine Gateway", href: "#products", page: "home", hash: "#products" },
+  { label: "Predictive AI Analytics", href: "#products", page: "home", hash: "#products" },
+  { label: "Patient Portal App", href: "#products", page: "home", hash: "#products" },
 ];
 
 const LEGAL_LINKS = [
@@ -30,27 +38,52 @@ const LEGAL_LINKS = [
   { label: "Cookie Policy", href: "/cookie-policy.html" },
 ];
 
-export default function Footer() {
+interface FooterProps {
+  onNavigate?: (page: PageView, hash?: string) => void;
+}
+
+export default function Footer({ onNavigate }: FooterProps) {
+  function handleFooterLinkClick(
+    e: React.MouseEvent<HTMLAnchorElement>,
+    item: FooterLinkItem
+  ) {
+    if (!onNavigate || !item.page) return;
+    e.preventDefault();
+    onNavigate(item.page, item.hash);
+  }
   return (
     <footer
       role="contentinfo"
-      className="site-footer relative overflow-hidden border-t border-white/10 bg-[#0b1120]/95 pt-20 pb-6 text-[#f8fafc] backdrop-blur-xl"
+      className="site-footer relative overflow-hidden border-t border-white/12 bg-[linear-gradient(160deg,#060F22_0%,#08172E_55%,#071F28_100%)] pt-20 pb-6 text-[#f8fafc]"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-40"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-70"
         style={{
           background:
-            "linear-gradient(90deg, transparent, #2563eb, transparent)",
+            "linear-gradient(90deg, transparent, #38BDF8, #2DD4BF, transparent)",
         }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 -left-24 h-80 w-80 rounded-full bg-[#1D4ED8]/20 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -bottom-24 h-80 w-80 rounded-full bg-[#0D9488]/18 blur-3xl"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1312px] px-[clamp(20px,4.5vw,64px)]">
         <div className="grid grid-cols-1 gap-8 text-center sm:grid-cols-2 sm:text-left lg:grid-cols-[2.5fr_1fr_1.2fr_1.2fr]">
           <div>
             <a
-              href="#"
+              href="#home"
               aria-label="AIOM Home"
+              onClick={(e) => {
+                if (!onNavigate) return;
+                e.preventDefault();
+                onNavigate("home");
+              }}
               className="mb-4 -ml-[5px] inline-flex items-center gap-2.5"
             >
               <img
@@ -144,6 +177,7 @@ export default function Footer() {
                 <li key={item.label}>
                   <a
                     href={item.href}
+                    onClick={(e) => handleFooterLinkClick(e, item)}
                     className="inline-block text-[0.95rem] text-[#94a3b8] underline decoration-dotted underline-offset-4 transition-all duration-200 hover:translate-x-1.5 hover:text-white"
                   >
                     {item.label}
@@ -162,6 +196,7 @@ export default function Footer() {
                 <li key={item.label}>
                   <a
                     href={item.href}
+                    onClick={(e) => handleFooterLinkClick(e, item)}
                     className="inline-block text-[0.95rem] text-[#94a3b8] underline decoration-dotted underline-offset-4 transition-all duration-200 hover:translate-x-1.5 hover:text-white"
                   >
                     {item.label}
@@ -180,6 +215,7 @@ export default function Footer() {
                 <li key={item.label}>
                   <a
                     href={item.href}
+                    onClick={(e) => handleFooterLinkClick(e, item)}
                     className="inline-block text-[0.95rem] text-[#94a3b8] underline decoration-dotted underline-offset-4 transition-all duration-200 hover:translate-x-1.5 hover:text-white"
                   >
                     {item.label}

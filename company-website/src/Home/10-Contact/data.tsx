@@ -1,50 +1,68 @@
+import { useEffect } from "react";
 import { contactChannels } from "../../components/data/siteData";
-import type { Icon3DName } from "../../components/ui/Icon3D";
+import {
+  contactOffices,
+  type ContactOfficeLocation,
+} from "../../ContactUs/03-LocationsMap/data";
+import type { PageView } from "../../components/store/useAppStore";
 
-export const contactHeader = {
-  badge: "CONTACT US",
-  titleLine1: "Let's Build",
-  titleHighlight: "Something Great",
-};
-
-export interface ContactInfoCardData {
-  id: string;
-  label: string;
-  value: string;
-  href?: string;
-  icon: Icon3DName;
-  accentBar: string;
+export interface FloatingContactProps {
+  onNavigate?: (page: PageView, hash?: string) => void;
 }
 
-export const contactInfoCards: ContactInfoCardData[] = [
+export const floatingContactContent = {
+  fabLabel: "Contact Us",
+  fabAriaLabel: "Open Contact Us dialog with locations, map, and inquiry form",
+  dialogBadge: "CONTACT AIOM GROUP",
+  dialogTitle: "Connect With Our Global Team",
+  dialogSubtitle:
+    "Explore our regional offices & map, reach us directly, or send a quick message.",
+  fullPageCta: "Full Contact Page",
+  responseSla: "Response within 24 business hours · NDA-ready consultations",
+};
+
+export const quickDirectChannels = [
   {
     id: "email",
-    label: "Email Support",
+    label: "Email",
     value: contactChannels.email,
     href: `mailto:${contactChannels.email}`,
-    icon: "mail",
-    accentBar: "linear-gradient(90deg, #2563EB, #38BDF8, #60A5FA)",
   },
   {
-    id: "phone",
-    label: "Direct Phone",
+    id: "my",
+    label: "Malaysia HQ",
     value: contactChannels.malaysiaPhone,
     href: `tel:${contactChannels.malaysiaPhone.replace(/\s+/g, "")}`,
-    icon: "call",
-    accentBar: "linear-gradient(90deg, #0F766E, #2DD4BF, #0D9488)",
   },
   {
-    id: "hq",
-    label: "Headquarters",
-    value: contactChannels.headquarters,
-    icon: "location",
-    accentBar: "linear-gradient(90deg, #047857, #34D399, #10B981)",
+    id: "in",
+    label: "India Hub",
+    value: contactChannels.indiaPhone,
+    href: `tel:${contactChannels.indiaPhone.replace(/\s+/g, "")}`,
   },
 ];
 
-export const mapEmbed = {
-  title: "AIOM Group, Kuala Lumpur",
-  src: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3984.8238797584337!2d101.6854!3d3.1390!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1sAIOM!2sKuala%20Lumpur%2C%20Malaysia!5e0!3m2!1sen!2smy!4v1234567890",
-};
+export function useContactDialogLifecycle(
+  open: boolean,
+  onClose: () => void
+) {
+  useEffect(() => {
+    if (!open) return;
 
-export { contactChannels };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, onClose]);
+}
+
+export { contactChannels, contactOffices };
+export type { ContactOfficeLocation };

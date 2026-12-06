@@ -5,9 +5,8 @@ import Services from "./04-Services";
 import PulseNeX from "./05-PulseNeX";
 import Industries from "./06-Industries";
 import TechStack from "./07-TechStack";
-import Stats from "./08-Stats";
-import { Team } from "./09-Team";
 import { Contact } from "./10-Contact";
+import type { PageView } from "../components/store/useAppStore";
 
 export {
   Hero,
@@ -17,25 +16,25 @@ export {
   PulseNeX,
   Industries,
   TechStack,
-  Stats,
-  Team,
   Contact,
 };
 
-export function Home() {
+interface HomeProps {
+  onNavigate?: (page: PageView, hash?: string) => void;
+}
+
+export function Home({ onNavigate }: HomeProps) {
   return (
-    <main>
+    <>
       <Hero />
       <Clients />
       <Services />
       <PulseNeX />
       <Industries />
       <TechStack />
-      <Team />
-      <About />
-      <Stats />
-      <Contact />
-    </main>
+      <About onNavigate={onNavigate} />
+      <Contact onNavigate={onNavigate} />
+    </>
   );
 }
 

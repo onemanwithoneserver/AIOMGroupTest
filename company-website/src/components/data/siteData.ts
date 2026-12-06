@@ -32,16 +32,6 @@ export interface ServiceCard {
   tags: string[];
 }
 
-export interface AboutPillar {
-  id: string;
-  title: string;
-  desc: string;
-  color: string;
-  bgTint: string;
-  borderTint: string;
-  icon: "spark" | "eye" | "flag";
-}
-
 export interface StatItem {
   number: string;
   label: string;
@@ -69,8 +59,8 @@ export function assetUrl(path: string): string {
 export const navItems: NavItem[] = [
   { id: "services", label: "Capabilities", href: "#services" },
   { id: "products", label: "Platforms", href: "#products" },
-  { id: "team", label: "Leadership", href: "#team" },
-  { id: "contact", label: "Contact", href: "#contact" },
+  { id: "about", label: "About Us", href: "/about" },
+  { id: "contact", label: "Contact", href: "/contact" },
 ];
 
 export const heroData = {
@@ -215,47 +205,31 @@ export const aboutData = {
   badge: "ABOUT AIOM",
   headlineLead: "Technology That",
   headlineAccent: "Thinks Ahead",
-  paragraph1:
-    "Artificial Intelligence Operating Models Sdn Bhd (AIOM) is a global technology company engineering the next generation of enterprise software, AI platforms, and cloud-native applications.",
-  paragraph2:
-    "From dynamic startups to established Fortune 500 enterprises, we architect solutions that scale seamlessly and deliver measurable impact across every industry we serve.",
-  linkLabel: "Discover Our Story",
-  linkHref: "#services",
-  securityTitle: "Global Security Standards",
-  securityDesc:
-    "Strict international security, data privacy, and quality standards keep your data secure.",
-  securityTags: ["ISO 27001", "SOC 2", "HIPAA"],
+  summary:
+    "Artificial Intelligence Operating Models Sdn Bhd (AIOM) specializes in AI-driven enterprise software, sovereign cloud infrastructure, and connected healthcare ecosystems—helping global enterprises, hospitals, and governments modernize with precision and security.",
+  visionQuote: "To Be the Innovator in the World of IT Enablers",
+  ctaLabel: "Explore About Us",
+  highlights: [
+    {
+      id: "ecosystem",
+      title: "AI & Health Ecosystem",
+      detail: "Creators of PulseNeX, Campus-X, BIOGATE & NexDrift",
+      icon: "spark" as const,
+    },
+    {
+      id: "presence",
+      title: "Multi-Country Presence",
+      detail: "HQ in Kuala Lumpur with hubs in India, Sri Lanka & UAE",
+      icon: "location" as const,
+    },
+    {
+      id: "trust",
+      title: "Certified Governance",
+      detail: "ISO 27001, SOC 2, HIPAA & HL7/FHIR-ready delivery",
+      icon: "shield" as const,
+    },
+  ],
 };
-
-export const aboutPillars: AboutPillar[] = [
-  {
-    id: "ai-first",
-    title: "AI-First Approach",
-    desc: "Every solution is designed with intelligent automation, predictive analytics, and advanced machine learning at its core, to future-proof your business.",
-    color: "#1D4ED8",
-    bgTint: "rgba(29, 78, 216, 0.08)",
-    borderTint: "rgba(29, 78, 216, 0.24)",
-    icon: "spark",
-  },
-  {
-    id: "vision",
-    title: "Our Vision",
-    desc: "Leading global digital transformation by setting new standards in software architecture and AI implementation.",
-    color: "#0F766E",
-    bgTint: "rgba(15, 118, 110, 0.08)",
-    borderTint: "rgba(15, 118, 110, 0.24)",
-    icon: "eye",
-  },
-  {
-    id: "mission",
-    title: "Our Mission",
-    desc: "Delivering highly scalable, intelligent, and cost-effective solutions for smarter operational ecosystems.",
-    color: "#047857",
-    bgTint: "rgba(4, 120, 87, 0.08)",
-    borderTint: "rgba(4, 120, 87, 0.24)",
-    icon: "flag",
-  },
-];
 
 export const impactStats: StatItem[] = [
   {

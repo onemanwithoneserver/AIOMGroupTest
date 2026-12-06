@@ -1,68 +1,63 @@
-import {
-  aboutData,
-  aboutPillars,
-  type AboutPillar,
-} from "../../components/data/siteData";
+import { aboutData } from "../../components/data/siteData";
+import type { PageView } from "../../components/store/useAppStore";
 
-export { aboutData, aboutPillars };
-
-export function PillarIcon({
-  icon,
-  color,
-}: {
-  icon: AboutPillar["icon"];
-  color: string;
-}) {
-  if (icon === "spark") {
-    return (
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke={color}
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
-        <path d="M19 3v3M20.5 4.5h-3M5 17v2.5M6.25 18.25h-2.5" />
-      </svg>
-    );
-  }
-  if (icon === "eye") {
-    return (
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke={color}
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z" />
-        <circle cx="12" cy="12" r="3" />
-      </svg>
-    );
-  }
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke={color}
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 21V4" />
-      <path d="M5 5h12l-2.2 4L17 13H5" />
-    </svg>
-  );
+export interface AboutSectionProps {
+  onNavigate?: (page: PageView, hash?: string) => void;
 }
+
+export interface HomeAboutHighlight {
+  id: string;
+  title: string;
+  detail: string;
+  iconImg: string;
+  page: PageView;
+  hash: string;
+}
+
+export interface HomeAboutSecondaryLink {
+  label: string;
+  page: PageView;
+  hash: string;
+}
+
+export const homeAboutOverview = {
+  badge: aboutData.badge,
+  headlineLead: aboutData.headlineLead,
+  headlineAccent: aboutData.headlineAccent,
+  summary: aboutData.summary,
+  visionQuote: aboutData.visionQuote,
+  ctaLabel: aboutData.ctaLabel,
+  secondaryLinks: [
+    { label: "Impact & Scale", page: "about", hash: "#impact-stats" },
+    { label: "Leadership", page: "about", hash: "#leadership" },
+    { label: "Certifications", page: "about", hash: "#certifications" },
+    { label: "Global Hubs", page: "contact", hash: "#locations-map" },
+  ] as HomeAboutSecondaryLink[],
+};
+
+export const homeAboutHighlights: HomeAboutHighlight[] = [
+  {
+    id: "ecosystem",
+    title: "People-First Healthcare",
+    detail: "PulseNeX, MEDISYS & EasyDoc built around clinicians and patients",
+    iconImg: "/images/about/icon-human-care.jpg",
+    page: "about",
+    hash: "#story-mission",
+  },
+  {
+    id: "presence",
+    title: "Global Engineering Teams",
+    detail: "40+ clients served across Malaysia, India, Sri Lanka & UAE",
+    iconImg: "/images/about/icon-human-team.jpg",
+    page: "about",
+    hash: "#impact-stats",
+  },
+  {
+    id: "trust",
+    title: "Trusted Governance",
+    detail: "ISO 27001, SOC 2, HIPAA & HL7/FHIR-ready delivery",
+    iconImg: "/images/about/icon-human-trust.jpg",
+    page: "about",
+    hash: "#certifications",
+  },
+];

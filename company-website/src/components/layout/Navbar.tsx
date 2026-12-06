@@ -108,11 +108,23 @@ export default function Navbar({ onNavigate }: NavbarProps) {
 
   function handleNavClick(id: string, href: string, filter?: ProductFilter) {
     if (filter) setProductFilter(filter);
-    setActiveSection(id);
     setOpenMenu(null);
     setMobileOpen(false);
+    if (id === "about" || href === "/about") {
+      onNavigate("about");
+      return;
+    }
+    if (id === "contact" || href === "/contact") {
+      onNavigate("contact");
+      return;
+    }
+    if (id === "home") {
+      onNavigate("home");
+      return;
+    }
+    setActiveSection(id);
     if (page !== "home") {
-      onNavigate("home", href);
+      onNavigate("home", href.startsWith("#") ? href : undefined);
     } else if (href.startsWith("#")) {
       const el = document.querySelector(href);
       el?.scrollIntoView({ behavior: "smooth" });
@@ -158,7 +170,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             <motion.a
               layoutId="aiomBrandLogo"
               href="#home"
-              title="AIOM Group â€” Home"
+              title="AIOM Group — Home"
               whileHover={{ scale: 1.035 }}
               whileTap={{ scale: 0.97 }}
               transition={{ type: "spring", stiffness: 360, damping: 28 }}
@@ -255,21 +267,6 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 </button>
               </div>
 
-              <a
-                href="#team"
-                onMouseEnter={() => setOpenMenu(null)}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick("team", "#team");
-                }}
-                className={`relative rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
-                  page === "home" && activeSection === "team"
-                    ? "text-[#1D4ED8] dark:text-sky-300"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text)]"
-                }`}
-              >
-                Leadership
-              </a>
             </nav>
           )}
         </div>
@@ -376,30 +373,30 @@ export default function Navbar({ onNavigate }: NavbarProps) {
               </div>
 
               <a
-                href="#team"
+                href="/about"
                 onMouseEnter={() => setOpenMenu(null)}
                 onClick={(e) => {
                   e.preventDefault();
-                  handleNavClick("team", "#team");
+                  handleNavClick("about", "/about");
                 }}
                 className={`relative rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
-                  page === "home" && activeSection === "team"
+                  page === "about"
                     ? "text-[#1D4ED8] dark:text-sky-300"
                     : "text-[var(--text-secondary)] hover:text-[var(--text)]"
                 }`}
               >
-                Leadership
+                About Us
               </a>
 
               <a
-                href="#contact"
+                href="/contact"
                 onMouseEnter={() => setOpenMenu(null)}
                 onClick={(e) => {
                   e.preventDefault();
-                  handleNavClick("contact", "#contact");
+                  handleNavClick("contact", "/contact");
                 }}
                 className={`relative rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
-                  page === "contact" || activeSection === "contact"
+                  page === "contact"
                     ? "text-[#1D4ED8] dark:text-sky-300"
                     : "text-[var(--text-secondary)] hover:text-[var(--text)]"
                 }`}
@@ -414,7 +411,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             <motion.a
               layoutId="aiomBrandLogo"
               href="#home"
-              title="AIOM Group â€” Home"
+              title="AIOM Group — Home"
               whileHover={{ scale: 1.035 }}
               whileTap={{ scale: 0.97 }}
               transition={{ type: "spring", stiffness: 360, damping: 28 }}
@@ -446,24 +443,41 @@ export default function Navbar({ onNavigate }: NavbarProps) {
           )}
         </div>
 
-        {/* SLOT 3 (RIGHT): Contact (when scrolled) + Theme Toggle + Book a Demo CTA */}
+        {/* SLOT 3 (RIGHT): About Us + Contact (when scrolled) + Theme Toggle + Book a Demo CTA */}
         <div className="flex items-center justify-end gap-2 sm:gap-2.5">
           {scrolled && (
-            <a
-              href="#contact"
-              onMouseEnter={() => setOpenMenu(null)}
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick("contact", "#contact");
-              }}
-              className={`hidden rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors lg:inline-flex ${
-                page === "contact" || activeSection === "contact"
-                  ? "text-[#1D4ED8] dark:text-sky-300"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text)]"
-              }`}
-            >
-              Contact
-            </a>
+            <div className="hidden items-center gap-0.5 lg:flex">
+              <a
+                href="/about"
+                onMouseEnter={() => setOpenMenu(null)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick("about", "/about");
+                }}
+                className={`rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
+                  page === "about"
+                    ? "text-[#1D4ED8] dark:text-sky-300"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text)]"
+                }`}
+              >
+                About Us
+              </a>
+              <a
+                href="/contact"
+                onMouseEnter={() => setOpenMenu(null)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick("contact", "/contact");
+                }}
+                className={`rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
+                  page === "contact"
+                    ? "text-[#1D4ED8] dark:text-sky-300"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text)]"
+                }`}
+              >
+                Contact
+              </a>
+            </div>
           )}
 
           <motion.button
@@ -488,11 +502,11 @@ export default function Navbar({ onNavigate }: NavbarProps) {
           </motion.button>
 
           <motion.a
-            href="#contact"
+            href="/contact"
             onMouseEnter={() => setOpenMenu(null)}
             onClick={(e) => {
               e.preventDefault();
-              handleNavClick("contact", "#contact");
+              handleNavClick("contact", "/contact");
             }}
             whileHover={{ scale: 1.03, y: -1 }}
             whileTap={{ scale: 0.97 }}
@@ -517,7 +531,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
         </div>
       </div>
 
-      {/* Yellow.ai-Style Floating Multi-Column Mega-Menu Panel */}
+      {/* Floating Multi-Column Mega-Menu Panel */}
       <AnimatePresence>
         {openMenu && (
           <motion.div
@@ -528,18 +542,21 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             transition={{ duration: 0.2, ease: "easeOut" }}
             onMouseEnter={() => openDropdown(openMenu)}
             onMouseLeave={scheduleCloseDropdown}
-            className="liquid-glass-card relative mx-auto mt-2.5 hidden max-w-[920px] overflow-hidden rounded-3xl p-5 lg:block"
+            className="liquid-glass-card relative mx-auto mt-2.5 hidden max-w-[960px] overflow-hidden rounded-[24px] p-5 shadow-[0_26px_64px_-16px_rgba(15,23,42,0.22)] lg:block"
           >
             {openMenu === "services" ? (
               <div>
-                <div className="mb-3 flex items-center justify-between px-2">
-                  <span className="text-[11px] font-bold tracking-[0.14em] text-[var(--text-muted)] uppercase">
-                    Core AIOM Capabilities
-                  </span>
+                <div className="mb-3.5 flex items-center justify-between border-b border-[var(--border)] px-1 pb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" aria-hidden="true" />
+                    <span className="text-[11px] font-bold tracking-[0.14em] text-[var(--text-muted)] uppercase">
+                      Core AIOM Capabilities
+                    </span>
+                  </div>
                   <button
                     type="button"
                     onClick={() => handleNavClick("services", "#services")}
-                    className="inline-flex cursor-pointer items-center gap-1 text-xs font-bold text-[#1D4ED8] hover:underline dark:text-sky-400"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#1D4ED8]/8 px-3 py-1 text-xs font-bold text-[#1D4ED8] transition-colors hover:bg-[#1D4ED8]/14 dark:bg-sky-400/12 dark:text-sky-300"
                   >
                     <span>Explore all capabilities</span>
                     <ArrowForwardIcon sx={{ fontSize: 14 }} />
@@ -554,7 +571,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                         e.preventDefault();
                         handleNavClick("services", "#services");
                       }}
-                      className="group flex items-center gap-3.5 rounded-2xl border border-transparent bg-[var(--bg-subtle)]/75 p-3.5 transition-all hover:border-[#1D4ED8]/25 hover:bg-white hover:shadow-sm dark:hover:bg-slate-800/80"
+                      className="group flex items-center gap-3.5 rounded-2xl border border-[#CBD5E1]/60 bg-white/80 p-3.5 transition-all hover:-translate-y-0.5 hover:border-[#1D4ED8]/35 hover:bg-white hover:shadow-md dark:border-slate-700/70 dark:bg-slate-900/70 dark:hover:border-sky-400/40 dark:hover:bg-slate-800/90"
                     >
                       <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[var(--border)] bg-white p-1 shadow-2xs transition-transform duration-200 group-hover:scale-105 dark:bg-slate-900">
                         <img
@@ -566,108 +583,183 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2">
-                          <span className="font-display text-sm font-bold text-[var(--text)]">
-                            {service.title}
-                          </span>
-                        </div>
+                        <span className="font-display text-sm font-bold text-[var(--text)]">
+                          {service.title}
+                        </span>
                         <p className="mt-0.5 line-clamp-1 text-xs text-[var(--text-muted)]">
                           {service.subtitle}
                         </p>
                       </div>
+                      <ArrowForwardIcon
+                        sx={{ fontSize: 15 }}
+                        className="shrink-0 text-[var(--text-muted)] opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[#1D4ED8] group-hover:opacity-100 dark:group-hover:text-sky-300"
+                        aria-hidden="true"
+                      />
                     </a>
                   ))}
                 </div>
               </div>
             ) : (
               <div>
-                <div className="mb-3 flex items-center justify-between px-2">
-                  <span className="text-[11px] font-bold tracking-[0.14em] text-[var(--text-muted)] uppercase">
-                    Flagship AIOM Platforms
-                  </span>
+                <div className="mb-3.5 flex items-center justify-between border-b border-[var(--border)] px-1 pb-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="h-2 w-2 rounded-full bg-[#0D9488]" aria-hidden="true" />
+                    <span className="text-[11px] font-bold tracking-[0.14em] text-[var(--text-muted)] uppercase">
+                      Flagship AIOM Platforms
+                    </span>
+                    <span className="rounded-full border border-[#CBD5E1]/80 bg-white/85 px-2.5 py-0.5 text-[10.5px] font-bold text-[#0F766E] dark:border-slate-700 dark:bg-slate-800 dark:text-teal-300">
+                      Healthcare &amp; Enterprise Suite
+                    </span>
+                  </div>
                   <button
                     type="button"
                     onClick={() =>
                       handleNavClick("products", "#products", "all")
                     }
-                    className="inline-flex cursor-pointer items-center gap-1 text-xs font-bold text-[#1D4ED8] hover:underline dark:text-sky-400"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#1D4ED8]/8 px-3 py-1 text-xs font-bold text-[#1D4ED8] transition-colors hover:bg-[#1D4ED8]/14 dark:bg-sky-400/12 dark:text-sky-300"
                   >
                     <span>View full platform suite</span>
                     <ArrowForwardIcon sx={{ fontSize: 14 }} />
                   </button>
                 </div>
 
-                <div className="grid grid-cols-[1.15fr_1fr] gap-4">
-                  {/* Featured Healthcare Ecosystem Column */}
+                <div className="grid grid-cols-[1.08fr_1fr] items-stretch gap-4">
+                  {/* Left: Featured Healthcare AI Ecosystem Card */}
                   <a
                     href="#products"
                     onClick={(e) => {
                       e.preventDefault();
                       handleNavClick("products", "#products", "healthcare");
                     }}
-                    className="group flex flex-col justify-between rounded-2xl border border-emerald-500/20 bg-[linear-gradient(135deg,rgba(16,185,129,0.08)_0%,rgba(29,78,216,0.06)_100%)] p-4 transition-all hover:border-emerald-500/45 hover:shadow-sm"
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-emerald-500/25 bg-[linear-gradient(145deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] p-5 text-white shadow-lg transition-all hover:-translate-y-0.5 hover:border-teal-300/50 hover:shadow-xl"
                   >
-                    <div>
-                      <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-emerald-700 uppercase dark:text-emerald-300">
-                        <LocalHospitalIcon sx={{ fontSize: 13 }} />
-                        <span>Healthcare AI Ecosystem</span>
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-12 -right-12 h-36 w-36 rounded-full bg-[#5EEAD4]/20 blur-2xl"
+                    />
+
+                    <div className="relative z-10">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/12 px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#5EEAD4] uppercase backdrop-blur-sm">
+                          <LocalHospitalIcon sx={{ fontSize: 13 }} />
+                          <span>Healthcare AI Ecosystem</span>
+                        </div>
+                        <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] font-bold text-slate-100">
+                          HL7 · FHIR · HIPAA
+                        </span>
                       </div>
-                      <h4 className="mt-2 font-display text-lg font-extrabold text-[var(--text)]">
-                        PulseNeX &amp; MEDISYSâ„¢
+
+                      <h4 className="mt-3.5 font-display text-[21px] font-extrabold tracking-[-0.02em] text-white">
+                        PulseNeX &amp; MEDISYS™
                       </h4>
-                      <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
-                        Connected hospital OS, LATA insurance automation,
-                        EasyDoc patient app, ClinicPro, MediVault &amp;
-                        InsightHealth.
+                      <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-200">
+                        AI-powered connected hospital OS uniting clinical workflows,
+                        automated insurance claims, patient apps, and analytics.
                       </p>
+
+                      {/* 6 Integrated PulseNeX Suite Apps */}
+                      <div className="mt-4 grid grid-cols-3 gap-1.5">
+                        {[
+                          "MEDISYS HMS",
+                          "EasyDoc EMR",
+                          "LATA Connect",
+                          "MediVault",
+                          "InsightHealth",
+                          "ClinicPro",
+                        ].map((app) => (
+                          <div
+                            key={app}
+                            className="flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/8 px-2.5 py-1.5 text-[11px] font-semibold text-white/95 backdrop-blur-xs"
+                          >
+                            <span
+                              className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#5EEAD4]"
+                              aria-hidden="true"
+                            />
+                            <span className="truncate">{app}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-emerald-700 transition-transform group-hover:translate-x-0.5 dark:text-emerald-300">
-                      <span>Explore PulseNeX</span>
-                      <ArrowForwardIcon sx={{ fontSize: 14 }} />
-                    </span>
+
+                    <div className="relative z-10 mt-5 flex items-center justify-between border-t border-white/15 pt-3.5">
+                      <span className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#5EEAD4] transition-transform group-hover:translate-x-0.5">
+                        <span>Explore PulseNeX Ecosystem</span>
+                        <ArrowForwardIcon sx={{ fontSize: 15 }} />
+                      </span>
+                      <span className="text-[11px] font-semibold text-slate-300">
+                        ABHA Ready
+                      </span>
+                    </div>
                   </a>
 
-                  {/* Enterprise Products Column */}
-                  <div className="flex flex-col gap-2">
-                    {enterpriseProducts.map((prod) => (
-                      <a
-                        key={prod.name}
-                        href="#products"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          handleNavClick(
-                            "products",
-                            "#products",
-                            "enterprise"
-                          );
-                        }}
-                        className="group flex items-center gap-3 rounded-2xl border border-transparent bg-[var(--bg-subtle)]/75 p-2.5 transition-all hover:border-[#1D4ED8]/25 hover:bg-white hover:shadow-xs dark:hover:bg-slate-800/80"
-                      >
-                        <div
-                          className={`grid h-10 w-16 shrink-0 place-items-center rounded-xl px-2 ${
-                            prod.logoOnDark
-                              ? "bg-[#0d3b66]"
-                              : "border border-[var(--border)] bg-white"
-                          }`}
+                  {/* Right: Enterprise Products Column */}
+                  <div className="flex flex-col justify-between gap-2.5">
+                    {enterpriseProducts.map((prod) => {
+                      const domainBadge =
+                        prod.name === "Campus-X"
+                          ? "Smart Campus"
+                          : prod.name === "BIOGATE"
+                            ? "Biosecurity AI"
+                            : "Drift Assurance";
+                      return (
+                        <a
+                          key={prod.name}
+                          href="#products"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleNavClick(
+                              "products",
+                              "#products",
+                              "enterprise"
+                            );
+                          }}
+                          className="group flex flex-1 items-center gap-3.5 rounded-2xl border border-[#CBD5E1]/70 bg-white/88 p-3.5 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-[#1D4ED8]/35 hover:bg-white hover:shadow-md dark:border-slate-700/75 dark:bg-slate-900/75 dark:hover:border-sky-400/45 dark:hover:bg-slate-800/90"
                         >
-                          <img
-                            src={assetUrl(prod.logo)}
-                            alt={prod.name}
-                            width={52}
-                            height={24}
-                            className="max-h-6 w-auto object-contain"
-                          />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="font-display text-sm font-bold text-[var(--text)]">
-                            {prod.name}
+                          <div
+                            className={`grid h-12 w-[72px] shrink-0 place-items-center rounded-xl px-2 transition-transform duration-200 group-hover:scale-105 ${
+                              prod.logoOnDark
+                                ? "bg-[#0d3b66] shadow-xs"
+                                : "border border-[#CBD5E1]/70 bg-white shadow-2xs"
+                            }`}
+                          >
+                            <img
+                              src={assetUrl(prod.logo)}
+                              alt={prod.name}
+                              width={56}
+                              height={28}
+                              className="max-h-7 w-auto object-contain"
+                            />
                           </div>
-                          <p className="truncate text-[11.5px] text-[var(--text-muted)]">
-                            {prod.tagline}
-                          </p>
-                        </div>
-                      </a>
-                    ))}
+
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-2">
+                              <span className="font-display text-[14.5px] font-bold text-[#0F172A] dark:text-white">
+                                {prod.name}
+                              </span>
+                              <span
+                                className="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                                style={{
+                                  backgroundColor: `${prod.accent}15`,
+                                  color: prod.accent,
+                                }}
+                              >
+                                {domainBadge}
+                              </span>
+                            </div>
+                            <p className="mt-0.5 line-clamp-1 text-[12px] text-[#475569] dark:text-slate-300">
+                              {prod.tagline}
+                            </p>
+                          </div>
+
+                          <span
+                            className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[#CBD5E1]/70 bg-[#F8FBFF] text-[#475569] transition-all duration-200 group-hover:translate-x-0.5 group-hover:border-transparent group-hover:bg-[#1D4ED8] group-hover:text-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                            aria-hidden="true"
+                          >
+                            <ArrowForwardIcon sx={{ fontSize: 14 }} />
+                          </span>
+                        </a>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
@@ -696,7 +788,12 @@ export default function Navbar({ onNavigate }: NavbarProps) {
               className="liquid-glass-card relative z-50 mx-3 mt-2.5 flex flex-col gap-1 rounded-3xl p-3.5 sm:mx-6 lg:hidden"
             >
               {navItems.map((item) => {
-                const isActive = activeSection === item.id;
+                const isActive =
+                  item.id === "about"
+                    ? page === "about"
+                    : item.id === "contact"
+                      ? page === "contact"
+                      : page === "home" && activeSection === item.id;
                 return (
                   <a
                     key={item.id}
@@ -717,10 +814,10 @@ export default function Navbar({ onNavigate }: NavbarProps) {
               })}
 
               <a
-                href="#contact"
+                href="/contact"
                 onClick={(e) => {
                   e.preventDefault();
-                  handleNavClick("contact", "#contact");
+                  handleNavClick("contact", "/contact");
                 }}
                 className="group mt-2 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-5 text-sm font-semibold text-white shadow-md"
               >
