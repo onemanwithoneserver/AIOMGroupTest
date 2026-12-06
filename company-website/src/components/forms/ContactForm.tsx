@@ -9,11 +9,13 @@ import {
   contactServices,
   type ContactFormValues,
 } from "../lib/validation";
-import { contactChannels } from "../data/siteData";
 import { useAppStore } from "../store/useAppStore";
 import { playRobotWaveSound } from "../lib/sound";
 
-type FieldErrors = Partial<Record<keyof ContactFormValues, string>>;
+type ContactFormValuesUI = Omit<ContactFormValues, "service"> & {
+  service: (typeof contactServices)[number];
+};
+type FieldErrors = Partial<Record<keyof ContactFormValuesUI, string>>;
 type SendStage = "idle" | "charging" | "blasting" | "sent";
 
 const BLAST_PARTICLES = [
@@ -29,7 +31,7 @@ const BLAST_PARTICLES = [
   { x: -28, y: -12, color: "#5EEAD4", size: 4 },
 ];
 
-const INITIAL_VALUES: ContactFormValues = {
+const INITIAL_VALUES: ContactFormValuesUI = {
   name: "",
   company: "",
   email: "",
@@ -48,7 +50,7 @@ export default function ContactForm({
   compact = false,
 }: ContactFormProps) {
   const soundEnabled = useAppStore((s) => s.soundEnabled);
-  const [values, setValues] = useState<ContactFormValues>(INITIAL_VALUES);
+  const [values, setValues] = useState<ContactFormValuesUI>(INITIAL_VALUES);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [sendStage, setSendStage] = useState<SendStage>("idle");
   const [sentSummary, setSentSummary] = useState<{
@@ -99,6 +101,11 @@ export default function ContactForm({
     e.preventDefault();
     if (sendStage !== "idle") return;
 
+    if (values.service === contactServices[0]) {
+      setErrors({ service: "Please select a service." });
+      return;
+    }
+
     const parsed = contactFormSchema.safeParse(values);
 
     if (!parsed.success) {
@@ -114,9 +121,8 @@ export default function ContactForm({
     setErrors({});
     setDropdownOpen(false);
 
-    const { name, company, email, phone, service, message } = parsed.data;
-    const chosenService =
-      service === "Select a specific service" ? "General Inquiry" : service;
+    const { name } = parsed.data;
+    const chosenService = values.service;
     setSentSummary({ name, service: chosenService });
 
     // Phase 1: Slow charge buildup (0ms -> 580ms)
@@ -131,14 +137,6 @@ export default function ContactForm({
     // Phase 3: Transition smoothly to "Message Sent" confirmation card
     const sentTimer = window.setTimeout(() => {
       setSendStage("sent");
-
-      const subject = encodeURIComponent(
-        `[AIOM Inquiry] ${chosenService} - ${name}`
-      );
-      const body = encodeURIComponent(
-        `Name: ${name}\nCompany: ${company || "N/A"}\nEmail: ${email}\nPhone: ${phone || "N/A"}\nService Interest: ${chosenService}\n\nProject Details:\n${message}`
-      );
-      window.location.href = `mailto:${contactChannels.email}?subject=${subject}&body=${body}`;
     }, 1180);
 
     timersRef.current = [blastTimer, sentTimer];
@@ -165,62 +163,11 @@ export default function ContactForm({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: -8 }}
           transition={{ type: "spring", stiffness: 320, damping: 24 }}
-          className={`relative flex flex-col items-center justify-center overflow-hidden rounded-[8px] border border-emerald-500/25 bg-[linear-gradient(155deg,rgba(240,253,250,0.92)_0%,rgba(239,246,255,0.88)_100%)] text-center shadow-[0_18px_42px_-16px_rgba(13,148,136,0.28)] dark:border-teal-400/25 dark:bg-[linear-gradient(155deg,rgba(13,34,54,0.85)_0%,rgba(11,22,42,0.92)_100%)] ${
+          className={`relative flex flex-col items-center justify-center overflow-hidden rounded-[12px] border-0 bg-[linear-gradient(155deg,rgba(240,253,250,0.96)_0%,rgba(239,246,255,0.94)_100%)] text-center shadow-[0_18px_42px_-16px_rgba(13,148,136,0.22)] dark:bg-[linear-gradient(155deg,rgba(13,34,54,0.92)_0%,rgba(11,22,42,0.96)_100%)] ${
             compact ? "min-h-[340px] px-6 py-7" : "min-h-[380px] px-8 py-10"
           }`}
         >
-          {/* Top celebratory gradient rim */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[3px]"
-            style={{
-              background: "linear-gradient(90deg, #1D4ED8, #0D9488, #34D399)",
-            }}
-          />
-
-          {/* Celebratory radial burst particles */}
           <div className="relative mb-5 flex items-center justify-center">
-            <motion.span
-              aria-hidden="true"
-              initial={{ scale: 0.4, opacity: 0.85 }}
-              animate={{ scale: 2.35, opacity: 0 }}
-              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-              className="pointer-events-none absolute h-16 w-16 rounded-full border-2 border-[#2DD4BF]"
-            />
-            <motion.span
-              aria-hidden="true"
-              initial={{ scale: 0.5, opacity: 0.65 }}
-              animate={{ scale: 2.9, opacity: 0 }}
-              transition={{ duration: 1.05, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="pointer-events-none absolute h-16 w-16 rounded-full border border-[#38BDF8]"
-            />
-
-            {BLAST_PARTICLES.map((p, idx) => (
-              <motion.span
-                key={idx}
-                aria-hidden="true"
-                initial={{ x: 0, y: 0, scale: 0, opacity: 1 }}
-                animate={{
-                  x: p.x * 1.4,
-                  y: p.y * 1.4,
-                  scale: [0, 1.2, 0],
-                  opacity: [1, 1, 0],
-                }}
-                transition={{
-                  duration: 0.85,
-                  delay: 0.04 + idx * 0.015,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="pointer-events-none absolute rounded-full"
-                style={{
-                  width: p.size,
-                  height: p.size,
-                  backgroundColor: p.color,
-                  boxShadow: `0 0 10px ${p.color}`,
-                }}
-              />
-            ))}
-
             {/* 3D Glass Emerald Sent Badge */}
             <motion.div
               initial={{ scale: 0.5, rotate: -18 }}
@@ -243,11 +190,7 @@ export default function ContactForm({
 
           <p className="mt-1.5 max-w-[360px] text-[13.5px] leading-[1.6] text-[#475569] dark:text-slate-300">
             Thank you{sentSummary?.name ? `, ${sentSummary.name}` : ""}. Your
-            inquiry has been dispatched to{" "}
-            <strong className="font-semibold text-[#0F172A] dark:text-white">
-              {contactChannels.email}
-            </strong>
-            .
+            inquiry has been submitted successfully.
           </p>
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11.5px] font-semibold">
@@ -294,11 +237,18 @@ export default function ContactForm({
           >
             <div>
               <label htmlFor={`${idPrefix}-name`} className={labelClass}>
-                Full Name
+                <span>Full Name</span>
+                <span
+                  aria-hidden="true"
+                  className="ml-1 text-[13px] font-black text-rose-600"
+                >
+                  *
+                </span>
               </label>
               <input
                 id={`${idPrefix}-name`}
                 type="text"
+                required
                 disabled={isLaunching}
                 value={values.name}
                 onChange={(e) => setValues({ ...values, name: e.target.value })}
@@ -347,11 +297,18 @@ export default function ContactForm({
           >
             <div>
               <label htmlFor={`${idPrefix}-email`} className={labelClass}>
-                Email Address
+                <span>Email Address</span>
+                <span
+                  aria-hidden="true"
+                  className="ml-1 text-[13px] font-black text-rose-600"
+                >
+                  *
+                </span>
               </label>
               <input
                 id={`${idPrefix}-email`}
                 type="email"
+                required
                 disabled={isLaunching}
                 value={values.email}
                 onChange={(e) =>
@@ -399,13 +356,21 @@ export default function ContactForm({
               htmlFor={`${idPrefix}-service-trigger`}
               className={labelClass}
             >
-              Service Interest
+              <span>Service Interest</span>
+              <span
+                aria-hidden="true"
+                className="ml-1 text-[13px] font-black text-rose-600"
+              >
+                *
+              </span>
             </label>
             <button
               id={`${idPrefix}-service-trigger`}
               type="button"
               disabled={isLaunching}
               role="combobox"
+              aria-required="true"
+              aria-invalid={Boolean(errors.service)}
               aria-labelledby={`${idPrefix}-service-label`}
               aria-expanded={dropdownOpen}
               aria-controls={`${idPrefix}-service-listbox`}
@@ -466,15 +431,34 @@ export default function ContactForm({
                 </motion.ul>
               )}
             </AnimatePresence>
+            <AnimatePresence>
+              {errors.service && (
+                <motion.p
+                  initial={{ opacity: 0, y: -3 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -3 }}
+                  className="mt-0.5 text-[11px] font-medium text-rose-600 dark:text-rose-400"
+                >
+                  {errors.service}
+                </motion.p>
+              )}
+            </AnimatePresence>
           </div>
 
           <div>
             <label htmlFor={`${idPrefix}-message`} className={labelClass}>
-              Project Details
+              <span>Project Details</span>
+              <span
+                aria-hidden="true"
+                className="ml-1 text-[13px] font-black text-rose-600"
+              >
+                *
+              </span>
             </label>
             <textarea
               id={`${idPrefix}-message`}
               rows={compact ? 2 : 5}
+              required
               disabled={isLaunching}
               value={values.message}
               onChange={(e) =>

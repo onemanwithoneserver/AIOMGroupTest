@@ -47,14 +47,8 @@ export default function ContactFormSectionDesktop() {
             <motion.div
               whileHover={{ y: -2 }}
               transition={{ type: "spring", stiffness: 280, damping: 24 }}
-              className="liquid-glass glass-spotlight relative overflow-hidden rounded-[8px] p-9"
+              className="liquid-glass glass-spotlight relative overflow-hidden rounded-[12px] p-9"
             >
-              <div
-                className="pointer-events-none absolute inset-x-0 top-0 h-[3px]"
-                style={{
-                  background: "linear-gradient(90deg, #1D4ED8, #0D9488, #38BDF8)",
-                }}
-              />
               <ContactForm idPrefix="contact-page" />
             </motion.div>
           </ScrollReveal>

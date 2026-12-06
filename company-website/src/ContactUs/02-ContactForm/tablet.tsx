@@ -37,13 +37,7 @@ export default function ContactFormSectionTablet() {
         </ScrollReveal>
 
         <div className="space-y-6">
-          <div className="liquid-glass relative overflow-hidden rounded-[8px] p-7">
-            <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-[3px]"
-              style={{
-                background: "linear-gradient(90deg, #1D4ED8, #0D9488, #38BDF8)",
-              }}
-            />
+          <div className="liquid-glass relative overflow-hidden rounded-[12px] p-7">
             <ContactForm idPrefix="contact-page-tab" />
           </div>
 
