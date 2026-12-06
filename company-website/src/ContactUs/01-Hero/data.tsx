@@ -16,7 +16,7 @@ export const contactHeroData = {
   imageAlt: "AIOM solutions architects and engineering leads collaborating",
   slaBadge: "< 24 Hours Response SLA",
   slaDetail: "Direct solutions architect follow-up · NDA-ready consultations",
-  trustIcon: "/images/about/icon-human-trust.jpg",
+  trustIcon: "/images/about/icon-human-trust.png",
   jumpLinks: [
     { label: "Offices & Detailed Map", href: "#locations-map" },
     { label: "Send a Message", href: "#contact-form" },

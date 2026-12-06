@@ -111,7 +111,7 @@ export default function AboutDesktop({ onNavigate }: AboutSectionProps) {
                   transition={{ type: "spring", stiffness: 360, damping: 26 }}
                   className="group flex items-center gap-4 rounded-[8px] border border-[#CBD5E1]/70 bg-white/80 p-4 shadow-2xs transition-colors hover:border-[#1D4ED8]/40 hover:bg-white dark:border-slate-700/70 dark:bg-slate-900/65 dark:hover:border-sky-400/40"
                 >
-                  <div className="h-12 w-12 shrink-0 overflow-hidden rounded-[8px] border border-[#CBD5E1]/70 bg-white p-0.5 shadow-2xs">
+                  <div className="h-12 w-12 shrink-0 overflow-hidden rounded-[8px] p-0.5 hover:shadow-2xs">
                     <img
                       src={assetUrl(item.iconImg)}
                       alt={item.title}

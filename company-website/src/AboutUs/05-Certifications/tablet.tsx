@@ -99,7 +99,7 @@ export default function CertificationsTablet({
           <div className="flex items-start gap-4">
             <div className="h-[64px] w-[64px] shrink-0 overflow-hidden rounded-[8px] border border-white/25 bg-white p-1 shadow-md">
               <img
-                src={assetUrl("/images/about/icon-human-team.jpg")}
+                src={assetUrl("/images/about/icon-human-team.png")}
                 alt="AIOM Collaboration & Partnership"
                 width={60}
                 height={60}

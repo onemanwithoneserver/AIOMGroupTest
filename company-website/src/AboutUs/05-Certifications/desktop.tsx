@@ -113,7 +113,7 @@ export default function CertificationsDesktop({
               <div className="flex items-start gap-5">
                 <div className="h-[76px] w-[76px] shrink-0  rounded-[8px] p-1 shadow-[0_12px_28px_-6px_rgba(2,6,23,0.45)]">
                   <img
-                    src={assetUrl("/images/about/icon-human-team.jpg")}
+                    src={assetUrl("/images/about/icon-human-team.png")}
                     alt="AIOM Collaboration & Partnership"
                     width={72}
                     height={72}
