@@ -25,8 +25,6 @@ export const pulsenexData = {
   ctaHref: "#contact",
   ecosystemHeading:
     "An ecosystem integrating multiple specialized applications",
-  ecosystemSubheading:
-    "We seamlessly integrate and interoperate with industry-leading applications to extend clinical workflows across scheduling, secure records, patient management, and deep analytics.",
   modules: [
     {
       label: "Complete Hospital Management",

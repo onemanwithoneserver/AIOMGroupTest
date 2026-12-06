@@ -26,14 +26,14 @@ export function Home() {
   return (
     <main>
       <Hero />
-      <About />
       <Clients />
       <Services />
       <PulseNeX />
       <Industries />
       <TechStack />
-      <Stats />
       <Team />
+      <About />
+      <Stats />
       <Contact />
     </main>
   );

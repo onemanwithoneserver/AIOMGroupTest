@@ -13,9 +13,17 @@ export default function ServicesDesktop() {
   return (
     <section
       id="services"
-      className="relative bg-white py-24 dark:bg-[var(--bg)]"
+      className="relative overflow-hidden bg-[#F7FAFE] py-20 dark:bg-[var(--bg)]"
     >
-      <div className="mx-auto w-full max-w-[1312px] px-[clamp(20px,4.5vw,64px)]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-20 right-10 h-80 w-80 rounded-full bg-[#38BDF8]/15 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-10 h-80 w-80 rounded-full bg-[#818CF8]/15 blur-3xl"
+      />
+      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-[clamp(20px,3.5vw,48px)]">
         <ScrollReveal className="mx-auto mb-14 max-w-2xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E1E9F5] bg-[#F4F8FD] px-3.5 py-1.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#111827] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
             <SettingsOutlinedIcon
@@ -31,13 +39,9 @@ export default function ServicesDesktop() {
               {servicesHeader.headlineAccent}
             </span>
           </h2>
-
-          <p className="mt-4 text-[16px] leading-[1.65] text-[#4B5563] dark:text-[var(--text-muted)]">
-            {servicesHeader.subtitle}
-          </p>
         </ScrollReveal>
 
-        <div className="grid grid-cols-4 gap-6">
+        <div className="grid grid-cols-4 gap-5">
           {exactServiceCards.map((service, idx) => (
             <ScrollReveal key={service.id} delay={(idx % 4) * 0.07}>
               <motion.a
@@ -53,15 +57,15 @@ export default function ServicesDesktop() {
                 />
 
                 <div className="mb-4 flex items-center gap-4">
-                  <div className="transition-transform duration-300 group-hover:scale-110 group-hover:rotate-[5deg]">
-                    <Icon3D name={service.icon} size={32} />
+                  <div className="transition-transform duration-300 group-hover:scale-105 group-hover:rotate-[4deg]">
+                    <Icon3D name={service.icon} size={42} />
                   </div>
-                  <h4 className="font-display text-[18.5px] font-bold leading-snug tracking-[-0.015em] text-[#111827] dark:text-[var(--text)]">
+                  <h4 className="font-display text-[17.5px] font-bold leading-snug tracking-[-0.015em] text-[#0F172A] dark:text-white">
                     {service.title}
                   </h4>
                 </div>
 
-                <p className="text-[14.5px] leading-[1.65] text-[#4B5563] dark:text-[var(--text-secondary)]">
+                <p className="text-[14px] leading-[1.6] text-[#334155] dark:text-slate-200">
                   {service.desc}
                 </p>
 
@@ -69,7 +73,7 @@ export default function ServicesDesktop() {
                   {service.bullets.map((bullet) => (
                     <li
                       key={bullet}
-                      className="flex items-center gap-2 text-[0.9rem] font-medium text-[#334155] dark:text-slate-300"
+                      className="flex items-center gap-2 text-[0.875rem] font-medium text-[#1E293B] dark:text-slate-200"
                     >
                       <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600/10 text-[#2563EB] transition-transform duration-250 group-hover:scale-110 dark:bg-blue-600/20 dark:text-blue-300">
                         <CheckIcon sx={{ fontSize: 13 }} aria-hidden="true" />

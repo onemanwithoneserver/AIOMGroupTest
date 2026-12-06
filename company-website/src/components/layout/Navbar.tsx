@@ -166,23 +166,22 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 e.preventDefault();
                 handleNavClick("home", "#home");
               }}
-              className="group hidden shrink-0 items-center gap-2.5 rounded-full py-1 pr-2 lg:inline-flex"
+              className="group hidden shrink-0 items-center gap-0.5 rounded-full py-1 pr-2 lg:inline-flex"
               aria-label="AIOM Group Home"
             >
-              <span className="liquid-glass-chip grid h-9 w-9 place-items-center rounded-xl transition-transform duration-300 group-hover:-rotate-3">
+              <span className="grid h-8 w-7 place-items-center transition-transform duration-300 group-hover:-rotate-3">
                 <img
                   src={assetUrl("/Logo.png")}
                   alt="AIOM Logo"
-                  width={22}
-                  height={22}
-                  className="h-[22px] w-[22px] object-contain"
+                  width={24}
+                  height={24}
+                  className="h-[23px] w-[23px] object-contain"
                 />
               </span>
               <span
-                className="font-display text-[21px] font-black tracking-[0.09em]"
+                className="-ml-0.5 font-display text-[21px] font-black tracking-[0.05em]"
                 aria-hidden="true"
               >
-                <span className="logo-a">A</span>
                 <span className="logo-i">I</span>
                 <span className="logo-o">O</span>
                 <span className="logo-m">M</span>
@@ -288,23 +287,22 @@ export default function Navbar({ onNavigate }: NavbarProps) {
               e.preventDefault();
               handleNavClick("home", "#home");
             }}
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full px-2 py-1 lg:hidden"
+            className="group inline-flex shrink-0 items-center gap-0.5 rounded-full px-2 py-1 lg:hidden"
             aria-label="AIOM Group Home"
           >
-            <span className="liquid-glass-chip grid h-8 w-8 place-items-center rounded-xl">
+            <span className="grid h-7 w-6 place-items-center">
               <img
                 src={assetUrl("/Logo.png")}
                 alt="AIOM Logo"
-                width={20}
-                height={20}
-                className="h-5 w-5 object-contain"
+                width={21}
+                height={21}
+                className="h-[21px] w-[21px] object-contain"
               />
             </span>
             <span
-              className="font-display text-[19px] font-black tracking-[0.09em]"
+              className="-ml-0.5 font-display text-[19px] font-black tracking-[0.05em]"
               aria-hidden="true"
             >
-              <span className="logo-a">A</span>
               <span className="logo-i">I</span>
               <span className="logo-o">O</span>
               <span className="logo-m">M</span>
@@ -424,23 +422,22 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 e.preventDefault();
                 handleNavClick("home", "#home");
               }}
-              className="group hidden shrink-0 items-center justify-center gap-2.5 rounded-full px-3 py-1 lg:inline-flex"
+              className="group hidden shrink-0 items-center justify-center gap-0.5 rounded-full px-3 py-1 lg:inline-flex"
               aria-label="AIOM Group Home"
             >
-              <span className="liquid-glass-chip grid h-9 w-9 place-items-center rounded-xl transition-transform duration-300 group-hover:-rotate-3">
+              <span className="grid h-8 w-7 place-items-center transition-transform duration-300 group-hover:-rotate-3">
                 <img
                   src={assetUrl("/Logo.png")}
                   alt="AIOM Logo"
-                  width={22}
-                  height={22}
-                  className="h-[22px] w-[22px] object-contain"
+                  width={24}
+                  height={24}
+                  className="h-[23px] w-[23px] object-contain"
                 />
               </span>
               <span
-                className="font-display text-[21px] font-black tracking-[0.09em]"
+                className="-ml-0.5 font-display text-[21px] font-black tracking-[0.05em]"
                 aria-hidden="true"
               >
-                <span className="logo-a">A</span>
                 <span className="logo-i">I</span>
                 <span className="logo-o">O</span>
                 <span className="logo-m">M</span>

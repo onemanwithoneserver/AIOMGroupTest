@@ -27,7 +27,7 @@ export function ContactDesktop() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-[1312px] px-[clamp(20px,4.5vw,64px)]">
+      <div className="relative mx-auto max-w-[1360px] px-[clamp(20px,3.5vw,48px)]">
         <ScrollReveal className="mx-auto mb-14 max-w-[680px] text-center">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#E1E9F5] bg-white px-3.5 py-1.5 dark:border-slate-700 dark:bg-slate-900">
             <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" />
@@ -42,10 +42,6 @@ export function ContactDesktop() {
               {contactHeader.titleHighlight}
             </span>
           </h2>
-
-          <p className="text-[16.5px] leading-[1.65] text-[#4B5563] dark:text-[var(--text-muted)]">
-            {contactHeader.description}
-          </p>
         </ScrollReveal>
 
         <div className="grid grid-cols-12 items-start gap-8">
@@ -73,12 +69,12 @@ export function ContactDesktop() {
                     className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-75 transition-opacity duration-300 group-hover:opacity-100"
                     style={{ background: card.accentBar }}
                   />
-                  <Icon3D name={card.icon} size={28} />
+                  <Icon3D name={card.icon} size={44} />
                   <div className="min-w-0">
-                    <div className="mb-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6B7280] dark:text-slate-400">
+                    <div className="mb-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#334155] dark:text-slate-300">
                       {card.label}
                     </div>
-                    <div className="truncate text-[15.5px] font-semibold text-[#111827] dark:text-[var(--text)]">
+                    <div className="truncate text-[15.5px] font-bold text-[#0F172A] dark:text-white">
                       {card.value}
                     </div>
                   </div>

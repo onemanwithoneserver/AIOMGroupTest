@@ -1,46 +1,8 @@
+import { useState } from "react";
 import { motion } from "motion/react";
-import GroupOutlinedIcon from "@mui/icons-material/GroupOutlined";
-import StarIcon from "@mui/icons-material/Star";
-import RocketLaunchIcon from "@mui/icons-material/RocketLaunch";
-import CodeIcon from "@mui/icons-material/Code";
 import ScrollReveal from "../../components/animations/ScrollReveal";
+import { Icon3D } from "../../components/ui/Icon3D";
 import { teamHeader, teamMembers, type TeamLeaderItem } from "./data";
-
-function BadgeSymbol({
-  icon,
-  color,
-}: {
-  icon: TeamLeaderItem["badgeIcon"];
-  color: string;
-}) {
-  const sx = { fontSize: 16, color };
-  switch (icon) {
-    case "star":
-      return (
-        <StarIcon
-          sx={sx}
-          className="transition-transform duration-300 group-hover:rotate-[36deg] group-hover:scale-115"
-          aria-hidden="true"
-        />
-      );
-    case "rocket":
-      return (
-        <RocketLaunchIcon
-          sx={sx}
-          className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:-rotate-12 group-hover:scale-115"
-          aria-hidden="true"
-        />
-      );
-    case "code":
-      return (
-        <CodeIcon
-          sx={sx}
-          className="transition-transform duration-300 group-hover:scale-120"
-          aria-hidden="true"
-        />
-      );
-  }
-}
 
 export function TeamSocialButtons() {
   return (
@@ -78,16 +40,227 @@ export function TeamSocialButtons() {
   );
 }
 
+export function ProfileOrbitAvatar({
+  member,
+  isHovered,
+  size = 110,
+  badgeSize = 36,
+}: {
+  member: TeamLeaderItem;
+  isHovered: boolean;
+  size?: number;
+  badgeSize?: number;
+}) {
+  const isRocket = member.badgeIcon === "rocket";
+  const isCrown = member.badgeIcon === "crown";
+  const isCode = member.badgeIcon === "code";
+  const isCompact = size < 105;
+
+  const orbitAnimate = isHovered
+    ? isRocket
+      ? { rotate: [0, -360] }
+      : isCrown
+        ? isCompact
+          ? {
+              x: [0, 12, -30, -30, 0],
+              y: [0, -38, -78, -78, 0],
+            }
+          : {
+              x: [0, 16, -37, -37, 0],
+              y: [0, -46, -96, -96, 0],
+            }
+        : isCode
+          ? isCompact
+            ? {
+                x: [0, -65, 55, -50, 40, -20, 0],
+                y: [0, -90, 0, -120, 0, -60, 0],
+              }
+            : {
+                x: [0, -160, -360, -560, -360, -150, 0],
+                y: [0, -110, 14, -170, 10, -95, 0],
+              }
+          : { rotate: 0 }
+    : { rotate: 0, x: 0, y: 0 };
+
+  const orbitTransition = isHovered
+    ? isCode
+      ? {
+          duration: 3,
+          times: [0, 0.16, 0.34, 0.54, 0.72, 0.88, 1],
+          ease: "easeInOut" as const,
+        }
+      : isCrown
+        ? {
+            duration: 1.8,
+            times: [0, 0.25, 0.5, 0.75, 1],
+            ease: "easeInOut" as const,
+          }
+        : { duration: 1.35, ease: [0.22, 1, 0.36, 1] as const }
+    : { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const };
+
+  const badgeCounterAnimate = isHovered
+    ? isRocket
+      ? { scale: [1, 1.24, 1], rotate: [0, -45, 0] }
+      : isCrown
+        ? { scale: [1, 1.25, 1.38, 1.38, 1], rotate: [0, 12, -8, 6, 0] }
+        : isCode
+          ? {
+              scale: [1, 1.45, 1.15, 1.6, 1.15, 1.35, 1],
+              rotate: [0, -18, 360, 342, 720, 705, 720],
+            }
+          : { rotate: 0, scale: 1 }
+    : { rotate: 0, scale: 1 };
+
+  return (
+    <div
+      className="relative mx-auto mb-6"
+      style={{ width: size, height: size }}
+    >
+      {/* Animated dashed orbital ring on hover */}
+      <motion.div
+        aria-hidden="true"
+        animate={
+          isHovered
+            ? {
+                opacity: [0, 1, 0.55],
+                scale: [0.96, 1.1, 1.06],
+                rotate: isRocket || isCrown ? [0, -360] : [0, 360],
+              }
+            : { opacity: 0, scale: 0.96, rotate: 0 }
+        }
+        transition={
+          isHovered
+            ? { duration: isCode ? 3 : 1.35, ease: [0.22, 1, 0.36, 1] }
+            : { duration: 0.3 }
+        }
+        className="pointer-events-none absolute -inset-2 rounded-full border border-dashed"
+        style={{ borderColor: member.borderTopColor }}
+      />
+
+      {/* Avatar circle */}
+      <div
+        className="flex h-full w-full items-center justify-center rounded-full border-4 border-white text-[2.2rem] font-extrabold text-white shadow-[0_10px_28px_rgba(16,185,129,0.22)] transition-transform duration-400 group-hover:scale-[1.06] dark:border-[#1f2937]"
+        style={{
+          background: member.avatarBg,
+        }}
+      >
+        {member.initials}
+      </div>
+
+      {/* Orbiting / Jumping 3D Colored Badge with White Icon */}
+      <motion.div
+        animate={orbitAnimate}
+        transition={orbitTransition}
+        className="pointer-events-none absolute inset-0 z-30"
+      >
+        <motion.div
+          animate={badgeCounterAnimate}
+          transition={orbitTransition}
+          className="absolute -right-1 -bottom-1"
+          style={
+            isHovered && isRocket
+              ? {
+                  filter:
+                    "drop-shadow(0 0 10px rgba(16, 185, 129, 0.8)) drop-shadow(0 0 18px rgba(245, 158, 11, 0.5))",
+                }
+              : isHovered && isCrown
+                ? {
+                    filter:
+                      "drop-shadow(0 0 10px rgba(251, 191, 36, 0.75)) drop-shadow(0 4px 12px rgba(37, 99, 235, 0.45))",
+                  }
+                : isHovered
+                  ? {
+                      filter: "drop-shadow(0 0 10px rgba(139, 92, 246, 0.7))",
+                    }
+                  : undefined
+          }
+        >
+          <Icon3D
+            name={member.badgeIcon}
+            size={badgeSize}
+            rounded="full"
+          />
+        </motion.div>
+      </motion.div>
+    </div>
+  );
+}
+
+function TeamDesktopCard({
+  member,
+  delay,
+}: {
+  member: TeamLeaderItem;
+  delay: number;
+}) {
+  const [isHovered, setIsHovered] = useState(false);
+
+  return (
+    <ScrollReveal delay={delay}>
+      <motion.article
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        whileHover={{
+          y: -8,
+          scale: 1.015,
+          boxShadow: member.hoverShadow,
+        }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        className="group liquid-glass relative flex h-full flex-col items-center rounded-[8px] px-7 pt-9 pb-7 text-center"
+        style={{
+          borderTopWidth: "2px",
+          borderTopColor: member.borderTopColor,
+          zIndex: isHovered ? 30 : 1,
+        }}
+      >
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[8px]">
+          <div
+            className="absolute inset-x-0 top-0 z-10 h-[3px] origin-center scale-x-0 opacity-0 transition-all duration-400 group-hover:scale-x-100 group-hover:opacity-100"
+            style={{ background: member.topBeamGradient }}
+          />
+        </div>
+
+        <ProfileOrbitAvatar member={member} isHovered={isHovered} />
+
+        <h4 className="mb-1.5 font-display text-[1.35rem] font-extrabold tracking-[-0.015em] text-[#0F172A] dark:text-white">
+          {member.name}
+        </h4>
+
+        <div
+          className="mb-4 inline-block text-[0.95rem] font-bold transition-all duration-300 group-hover:-translate-y-0.5 group-hover:tracking-[0.04em]"
+          style={{ color: member.avatarColor }}
+        >
+          {member.role}
+        </div>
+
+        <p className="px-1 text-[0.92rem] leading-[1.65] text-[#334155] transition-colors duration-300 group-hover:text-[#0F172A] dark:text-slate-200 dark:group-hover:text-white">
+          {member.bio}
+        </p>
+
+        <TeamSocialButtons />
+      </motion.article>
+    </ScrollReveal>
+  );
+}
+
 export function TeamDesktop() {
   return (
     <section
       id="team"
-      className="border-t border-[#E1E9F5] bg-[#FFFFFF] py-24 dark:border-slate-800 dark:bg-[var(--bg)]"
+      className="relative overflow-x-clip border-t border-[#E1E9F5] bg-[#F7FAFE] py-20 dark:border-slate-800 dark:bg-[var(--bg)]"
     >
-      <div className="mx-auto max-w-[1312px] px-[clamp(20px,4.5vw,64px)]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-12 h-72 w-72 rounded-full bg-[#38BDF8]/15 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-12 -bottom-24 h-72 w-72 rounded-full bg-[#A78BFA]/15 blur-3xl"
+      />
+      <div className="relative z-10 mx-auto max-w-[1360px] px-[clamp(20px,3.5vw,48px)]">
         <ScrollReveal className="mx-auto mb-12 text-center">
-          <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full bg-[rgba(37,99,235,0.1)] px-4 py-2 text-[13px] font-bold uppercase tracking-[0.06em] text-[#2563EB] transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.03] hover:shadow-[0_4px_14px_rgba(37,99,235,0.25)]">
-            <GroupOutlinedIcon sx={{ fontSize: 17 }} aria-hidden="true" />
+          <div className="mx-auto mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#CBD5E1]/70 bg-white/90 px-4 py-1.5 text-[13px] font-bold uppercase tracking-[0.06em] text-[#1E3A8A] shadow-xs dark:border-slate-700 dark:bg-slate-800/90 dark:text-sky-300">
+            <Icon3D name="users" size={24} rounded="full" />
             <span>{teamHeader.badge}</span>
           </div>
 
@@ -137,67 +310,15 @@ export function TeamDesktop() {
               ✨
             </motion.span>
           </h2>
-
-          <p className="mx-auto max-w-[660px] text-[17px] leading-[1.6] text-[#4B5563] dark:text-[var(--text-muted)]">
-            {teamHeader.subtitle}
-          </p>
         </ScrollReveal>
 
-        <div className="grid grid-cols-3 gap-7">
+        <div className="grid grid-cols-3 gap-6">
           {teamMembers.map((member, idx) => (
-            <ScrollReveal key={member.id} delay={idx * 0.1}>
-              <motion.article
-                whileHover={{
-                  y: -10,
-                  scale: 1.02,
-                  boxShadow: member.hoverShadow,
-                }}
-                transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative flex h-full flex-col items-center overflow-hidden rounded-[8px] border border-slate-200/85 bg-white px-8 pt-10 pb-8 text-center shadow-[0_10px_30px_rgba(0,0,0,0.04)] dark:border-white/10 dark:bg-[#111827] dark:shadow-[0_10px_40px_rgba(0,0,0,0.3)]"
-                style={{
-                  borderTopWidth: "2px",
-                  borderTopColor: member.borderTopColor,
-                }}
-              >
-                <div
-                  className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] origin-center scale-x-0 rounded-t-[8px] opacity-0 transition-all duration-400 group-hover:scale-x-100 group-hover:opacity-100"
-                  style={{ background: member.topBeamGradient }}
-                />
-
-                <div className="relative mx-auto mb-6 h-[110px] w-[110px]">
-                  <div
-                    className="flex h-full w-full items-center justify-center rounded-full border-4 border-white text-[2.2rem] font-extrabold shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-transform duration-400 group-hover:scale-[1.08] dark:border-[#1f2937]"
-                    style={{
-                      background: member.avatarBg,
-                      color: member.avatarColor,
-                    }}
-                  >
-                    {member.initials}
-                  </div>
-
-                  <div className="absolute right-0 bottom-0 flex h-9 w-9 items-center justify-center rounded-full border-[3px] border-white bg-white shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-transform duration-400 group-hover:scale-120 group-hover:rotate-10 dark:border-[#1f2937] dark:bg-[#1f2937]">
-                    <BadgeSymbol icon={member.badgeIcon} color={member.avatarColor} />
-                  </div>
-                </div>
-
-                <h4 className="mb-2 font-display text-[1.4rem] font-extrabold tracking-[-0.015em] text-[#111827] dark:text-[var(--text)]">
-                  {member.name}
-                </h4>
-
-                <div
-                  className="mb-5 inline-block text-[0.95rem] font-bold transition-all duration-300 group-hover:-translate-y-0.5 group-hover:tracking-[0.04em]"
-                  style={{ color: member.avatarColor }}
-                >
-                  {member.role}
-                </div>
-
-                <p className="px-2 text-[0.9rem] leading-[1.65] text-[#4B5563] transition-colors duration-300 group-hover:text-[#111827] dark:text-[var(--text-muted)] dark:group-hover:text-slate-200">
-                  {member.bio}
-                </p>
-
-                <TeamSocialButtons />
-              </motion.article>
-            </ScrollReveal>
+            <TeamDesktopCard
+              key={member.id}
+              member={member}
+              delay={idx * 0.1}
+            />
           ))}
         </div>
       </div>

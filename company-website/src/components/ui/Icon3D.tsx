@@ -1,5 +1,3 @@
-import { useId } from "react";
-
 export type Icon3DName =
   | "spark"
   | "eye"
@@ -19,11 +17,27 @@ export type Icon3DName =
   | "education"
   | "mail"
   | "location"
-  | "call";
+  | "call"
+  | "crown"
+  | "star"
+  | "rocket"
+  | "users"
+  | "hospital"
+  | "ehr"
+  | "video"
+  | "pharmacy"
+  | "lims"
+  | "network"
+  | "lock"
+  | "chart";
 
 interface Icon3DProps {
   name: Icon3DName;
   size?: number;
+  rounded?: "8px" | "full";
+  hoverGradient?: string;
+  bgGradient?: string;
+  glowColor?: string;
   className?: string;
 }
 
@@ -31,9 +45,9 @@ const ICON_GRADIENTS: Record<Icon3DName, [string, string, string]> = {
   spark: ["#60A5FA", "#2563EB", "#1E3A8A"],
   eye: ["#2DD4BF", "#0F766E", "#115E59"],
   flag: ["#34D399", "#047857", "#064E3B"],
-  shield: ["#38BDF8", "#0284C7", "#0369A1"],
+  shield: ["#38BDF8", "#0284C7", "#075985"],
   code: ["#818CF8", "#4F46E5", "#312E81"],
-  cloud: ["#38BDF8", "#0EA5E9", "#0369A1"],
+  cloud: ["#38BDF8", "#0284C7", "#0369A1"],
   phone: ["#2DD4BF", "#0D9488", "#115E59"],
   browser: ["#60A5FA", "#1D4ED8", "#1E40AF"],
   pen: ["#F472B6", "#DB2777", "#9D174D"],
@@ -44,64 +58,98 @@ const ICON_GRADIENTS: Record<Icon3DName, [string, string, string]> = {
   card: ["#60A5FA", "#2563EB", "#1D4ED8"],
   cart: ["#FBBF24", "#D97706", "#92400E"],
   education: ["#2DD4BF", "#0F766E", "#134E4A"],
-  mail: ["#60A5FA", "#1D4ED8", "#1E3A8A"],
-  location: ["#34D399", "#047857", "#064E3B"],
+  mail: ["#60A5FA", "#2563EB", "#1E3A8A"],
+  location: ["#34D399", "#059669", "#064E3B"],
   call: ["#2DD4BF", "#0F766E", "#115E59"],
+  crown: ["#FBBF24", "#2563EB", "#1E3A8A"],
+  star: ["#60A5FA", "#2563EB", "#1E40AF"],
+  rocket: ["#34D399", "#059669", "#065F46"],
+  users: ["#60A5FA", "#1D4ED8", "#1E3A8A"],
+  hospital: ["#60A5FA", "#2563EB", "#1E3A8A"],
+  ehr: ["#2DD4BF", "#0D9488", "#115E59"],
+  video: ["#A78BFA", "#7C3AED", "#5B21B6"],
+  pharmacy: ["#F472B6", "#DB2777", "#9D174D"],
+  lims: ["#FBBF24", "#D97706", "#92400E"],
+  network: ["#A78BFA", "#7C3AED", "#4C1D95"],
+  lock: ["#FB923C", "#EA580C", "#9A3412"],
+  chart: ["#F472B6", "#DB2777", "#831843"],
 };
 
-export function Icon3D({ name, size = 28, className = "" }: Icon3DProps) {
-  const uid = useId().replace(/:/g, "");
-  const gradId = `icon3d-${name}-${uid}`;
+export function Icon3D({
+  name,
+  size = 44,
+  rounded = "8px",
+  hoverGradient,
+  bgGradient,
+  glowColor,
+  className = "",
+}: Icon3DProps) {
   const [c1, c2, c3] = ICON_GRADIENTS[name];
+  const glyphSize = Math.round(size * 0.52);
+  const shadowColor = glowColor ?? `${c2}66`;
 
   return (
     <span
-      className={`inline-flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 ${className}`}
+      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 ${
+        rounded === "full" ? "rounded-full" : "rounded-[8px]"
+      } ${className}`}
       style={{
         width: size,
         height: size,
-        filter: `drop-shadow(0 6px 10px ${c2}38)`,
+        background:
+          bgGradient ??
+          `linear-gradient(145deg, ${c1} 0%, ${c2} 54%, ${c3} 100%)`,
+        boxShadow: `0 8px 18px -4px ${shadowColor}, inset 0 1.5px 1px rgba(255,255,255,0.52), inset 0 -2px 4px rgba(0,0,0,0.25)`,
+        border: "1px solid rgba(255, 255, 255, 0.28)",
       }}
       aria-hidden="true"
     >
+      {hoverGradient && (
+        <span
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          style={{ background: hoverGradient }}
+        />
+      )}
+      <span
+        className="pointer-events-none absolute inset-x-0 top-0 h-1/2"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0) 100%)",
+        }}
+      />
+
       <svg
-        width={size}
-        height={size}
+        width={glyphSize}
+        height={glyphSize}
         viewBox="0 0 24 24"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
+        className="relative z-10"
+        style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.22))" }}
       >
-        <defs>
-          <linearGradient id={gradId} x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor={c1} />
-            <stop offset="52%" stopColor={c2} />
-            <stop offset="100%" stopColor={c3} />
-          </linearGradient>
-        </defs>
-
-        {renderIconPath(name, gradId)}
+        {renderWhiteIconPath(name)}
       </svg>
     </span>
   );
 }
 
-function renderIconPath(name: Icon3DName, gradId: string) {
-  const fill = `url(#${gradId})`;
-  const stroke = `url(#${gradId})`;
+function renderWhiteIconPath(name: Icon3DName) {
+  const stroke = "#FFFFFF";
+  const fill = "#FFFFFF";
 
   switch (name) {
     case "spark":
       return (
         <>
           <path
-            d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"
+            d="M12 2.5L14.4 9.6L21.5 12L14.4 14.4L12 21.5L9.6 14.4L2.5 12L9.6 9.6L12 2.5Z"
             fill={fill}
             fillOpacity="0.22"
             stroke={stroke}
-            strokeWidth="1.8"
+            strokeWidth="2"
             strokeLinejoin="round"
           />
-          <circle cx="12" cy="12" r="2.2" fill={fill} />
+          <circle cx="12" cy="12" r="2" fill={fill} />
         </>
       );
     case "eye":
@@ -110,9 +158,9 @@ function renderIconPath(name: Icon3DName, gradId: string) {
           <path
             d="M2.5 12C4.6 7.8 8 5.5 12 5.5C16 5.5 19.4 7.8 21.5 12C19.4 16.2 16 18.5 12 18.5C8 18.5 4.6 16.2 2.5 12Z"
             fill={fill}
-            fillOpacity="0.18"
+            fillOpacity="0.2"
             stroke={stroke}
-            strokeWidth="1.8"
+            strokeWidth="2"
             strokeLinejoin="round"
           />
           <circle cx="12" cy="12" r="3" fill={fill} />
@@ -121,18 +169,13 @@ function renderIconPath(name: Icon3DName, gradId: string) {
     case "flag":
       return (
         <>
+          <path d="M5 4V20.5" stroke={stroke} strokeWidth="2.1" strokeLinecap="round" />
           <path
-            d="M5 4V21"
+            d="M5 4.5H18L15.4 9L18 13.5H5V4.5Z"
+            fill={fill}
+            fillOpacity="0.25"
             stroke={stroke}
             strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <path
-            d="M5 4.5H17.5L15 9L17.5 13.5H5V4.5Z"
-            fill={fill}
-            fillOpacity="0.24"
-            stroke={stroke}
-            strokeWidth="1.8"
             strokeLinejoin="round"
           />
         </>
@@ -143,15 +186,15 @@ function renderIconPath(name: Icon3DName, gradId: string) {
           <path
             d="M12 3L19.5 6V11.5C19.5 16.2 16.3 19.8 12 21.5C7.7 19.8 4.5 16.2 4.5 11.5V6L12 3Z"
             fill={fill}
-            fillOpacity="0.2"
+            fillOpacity="0.22"
             stroke={stroke}
-            strokeWidth="1.8"
+            strokeWidth="2"
             strokeLinejoin="round"
           />
           <path
             d="M9.2 12.2L11.2 14.2L15 10.2"
             stroke={stroke}
-            strokeWidth="2"
+            strokeWidth="2.1"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -159,26 +202,13 @@ function renderIconPath(name: Icon3DName, gradId: string) {
       );
     case "code":
       return (
-        <>
-          <rect
-            x="3"
-            y="4"
-            width="18"
-            height="16"
-            rx="4"
-            fill={fill}
-            fillOpacity="0.16"
-            stroke={stroke}
-            strokeWidth="1.8"
-          />
-          <path
-            d="M9 9.5L6.5 12L9 14.5M15 9.5L17.5 12L15 14.5M13 8.5L11 15.5"
-            stroke={stroke}
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </>
+        <path
+          d="M8.5 8L4 12L8.5 16M15.5 8L20 12L15.5 16M13.5 6L10.5 18"
+          stroke={stroke}
+          strokeWidth="2.1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       );
     case "cloud":
       return (
@@ -187,7 +217,7 @@ function renderIconPath(name: Icon3DName, gradId: string) {
           fill={fill}
           fillOpacity="0.22"
           stroke={stroke}
-          strokeWidth="1.8"
+          strokeWidth="2"
           strokeLinejoin="round"
         />
       );
@@ -199,13 +229,13 @@ function renderIconPath(name: Icon3DName, gradId: string) {
             y="2.5"
             width="11"
             height="19"
-            rx="3"
+            rx="2.5"
             fill={fill}
-            fillOpacity="0.18"
+            fillOpacity="0.2"
             stroke={stroke}
-            strokeWidth="1.8"
+            strokeWidth="2"
           />
-          <path d="M10.5 18H13.5" stroke={stroke} strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M10.5 18H13.5" stroke={stroke} strokeWidth="2" strokeLinecap="round" />
         </>
       );
     case "browser":
@@ -216,15 +246,15 @@ function renderIconPath(name: Icon3DName, gradId: string) {
             y="4"
             width="18"
             height="16"
-            rx="3"
+            rx="2.5"
             fill={fill}
-            fillOpacity="0.18"
+            fillOpacity="0.2"
             stroke={stroke}
-            strokeWidth="1.8"
+            strokeWidth="2"
           />
-          <path d="M3 9H21" stroke={stroke} strokeWidth="1.8" />
-          <circle cx="6.5" cy="6.5" r="0.9" fill={fill} />
-          <circle cx="9.5" cy="6.5" r="0.9" fill={fill} />
+          <path d="M3 9H21" stroke={stroke} strokeWidth="2" />
+          <circle cx="6.5" cy="6.5" r="1" fill={fill} />
+          <circle cx="9.5" cy="6.5" r="1" fill={fill} />
         </>
       );
     case "pen":
@@ -232,9 +262,9 @@ function renderIconPath(name: Icon3DName, gradId: string) {
         <path
           d="M15.5 4.5L19.5 8.5L8.5 19.5H4.5V15.5L15.5 4.5Z"
           fill={fill}
-          fillOpacity="0.22"
+          fillOpacity="0.24"
           stroke={stroke}
-          strokeWidth="1.8"
+          strokeWidth="2"
           strokeLinejoin="round"
         />
       );
@@ -247,20 +277,16 @@ function renderIconPath(name: Icon3DName, gradId: string) {
             rx="7.5"
             ry="3"
             fill={fill}
-            fillOpacity="0.24"
+            fillOpacity="0.28"
             stroke={stroke}
-            strokeWidth="1.8"
+            strokeWidth="2"
           />
           <path
             d="M4.5 6V18C4.5 19.7 7.9 21 12 21C16.1 21 19.5 19.7 19.5 18V6"
             stroke={stroke}
-            strokeWidth="1.8"
+            strokeWidth="2"
           />
-          <path
-            d="M4.5 12C4.5 13.7 7.9 15 12 15C16.1 15 19.5 13.7 19.5 12"
-            stroke={stroke}
-            strokeWidth="1.8"
-          />
+          <path d="M4.5 12C4.5 13.7 7.9 15 12 15C16.1 15 19.5 13.7 19.5 12" stroke={stroke} strokeWidth="2" />
         </>
       );
     case "heart":
@@ -268,9 +294,9 @@ function renderIconPath(name: Icon3DName, gradId: string) {
         <path
           d="M12 20.2C12 20.2 4 15.1 4 9.2C4 6.6 6 4.5 8.5 4.5C10.1 4.5 11.4 5.3 12 6.5C12.6 5.3 13.9 4.5 15.5 4.5C18 4.5 20 6.6 20 9.2C20 15.1 12 20.2 12 20.2Z"
           fill={fill}
-          fillOpacity="0.22"
+          fillOpacity="0.25"
           stroke={stroke}
-          strokeWidth="1.8"
+          strokeWidth="2"
           strokeLinejoin="round"
         />
       );
@@ -282,16 +308,16 @@ function renderIconPath(name: Icon3DName, gradId: string) {
             y="3.5"
             width="15"
             height="17"
-            rx="2.5"
+            rx="2"
             fill={fill}
-            fillOpacity="0.18"
+            fillOpacity="0.2"
             stroke={stroke}
-            strokeWidth="1.8"
+            strokeWidth="2"
           />
           <path
             d="M8.5 8H10.5M13.5 8H15.5M8.5 12H10.5M13.5 12H15.5M10.5 20.5V16.5H13.5V20.5"
             stroke={stroke}
-            strokeWidth="1.8"
+            strokeWidth="2"
             strokeLinecap="round"
           />
         </>
@@ -302,15 +328,15 @@ function renderIconPath(name: Icon3DName, gradId: string) {
           <path
             d="M3.5 8.5L12 3.5L20.5 8.5H3.5Z"
             fill={fill}
-            fillOpacity="0.24"
+            fillOpacity="0.28"
             stroke={stroke}
-            strokeWidth="1.8"
+            strokeWidth="2"
             strokeLinejoin="round"
           />
           <path
             d="M6 11V17.5M10 11V17.5M14 11V17.5M18 11V17.5M3.5 20H20.5"
             stroke={stroke}
-            strokeWidth="1.8"
+            strokeWidth="2"
             strokeLinecap="round"
           />
         </>
@@ -323,13 +349,13 @@ function renderIconPath(name: Icon3DName, gradId: string) {
             y="5.5"
             width="18"
             height="13"
-            rx="3"
+            rx="2.5"
             fill={fill}
-            fillOpacity="0.18"
+            fillOpacity="0.2"
             stroke={stroke}
-            strokeWidth="1.8"
+            strokeWidth="2"
           />
-          <path d="M3 10H21M7 15H11" stroke={stroke} strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M3 10H21M7 15H11" stroke={stroke} strokeWidth="2" strokeLinecap="round" />
         </>
       );
     case "cart":
@@ -338,14 +364,14 @@ function renderIconPath(name: Icon3DName, gradId: string) {
           <path
             d="M3.5 5H6L8.2 14.8C8.4 15.6 9.1 16.2 10 16.2H17.5C18.4 16.2 19.1 15.6 19.3 14.8L20.5 8.5H7"
             fill={fill}
-            fillOpacity="0.18"
+            fillOpacity="0.2"
             stroke={stroke}
-            strokeWidth="1.8"
+            strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="10" cy="19.5" r="1.3" fill={fill} />
-          <circle cx="17.5" cy="19.5" r="1.3" fill={fill} />
+          <circle cx="10" cy="19.5" r="1.4" fill={fill} />
+          <circle cx="17.5" cy="19.5" r="1.4" fill={fill} />
         </>
       );
     case "education":
@@ -354,15 +380,15 @@ function renderIconPath(name: Icon3DName, gradId: string) {
           <path
             d="M2.5 9.5L12 5L21.5 9.5L12 14L2.5 9.5Z"
             fill={fill}
-            fillOpacity="0.24"
+            fillOpacity="0.26"
             stroke={stroke}
-            strokeWidth="1.8"
+            strokeWidth="2"
             strokeLinejoin="round"
           />
           <path
             d="M6.5 11.5V16.2C6.5 17.5 9 19 12 19C15 19 17.5 17.5 17.5 16.2V11.5"
             stroke={stroke}
-            strokeWidth="1.8"
+            strokeWidth="2"
             strokeLinecap="round"
           />
         </>
@@ -375,19 +401,13 @@ function renderIconPath(name: Icon3DName, gradId: string) {
             y="5.5"
             width="18"
             height="13"
-            rx="3"
+            rx="2.5"
             fill={fill}
-            fillOpacity="0.18"
+            fillOpacity="0.2"
             stroke={stroke}
-            strokeWidth="1.8"
+            strokeWidth="2"
           />
-          <path
-            d="M4.5 7L12 12.5L19.5 7"
-            stroke={stroke}
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          <path d="M4.5 7L12 12.5L19.5 7" stroke={stroke} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </>
       );
     case "location":
@@ -396,9 +416,9 @@ function renderIconPath(name: Icon3DName, gradId: string) {
           <path
             d="M12 21C12 21 18.5 15.2 18.5 10C18.5 6.4 15.6 3.5 12 3.5C8.4 3.5 5.5 6.4 5.5 10C5.5 15.2 12 21 12 21Z"
             fill={fill}
-            fillOpacity="0.2"
+            fillOpacity="0.22"
             stroke={stroke}
-            strokeWidth="1.8"
+            strokeWidth="2"
             strokeLinejoin="round"
           />
           <circle cx="12" cy="10" r="2.5" fill={fill} />
@@ -409,9 +429,130 @@ function renderIconPath(name: Icon3DName, gradId: string) {
         <path
           d="M6.5 4.5H9.5L11 8.5L9 10C10.1 12.2 11.8 13.9 14 15L15.5 13L19.5 14.5V17.5C19.5 18.6 18.6 19.5 17.5 19.5C10.3 19.1 4.9 13.7 4.5 6.5C4.5 5.4 5.4 4.5 6.5 4.5Z"
           fill={fill}
+          fillOpacity="0.24"
+          stroke={stroke}
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+      );
+    case "crown":
+      return (
+        <path
+          d="M3.5 17.5L2.5 7.5L7.8 11.5L12 5.5L16.2 11.5L21.5 7.5L20.5 17.5H3.5ZM4.5 19.8H19.5"
+          fill={fill}
+          fillOpacity="0.28"
+          stroke={stroke}
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      );
+    case "star":
+      return (
+        <path
+          d="M12 3.5L14.6 8.8L20.5 9.6L16.2 13.8L17.2 19.6L12 16.9L6.8 19.6L7.8 13.8L3.5 9.6L9.4 8.8L12 3.5Z"
+          fill={fill}
+          fillOpacity="0.3"
+          stroke={stroke}
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+      );
+    case "rocket":
+      return (
+        <path
+          fillRule="evenodd"
+          clipRule="evenodd"
+          d="M15.1 3.2C17.8 2.6 20.5 3.1 21 3.6C21.5 4.1 22 6.8 21.4 9.5C20.7 12.4 18.6 14.9 15.8 16.5L15.1 20.1C15 20.5 14.7 20.8 14.3 20.9C14 21 13.6 20.9 13.3 20.6L10.9 18.2L9.3 18.6C8.9 18.7 8.4 18.6 8.1 18.3L5.7 15.9C5.4 15.6 5.3 15.1 5.4 14.7L5.8 13.1L3.4 10.7C3.1 10.4 3 10 3.1 9.7C3.2 9.3 3.5 9 3.9 8.9L7.5 8.2C9.1 5.4 11.6 3.9 15.1 3.2ZM16.8 9.2C17.7 9.2 18.4 8.5 18.4 7.6C18.4 6.7 17.7 6 16.8 6C15.9 6 15.2 6.7 15.2 7.6C15.2 8.5 15.9 9.2 16.8 9.2Z"
+          fill={fill}
+        />
+      );
+    case "users":
+      return (
+        <>
+          <circle cx="9.5" cy="8.5" r="3" fill={fill} fillOpacity="0.25" stroke={stroke} strokeWidth="2" />
+          <path d="M4 19C4 16 6.5 14 9.5 14C12.5 14 15 16 15 19" stroke={stroke} strokeWidth="2" strokeLinecap="round" />
+          <circle cx="16.5" cy="9.5" r="2.2" stroke={stroke} strokeWidth="1.9" />
+          <path d="M16.5 14.5C18.5 14.8 20 16.4 20 18.5" stroke={stroke} strokeWidth="1.9" strokeLinecap="round" />
+        </>
+      );
+    case "hospital":
+      return (
+        <>
+          <rect x="4" y="4" width="16" height="16" rx="2.5" fill={fill} fillOpacity="0.2" stroke={stroke} strokeWidth="2" />
+          <path d="M12 8V16M8 12H16" stroke={stroke} strokeWidth="2.2" strokeLinecap="round" />
+        </>
+      );
+    case "ehr":
+      return (
+        <>
+          <path
+            d="M7 3.5H14.5L18.5 7.5V20.5H7C5.9 20.5 5 19.6 5 18.5V5.5C5 4.4 5.9 3.5 7 3.5Z"
+            fill={fill}
+            fillOpacity="0.2"
+            stroke={stroke}
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <path d="M9 12H15M9 15.5H13" stroke={stroke} strokeWidth="2" strokeLinecap="round" />
+        </>
+      );
+    case "video":
+      return (
+        <>
+          <rect x="3.5" y="6.5" width="12" height="11" rx="2" fill={fill} fillOpacity="0.22" stroke={stroke} strokeWidth="2" />
+          <path d="M15.5 10.2L20.5 7.5V16.5L15.5 13.8V10.2Z" fill={fill} fillOpacity="0.22" stroke={stroke} strokeWidth="2" strokeLinejoin="round" />
+        </>
+      );
+    case "pharmacy":
+      return (
+        <path
+          d="M14.5 4.5C16.7 2.3 20.2 5.8 18 8L9.5 16.5C7.3 18.7 3.8 15.2 6 13L14.5 4.5ZM9.5 9.5L13 13"
+          fill={fill}
           fillOpacity="0.22"
           stroke={stroke}
-          strokeWidth="1.8"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      );
+    case "lims":
+      return (
+        <>
+          <path
+            d="M9.5 4.5H14.5M10.5 4.5V9.5L6.5 17.5C5.9 18.7 6.8 20 8.1 20H15.9C17.2 20 18.1 18.7 17.5 17.5L13.5 9.5V4.5"
+            fill={fill}
+            fillOpacity="0.22"
+            stroke={stroke}
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </>
+      );
+    case "network":
+      return (
+        <>
+          <circle cx="12" cy="5.5" r="2.2" fill={fill} />
+          <circle cx="6" cy="18" r="2.2" fill={fill} />
+          <circle cx="18" cy="18" r="2.2" fill={fill} />
+          <path d="M12 7.7V12M12 12L7 16.5M12 12L17 16.5" stroke={stroke} strokeWidth="2" strokeLinecap="round" />
+        </>
+      );
+    case "lock":
+      return (
+        <>
+          <rect x="5" y="10.5" width="14" height="10" rx="2.5" fill={fill} fillOpacity="0.22" stroke={stroke} strokeWidth="2" />
+          <path d="M8 10.5V7.5C8 5.3 9.8 3.5 12 3.5C14.2 3.5 16 5.3 16 7.5V10.5" stroke={stroke} strokeWidth="2" strokeLinecap="round" />
+        </>
+      );
+    case "chart":
+      return (
+        <path
+          d="M4 18.5L9.5 13L13.5 16.5L20 9.5M16 9.5H20V13.5"
+          stroke={stroke}
+          strokeWidth="2.1"
+          strokeLinecap="round"
           strokeLinejoin="round"
         />
       );

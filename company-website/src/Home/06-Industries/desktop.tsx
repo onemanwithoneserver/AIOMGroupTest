@@ -1,137 +1,181 @@
 import { useState } from "react";
-import { motion } from "motion/react";
+import FactoryOutlinedIcon from "@mui/icons-material/FactoryOutlined";
 import ScrollReveal from "../../components/animations/ScrollReveal";
 import { Icon3D } from "../../components/ui/Icon3D";
-import { industriesHeader, industriesServed, industryStyles } from "./data";
-import type { IndustryItem } from "../../components/data/siteData";
+import {
+  exactIndustries,
+  industriesHeader,
+  type ExactIndustryCard,
+} from "./data";
 
-function IndustryFlipCard({
+function FlipSectorCard({
   item,
-  delay,
+  isActive,
+  hasActive,
+  onActivate,
+  onDeactivate,
+  onToggle,
 }: {
-  item: IndustryItem;
-  delay: number;
+  item: ExactIndustryCard;
+  isActive: boolean;
+  hasActive: boolean;
+  onActivate: () => void;
+  onDeactivate: () => void;
+  onToggle: () => void;
 }) {
-  const [hovered, setHovered] = useState(false);
-  const [pinned, setPinned] = useState(false);
-  const isFlipped = hovered || pinned;
-  const style = industryStyles[item.icon];
-
   return (
-    <ScrollReveal delay={delay}>
+    <div
+      role="button"
+      tabIndex={0}
+      aria-pressed={isActive}
+      onMouseEnter={onActivate}
+      onMouseLeave={onDeactivate}
+      onFocus={onActivate}
+      onBlur={onDeactivate}
+      onClick={onToggle}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onToggle();
+        }
+      }}
+      className="group relative h-[184px] cursor-pointer rounded-[8px] outline-none transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+      style={{
+        perspective: "1600px",
+        flex: isActive ? "1.65 1 0%" : hasActive ? "0.85 1 0%" : "1 1 0%",
+        maxWidth: isActive ? "280px" : hasActive ? "165px" : "195px",
+        transform: isActive ? "translateY(-8px) scale(1.02)" : "translateY(0)",
+        opacity: hasActive && !isActive ? 0.88 : 1,
+        zIndex: isActive ? 10 : 2,
+      }}
+    >
       <div
-        role="button"
-        tabIndex={0}
-        aria-pressed={pinned}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        onClick={() => setPinned((prev) => !prev)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setPinned((prev) => !prev);
-          }
+        className="relative h-full w-full rounded-[8px] text-center transition-transform duration-700 ease-[cubic-bezier(0.2,0.85,0.25,1)]"
+        style={{
+          transformStyle: "preserve-3d",
+          transform: isActive ? "rotateY(180deg)" : "rotateY(0deg)",
         }}
-        className="group h-[236px] cursor-pointer outline-none"
-        style={{ perspective: 1100 }}
       >
-        <motion.div
-          animate={{ rotateY: isFlipped ? 180 : 0 }}
-          transition={{ type: "spring", stiffness: 220, damping: 22 }}
-          className="relative h-full w-full"
-          style={{ transformStyle: "preserve-3d" }}
+        {/* Front Face */}
+        <div
+          className="liquid-glass absolute inset-0 flex flex-col items-center justify-center gap-3.5 overflow-hidden rounded-[8px] px-3 py-4"
+          style={{
+            backfaceVisibility: "hidden",
+            transform: "rotateY(0deg) translateZ(1px)",
+          }}
         >
-          {/* Front Face */}
           <div
-            className="liquid-glass absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[8px] p-7"
-            style={{ backfaceVisibility: "hidden" }}
-          >
-            <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-80"
-              style={{ background: style.accentBar }}
-            />
-
-            <div className="flex items-center justify-between">
-              <Icon3D name={item.icon} size={36} />
-              <span className="rounded-full border border-[#E1E9F5] bg-white/75 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#64748B] dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300">
-                Explore
-              </span>
-            </div>
-
-            <div>
-              <h3 className="font-display text-[21px] font-semibold tracking-[-0.02em] text-[#111827] dark:text-[var(--text)]">
-                {item.title}
-              </h3>
-              <p className="mt-1.5 line-clamp-2 text-[14px] leading-[1.55] text-[#4B5563] dark:text-[var(--text-muted)]">
-                {item.desc}
-              </p>
-            </div>
-          </div>
-
-          {/* Back Face */}
-          <div
-            className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[8px] border border-white/20 p-7 text-white shadow-xl"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-center transition-all duration-300"
             style={{
-              background: style.backGradient,
-              backfaceVisibility: "hidden",
-              transform: "rotateY(180deg)",
+              background:
+                "linear-gradient(90deg, #38bdf8, #818cf8, #c084fc, #38bdf8)",
+              opacity: isActive ? 1 : 0,
+              transform: isActive ? "scaleX(1)" : "scaleX(0)",
             }}
-          >
-            <div className="flex items-center gap-3">
-              <Icon3D name={item.icon} size={30} />
-              <h3 className="font-display text-[20px] font-bold tracking-[-0.02em] text-white">
-                {item.title}
-              </h3>
-            </div>
+          />
 
-            <p className="text-[14.5px] leading-[1.65] text-white/90">
-              {item.desc}
-            </p>
+          <Icon3D
+            name={item.icon}
+            size={48}
+            bgGradient={item.frontIconGradient}
+            hoverGradient={item.frontIconHoverGradient}
+            glowColor={item.iconGlow}
+          />
 
-            <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#5EEAD4]">
-              Purpose-Built Enterprise Architecture
-            </span>
+          <h4 className="font-display text-[15px] font-bold leading-snug tracking-[-0.015em] text-[#0F172A] dark:text-white">
+            {item.title}
+          </h4>
+        </div>
+
+        {/* Back Face */}
+        <div
+          className="absolute inset-0 flex flex-col items-center justify-center rounded-[8px] border border-white/30 px-4 py-3 text-center text-white shadow-[0_22px_44px_-8px_rgba(15,23,42,0.32)]"
+          style={{
+            background: item.backGradient,
+            backfaceVisibility: "hidden",
+            transform: "rotateY(180deg) translateZ(1px)",
+          }}
+        >
+          <div className="mb-1.5 flex items-center justify-center">
+            <Icon3D
+              name={item.icon}
+              size={34}
+              bgGradient="rgba(255, 255, 255, 0.18)"
+              glowColor="rgba(0,0,0,0.22)"
+            />
           </div>
-        </motion.div>
+          <h4 className="mb-1 font-display text-[15.5px] font-extrabold leading-tight tracking-[-0.015em] text-white">
+            {item.title}
+          </h4>
+          <p className="text-[12.5px] leading-[1.45] text-white/95">
+            {item.desc}
+          </p>
+        </div>
       </div>
-    </ScrollReveal>
+    </div>
   );
 }
 
 export default function IndustriesDesktop() {
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [pinnedId, setPinnedId] = useState<string | null>(null);
+  const activeId = hoveredId ?? pinnedId;
+
   return (
     <section
       id="industries"
-      className="border-y border-[#E1E9F5] bg-[#F4F8FD] py-24 dark:border-slate-800 dark:bg-[var(--bg-subtle)]"
+      className="relative overflow-hidden border-y border-[#E1E9F5] bg-[#F4F8FD] py-20 dark:border-slate-800 dark:bg-[var(--bg-subtle)]"
     >
-      <div className="mx-auto w-full max-w-[1312px] px-[clamp(20px,4.5vw,64px)]">
-        <ScrollReveal className="mx-auto mb-14 max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#E1E9F5] bg-white px-3.5 py-1.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#111827] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
-            <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" aria-hidden="true" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-20 -left-20 h-72 w-72 rounded-full bg-[#38BDF8]/16 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-[#F97316]/12 blur-3xl"
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-[clamp(20px,3.5vw,48px)]">
+        <ScrollReveal className="mx-auto mb-12 max-w-2xl text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#E1E9F5] bg-white/90 px-4 py-1.5 text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#1D4ED8] shadow-xs dark:border-slate-700 dark:bg-slate-900 dark:text-sky-300">
+            <FactoryOutlinedIcon sx={{ fontSize: 15 }} aria-hidden="true" />
             <span>{industriesHeader.badge}</span>
           </div>
 
-          <h2 className="mt-4 font-display text-[clamp(36px,4vw,52px)] font-bold leading-[1.08] tracking-[-0.02em] text-[#111827] dark:text-[var(--text)]">
+          <h2 className="mt-4 font-display text-[clamp(36px,4vw,52px)] font-bold leading-[1.08] tracking-[-0.02em] text-[#0F172A] dark:text-white">
             {industriesHeader.headlineLead}{" "}
-            <span className="bg-[linear-gradient(90deg,#1D4ED8,#0D9488)] bg-clip-text text-transparent">
+            <span className="bg-[linear-gradient(90deg,#F97316,#F43F5E)] bg-clip-text text-transparent">
               {industriesHeader.headlineAccent}
             </span>
           </h2>
 
-          <p className="mt-4 text-[16px] leading-[1.65] text-[#4B5563] dark:text-[var(--text-muted)]">
+          <p className="mt-3.5 text-[16px] leading-[1.65] text-[#334155] dark:text-slate-200">
             {industriesHeader.subtitle}
           </p>
         </ScrollReveal>
 
-        <div className="grid grid-cols-3 gap-6">
-          {industriesServed.map((item, idx) => (
-            <IndustryFlipCard
-              key={item.id}
-              item={item}
-              delay={(idx % 3) * 0.06}
-            />
-          ))}
-        </div>
+        <ScrollReveal delay={0.08}>
+          <div
+            className="mx-auto flex w-full max-w-[1220px] flex-row items-stretch justify-center gap-3.5 py-3"
+            style={{ perspective: "1600px" }}
+          >
+            {exactIndustries.map((item) => (
+              <FlipSectorCard
+                key={item.id}
+                item={item}
+                isActive={activeId === item.id}
+                hasActive={Boolean(activeId)}
+                onActivate={() => setHoveredId(item.id)}
+                onDeactivate={() =>
+                  setHoveredId((prev) => (prev === item.id ? null : prev))
+                }
+                onToggle={() =>
+                  setPinnedId((prev) => (prev === item.id ? null : item.id))
+                }
+              />
+            ))}
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

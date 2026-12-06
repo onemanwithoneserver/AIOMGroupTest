@@ -47,10 +47,6 @@ export default function TechStackMobile() {
             </span>{" "}
             {techStackHeader.headlineTail}
           </h2>
-
-          <p className="mt-3 text-[14.5px] leading-[1.6] text-[#4B5563] dark:text-[var(--text-muted)]">
-            {techStackHeader.subtitle}
-          </p>
         </ScrollReveal>
 
         <div

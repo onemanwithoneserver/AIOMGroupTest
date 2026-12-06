@@ -1,39 +1,67 @@
-import GroupOutlinedIcon from "@mui/icons-material/GroupOutlined";
-import StarIcon from "@mui/icons-material/Star";
-import RocketLaunchIcon from "@mui/icons-material/RocketLaunch";
-import CodeIcon from "@mui/icons-material/Code";
+import { useState } from "react";
 import ScrollReveal from "../../components/animations/ScrollReveal";
+import { Icon3D } from "../../components/ui/Icon3D";
 import { teamHeader, teamMembers, type TeamLeaderItem } from "./data";
-import { TeamSocialButtons } from "./desktop";
+import { ProfileOrbitAvatar, TeamSocialButtons } from "./desktop";
 
-function BadgeSymbol({
-  icon,
-  color,
+function TeamMobileCard({
+  member,
+  delay,
 }: {
-  icon: TeamLeaderItem["badgeIcon"];
-  color: string;
+  member: TeamLeaderItem;
+  delay: number;
 }) {
-  const sx = { fontSize: 14, color };
-  switch (icon) {
-    case "star":
-      return <StarIcon sx={sx} aria-hidden="true" />;
-    case "rocket":
-      return <RocketLaunchIcon sx={sx} aria-hidden="true" />;
-    case "code":
-      return <CodeIcon sx={sx} aria-hidden="true" />;
-  }
+  const [active, setActive] = useState(false);
+
+  return (
+    <ScrollReveal delay={delay}>
+      <article
+        onClick={() => setActive((prev) => !prev)}
+        className="group liquid-glass relative flex cursor-pointer flex-col items-center rounded-[8px] px-6 pt-8 pb-6 text-center"
+        style={{
+          borderTopWidth: "2px",
+          borderTopColor: member.borderTopColor,
+          zIndex: active ? 30 : 1,
+        }}
+      >
+        <ProfileOrbitAvatar
+          member={member}
+          isHovered={active}
+          size={92}
+          badgeSize={30}
+        />
+
+        <h4 className="mb-1.5 font-display text-[1.25rem] font-extrabold tracking-[-0.015em] text-[#0F172A] dark:text-white">
+          {member.name}
+        </h4>
+
+        <div
+          className="mb-3.5 inline-block text-[0.9rem] font-bold"
+          style={{ color: member.avatarColor }}
+        >
+          {member.role}
+        </div>
+
+        <p className="text-[14px] leading-[1.6] text-[#334155] dark:text-slate-200">
+          {member.bio}
+        </p>
+
+        <TeamSocialButtons />
+      </article>
+    </ScrollReveal>
+  );
 }
 
 export function TeamMobile() {
   return (
     <section
       id="team"
-      className="border-t border-[#E1E9F5] bg-[#FFFFFF] py-16 dark:border-slate-800 dark:bg-[var(--bg)]"
+      className="relative overflow-x-clip border-t border-[#E1E9F5] bg-[#F7FAFE] py-14 dark:border-slate-800 dark:bg-[var(--bg)]"
     >
-      <div className="mx-auto px-5">
-        <ScrollReveal className="mb-10 text-center">
-          <div className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full bg-[rgba(37,99,235,0.1)] px-4 py-2 text-[12px] font-bold uppercase tracking-[0.06em] text-[#2563EB]">
-            <GroupOutlinedIcon sx={{ fontSize: 16 }} aria-hidden="true" />
+      <div className="relative z-10 mx-auto px-5">
+        <ScrollReveal className="mb-9 text-center">
+          <div className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-white/90 px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#1E3A8A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-sky-300">
+            <Icon3D name="users" size={20} rounded="full" />
             <span>{teamHeader.badge}</span>
           </div>
 
@@ -55,55 +83,15 @@ export function TeamMobile() {
             </span>
             <span className="text-[1.2rem]">✨</span>
           </h2>
-
-          <p className="text-[14.5px] leading-[1.6] text-[#4B5563] dark:text-[var(--text-muted)]">
-            {teamHeader.subtitle}
-          </p>
         </ScrollReveal>
 
         <div className="grid grid-cols-1 gap-5">
           {teamMembers.map((member, idx) => (
-            <ScrollReveal key={member.id} delay={idx * 0.06}>
-              <article
-                className="group relative flex flex-col items-center overflow-hidden rounded-[8px] border border-slate-200/85 bg-white px-6 pt-8 pb-6 text-center shadow-[0_10px_30px_rgba(0,0,0,0.04)] dark:border-white/10 dark:bg-[#111827]"
-                style={{
-                  borderTopWidth: "2px",
-                  borderTopColor: member.borderTopColor,
-                }}
-              >
-                <div className="relative mx-auto mb-4 h-[92px] w-[92px]">
-                  <div
-                    className="flex h-full w-full items-center justify-center rounded-full border-4 border-white text-[1.85rem] font-extrabold shadow-[0_8px_24px_rgba(0,0,0,0.08)] dark:border-[#1f2937]"
-                    style={{
-                      background: member.avatarBg,
-                      color: member.avatarColor,
-                    }}
-                  >
-                    {member.initials}
-                  </div>
-                  <div className="absolute right-0 bottom-0 flex h-8 w-8 items-center justify-center rounded-full border-[3px] border-white bg-white shadow-[0_4px_12px_rgba(0,0,0,0.12)] dark:border-[#1f2937] dark:bg-[#1f2937]">
-                    <BadgeSymbol icon={member.badgeIcon} color={member.avatarColor} />
-                  </div>
-                </div>
-
-                <h4 className="mb-1.5 font-display text-[1.25rem] font-extrabold tracking-[-0.015em] text-[#111827] dark:text-[var(--text)]">
-                  {member.name}
-                </h4>
-
-                <div
-                  className="mb-3.5 inline-block text-[0.9rem] font-bold"
-                  style={{ color: member.avatarColor }}
-                >
-                  {member.role}
-                </div>
-
-                <p className="text-[14px] leading-[1.6] text-[#4B5563] dark:text-[var(--text-muted)]">
-                  {member.bio}
-                </p>
-
-                <TeamSocialButtons />
-              </article>
-            </ScrollReveal>
+            <TeamMobileCard
+              key={member.id}
+              member={member}
+              delay={idx * 0.06}
+            />
           ))}
         </div>
       </div>

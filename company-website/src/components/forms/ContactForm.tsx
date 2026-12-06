@@ -292,7 +292,7 @@ export default function ContactForm() {
         whileHover={{ y: -2, scale: 1.005 }}
         whileTap={{ scale: 0.985 }}
         transition={{ type: "spring", stiffness: 360, damping: 24 }}
-        className="group inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(15,118,110,0.28)] transition-shadow hover:shadow-[0_14px_30px_rgba(15,118,110,0.38)]"
+        className="group inline-flex min-h-[48px] w-auto min-w-[200px] cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-8 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(15,118,110,0.28)] transition-shadow hover:shadow-[0_14px_30px_rgba(15,118,110,0.38)]"
       >
         <SendOutlinedIcon
           fontSize="small"

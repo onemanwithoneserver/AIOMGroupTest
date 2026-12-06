@@ -11,15 +11,13 @@ export interface TeamLeaderItem {
   hoverBorderColor: string;
   hoverShadow: string;
   topBeamGradient: string;
-  badgeIcon: "star" | "rocket" | "code";
+  badgeIcon: "crown" | "rocket" | "code";
 }
 
 export const teamHeader = {
   badge: "OUR TEAM",
   titlePrefix: "The Minds Behind",
   titleHighlight: "AIOM",
-  subtitle:
-    "Led by industry veterans committed to pushing the boundaries of what enterprise technology can achieve.",
 };
 
 export const teamMembers: TeamLeaderItem[] = [
@@ -30,15 +28,15 @@ export const teamMembers: TeamLeaderItem[] = [
     role: "CEO & Founder",
     bio: "15+ years of extensive leadership in enterprise technology, scaling operations, and driving digital transformation across the Southeast Asian market.",
     theme: "blue",
-    avatarBg: "rgba(59, 130, 246, 0.1)",
-    avatarColor: "#3b82f6",
+    avatarBg: "linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%)",
+    avatarColor: "#2563EB",
     borderTopColor: "#3b82f6",
     hoverBorderColor: "rgba(59, 130, 246, 0.5)",
     hoverShadow:
       "0 26px 54px -10px rgba(15, 23, 42, 0.14), 0 0 35px rgba(59, 130, 246, 0.28)",
     topBeamGradient:
       "linear-gradient(90deg, #2563eb, #38bdf8, #818cf8, #2563eb)",
-    badgeIcon: "star",
+    badgeIcon: "crown",
   },
   {
     id: "pavan",
@@ -47,7 +45,7 @@ export const teamMembers: TeamLeaderItem[] = [
     role: "Director & Co-Founder",
     bio: "Distinguished AI researcher and lead architect with deep expertise in designing scalable, high-availability distributed computing systems.",
     theme: "green",
-    avatarBg: "rgba(16, 185, 129, 0.1)",
+    avatarBg: "linear-gradient(135deg, #14B8A6 0%, #2563EB 100%)",
     avatarColor: "#10b981",
     borderTopColor: "#10b981",
     hoverBorderColor: "rgba(16, 185, 129, 0.5)",
@@ -64,7 +62,7 @@ export const teamMembers: TeamLeaderItem[] = [
     role: "Head of Product",
     bio: "Former product lead at two unicorn startups. Masterfully drives the strategic platform roadmap, feature integration, and overarching UX strategy.",
     theme: "purple",
-    avatarBg: "rgba(139, 92, 246, 0.1)",
+    avatarBg: "linear-gradient(135deg, #8B5CF6 0%, #4F46E5 100%)",
     avatarColor: "#8b5cf6",
     borderTopColor: "#8b5cf6",
     hoverBorderColor: "rgba(139, 92, 246, 0.5)",

@@ -24,10 +24,6 @@ export function ContactMobile() {
               {contactHeader.titleHighlight}
             </span>
           </h2>
-
-          <p className="text-[14.5px] leading-[1.6] text-[#4B5563] dark:text-[var(--text-muted)]">
-            {contactHeader.description}
-          </p>
         </ScrollReveal>
 
         <div className="grid grid-cols-1 gap-6">
@@ -51,12 +47,12 @@ export function ContactMobile() {
                     className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-80"
                     style={{ background: card.accentBar }}
                   />
-                  <Icon3D name={card.icon} size={24} />
+                  <Icon3D name={card.icon} size={38} />
                   <div className="min-w-0">
-                    <div className="mb-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6B7280] dark:text-slate-400">
+                    <div className="mb-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#334155] dark:text-slate-300">
                       {card.label}
                     </div>
-                    <div className="truncate text-[14.5px] font-semibold text-[#111827] dark:text-[var(--text)]">
+                    <div className="truncate text-[14.5px] font-bold text-[#0F172A] dark:text-white">
                       {card.value}
                     </div>
                   </div>

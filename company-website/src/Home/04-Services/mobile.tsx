@@ -10,7 +10,7 @@ import {
 
 export default function ServicesMobile() {
   return (
-    <section id="services" className="bg-white py-16 dark:bg-[var(--bg)]">
+    <section id="services" className="relative overflow-hidden bg-[#F7FAFE] py-14 dark:bg-[var(--bg)]">
       <div className="mx-auto w-full px-5">
         <ScrollReveal className="mb-10 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E1E9F5] bg-[#F4F8FD] px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#111827] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
@@ -27,10 +27,6 @@ export default function ServicesMobile() {
               {servicesHeader.headlineAccent}
             </span>
           </h2>
-
-          <p className="mt-3 text-[14.5px] leading-[1.6] text-[#4B5563] dark:text-[var(--text-muted)]">
-            {servicesHeader.subtitle}
-          </p>
         </ScrollReveal>
 
         <div className="grid grid-cols-1 gap-4">
@@ -47,13 +43,13 @@ export default function ServicesMobile() {
                 />
 
                 <div className="mb-3 flex items-center gap-3.5">
-                  <Icon3D name={service.icon} size={28} />
-                  <h4 className="font-display text-[17.5px] font-bold leading-snug text-[#111827] dark:text-[var(--text)]">
+                  <Icon3D name={service.icon} size={38} />
+                  <h4 className="font-display text-[17.5px] font-bold leading-snug text-[#0F172A] dark:text-white">
                     {service.title}
                   </h4>
                 </div>
 
-                <p className="text-[14px] leading-[1.6] text-[#4B5563] dark:text-[var(--text-secondary)]">
+                <p className="text-[14px] leading-[1.6] text-[#334155] dark:text-slate-200">
                   {service.desc}
                 </p>
 
@@ -61,7 +57,7 @@ export default function ServicesMobile() {
                   {service.bullets.map((bullet) => (
                     <li
                       key={bullet}
-                      className="flex items-center gap-2 text-[0.875rem] font-medium text-[#334155] dark:text-slate-300"
+                      className="flex items-center gap-2 text-[0.875rem] font-medium text-[#1E293B] dark:text-slate-200"
                     >
                       <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600/10 text-[#2563EB] dark:bg-blue-600/20 dark:text-blue-300">
                         <CheckIcon sx={{ fontSize: 13 }} aria-hidden="true" />

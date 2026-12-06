@@ -3,8 +3,6 @@ export const techStackHeader = {
   headlineLead: "Built on",
   headlineAccent: "Best-in-Class",
   headlineTail: "Tech",
-  subtitle:
-    "We leverage modern, scalable, and enterprise-approved technologies to guarantee performance, security, and longevity.",
 };
 
 export interface TechLogoItem {

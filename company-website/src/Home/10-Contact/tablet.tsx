@@ -19,7 +19,7 @@ export function ContactTablet() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-[900px] px-8">
+      <div className="relative mx-auto max-w-[960px] px-7">
         <ScrollReveal className="mx-auto mb-10 max-w-[640px] text-center">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#E1E9F5] bg-white px-3.5 py-1.5 dark:border-slate-700 dark:bg-slate-900">
             <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" />
@@ -34,10 +34,6 @@ export function ContactTablet() {
               {contactHeader.titleHighlight}
             </span>
           </h2>
-
-          <p className="text-[15.5px] leading-[1.65] text-[#4B5563] dark:text-[var(--text-muted)]">
-            {contactHeader.description}
-          </p>
         </ScrollReveal>
 
         <div className="grid grid-cols-1 gap-7">
@@ -61,12 +57,12 @@ export function ContactTablet() {
                     className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-80"
                     style={{ background: card.accentBar }}
                   />
-                  <Icon3D name={card.icon} size={24} />
+                  <Icon3D name={card.icon} size={40} />
                   <div className="min-w-0">
-                    <div className="mb-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6B7280] dark:text-slate-400">
+                    <div className="mb-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#334155] dark:text-slate-300">
                       {card.label}
                     </div>
-                    <div className="truncate text-[13.5px] font-semibold text-[#111827] dark:text-[var(--text)]">
+                    <div className="truncate text-[13.5px] font-bold text-[#0F172A] dark:text-white">
                       {card.value}
                     </div>
                   </div>

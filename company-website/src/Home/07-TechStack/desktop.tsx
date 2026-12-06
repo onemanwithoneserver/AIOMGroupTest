@@ -32,8 +32,12 @@ function TechLogoTile({ item }: { item: TechLogoItem }) {
 
 export default function TechStackDesktop() {
   return (
-    <section id="tech" className="bg-white py-24 dark:bg-[var(--bg)]">
-      <div className="mx-auto w-full max-w-[1312px] px-[clamp(20px,4.5vw,64px)]">
+    <section id="tech" className="relative overflow-hidden bg-white py-20 dark:bg-[var(--bg)]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/2 h-64 w-96 -translate-x-1/2 rounded-full bg-[#38BDF8]/12 blur-3xl"
+      />
+      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-[clamp(20px,3.5vw,48px)]">
         <ScrollReveal className="mx-auto mb-14 max-w-2xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E1E9F5] bg-[#F4F8FD] px-3.5 py-1.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#111827] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
             <span className="h-2 w-2 rounded-full bg-[#0E7490]" aria-hidden="true" />
@@ -47,10 +51,6 @@ export default function TechStackDesktop() {
             </span>{" "}
             {techStackHeader.headlineTail}
           </h2>
-
-          <p className="mt-4 text-[16px] leading-[1.65] text-[#4B5563] dark:text-[var(--text-muted)]">
-            {techStackHeader.subtitle}
-          </p>
         </ScrollReveal>
 
         <ScrollReveal delay={0.08}>

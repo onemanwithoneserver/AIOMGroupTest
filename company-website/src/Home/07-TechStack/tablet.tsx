@@ -32,8 +32,8 @@ function TechLogoTile({ item }: { item: TechLogoItem }) {
 
 export default function TechStackTablet() {
   return (
-    <section id="tech" className="bg-white py-20 dark:bg-[var(--bg)]">
-      <div className="mx-auto w-full max-w-[900px] px-8">
+    <section id="tech" className="relative overflow-hidden bg-white py-16 dark:bg-[var(--bg)]">
+      <div className="relative z-10 mx-auto w-full max-w-[960px] px-7">
         <ScrollReveal className="mx-auto mb-10 max-w-2xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E1E9F5] bg-[#F4F8FD] px-3.5 py-1.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#111827] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
             <span className="h-2 w-2 rounded-full bg-[#0E7490]" aria-hidden="true" />
@@ -47,10 +47,6 @@ export default function TechStackTablet() {
             </span>{" "}
             {techStackHeader.headlineTail}
           </h2>
-
-          <p className="mt-3 text-[15.5px] leading-[1.65] text-[#4B5563] dark:text-[var(--text-muted)]">
-            {techStackHeader.subtitle}
-          </p>
         </ScrollReveal>
 
         <ScrollReveal delay={0.06}>

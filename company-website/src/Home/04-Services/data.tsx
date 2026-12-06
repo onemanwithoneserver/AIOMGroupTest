@@ -14,8 +14,6 @@ export const servicesHeader = {
   badge: "Our Services",
   headlineLead: "End-to-End",
   headlineAccent: "Technology Services",
-  subtitle:
-    "From initial concept and architectural design to global deployment and maintenance - we cover every dimension of enterprise technology.",
 };
 
 export const exactServiceCards: ExactServiceCardItem[] = [
