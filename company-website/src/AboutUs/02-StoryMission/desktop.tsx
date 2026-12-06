@@ -111,7 +111,7 @@ export default function StoryMissionDesktop() {
                 className="flex h-full flex-col p-7"
                 style={{ borderTopWidth: "2px", borderTopColor: pillar.accent }}
               >
-                <div className="h-14 w-14 overflow-hidden rounded-[8px] border border-[#CBD5E1]/70 bg-white p-1 shadow-xs">
+                <div className="h-14 w-14 overflow-hidden rounded-[8px] p-1 hover:shadow-2xs">
                   <img
                     src={assetUrl(pillar.iconImg)}
                     alt={pillar.title}

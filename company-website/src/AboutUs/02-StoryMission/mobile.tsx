@@ -67,7 +67,7 @@ export default function StoryMissionMobile() {
           {missionPillars.map((pillar) => (
             <div key={pillar.id} className="liquid-glass rounded-[8px] p-5">
               <div className="flex items-center gap-3.5">
-                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-[8px] border border-[#CBD5E1]/70 bg-white p-0.5">
+                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-[8px] p-0.5">
                   <img
                     src={assetUrl(pillar.iconImg)}
                     alt={pillar.title}
