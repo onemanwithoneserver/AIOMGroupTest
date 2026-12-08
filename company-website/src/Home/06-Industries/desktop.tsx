@@ -67,8 +67,7 @@ function FlipSectorCard({
           <div
             className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-center transition-all duration-300"
             style={{
-              background:
-                "linear-gradient(90deg, #38bdf8, #818cf8, #c084fc, #38bdf8)",
+              backgroundColor: item.frontIconGradient,
               opacity: isActive ? 1 : 0,
               transform: isActive ? "scaleX(1)" : "scaleX(0)",
             }}

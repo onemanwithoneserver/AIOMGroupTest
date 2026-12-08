@@ -43,39 +43,39 @@ interface Icon3DProps {
   className?: string;
 }
 
-const ICON_GRADIENTS: Record<Icon3DName, [string, string, string]> = {
-  spark: ["#67E8F9", "#2563EB", "#1E1B4B"],
-  agent: ["#67E8F9", "#0D9488", "#1E3A8A"],
-  eye: ["#5EEAD4", "#0D9488", "#134E4A"],
-  flag: ["#6EE7B7", "#059669", "#064E3B"],
-  shield: ["#7DD3FC", "#0284C7", "#0C4A6E"],
-  code: ["#A5B4FC", "#4F46E5", "#1E1B4B"],
-  cloud: ["#67E8F9", "#0EA5E9", "#0369A1"],
-  phone: ["#5EEAD4", "#14B8A6", "#115E59"],
-  browser: ["#93C5FD", "#2563EB", "#1E3A8A"],
-  pen: ["#F9A8D4", "#EC4899", "#831843"],
-  database: ["#C4B5FD", "#7C3AED", "#3B0764"],
-  heart: ["#FDA4AF", "#F43F5E", "#881337"],
-  building: ["#6EE7B7", "#10B981", "#064E3B"],
-  government: ["#67E8F9", "#0891B2", "#164E63"],
-  card: ["#93C5FD", "#3B82F6", "#1D4ED8"],
-  cart: ["#FDE68A", "#F59E0B", "#92400E"],
-  education: ["#5EEAD4", "#0F766E", "#134E4A"],
-  mail: ["#93C5FD", "#2563EB", "#1E3A8A"],
-  location: ["#6EE7B7", "#10B981", "#064E3B"],
-  call: ["#5EEAD4", "#0D9488", "#115E59"],
-  crown: ["#FDE047", "#3B82F6", "#1E3A8A"],
-  star: ["#7DD3FC", "#2563EB", "#1E3A8A"],
-  rocket: ["#6EE7B7", "#10B981", "#065F46"],
-  users: ["#93C5FD", "#2563EB", "#1E3A8A"],
-  hospital: ["#7DD3FC", "#2563EB", "#1E3A8A"],
-  ehr: ["#5EEAD4", "#0D9488", "#115E59"],
-  video: ["#C4B5FD", "#7C3AED", "#4C1D95"],
-  pharmacy: ["#F9A8D4", "#EC4899", "#9D174D"],
-  lims: ["#FDE68A", "#F59E0B", "#92400E"],
-  network: ["#C4B5FD", "#7C3AED", "#3B0764"],
-  lock: ["#FDBA74", "#EA580C", "#7C2D12"],
-  chart: ["#F9A8D4", "#DB2777", "#831843"],
+const ICON_COLORS: Record<Icon3DName, string> = {
+  spark: "#2563EB",
+  agent: "#0D9488",
+  eye: "#0D9488",
+  flag: "#059669",
+  shield: "#0284C7",
+  code: "#4F46E5",
+  cloud: "#0284C7",
+  phone: "#0D9488",
+  browser: "#2563EB",
+  pen: "#DB2777",
+  database: "#7C3AED",
+  heart: "#E11D48",
+  building: "#059669",
+  government: "#0891B2",
+  card: "#2563EB",
+  cart: "#D97706",
+  education: "#0F766E",
+  mail: "#2563EB",
+  location: "#059669",
+  call: "#0D9488",
+  crown: "#2563EB",
+  star: "#2563EB",
+  rocket: "#059669",
+  users: "#2563EB",
+  hospital: "#2563EB",
+  ehr: "#0D9488",
+  video: "#7C3AED",
+  pharmacy: "#DB2777",
+  lims: "#D97706",
+  network: "#7C3AED",
+  lock: "#EA580C",
+  chart: "#DB2777",
 };
 
 export function Icon3D({
@@ -85,12 +85,14 @@ export function Icon3D({
   hoverGradient,
   bgGradient,
   glowColor,
-  flat = false,
+  flat = true,
   className = "",
 }: Icon3DProps) {
-  const [c1, c2, c3] = ICON_GRADIENTS[name];
+  const solidBase = ICON_COLORS[name];
+  const resolvedBg =
+    bgGradient && !bgGradient.includes("gradient") ? bgGradient : solidBase;
   const glyphSize = Math.round(size * 0.52);
-  const shadowColor = glowColor ?? `${c2}70`;
+  const shadowColor = glowColor ?? `${solidBase}40`;
   const radiusClass =
     rounded === "full"
       ? "rounded-full"
@@ -104,10 +106,7 @@ export function Icon3D({
       style={{
         width: size,
         height: size,
-        background: flat
-          ? (bgGradient ?? c2)
-          : (bgGradient ??
-            `linear-gradient(140deg, ${c1} 0%, ${c2} 52%, ${c3} 100%)`),
+        background: flat ? resolvedBg : (bgGradient ?? solidBase),
         boxShadow: flat
           ? "0 2px 8px rgba(15, 23, 42, 0.08)"
           : `0 10px 22px -6px ${shadowColor}, 0 2px 6px -1px rgba(15,23,42,0.18), inset 0 2px 2px rgba(255,255,255,0.62), inset 0 -3px 5px rgba(0,0,0,0.28), inset 1px 0 1px rgba(255,255,255,0.35)`,
@@ -124,7 +123,6 @@ export function Icon3D({
         />
       )}
 
-      {/* Blender-style top-left softbox specular reflection dome */}
       {!flat && (
         <span
           className="pointer-events-none absolute -top-1/4 -left-1/4 h-3/4 w-3/4 rounded-full"
@@ -135,7 +133,6 @@ export function Icon3D({
         />
       )}
 
-      {/* Crisp top glass rim */}
       {!flat && (
         <span
           className="pointer-events-none absolute inset-x-0 top-0 h-[44%]"
@@ -146,12 +143,11 @@ export function Icon3D({
         />
       )}
 
-      {/* Bottom ambient bounce rim light */}
       {!flat && (
         <span
           className="pointer-events-none absolute inset-x-1 bottom-0 h-[24%] rounded-full"
           style={{
-            background: `radial-gradient(ellipse at 50% 100%, ${c1}55 0%, transparent 72%)`,
+            background: `radial-gradient(ellipse at 50% 100%, ${solidBase}55 0%, transparent 72%)`,
           }}
         />
       )}

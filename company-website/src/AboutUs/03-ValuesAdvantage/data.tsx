@@ -31,7 +31,7 @@ export const competitiveAdvantages: CompetitiveAdvantageItem[] = [
     desc: "Automating critical workflows with applied AI to reduce overhead, accelerate delivery, and optimize resource allocation.",
     accent: "#1D4ED8",
     icon: "chart",
-    iconGradient: "linear-gradient(140deg,#93C5FD 0%,#2563EB 52%,#1E3A8A 100%)",
+    iconGradient: "#1D4ED8",
   },
   {
     number: "02",
@@ -39,7 +39,7 @@ export const competitiveAdvantages: CompetitiveAdvantageItem[] = [
     desc: "Tailored software and clinical platforms backed by metrics-driven QA, ITIL/Agile maturity, and dependable uptime.",
     accent: "#0D9488",
     icon: "shield",
-    iconGradient: "linear-gradient(140deg,#5EEAD4 0%,#0D9488 52%,#134E4A 100%)",
+    iconGradient: "#0D9488",
   },
   {
     number: "03",
@@ -47,7 +47,7 @@ export const competitiveAdvantages: CompetitiveAdvantageItem[] = [
     desc: "Long-term partnerships built around personalized support, proactive consulting, and clear business outcomes.",
     accent: "#7C3AED",
     icon: "users",
-    iconGradient: "linear-gradient(140deg,#C4B5FD 0%,#7C3AED 52%,#3B0764 100%)",
+    iconGradient: "#7C3AED",
   },
   {
     number: "04",
@@ -55,6 +55,6 @@ export const competitiveAdvantages: CompetitiveAdvantageItem[] = [
     desc: "Continuous advancement in healthcare interoperability, sovereign cloud, and intelligent automation.",
     accent: "#047857",
     icon: "rocket",
-    iconGradient: "linear-gradient(140deg,#6EE7B7 0%,#059669 52%,#064E3B 100%)",
+    iconGradient: "#059669",
   },
 ];

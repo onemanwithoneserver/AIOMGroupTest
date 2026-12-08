@@ -197,11 +197,7 @@ export function ProfileOrbitAvatar({
             name={member.badgeIcon}
             size={badgeSize}
             rounded="full"
-            bgGradient={
-              isPen
-                ? "linear-gradient(140deg,#C4B5FD 0%,#7C3AED 52%,#3B0764 100%)"
-                : undefined
-            }
+            bgGradient={isPen ? "#7C3AED" : undefined}
           />
         </motion.div>
       </motion.div>
