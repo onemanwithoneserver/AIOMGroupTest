@@ -633,7 +633,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                       </div>
 
                       <h4 className="mt-3.5 font-display text-[21px] font-extrabold tracking-[-0.02em] text-white">
-                        PulseNeX &amp; MEDISYS™
+                       MEDISYS
                       </h4>
                       <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-200">
                         AI-powered connected hospital OS uniting clinical workflows,

@@ -39,6 +39,7 @@ interface Icon3DProps {
   hoverGradient?: string;
   bgGradient?: string;
   glowColor?: string;
+  flat?: boolean;
   className?: string;
 }
 
@@ -84,6 +85,7 @@ export function Icon3D({
   hoverGradient,
   bgGradient,
   glowColor,
+  flat = false,
   className = "",
 }: Icon3DProps) {
   const [c1, c2, c3] = ICON_GRADIENTS[name];
@@ -102,15 +104,20 @@ export function Icon3D({
       style={{
         width: size,
         height: size,
-        background:
-          bgGradient ??
-          `linear-gradient(140deg, ${c1} 0%, ${c2} 52%, ${c3} 100%)`,
-        boxShadow: `0 10px 22px -6px ${shadowColor}, 0 2px 6px -1px rgba(15,23,42,0.18), inset 0 2px 2px rgba(255,255,255,0.62), inset 0 -3px 5px rgba(0,0,0,0.28), inset 1px 0 1px rgba(255,255,255,0.35)`,
-        border: "1px solid rgba(255, 255, 255, 0.36)",
+        background: flat
+          ? (bgGradient ?? c2)
+          : (bgGradient ??
+            `linear-gradient(140deg, ${c1} 0%, ${c2} 52%, ${c3} 100%)`),
+        boxShadow: flat
+          ? "0 2px 8px rgba(15, 23, 42, 0.08)"
+          : `0 10px 22px -6px ${shadowColor}, 0 2px 6px -1px rgba(15,23,42,0.18), inset 0 2px 2px rgba(255,255,255,0.62), inset 0 -3px 5px rgba(0,0,0,0.28), inset 1px 0 1px rgba(255,255,255,0.35)`,
+        border: flat
+          ? "1px solid rgba(255, 255, 255, 0.14)"
+          : "1px solid rgba(255, 255, 255, 0.36)",
       }}
       aria-hidden="true"
     >
-      {hoverGradient && (
+      {hoverGradient && !flat && (
         <span
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           style={{ background: hoverGradient }}
@@ -118,30 +125,36 @@ export function Icon3D({
       )}
 
       {/* Blender-style top-left softbox specular reflection dome */}
-      <span
-        className="pointer-events-none absolute -top-1/4 -left-1/4 h-3/4 w-3/4 rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.12) 48%, rgba(255,255,255,0) 74%)",
-        }}
-      />
+      {!flat && (
+        <span
+          className="pointer-events-none absolute -top-1/4 -left-1/4 h-3/4 w-3/4 rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.12) 48%, rgba(255,255,255,0) 74%)",
+          }}
+        />
+      )}
 
       {/* Crisp top glass rim */}
-      <span
-        className="pointer-events-none absolute inset-x-0 top-0 h-[44%]"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 100%)",
-        }}
-      />
+      {!flat && (
+        <span
+          className="pointer-events-none absolute inset-x-0 top-0 h-[44%]"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 100%)",
+          }}
+        />
+      )}
 
       {/* Bottom ambient bounce rim light */}
-      <span
-        className="pointer-events-none absolute inset-x-1 bottom-0 h-[24%] rounded-full"
-        style={{
-          background: `radial-gradient(ellipse at 50% 100%, ${c1}55 0%, transparent 72%)`,
-        }}
-      />
+      {!flat && (
+        <span
+          className="pointer-events-none absolute inset-x-1 bottom-0 h-[24%] rounded-full"
+          style={{
+            background: `radial-gradient(ellipse at 50% 100%, ${c1}55 0%, transparent 72%)`,
+          }}
+        />
+      )}
 
       <svg
         width={glyphSize}
@@ -150,10 +163,14 @@ export function Icon3D({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="relative z-10 transition-transform duration-300 group-hover:scale-105"
-        style={{
-          filter:
-            "drop-shadow(0 2px 3px rgba(0,0,0,0.26)) drop-shadow(0 0 6px rgba(255,255,255,0.24))",
-        }}
+        style={
+          flat
+            ? undefined
+            : {
+                filter:
+                  "drop-shadow(0 2px 3px rgba(0,0,0,0.26)) drop-shadow(0 0 6px rgba(255,255,255,0.24))",
+              }
+        }
       >
         {renderWhiteIconPath(name)}
       </svg>
@@ -170,60 +187,29 @@ function renderWhiteIconPath(name: Icon3DName) {
     case "agent":
       return (
         <>
-          {/* Neural node antenna */}
-          <path d="M12 2.4V5" stroke={stroke} strokeWidth="1.9" strokeLinecap="round" />
-          <circle cx="12" cy="2.3" r="1.35" fill={fill} />
-          {/* Side audio / sensor pods */}
+          {/* Outer AI circuit pins */}
           <path
-            d="M3.2 10.6V14.4M20.8 10.6V14.4"
-            stroke={stroke}
-            strokeWidth="2.1"
-            strokeLinecap="round"
-          />
-          {/* Rounded AI agent head & visor */}
-          <rect
-            x="4.8"
-            y="5.2"
-            width="14.4"
-            height="14.2"
-            rx="4.8"
-            fill={fill}
-            fillOpacity="0.24"
+            d="M9.5 3V6M14.5 3V6M9.5 18V21M14.5 18V21M3 9.5H6M3 14.5H6M18 9.5H21M18 14.5H21"
             stroke={stroke}
             strokeWidth="1.9"
+            strokeLinecap="round"
           />
-          {/* Inner dark visor glass */}
+          {/* AI core housing */}
           <rect
-            x="6.8"
-            y="8.2"
-            width="10.4"
-            height="8.4"
-            rx="3.1"
-            fill="#07152E"
-            fillOpacity="0.58"
+            x="6"
+            y="6"
+            width="12"
+            height="12"
+            rx="2.8"
+            fill={fill}
+            fillOpacity="0.22"
             stroke={stroke}
-            strokeOpacity="0.55"
-            strokeWidth="1.1"
+            strokeWidth="2"
           />
-          {/* Expressive glowing AI agent eyes */}
+          {/* Crisp neural intelligence core spark */}
           <path
-            d="M8.7 12C9 11.15 10.1 11.15 10.4 12"
-            stroke={stroke}
-            strokeWidth="1.85"
-            strokeLinecap="round"
-          />
-          <path
-            d="M13.6 12C13.9 11.15 15 11.15 15.3 12"
-            stroke={stroke}
-            strokeWidth="1.85"
-            strokeLinecap="round"
-          />
-          {/* Friendly agent smile */}
-          <path
-            d="M10.4 14.2C10.9 14.95 13.1 14.95 13.6 14.2"
-            stroke={stroke}
-            strokeWidth="1.75"
-            strokeLinecap="round"
+            d="M12 8.4L13.1 10.9L15.6 12L13.1 13.1L12 15.6L10.9 13.1L8.4 12L10.9 10.9Z"
+            fill={fill}
           />
         </>
       );

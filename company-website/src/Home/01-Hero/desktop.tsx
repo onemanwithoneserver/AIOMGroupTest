@@ -7,15 +7,11 @@ import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import { ensureGsapRegistered, gsap } from "../../components/lib/gsap";
 import { useReducedMotion } from "../../components/hooks/useReducedMotion";
 import SceneLoader from "../../components/three/SceneLoader";
-import { useAppStore } from "../../components/store/useAppStore";
-import { AnimatedMetric, heroData, robotSquad } from "./data";
+import { AnimatedMetric, heroData } from "./data";
 
 export default function HeroDesktop() {
   const heroRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
-  const activeRobotIndex = useAppStore((s) => s.activeRobotIndex);
-  const currentRobot =
-    robotSquad[activeRobotIndex % robotSquad.length] ?? robotSquad[0];
 
   useGSAP(
     () => {
@@ -40,23 +36,6 @@ export default function HeroDesktop() {
       className="hero-surface relative overflow-hidden pt-24 pb-14"
     >
       <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute -top-24 -left-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(29,78,216,0.14)_0%,transparent_70%)] blur-3xl dark:bg-[radial-gradient(circle,rgba(59,130,246,0.22)_0%,transparent_70%)]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute bottom-0 left-[22%] h-[340px] w-[340px] rounded-full bg-[radial-gradient(circle,rgba(13,148,136,0.12)_0%,transparent_70%)] blur-3xl dark:bg-[radial-gradient(circle,rgba(20,184,166,0.18)_0%,transparent_70%)]"
-        aria-hidden="true"
-      />
-      {!reducedMotion && (
-        <motion.div
-          animate={{ x: [0, 26, -14, 0], y: [0, -18, 12, 0], scale: [1, 1.08, 0.96, 1] }}
-          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-          style={{ background: `radial-gradient(circle, ${currentRobot.accent}22 0%, transparent 70%)` }}
-          className="pointer-events-none absolute top-12 right-[8%] h-[440px] w-[440px] rounded-full blur-3xl transition-colors duration-700"
-          aria-hidden="true"
-        />
-      )}
 
       <div className="relative z-10 mx-auto w-full max-w-[1260px] px-8">
         <div className="grid grid-cols-[minmax(0,1fr)_540px] items-center gap-x-10 gap-y-6">

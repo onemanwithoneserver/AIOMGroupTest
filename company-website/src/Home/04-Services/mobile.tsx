@@ -24,7 +24,7 @@ export default function ServicesMobile() {
 
           <h2 className="mt-3.5 font-display text-[32px] font-bold leading-[1.1] tracking-[-0.02em] text-[#111827] dark:text-[var(--text)]">
             {servicesHeader.headlineLead}{" "}
-            <span className="bg-[linear-gradient(90deg,#1D4ED8,#0D9488)] bg-clip-text text-transparent">
+            <span className="text-[#1D4ED8] dark:text-sky-400">
               {servicesHeader.headlineAccent}
             </span>
           </h2>
@@ -49,6 +49,7 @@ export default function ServicesMobile() {
                     size={38}
                     bgGradient={service.iconBgGradient}
                     glowColor={service.iconGlowColor}
+                    flat
                   />
                   <h4 className="font-display text-[17.5px] font-bold leading-snug text-[#0F172A] dark:text-white">
                     {service.title}

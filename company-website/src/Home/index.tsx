@@ -4,7 +4,6 @@ import Clients from "./03-Clients";
 import Services from "./04-Services";
 import PulseNeX from "./05-PulseNeX";
 import Industries from "./06-Industries";
-import TechStack from "./07-TechStack";
 import { Contact } from "./10-Contact";
 import type { PageView } from "../components/store/useAppStore";
 
@@ -15,7 +14,6 @@ export {
   Services,
   PulseNeX,
   Industries,
-  TechStack,
   Contact,
 };
 
@@ -31,7 +29,6 @@ export function Home({ onNavigate }: HomeProps) {
       <Services />
       <PulseNeX />
       <Industries />
-      <TechStack />
       <About onNavigate={onNavigate} />
       <Contact onNavigate={onNavigate} />
     </>

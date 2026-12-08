@@ -1,8 +1,7 @@
-import { lazy, Suspense, useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
-  useMotionTemplate,
   useMotionValue,
   useSpring,
   useTransform,
@@ -11,21 +10,7 @@ import { assetUrl, robotSquad } from "../data/siteData";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { useAppStore } from "../store/useAppStore";
 import { playRobotWaveSound } from "../lib/sound";
-
-const HeroHoloCanvas = lazy(() => import("./HeroHoloCanvas"));
-
-function detectWebGL(): boolean {
-  if (typeof window === "undefined") return false;
-  try {
-    const canvas = document.createElement("canvas");
-    return Boolean(
-      window.WebGLRenderingContext &&
-        (canvas.getContext("webgl2") || canvas.getContext("webgl"))
-    );
-  } catch {
-    return false;
-  }
-}
+import FloatingTechStack from "./FloatingTechStack";
 
 /**
  * AIOM Hero Robot Stage:
@@ -49,28 +34,20 @@ export default function HeroScene() {
 
   const [isVisible, setIsVisible] = useState(true);
   const [tabVisible, setTabVisible] = useState(true);
+  const [isHoveringStage, setIsHoveringStage] = useState(false);
   const [pulse, setPulse] = useState(false);
-  const [webglReady, setWebglReady] = useState(false);
 
-  // Interactive 3D perspective tilt + cursor spotlight
+  // Interactive 3D perspective tilt
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const spotX = useMotionValue(50);
-  const spotY = useMotionValue(45);
   const smoothX = useSpring(mx, { stiffness: 190, damping: 24 });
   const smoothY = useSpring(my, { stiffness: 190, damping: 24 });
   const rotateY = useTransform(smoothX, [-0.5, 0.5], [-12, 12]);
   const rotateX = useTransform(smoothY, [-0.5, 0.5], [8, -8]);
 
-  // Load the 3D hologram chunk after idle on desktop only, and preload remaining robot WebPs after first paint
+  // Preload remaining robot WebPs after first paint
   useEffect(() => {
-    const isDesktop =
-      typeof window !== "undefined" &&
-      window.matchMedia("(min-width: 768px)").matches;
-    const canWebGL = isDesktop && detectWebGL();
-
     const loadDeferredAssets = () => {
-      if (canWebGL) setWebglReady(true);
       robotSquad.slice(1).forEach((r) => {
         const img = new Image();
         img.src = assetUrl(r.image);
@@ -111,21 +88,19 @@ export default function HeroScene() {
     };
   }, []);
 
-  // Auto-advance one-by-one through all 5 robots every 5 seconds
+  // Auto-advance one-by-one through all 5 robots every 5 seconds (paused while hovering)
   useEffect(() => {
-    if (!isVisible || !tabVisible) return;
+    if (!isVisible || !tabVisible || isHoveringStage) return;
     const timer = window.setInterval(() => {
       const current = useAppStore.getState().activeRobotIndex;
       setActiveRobotIndex((current + 1) % robotSquad.length);
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [isVisible, tabVisible, activeRobotIndex, setActiveRobotIndex]);
+  }, [isVisible, tabVisible, isHoveringStage, activeRobotIndex, setActiveRobotIndex]);
 
   const safeIdx = activeRobotIndex % robotSquad.length;
   const currentRobot = robotSquad[safeIdx] ?? robotSquad[0];
   const labelColor = theme === "dark" ? currentRobot.accent : currentRobot.ink;
-
-  const cursorGlow = useMotionTemplate`radial-gradient(240px circle at ${spotX}% ${spotY}%, ${currentRobot.accent}24, transparent 70%)`;
 
   function selectRobot(nextIdx: number) {
     setActiveRobotIndex(nextIdx);
@@ -141,15 +116,12 @@ export default function HeroScene() {
     const ny = (e.clientY - rect.top) / Math.max(1, rect.height);
     mx.set(nx - 0.5);
     my.set(ny - 0.5);
-    spotX.set(nx * 100);
-    spotY.set(ny * 100);
   }
 
   function handlePointerLeave() {
+    setIsHoveringStage(false);
     mx.set(0);
     my.set(0);
-    spotX.set(50);
-    spotY.set(45);
   }
 
   const sideSilverId = `sideSilver-${svgUid}`;
@@ -170,7 +142,7 @@ export default function HeroScene() {
       className="relative mx-auto flex w-[320px] flex-col sm:w-[460px] lg:w-[540px]"
     >
       <div className="relative z-20 mx-auto mb-5 w-full max-w-[460px]">
-        <div className="liquid-glass-card relative flex min-h-[72px] items-center overflow-hidden rounded-[4px] px-4 pt-3 pb-4">
+        <div className="liquid-glass-card relative flex min-h-[72px] items-center overflow-hidden rounded-[8px] px-4 pt-3 pb-4">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={currentRobot.id}
@@ -190,7 +162,7 @@ export default function HeroScene() {
                 </p>
               </div>
               <span
-                className="liquid-glass-chip shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-[0.08em] uppercase sm:text-[10.5px]"
+                className="liquid-glass-chip shrink-0 rounded-[4px] px-2.5 py-0.5 text-[10px] font-bold tracking-[0.08em] uppercase sm:text-[10.5px]"
                 style={{ color: labelColor }}
               >
                 {currentRobot.tag}
@@ -199,24 +171,32 @@ export default function HeroScene() {
           </AnimatePresence>
         </div>
 
-        {/* Larger Rounded Speech-Bubble Triangle + Progress Line Traveling Through the Triangle Tip */}
+        {/* Seamless Speech-Bubble Pointer + Animated Progress Border Matched to 8px Card Radius */}
         <svg
           viewBox="0 0 460 22"
           preserveAspectRatio="none"
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-[15px] left-0 z-20 h-[22px] w-full overflow-visible"
+          className="pointer-events-none absolute -bottom-[16px] left-0 z-20 h-[22px] w-full overflow-visible"
         >
+          {/* Seamless fill bridge erasing the card's bottom border inside the pointer width */}
           <path
-            d="M 210 2 L 226 17 Q 230 21 234 17 L 250 2 Z"
-            className="fill-[#F6FAFF]/95 stroke-white/85 dark:fill-[#121D3A]/95 dark:stroke-white/20"
-            strokeWidth="1.2"
+            d="M 215 4 L 245 4 L 245 6 L 231 18 Q 230 19 229 18 L 215 6 Z"
+            className="fill-[#F6FAFF] dark:fill-[#121D3A]"
+          />
+          {/* Continuous subtle border track along bottom edge & pointer notch */}
+          <path
+            d="M 1 -2 Q 1 6 9 6 L 215 6 L 229 18 Q 230 19 231 18 L 245 6 L 451 6 Q 459 6 459 -2"
+            fill="none"
+            className="stroke-[#D7E3F4] dark:stroke-white/20"
+            strokeWidth="1.25"
+            strokeLinejoin="round"
           />
           <motion.path
             key={`progress-${currentRobot.id}`}
-            d="M 4 2 L 210 2 L 226 17 Q 230 21 234 17 L 250 2 L 456 2"
+            d="M 1 -2 Q 1 6 9 6 L 215 6 L 229 18 Q 230 19 231 18 L 245 6 L 451 6 Q 459 6 459 -2"
             fill="none"
             stroke={currentRobot.accent}
-            strokeWidth="3"
+            strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
             initial={{ pathLength: safeIdx * 0.2 }}
@@ -229,56 +209,14 @@ export default function HeroScene() {
         </svg>
       </div>
 
-      {/* Interactive 3D Robot + White Glass Hologram Pedestal Stage (Clear Headroom for All 5 Poses) */}
+      {/* Interactive 3D Robot + White Glass Pedestal Stage */}
       <div
+        onPointerEnter={() => setIsHoveringStage(true)}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         style={{ perspective: 1100 }}
         className="relative aspect-[540/505] w-full select-none"
       >
-        {/* Soft Radial Ambient Glow + Cursor-Following Hologram Spotlight */}
-        <div
-          className="pointer-events-none absolute inset-x-[6%] top-[4%] bottom-[8%] rounded-full transition-all duration-500"
-          style={{
-            background: `radial-gradient(closest-side, ${currentRobot.glow}, transparent)`,
-          }}
-          aria-hidden="true"
-        />
-        {!reducedMotion && (
-          <motion.div
-            style={{ background: cursorGlow }}
-            className="pointer-events-none absolute inset-0 z-0 rounded-full"
-            aria-hidden="true"
-          />
-        )}
-
-        {/* Luminous 3D Three.js / R3F Hologram Rings, Crystal Prisms & Rising Motes (NO black fill) */}
-        {webglReady && (
-          <Suspense fallback={null}>
-            <HeroHoloCanvas
-              accentColor={currentRobot.accent}
-              active={isVisible && tabVisible}
-              reducedMotion={reducedMotion}
-            />
-          </Suspense>
-        )}
-
-        {/* Holographic Pulse Shockwave on Agent Switch */}
-        <AnimatePresence>
-          {!reducedMotion && (
-            <motion.div
-              key={`wave-${currentRobot.id}`}
-              initial={{ opacity: 0.7, scale: 0.45 }}
-              animate={{ opacity: 0, scale: 1.25 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-              style={{ borderColor: currentRobot.accent }}
-              className="pointer-events-none absolute bottom-[27%] left-1/2 z-[1] h-[18%] w-[58%] -translate-x-1/2 rounded-[50%] border-2"
-              aria-hidden="true"
-            />
-          )}
-        </AnimatePresence>
-
         {/* Round Two-Tier White Glass Hologram Pedestal + 4 Slim Docked Cables */}
         <svg
           viewBox="0 0 640 250"
@@ -643,11 +581,19 @@ export default function HeroScene() {
           </AnimatePresence>
         </motion.div>
 
+        {/* Playable Floating Tech Stack Orbs Orbiting Across & Behind Robot */}
+        <FloatingTechStack
+          robotId={currentRobot.id}
+          accentColor={currentRobot.accent}
+          theme={theme}
+          reducedMotion={reducedMotion}
+        />
+
         {/* Liquid Glass Tab Dock Below Base: NO Dot for Selected Tab, Glossy 3D Spheres for Unselected */}
         <div
           role="tablist"
           aria-label="AIOM Specialist Services"
-          className="liquid-glass-pill absolute bottom-0 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full p-1.5"
+          className="liquid-glass-pill absolute bottom-0 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 rounded-full p-1.5"
         >
           {robotSquad.map((agent, idx) => {
             const isSelected = idx === safeIdx;

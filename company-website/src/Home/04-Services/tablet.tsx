@@ -25,7 +25,7 @@ export default function ServicesTablet() {
 
           <h2 className="mt-4 font-display text-[40px] font-bold leading-[1.08] tracking-[-0.02em] text-[#111827] dark:text-[var(--text)]">
             {servicesHeader.headlineLead}{" "}
-            <span className="bg-[linear-gradient(90deg,#1D4ED8,#0D9488)] bg-clip-text text-transparent">
+            <span className="text-[#1D4ED8] dark:text-sky-400">
               {servicesHeader.headlineAccent}
             </span>
           </h2>
@@ -51,6 +51,7 @@ export default function ServicesTablet() {
                     size={40}
                     bgGradient={service.iconBgGradient}
                     glowColor={service.iconGlowColor}
+                    flat
                   />
                   <h4 className="font-display text-[18px] font-bold leading-snug text-[#0F172A] dark:text-white">
                     {service.title}
