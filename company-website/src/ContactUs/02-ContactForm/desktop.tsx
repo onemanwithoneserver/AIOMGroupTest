@@ -36,10 +36,6 @@ export default function ContactFormSectionDesktop() {
               {contactFormSectionHeader.titleAccent}
             </span>
           </h2>
-
-          <p className="mt-3 text-[15.5px] leading-[1.7] text-[#334155] dark:text-slate-200">
-            {contactFormSectionHeader.subtitle}
-          </p>
         </ScrollReveal>
 
         <div className="grid grid-cols-12 items-start gap-8">

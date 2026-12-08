@@ -32,10 +32,6 @@ export default function ValuesAdvantageDesktop() {
                 {valuesAdvantageHeader.headlineAccent}
               </span>
             </h2>
-
-            <p className="mt-3 text-[15.5px] leading-[1.7] text-[#334155] dark:text-slate-200">
-              {valuesAdvantageHeader.valuesIntro}
-            </p>
           </div>
 
           <div className="flex max-w-[480px] flex-wrap justify-end gap-2">

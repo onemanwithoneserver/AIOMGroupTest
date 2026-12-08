@@ -38,9 +38,7 @@ export default function LocationsMapDesktop() {
             </span>
           </h2>
 
-          <p className="mt-3 text-[15.5px] leading-[1.7] text-[#334155] dark:text-slate-200">
-            {locationsMapHeader.subtitle}
-          </p>
+
         </ScrollReveal>
 
         {/* 4 Global Locations Grid with Map Location Icons */}

@@ -43,10 +43,6 @@ export default function CertificationsDesktop({
                 {certificationsHeader.headlineAccent}
               </span>
             </h2>
-
-            <p className="mt-3 text-[15.5px] leading-[1.7] text-[#334155] dark:text-slate-200">
-              {certificationsHeader.subtitle}
-            </p>
           </div>
 
           <div className="flex max-w-[440px] flex-wrap justify-end gap-2">

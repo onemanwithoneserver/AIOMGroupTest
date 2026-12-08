@@ -42,10 +42,6 @@ export default function StoryMissionDesktop() {
                   {storyMissionHeader.headlineAccent}
                 </span>
               </h2>
-
-              <p className="mt-3 text-[15.5px] leading-[1.7] text-[#334155] dark:text-slate-200">
-                {storyMissionHeader.subtitle}
-              </p>
             </ScrollReveal>
 
             <div className="mt-7 space-y-4">
