@@ -1,78 +1,56 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import ArrowRightIcon from "@mui/icons-material/ArrowRight";
-import ScrollReveal from "../../components/animations/ScrollReveal";
+import { motion } from "motion/react";
 import { useReducedMotion } from "../../components/hooks/useReducedMotion";
-import { commonQuestionsHeader, commonQuestionsList } from "./data";
+import { commonQuestionsHeader } from "./data";
+import SectionEyebrow from "../components/SectionEyebrow";
+import CommonQuestionAccordion from "./CommonQuestionAccordion";
 
 export default function CommonQuestionsDesktop() {
-  const [openId, setOpenId] = useState<string | null>(
-    commonQuestionsList[0].id
-  );
   const reducedMotion = useReducedMotion();
 
   return (
     <section
       id="common-questions"
-      className="bg-white py-20 dark:bg-[var(--bg)]"
+      className="hero-surface relative overflow-hidden py-20"
     >
-      <div className="mx-auto w-full max-w-[780px] px-6">
-        <ScrollReveal>
-          <h2 className="font-display text-[clamp(28px,2.8vw,36px)] font-bold leading-[1.15] tracking-[-0.02em] text-[#0F172A] dark:text-white">
+      <div
+        className="hero-grid pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-28 left-10 h-80 w-80 rounded-full bg-[#38BDF8]/12 blur-3xl"
+      />
+
+      <div className="relative z-10 mx-auto grid w-full max-w-[1180px] grid-cols-12 items-start gap-10 px-[clamp(20px,3.5vw,48px)]">
+        <motion.div
+          initial={reducedMotion ? undefined : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.45 }}
+          className="col-span-4 pt-3"
+        >
+          <SectionEyebrow className="text-[11.5px] tracking-[0.14em]">
+            Answers to get started
+          </SectionEyebrow>
+          <h2 className="mt-3 font-display text-[clamp(30px,3vw,38px)] font-bold leading-[1.12] tracking-[-0.02em] text-[#0F172A] dark:text-white">
             {commonQuestionsHeader.title}
           </h2>
-        </ScrollReveal>
+          <motion.span
+            aria-hidden="true"
+            initial={reducedMotion ? undefined : { scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-4 block h-[3px] w-14 origin-left rounded-full bg-[linear-gradient(90deg,#3B82F6,#14B8A6)]"
+          />
+          <p className="mt-4 max-w-[320px] text-[14.5px] leading-[1.7] text-[#334155] dark:text-slate-300">
+            A few details on project scope, timelines, getting started, and
+            ongoing support.
+          </p>
+        </motion.div>
 
-        <div className="mt-8 divide-y divide-[#E1E9F5] border-y border-[#E1E9F5] dark:divide-slate-800 dark:border-slate-800">
-          {commonQuestionsList.map((item) => {
-            const isOpen = openId === item.id;
-            return (
-              <div key={item.id}>
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenId(isOpen ? null : item.id)}
-                  className="group flex w-full cursor-pointer items-center gap-3 py-5 text-left transition-colors hover:text-[#1D4ED8] dark:hover:text-sky-400"
-                >
-                  <motion.span
-                    animate={{ rotate: isOpen ? 90 : 0 }}
-                    transition={{ type: "spring", stiffness: 360, damping: 24 }}
-                    className="inline-flex shrink-0 text-[#1D4ED8] dark:text-sky-400"
-                    aria-hidden="true"
-                  >
-                    <ArrowRightIcon sx={{ fontSize: 20 }} />
-                  </motion.span>
-                  <span className="font-display text-[16px] font-semibold text-[#0F172A] transition-colors group-hover:text-[#1D4ED8] dark:text-white dark:group-hover:text-sky-400">
-                    {item.question}
-                  </span>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={
-                        reducedMotion
-                          ? { opacity: 1 }
-                          : { opacity: 0, height: 0 }
-                      }
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={
-                        reducedMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, height: 0 }
-                      }
-                      transition={{ duration: 0.24, ease: "easeOut" }}
-                      className="overflow-hidden"
-                    >
-                      <p className="pb-5 pl-8 text-[14.5px] leading-[1.7] text-[#475569] dark:text-slate-300">
-                        {item.answer}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
+        <div className="col-span-8">
+          <CommonQuestionAccordion />
         </div>
       </div>
     </section>

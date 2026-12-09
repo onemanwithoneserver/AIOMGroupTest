@@ -143,10 +143,14 @@ export default function ServiceShowcaseTablet({
                     visualOnLeft ? "order-1" : "order-2"
                   }`}
                 >
-                  <ServiceVisualStage service={service} darkSurface={false} />
+                  <ServiceVisualStage service={service} />
                 </motion.div>
 
-                <div
+                <motion.div
+                  initial={reducedMotion ? undefined : { opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.5, delay: 0.08 }}
                   className={`col-span-6 ${
                     visualOnLeft ? "order-2" : "order-1"
                   }`}
@@ -210,7 +214,7 @@ export default function ServiceShowcaseTablet({
                       />
                     </a>
                   </div>
-                </div>
+                </motion.div>
               </div>
             </div>
           </section>

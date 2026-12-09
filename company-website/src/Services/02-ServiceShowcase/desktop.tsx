@@ -207,7 +207,7 @@ export default function ServiceShowcaseDesktop({
                     visualOnLeft ? "order-1" : "order-2"
                   }`}
                 >
-                  <ServiceVisualStage service={service} darkSurface={false} />
+                  <ServiceVisualStage service={service} />
                 </motion.div>
 
                 <motion.div

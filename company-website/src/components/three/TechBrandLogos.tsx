@@ -1,7 +1,14 @@
 export type TechLogoKey =
   | "react"
   | "typescript"
+  | "javascript"
   | "python"
+  | "java"
+  | "go"
+  | "rust"
+  | "swift"
+  | "flutter"
+  | "nextjs"
   | "nodejs"
   | "spring"
   | "dotnet"
@@ -11,11 +18,15 @@ export type TechLogoKey =
   | "gcp"
   | "kubernetes"
   | "docker"
+  | "terraform"
+  | "git"
   | "tensorflow"
   | "pytorch"
   | "postgresql"
+  | "redis"
   | "graphql"
-  | "mongodb";
+  | "mongodb"
+  | "figma";
 
 interface TechBrandLogoProps {
   id: TechLogoKey;
@@ -250,6 +261,192 @@ export function TechBrandLogo({ id, className = "h-6 w-6" }: TechBrandLogoProps)
         <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
           <path d="M24 5c-.7 2.8-10 9.6-10 20.4 0 7.6 5.8 12.6 9.3 14.3l.7 3.3V5z" fill="#599636" />
           <path d="M24 5v38l.8-3.3c3.4-1.7 9.2-6.7 9.2-14.3C34 14.6 24.7 7.8 24 5z" fill="#6CAC48" />
+        </svg>
+      );
+
+    case "javascript":
+      return (
+        <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+          <rect x="4" y="4" width="40" height="40" rx="7" fill="#F7DF1E" />
+          <path
+            d="M21.2 35.4c0 3-1.8 4.4-4.5 4.4-2.4 0-3.8-1.2-4.6-2.8l2.5-1.5c.5.9 1 1.6 2 1.6 1 0 1.6-.4 1.6-2V23h3v12.4zm7.4 4.4c-3.1 0-5.1-1.5-6-3.4l2.5-1.4c.7 1.1 1.6 1.9 3.2 1.9 1.3 0 2.2-.7 2.2-1.6 0-1.1-.9-1.5-2.4-2.2l-.8-.3c-2.4-1-4-2.3-4-5 0-2.5 1.9-4.4 4.9-4.4 2.1 0 3.7.7 4.8 2.7l-2.6 1.7c-.6-1-1.2-1.4-2.2-1.4-1 0-1.6.6-1.6 1.4 0 1 .6 1.4 2.1 2l.8.4c2.8 1.2 4.4 2.5 4.4 5.2 0 3-2.4 4.4-5.3 4.4z"
+            fill="#111827"
+          />
+        </svg>
+      );
+
+    case "java":
+      return (
+        <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+          <path
+            d="M22 19c-2-2.6 3.5-4.4 1.5-8.2M27.5 18c-1.8-2.2 2.8-3.8 1-7"
+            fill="none"
+            stroke="#EA2D2E"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M14 23h16v6.5a8 8 0 0 1-16 0V23z"
+            fill="#5382A1"
+          />
+          <path
+            d="M30 24.5h3.2a3.3 3.3 0 0 1 0 6.6H30"
+            fill="none"
+            stroke="#5382A1"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M11 39.5c7.5 2 18.5 2 26 0"
+            fill="none"
+            stroke="#EA2D2E"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+
+    case "go":
+      return (
+        <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+          <path
+            d="M5 19h8M7 24h6M4 29h8"
+            stroke="#00ADD8"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <text
+            x="28"
+            y="30"
+            textAnchor="middle"
+            fontFamily="Plus Jakarta Sans, Inter, system-ui, sans-serif"
+            fontWeight="900"
+            fontSize="18"
+            letterSpacing="-0.8"
+            fill="#00ADD8"
+          >
+            GO
+          </text>
+        </svg>
+      );
+
+    case "rust":
+      return (
+        <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+          <circle
+            cx="24"
+            cy="24"
+            r="16.5"
+            fill="none"
+            stroke="#CE422B"
+            strokeWidth="3.5"
+            strokeDasharray="5 3.6"
+          />
+          <circle cx="24" cy="24" r="12.5" fill="#1E293B" />
+          <text
+            x="24"
+            y="29.5"
+            textAnchor="middle"
+            fontFamily="Plus Jakarta Sans, Inter, system-ui, sans-serif"
+            fontWeight="900"
+            fontSize="17"
+            fill="#FFFFFF"
+          >
+            R
+          </text>
+        </svg>
+      );
+
+    case "swift":
+      return (
+        <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+          <rect x="4" y="4" width="40" height="40" rx="10" fill="#F05138" />
+          <path
+            d="M36.5 32.8c-5.4 3.4-12.5 3.4-18.3-.6-2.5-1.7-4.5-3.8-5.9-6.2 3.2 2.2 6.8 3 10.3 2.3-4.6-3.7-7.7-8.7-8.8-13.6 3.5 3.6 7.8 6.4 12.1 7.9-2.8-3.4-4.7-7.3-5.2-11.2 4.1 4.4 8.9 7.8 14.3 9.7 1.3-3.1 1-6.9-.7-10.3 4.8 4.4 6.7 11.4 4.2 17.5 1.1 1.4 1.8 2.9 1.8 4.5-1.4-.5-2.6-.4-3.8 0z"
+            fill="#FFFFFF"
+          />
+        </svg>
+      );
+
+    case "flutter":
+      return (
+        <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+          <polygon points="27,6 9,24 14.8,29.8 38.6,6" fill="#47C5FB" />
+          <polygon points="27,22.2 17.7,31.5 23.5,37.3 38.6,22.2" fill="#47C5FB" />
+          <polygon points="23.5,37.3 27,40.8 38.6,40.8 29.3,31.5" fill="#00569E" />
+          <polygon points="17.7,31.5 23.5,25.7 29.3,31.5 23.5,37.3" fill="#00B5F8" />
+        </svg>
+      );
+
+    case "nextjs":
+      return (
+        <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+          <circle cx="24" cy="24" r="19" fill="#0F172A" />
+          <path
+            d="M17.5 32V16l17.5 21.5M30.5 16v11"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+
+    case "redis":
+      return (
+        <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+          <polygon points="24,39 7,31.5 24,24 41,31.5" fill="#A41E11" />
+          <polygon points="24,32.5 7,25 24,17.5 41,25" fill="#D82C20" />
+          <polygon points="24,26 7,18.5 24,11 41,18.5" fill="#EF4444" />
+          <circle cx="20" cy="18" r="2.2" fill="#FFFFFF" />
+          <polygon points="29,15.5 32,17.5 29,19.5 26,17.5" fill="#FFFFFF" />
+        </svg>
+      );
+
+    case "git":
+      return (
+        <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+          <rect
+            x="10.5"
+            y="10.5"
+            width="27"
+            height="27"
+            rx="4.5"
+            transform="rotate(45 24 24)"
+            fill="#F05032"
+          />
+          <path
+            d="M19.5 12.5 24 17v14M24 17l6.5 6.5"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+          />
+          <circle cx="24" cy="17" r="2.6" fill="#FFFFFF" />
+          <circle cx="24" cy="31" r="2.6" fill="#FFFFFF" />
+          <circle cx="30.5" cy="23.5" r="2.6" fill="#FFFFFF" />
+        </svg>
+      );
+
+    case "terraform":
+      return (
+        <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+          <polygon points="8,11 18,16.8 18,28.4 8,22.6" fill="#7B42BC" />
+          <polygon points="19.5,17.6 29.5,23.4 29.5,35 19.5,29.2" fill="#7B42BC" />
+          <polygon points="19.5,31 29.5,36.8 29.5,43 19.5,37.2" fill="#7B42BC" />
+          <polygon points="31,17.6 41,11.8 41,23.4 31,29.2" fill="#5C4EE5" />
+        </svg>
+      );
+
+    case "figma":
+      return (
+        <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+          <path d="M17.5 8h6.5v10.5h-6.5a5.25 5.25 0 0 1 0-10.5z" fill="#F24E1E" />
+          <path d="M24 8h6.5a5.25 5.25 0 0 1 0 10.5H24V8z" fill="#FF7262" />
+          <path d="M17.5 18.5H24V29h-6.5a5.25 5.25 0 0 1 0-10.5z" fill="#A259FF" />
+          <circle cx="29.25" cy="23.75" r="5.25" fill="#1ABCFE" />
+          <path d="M17.5 29H24v5.25a5.25 5.25 0 1 1-6.5-5.25z" fill="#0ACF83" />
         </svg>
       );
   }

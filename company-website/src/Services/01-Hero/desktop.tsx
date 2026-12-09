@@ -1,18 +1,17 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { motion } from "motion/react";
+import AutoAwesomeOutlinedIcon from "@mui/icons-material/AutoAwesomeOutlined";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { ensureGsapRegistered, gsap } from "../../components/lib/gsap";
 import { useReducedMotion } from "../../components/hooks/useReducedMotion";
-import { useAppStore, type ServiceId } from "../../components/store/useAppStore";
-import { serviceCatalog } from "../serviceCatalog";
 import { servicesHeroData, type ServicesHeroProps } from "./data";
+import ServiceHeroCapabilities from "./ServiceHeroCapabilities";
 
 export default function ServicesHeroDesktop({ onNavigate }: ServicesHeroProps) {
   const heroRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
-  const selectedServiceId = useAppStore((s) => s.selectedServiceId);
-  const setSelectedServiceId = useAppStore((s) => s.setSelectedServiceId);
 
   useGSAP(
     () => {
@@ -30,34 +29,35 @@ export default function ServicesHeroDesktop({ onNavigate }: ServicesHeroProps) {
     { scope: heroRef, dependencies: [reducedMotion] }
   );
 
-  function jumpToService(id: ServiceId) {
-    setSelectedServiceId(id);
+  function scrollToServices() {
     document
-      .getElementById(`service-${id}`)
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      .getElementById("service-showcase")
+      ?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
   }
 
   return (
     <section
       ref={heroRef}
       id="services-hero"
-      className="relative overflow-hidden bg-[linear-gradient(155deg,#050D1E_0%,#0B2545_58%,#081C38_100%)] pt-28 pb-16 text-white"
+      className="hero-surface relative overflow-hidden pt-32 pb-16"
     >
       <div
+        className="hero-grid pointer-events-none absolute inset-0"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-20"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(148,163,184,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.14) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-12 h-80 w-80 rounded-full bg-[#38BDF8]/18 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-8 bottom-0 h-80 w-80 rounded-full bg-[#2DD4BF]/16 blur-3xl"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1360px] px-[clamp(20px,3.5vw,48px)]">
-        
         <nav
           aria-label="Breadcrumb"
-          className="svc-hero-stagger mb-8 flex items-center gap-2 text-[12.5px] font-medium text-slate-400"
+          className="svc-hero-stagger mb-6 flex items-center gap-2 text-[13px] font-semibold text-[var(--text-muted)]"
         >
           <a
             href="/"
@@ -66,33 +66,39 @@ export default function ServicesHeroDesktop({ onNavigate }: ServicesHeroProps) {
               e.preventDefault();
               onNavigate("home");
             }}
-            className="transition-colors hover:text-white"
+            className="transition-colors hover:text-[#1D4ED8] dark:hover:text-sky-400"
           >
             Home
           </a>
           <span aria-hidden="true">/</span>
-          <span className="text-[#5EEAD4]">Services</span>
+          <span className="text-[#1D4ED8] dark:text-sky-300">Services</span>
         </nav>
 
-        <div className="grid grid-cols-12 items-start gap-12">
-          
-          <div className="col-span-6 pt-2">
-            <p className="svc-hero-stagger text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#5EEAD4]">
-              {servicesHeroData.eyebrow}
-            </p>
+        <div className="grid grid-cols-[1.08fr_0.92fr] items-center gap-10 xl:gap-14">
+          <div className="pt-1">
+            <div className="svc-hero-stagger inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/75 bg-white/90 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-[#0F172A] shadow-2xs dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
+              <AutoAwesomeOutlinedIcon
+                sx={{ fontSize: 16, color: "#1D4ED8" }}
+                aria-hidden="true"
+              />
+              <span>{servicesHeroData.eyebrow}</span>
+            </div>
 
-            <h1 className="svc-hero-stagger mt-4 font-display text-[clamp(44px,4.5vw,60px)] font-bold leading-[1.03] tracking-[-0.025em] text-white">
+            <h1 className="svc-hero-stagger mt-5 font-display text-[clamp(42px,4.4vw,58px)] font-extrabold leading-[1.05] tracking-[-0.025em] text-[#0F172A] dark:text-white">
               <span className="block">{servicesHeroData.headlineTop}</span>
-              <span className="block text-[#5EEAD4]">
+              <span className="block bg-[linear-gradient(90deg,#1D4ED8,#0D9488)] bg-clip-text text-transparent">
                 {servicesHeroData.headlineAccent}
               </span>
             </h1>
 
-            <p className="svc-hero-stagger mt-5 max-w-[480px] text-[16px] leading-[1.7] text-slate-300">
+            <p className="svc-hero-stagger mt-4 max-w-[600px] text-[16px] leading-[1.68] text-[#334155] dark:text-slate-200">
               {servicesHeroData.subtitle}
             </p>
+            <p className="svc-hero-stagger mt-2.5 max-w-[600px] text-[14.5px] leading-[1.68] text-[#475569] dark:text-slate-300">
+              {servicesHeroData.supportingCopy}
+            </p>
 
-            <div className="svc-hero-stagger mt-8">
+            <div className="svc-hero-stagger mt-6 flex flex-wrap items-center gap-3">
               <motion.a
                 href="/contact"
                 onClick={(e) => {
@@ -100,59 +106,52 @@ export default function ServicesHeroDesktop({ onNavigate }: ServicesHeroProps) {
                   e.preventDefault();
                   onNavigate("contact");
                 }}
-                whileHover={reducedMotion ? undefined : { y: -2, scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
-                className="shimmer-btn group relative inline-flex min-h-[46px] items-center gap-2 overflow-hidden rounded-[8px] bg-[#1D4ED8] px-7 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#2563EB]"
+                whileHover={reducedMotion ? undefined : { scale: 1.025, y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                className="liquid-glass-cta group inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[14.5px] font-semibold text-white"
               >
-                <span className="relative z-10">
-                  {servicesHeroData.primaryCta}
-                </span>
+                <span>{servicesHeroData.primaryCta}</span>
                 <ArrowForwardIcon
-                  sx={{ fontSize: 16 }}
-                  className="relative z-10 transition-transform duration-200 group-hover:translate-x-1"
+                  sx={{ fontSize: 17 }}
+                  className="transition-transform group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </motion.a>
+              <a
+                href="#service-showcase"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToServices();
+                }}
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#CBD5E1] bg-white/90 px-5 text-[14.5px] font-semibold text-[#0F172A] transition-colors hover:border-[#1D4ED8]/50 hover:text-[#1D4ED8] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100 dark:hover:border-sky-400/50"
+              >
+                {servicesHeroData.secondaryCta}
+              </a>
+            </div>
+
+            <div className="svc-hero-stagger mt-8 grid max-w-[610px] grid-cols-3 gap-4 border-t border-[#CBD5E1]/75 pt-5 dark:border-slate-700/75">
+              {servicesHeroData.standards.map((item) => (
+                <div key={item.title} className="flex items-start gap-2">
+                  <VerifiedOutlinedIcon
+                    sx={{ fontSize: 16, color: "#0F766E" }}
+                    className="mt-0.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <div className="text-[13px] font-bold leading-snug text-[#0F172A] dark:text-white">
+                      {item.title}
+                    </div>
+                    <div className="mt-0.5 text-[11.5px] leading-snug text-[#475569] dark:text-slate-300">
+                      {item.detail}
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
-          
-          <div className="svc-hero-stagger col-span-6">
-            <div className="divide-y divide-white/15 border-y border-white/15">
-              {serviceCatalog.map((service) => {
-                const isSelected = selectedServiceId === service.id;
-                return (
-                  <motion.button
-                    key={service.id}
-                    type="button"
-                    onClick={() => jumpToService(service.id)}
-                    whileHover={reducedMotion ? undefined : { x: 6 }}
-                    transition={{ type: "spring", stiffness: 360, damping: 26 }}
-                    className={`group flex w-full cursor-pointer items-center justify-between gap-4 py-3.5 px-2 text-left transition-colors ${
-                      isSelected ? "bg-white/[0.06]" : "hover:bg-white/[0.04]"
-                    }`}
-                  >
-                    <div className="flex items-center gap-4">
-                      <span
-                        className="font-display text-[13px] font-bold tabular-nums"
-                        style={{ color: service.accentLight }}
-                      >
-                        {service.indexLabel}
-                      </span>
-                      <span className="font-display text-[16px] font-semibold text-white transition-colors group-hover:text-[#5EEAD4]">
-                        {service.title}
-                      </span>
-                    </div>
-
-                    <ArrowForwardIcon
-                      sx={{ fontSize: 17 }}
-                      className="text-slate-400 transition-all duration-200 group-hover:translate-x-1 group-hover:text-[#5EEAD4]"
-                      aria-hidden="true"
-                    />
-                  </motion.button>
-                );
-              })}
-            </div>
+          <div className="svc-hero-stagger">
+            <ServiceHeroCapabilities />
           </div>
         </div>
       </div>

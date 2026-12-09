@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { Icon3D } from "../../components/ui/Icon3D";
+import { useReducedMotion } from "../../components/hooks/useReducedMotion";
 import { useAppStore, type ServiceId } from "../../components/store/useAppStore";
 import { serviceCatalog } from "../serviceCatalog";
 import ServiceVisualStage from "../components/ServiceVisualStage";
@@ -10,6 +11,7 @@ import type { ServiceShowcaseProps } from "./data";
 export default function ServiceShowcaseMobile({
   onNavigate,
 }: ServiceShowcaseProps) {
+  const reducedMotion = useReducedMotion();
   const selectedServiceId = useAppStore((s) => s.selectedServiceId);
   const setSelectedServiceId = useAppStore((s) => s.setSelectedServiceId);
   const setServicesSubNavActive = useAppStore(
@@ -130,9 +132,15 @@ export default function ServiceShowcaseMobile({
             }`}
           >
             <div className="mx-auto w-full px-5">
-              <ServiceVisualStage service={service} darkSurface={false} />
+              <ServiceVisualStage service={service} />
 
-              <div className="mt-6">
+              <motion.div
+                initial={reducedMotion ? undefined : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5 }}
+                className="mt-6"
+              >
                 <div className="flex items-center gap-3">
                   <Icon3D
                     name={service.icon}
@@ -188,7 +196,7 @@ export default function ServiceShowcaseMobile({
                     <ArrowForwardIcon sx={{ fontSize: 15 }} aria-hidden="true" />
                   </a>
                 </div>
-              </div>
+              </motion.div>
             </div>
           </section>
         );

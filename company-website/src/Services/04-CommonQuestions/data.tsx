@@ -33,4 +33,34 @@ export const commonQuestionsList: ServiceFaqItem[] = [
     answer:
       "Yes. Every handover includes documentation, automated tests, and monitoring setup, with optional ongoing SLA-backed maintenance, 24/7 cloud operations, and iterative feature sprints.",
   },
+        {
+          id: "engagement",
+          question: "What engagement models do you offer?",
+          answer:
+            "We work on fixed-scope milestone projects, time-and-material engagements, or dedicated squads that act as an extension of your team. We help you pick the model that fits your scope, budget, and how much flexibility you need.",
+        },
+        {
+          id: "security",
+          question: "How do you handle security and compliance?",
+          answer:
+            "Security is built in from day one with secure coding practices, role-based access, encrypted data, and regular reviews. For healthcare and enterprise clients, we design to meet requirements such as HIPAA and ISO standards and sign NDAs before any discovery work.",
+        },
+        {
+          id: "existing-systems",
+          question: "Can you work with our existing systems?",
+          answer:
+            "Absolutely. We regularly modernize and integrate with legacy platforms, third-party APIs, and cloud environments, extending what you already have instead of forcing a full rewrite.",
+        },
+        {
+          id: "communication",
+          question: "How will we stay updated during the project?",
+          answer:
+            "You get a dedicated point of contact, regular sprint demos, and clear progress reports. Milestones, risks, and decisions are shared openly so there are no surprises along the way.",
+        },
+        {
+          id: "ownership",
+          question: "Who owns the code and intellectual property?",
+          answer:
+            "You do. Once the agreed milestones are paid, full ownership of the source code, designs, and documentation transfers to you, along with a complete handover so your team can run and extend it independently.",
+        },
 ];

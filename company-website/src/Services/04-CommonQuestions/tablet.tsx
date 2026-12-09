@@ -1,65 +1,40 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import ArrowRightIcon from "@mui/icons-material/ArrowRight";
-import { commonQuestionsHeader, commonQuestionsList } from "./data";
+import { motion } from "motion/react";
+import { useReducedMotion } from "../../components/hooks/useReducedMotion";
+import { commonQuestionsHeader } from "./data";
+import SectionEyebrow from "../components/SectionEyebrow";
+import CommonQuestionAccordion from "./CommonQuestionAccordion";
 
 export default function CommonQuestionsTablet() {
-  const [openId, setOpenId] = useState<string | null>(
-    commonQuestionsList[0].id
-  );
+  const reducedMotion = useReducedMotion();
 
   return (
     <section
       id="common-questions"
-      className="bg-white py-16 dark:bg-[var(--bg)]"
+      className="hero-surface relative overflow-hidden py-16"
     >
-      <div className="mx-auto w-full max-w-[740px] px-7">
-        <h2 className="font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#0F172A] dark:text-white">
-          {commonQuestionsHeader.title}
-        </h2>
+      <div
+        className="hero-grid pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      />
+      <div className="relative z-10 mx-auto w-full max-w-[820px] px-7">
+        <motion.div
+          initial={reducedMotion ? undefined : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.42 }}
+        >
+          <SectionEyebrow>Answers to get started</SectionEyebrow>
+          <h2 className="mt-2 font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#0F172A] dark:text-white">
+            {commonQuestionsHeader.title}
+          </h2>
+          <p className="mt-3 max-w-[560px] text-[14px] leading-[1.65] text-[#334155] dark:text-slate-300">
+            A few details on project scope, timelines, getting started, and
+            ongoing support.
+          </p>
+        </motion.div>
 
-        <div className="mt-7 divide-y divide-[#E1E9F5] border-y border-[#E1E9F5] dark:divide-slate-800 dark:border-slate-800">
-          {commonQuestionsList.map((item) => {
-            const isOpen = openId === item.id;
-            return (
-              <div key={item.id}>
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenId(isOpen ? null : item.id)}
-                  className="flex w-full cursor-pointer items-center gap-2.5 py-4.5 text-left"
-                >
-                  <motion.span
-                    animate={{ rotate: isOpen ? 90 : 0 }}
-                    transition={{ type: "spring", stiffness: 360, damping: 24 }}
-                    className="inline-flex shrink-0 text-[#1D4ED8] dark:text-sky-400"
-                    aria-hidden="true"
-                  >
-                    <ArrowRightIcon sx={{ fontSize: 19 }} />
-                  </motion.span>
-                  <span className="font-display text-[15.5px] font-semibold text-[#0F172A] dark:text-white">
-                    {item.question}
-                  </span>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.22 }}
-                      className="overflow-hidden"
-                    >
-                      <p className="pb-4 pl-7 text-[14px] leading-[1.68] text-[#475569] dark:text-slate-300">
-                        {item.answer}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
+        <div className="mt-6">
+          <CommonQuestionAccordion />
         </div>
       </div>
     </section>

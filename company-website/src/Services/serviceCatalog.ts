@@ -13,9 +13,6 @@ export interface ServiceDetailItem {
   icon: Icon3DName;
   color: string;
   accentLight: string;
-  heroImage: string;
-  heroImageAlt: string;
-  robotImage: string;
   stageBadge: string;
   stageMetricValue: string;
   stageMetricLabel: string;
@@ -48,9 +45,6 @@ export const serviceCatalog: ServiceDetailItem[] = [
     icon: "code",
     color: "#4F46E5",
     accentLight: "#818CF8",
-    heroImage: "/images/products/medisys.png",
-    heroImageAlt: "Enterprise software dashboard and modular service architecture",
-    robotImage: "/images/robot/robot-02-it.webp",
     stageBadge: "Microservices · ESB · CoE",
     stageMetricValue: "99.9%",
     stageMetricLabel: "Production Uptime",
@@ -110,9 +104,6 @@ export const serviceCatalog: ServiceDetailItem[] = [
     icon: "agent",
     color: "#0D9488",
     accentLight: "#5EEAD4",
-    heroImage: "/images/products/insight-health.png",
-    heroImageAlt: "AI predictive analytics and decision intelligence interface",
-    robotImage: "/images/robot/robot-04-ai.webp",
     stageBadge: "LLM · Vision · MLOps",
     stageMetricValue: "< 120ms",
     stageMetricLabel: "Inference Latency",
@@ -172,9 +163,6 @@ export const serviceCatalog: ServiceDetailItem[] = [
     icon: "cloud",
     color: "#0284C7",
     accentLight: "#38BDF8",
-    heroImage: "/images/products/nexdrift.png",
-    heroImageAlt: "Multi-cloud infrastructure and automated configuration drift assurance",
-    robotImage: "/images/robot/robot-03.webp",
     stageBadge: "Multi-Cloud · Sovereign K8s",
     stageMetricValue: "24/7",
     stageMetricLabel: "Managed SRE Operations",
@@ -230,9 +218,6 @@ export const serviceCatalog: ServiceDetailItem[] = [
     icon: "phone",
     color: "#EA580C",
     accentLight: "#FB923C",
-    heroImage: "/images/products/lata-connect.png",
-    heroImageAlt: "Connected mobile care and telemedicine app interface",
-    robotImage: "/images/robot/robot-01-healthcare.webp",
     stageBadge: "iOS · Android · Offline-First",
     stageMetricValue: "60fps",
     stageMetricLabel: "Native Fluidity",
@@ -292,9 +277,6 @@ export const serviceCatalog: ServiceDetailItem[] = [
     icon: "browser",
     color: "#2563EB",
     accentLight: "#60A5FA",
-    heroImage: "/images/products/easydoc.png",
-    heroImageAlt: "High-speed clinical and enterprise web application workspace",
-    robotImage: "/images/robot/robot-02-it.webp",
     stageBadge: "SaaS · PWA · Real-Time",
     stageMetricValue: "< 1.2s",
     stageMetricLabel: "Interactive Load Time",
@@ -354,9 +336,6 @@ export const serviceCatalog: ServiceDetailItem[] = [
     icon: "pen",
     color: "#DB2777",
     accentLight: "#F472B6",
-    heroImage: "/images/products/campus-x.png",
-    heroImageAlt: "Human-centered campus and enterprise design system showcase",
-    robotImage: "/images/robot/robot-01-healthcare.webp",
     stageBadge: "Design Systems · Prototypes",
     stageMetricValue: "WCAG AA",
     stageMetricLabel: "Accessibility Baseline",
@@ -415,9 +394,6 @@ export const serviceCatalog: ServiceDetailItem[] = [
     icon: "shield",
     color: "#E11D48",
     accentLight: "#FB7185",
-    heroImage: "/images/products/medi-vault.png",
-    heroImageAlt: "Zero-trust encrypted vault and biosecurity compliance architecture",
-    robotImage: "/images/robot/robot-05.webp",
     stageBadge: "Zero-Trust · TLS 1.3 · IAM",
     stageMetricValue: "AES-256",
     stageMetricLabel: "Encrypted Vault Standard",
@@ -477,9 +453,6 @@ export const serviceCatalog: ServiceDetailItem[] = [
     icon: "database",
     color: "#7C3AED",
     accentLight: "#A78BFA",
-    heroImage: "/images/products/medisys.png",
-    heroImageAlt: "Real-time enterprise lakehouse and governed data pipelines",
-    robotImage: "/images/robot/robot-04-ai.webp",
     stageBadge: "ELT · Lakehouse · Governance",
     stageMetricValue: "Real-Time",
     stageMetricLabel: "Governed Data Lineage",

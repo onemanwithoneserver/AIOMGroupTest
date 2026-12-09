@@ -1,65 +1,42 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import ArrowRightIcon from "@mui/icons-material/ArrowRight";
-import { commonQuestionsHeader, commonQuestionsList } from "./data";
+import { motion } from "motion/react";
+import { useReducedMotion } from "../../components/hooks/useReducedMotion";
+import { commonQuestionsHeader } from "./data";
+import SectionEyebrow from "../components/SectionEyebrow";
+import CommonQuestionAccordion from "./CommonQuestionAccordion";
 
 export default function CommonQuestionsMobile() {
-  const [openId, setOpenId] = useState<string | null>(
-    commonQuestionsList[0].id
-  );
+  const reducedMotion = useReducedMotion();
 
   return (
     <section
       id="common-questions"
-      className="bg-white py-12 dark:bg-[var(--bg)]"
+      className="hero-surface relative overflow-hidden py-12"
     >
-      <div className="mx-auto w-full px-5">
-        <h2 className="font-display text-[26px] font-bold leading-[1.18] tracking-[-0.02em] text-[#0F172A] dark:text-white">
-          {commonQuestionsHeader.title}
-        </h2>
+      <div
+        className="hero-grid pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      />
+      <div className="relative z-10 mx-auto w-full px-5">
+        <motion.div
+          initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.4 }}
+        >
+          <SectionEyebrow className="text-[10.5px] tracking-[0.13em]">
+            Answers to get started
+          </SectionEyebrow>
+          <h2 className="mt-2 font-display text-[26px] font-bold leading-[1.18] tracking-[-0.02em] text-[#0F172A] dark:text-white">
+            {commonQuestionsHeader.title}
+          </h2>
+          <p className="mt-2.5 text-[13.5px] leading-[1.65] text-[#334155] dark:text-slate-300">
+            A few details on project scope, timelines, getting started, and
+            ongoing support.
+          </p>
+        </motion.div>
 
-        <div className="mt-6 divide-y divide-[#E1E9F5] border-y border-[#E1E9F5] dark:divide-slate-800 dark:border-slate-800">
-          {commonQuestionsList.map((item) => {
-            const isOpen = openId === item.id;
-            return (
-              <div key={item.id}>
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenId(isOpen ? null : item.id)}
-                  className="flex w-full cursor-pointer items-center gap-2 py-4 text-left"
-                >
-                  <motion.span
-                    animate={{ rotate: isOpen ? 90 : 0 }}
-                    transition={{ type: "spring", stiffness: 360, damping: 24 }}
-                    className="inline-flex shrink-0 text-[#1D4ED8] dark:text-sky-400"
-                    aria-hidden="true"
-                  >
-                    <ArrowRightIcon sx={{ fontSize: 18 }} />
-                  </motion.span>
-                  <span className="font-display text-[14.5px] font-semibold text-[#0F172A] dark:text-white">
-                    {item.question}
-                  </span>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="overflow-hidden"
-                    >
-                      <p className="pb-4 pl-6.5 text-[13.5px] leading-[1.65] text-[#475569] dark:text-slate-300">
-                        {item.answer}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
+        <div className="mt-5">
+          <CommonQuestionAccordion />
         </div>
       </div>
     </section>

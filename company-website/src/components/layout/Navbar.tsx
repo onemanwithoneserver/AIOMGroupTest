@@ -634,9 +634,6 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                     <span className="text-[11px] font-bold tracking-[0.14em] text-[var(--text-muted)] uppercase">
                       End-to-End Technology Services
                     </span>
-                    <span className="rounded-[4px] border border-[#E1E9F5] bg-[#F7FAFE] px-2 py-0.5 text-[10.5px] font-bold text-[#1D4ED8] dark:border-slate-700 dark:bg-slate-800 dark:text-sky-300">
-                      8 Practices
-                    </span>
                   </div>
                   <button
                     type="button"
