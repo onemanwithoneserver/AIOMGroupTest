@@ -14,12 +14,13 @@ import {
   assetUrl,
   enterpriseProducts,
   navItems,
-  serviceCards,
 } from "../data/siteData";
+import { serviceCatalog } from "../../Services/serviceCatalog";
 import {
   useAppStore,
   type PageView,
   type ProductFilter,
+  type ServiceId,
 } from "../store/useAppStore";
 
 interface NavbarProps {
@@ -80,9 +81,12 @@ export default function Navbar({ onNavigate }: NavbarProps) {
   const activeSection = useAppStore((s) => s.activeSection);
   const setActiveSection = useAppStore((s) => s.setActiveSection);
   const setProductFilter = useAppStore((s) => s.setProductFilter);
+  const selectedServiceId = useAppStore((s) => s.selectedServiceId);
+  const setSelectedServiceId = useAppStore((s) => s.setSelectedServiceId);
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [mobilePlatformsOpen, setMobilePlatformsOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<MegaMenuKey>(null);
   const closeTimerRef = useRef<number | null>(null);
@@ -97,6 +101,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
       if (e.key === "Escape") {
         setOpenMenu(null);
         setMobileOpen(false);
+        setMobileServicesOpen(false);
         setMobilePlatformsOpen(false);
       }
     };
@@ -105,6 +110,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
     const onClickOutside = (e: MouseEvent) => {
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
         setOpenMenu(null);
+        setMobileServicesOpen(false);
         setMobilePlatformsOpen(false);
       }
     };
@@ -160,7 +166,12 @@ export default function Navbar({ onNavigate }: NavbarProps) {
     if (filter) setProductFilter(filter);
     setOpenMenu(null);
     setMobileOpen(false);
+    setMobileServicesOpen(false);
     setMobilePlatformsOpen(false);
+    if (id === "services" || href === "/services") {
+      onNavigate("services");
+      return;
+    }
     if (id === "about" || href === "/about") {
       onNavigate("about");
       return;
@@ -182,17 +193,34 @@ export default function Navbar({ onNavigate }: NavbarProps) {
     }
   }
 
+  function handleServiceSelect(serviceId: ServiceId) {
+    setSelectedServiceId(serviceId);
+    setOpenMenu(null);
+    setMobileOpen(false);
+    setMobileServicesOpen(false);
+    if (page === "services") {
+      document
+        .getElementById(`service-${serviceId}`)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    onNavigate("services", `#service-${serviceId}`);
+  }
+
+  const isServicesPage = page === "services";
+  const showScrolledBar = scrolled && !isServicesPage;
+
   return (
     <header
       ref={headerRef}
       onMouseLeave={scheduleCloseDropdown}
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "px-3 pt-2.5 sm:px-6 sm:pt-3" : "px-0 pt-0"
+      className={`${isServicesPage ? "absolute" : "fixed"} inset-x-0 top-0 z-50 transition-all duration-300 ${
+        showScrolledBar ? "px-3 pt-2.5 sm:px-6 sm:pt-3" : "px-0 pt-0"
       }`}
     >
       <div
         className={`relative mx-auto grid grid-cols-[1fr_auto_1fr] items-center transition-all duration-300 ${
-          scrolled
+          showScrolledBar
             ? "h-[60px] max-w-[980px] rounded-full border border-[#E1E9F5] bg-white/95 px-4 shadow-sm backdrop-blur-xl sm:px-6 dark:border-slate-700/80 dark:bg-slate-900/95"
             : "liquid-glass-bar h-[72px] w-full px-5 sm:px-8 lg:px-12"
         }`}
@@ -203,7 +231,10 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             type="button"
             onClick={() =>
               setMobileOpen((prev) => {
-                if (prev) setMobilePlatformsOpen(false);
+                if (prev) {
+                  setMobileServicesOpen(false);
+                  setMobilePlatformsOpen(false);
+                }
                 return !prev;
               })
             }
@@ -218,7 +249,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             )}
           </button>
 
-          {!scrolled && (
+          {!showScrolledBar && (
             <motion.a
               layoutId="aiomBrandLogo"
               href="#home"
@@ -253,11 +284,41 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             </motion.a>
           )}
 
-          {scrolled && (
+          {showScrolledBar && (
             <nav
               className="hidden items-center gap-0.5 lg:flex"
-              aria-label="Platforms navigation"
+              aria-label="Services and Platforms navigation"
             >
+              <div
+                onMouseEnter={() => openDropdown("services")}
+                className="relative"
+              >
+                <button
+                  type="button"
+                  aria-expanded={openMenu === "services"}
+                  onClick={() =>
+                    setOpenMenu((prev) =>
+                      prev === "services" ? null : "services"
+                    )
+                  }
+                  className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
+                    openMenu === "services" ||
+                    (page === "home" && activeSection === "services")
+                      ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
+                      : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
+                  }`}
+                >
+                  <span>Services</span>
+                  <KeyboardArrowDownIcon
+                    sx={{ fontSize: 16 }}
+                    className={`transition-transform duration-200 ${
+                      openMenu === "services" ? "rotate-180" : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+
               <div
                 onMouseEnter={() => openDropdown("products")}
                 className="relative"
@@ -322,11 +383,42 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             </span>
           </a>
 
-          {!scrolled && (
+          {!showScrolledBar && (
             <nav
               className="hidden items-center gap-1 lg:flex"
               aria-label="Primary navigation"
             >
+              <div
+                onMouseEnter={() => openDropdown("services")}
+                className="relative"
+              >
+                <button
+                  type="button"
+                  aria-expanded={openMenu === "services"}
+                  onClick={() =>
+                    setOpenMenu((prev) =>
+                      prev === "services" ? null : "services"
+                    )
+                  }
+                  className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
+                    openMenu === "services" ||
+                    page === "services" ||
+                    (page === "home" && activeSection === "services")
+                      ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
+                      : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                  }`}
+                >
+                  <span>Services</span>
+                  <KeyboardArrowDownIcon
+                    sx={{ fontSize: 16 }}
+                    className={`transition-transform duration-200 ${
+                      openMenu === "services" ? "rotate-180" : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+
               <div
                 onMouseEnter={() => openDropdown("products")}
                 className="relative"
@@ -391,7 +483,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             </nav>
           )}
 
-          {scrolled && (
+          {showScrolledBar && (
             <motion.a
               layoutId="aiomBrandLogo"
               href="#home"
@@ -429,7 +521,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
 
         {/* SLOT 3 (RIGHT): Scrolled Right Links + Theme Toggle + Book a Demo CTA */}
         <div className="flex items-center justify-end gap-2 sm:gap-2.5">
-          {scrolled && (
+          {showScrolledBar && (
             <div className="hidden items-center gap-0.5 lg:flex">
               <a
                 href="/about"
@@ -530,56 +622,67 @@ export default function Navbar({ onNavigate }: NavbarProps) {
           >
             {openMenu === "services" ? (
               <div>
-                <div className="mb-3.5 flex items-center justify-between border-b border-[var(--border)] px-1 pb-3">
-                  <div className="flex items-center gap-2">
+                <div className="mb-4 flex items-center justify-between border-b border-[var(--border)] px-1 pb-3">
+                  <div className="flex items-center gap-2.5">
                     <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" aria-hidden="true" />
                     <span className="text-[11px] font-bold tracking-[0.14em] text-[var(--text-muted)] uppercase">
-                      Core AIOM Capabilities
+                      End-to-End Technology Services
+                    </span>
+                    <span className="rounded-[4px] border border-[#E1E9F5] bg-[#F7FAFE] px-2 py-0.5 text-[10.5px] font-bold text-[#1D4ED8] dark:border-slate-700 dark:bg-slate-800 dark:text-sky-300">
+                      8 Practices
                     </span>
                   </div>
                   <button
                     type="button"
-                    onClick={() => handleNavClick("services", "#services")}
-                    className="group inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#1D4ED8]/8 px-3 py-1 text-xs font-bold text-[#1D4ED8] transition-colors hover:bg-[#1D4ED8]/14 dark:bg-sky-400/12 dark:text-sky-300"
+                    onClick={() => handleNavClick("services", "/services")}
+                    className="group inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] bg-[#1D4ED8] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#1E40AF]"
                   >
-                    <span>Explore all capabilities</span>
+                    <span>Explore all services</span>
                     <HoverArrow size={14} />
                   </button>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
-                  {serviceCards.map((service) => (
-                    <a
-                      key={service.id}
-                      href="#services"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleNavClick("services", "#services");
-                      }}
-                      className="group flex items-center gap-3.5 rounded-[8px] border border-[#CBD5E1]/60 bg-white/80 p-3.5 transition-all hover:-translate-y-0.5 hover:border-[#1D4ED8]/35 hover:bg-white hover:shadow-md dark:border-slate-700/70 dark:bg-slate-900/70 dark:hover:border-sky-400/40 dark:hover:bg-slate-800/90"
-                    >
-                      <div className="grid h-12 w-12 shrink-0 place-items-center rounded-[8px] border border-[var(--border)] bg-white p-1 shadow-2xs transition-transform duration-200 group-hover:scale-105 dark:bg-slate-900">
-                        <img
-                          src={assetUrl(service.robotImg)}
-                          alt={service.title}
-                          width={44}
-                          height={44}
-                          className="h-10 w-10 object-contain"
-                        />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <span className="font-display text-sm font-bold text-[var(--text)]">
-                          {service.title}
-                        </span>
-                        <p className="mt-0.5 line-clamp-1 text-xs text-[var(--text-muted)]">
-                          {service.subtitle}
-                        </p>
-                      </div>
-                      <HoverArrow
-                        size={15}
-                        className="text-[var(--text-muted)] transition-colors group-hover:text-[#1D4ED8] dark:group-hover:text-sky-300"
-                      />
-                    </a>
-                  ))}
+
+                <div className="grid grid-cols-4 gap-2.5">
+                  {serviceCatalog.map((service) => {
+                    const isCurrent =
+                      page === "services" && selectedServiceId === service.id;
+                    return (
+                      <a
+                        key={service.id}
+                        href={`/services#${service.id}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleServiceSelect(service.id);
+                        }}
+                        className={`group flex flex-col justify-between rounded-[8px] border p-3.5 transition-all hover:-translate-y-0.5 hover:shadow-sm ${
+                          isCurrent
+                            ? "border-[#1D4ED8] bg-[#F7FAFE] dark:border-sky-400 dark:bg-slate-800/80"
+                            : "border-[#E1E9F5] bg-white hover:border-[#1D4ED8]/45 dark:border-slate-800 dark:bg-slate-900/75 dark:hover:border-sky-400/45"
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <Icon3D
+                            name={service.icon}
+                            size={34}
+                            bgGradient={service.color}
+                            flat
+                          />
+                          <HoverArrow
+                            size={14}
+                            className="mt-1 text-[var(--text-muted)] transition-colors group-hover:text-[#1D4ED8] dark:group-hover:text-sky-300"
+                          />
+                        </div>
+                        <div className="mt-3">
+                          <div className="font-display text-[13.5px] font-bold leading-snug text-[#0F172A] dark:text-white">
+                            {service.title}
+                          </div>
+                          <p className="mt-0.5 truncate text-[11.5px] text-[#64748B] dark:text-slate-400">
+                            {service.bullets[0]}
+                          </p>
+                        </div>
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
             ) : (
@@ -760,17 +863,69 @@ export default function Navbar({ onNavigate }: NavbarProps) {
               aria-label="Mobile navigation"
               className="liquid-glass-card relative z-50 mx-3 mt-2.5 flex flex-col gap-1 rounded-[8px] p-3.5 sm:mx-6 lg:hidden"
             >
-              {navItems
-                .filter((item) => item.id !== "services")
-                .map((item) => {
-                  const isActive =
-                    item.id === "about"
+              {navItems.map((item) => {
+                const isActive =
+                  item.id === "services"
+                    ? page === "services"
+                    : item.id === "about"
                       ? page === "about"
                       : item.id === "contact"
                         ? page === "contact"
                         : page === "home" && activeSection === item.id;
 
-                  if (item.id === "products") {
+                if (item.id === "services") {
+                  return (
+                    <div key={item.id} className="flex flex-col">
+                      <button
+                        type="button"
+                        aria-expanded={mobileServicesOpen}
+                        onClick={() =>
+                          setMobileServicesOpen((open) => !open)
+                        }
+                        className={`flex w-full items-center justify-between rounded-[8px] px-4 py-3 text-sm font-semibold transition-colors ${
+                          isActive
+                            ? "bg-[var(--primary-soft)] text-[#1D4ED8] dark:text-sky-300"
+                            : "text-[var(--text-secondary)] hover:bg-[var(--bg-muted)]"
+                        }`}
+                      >
+                        <span>Services</span>
+                        <KeyboardArrowDownIcon
+                          sx={{ fontSize: 18 }}
+                          className={`transition-transform duration-200 ${
+                            mobileServicesOpen ? "rotate-180" : ""
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                      {mobileServicesOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          className="mx-2 mb-1 grid grid-cols-1 gap-0.5 overflow-hidden rounded-[8px] border border-[var(--border)] bg-[var(--bg-muted)]/60 p-1"
+                        >
+                          {serviceCatalog.map((service) => (
+                            <button
+                              key={service.id}
+                              type="button"
+                              onClick={() => handleServiceSelect(service.id)}
+                              className="flex items-center gap-2.5 rounded-[4px] px-3 py-2 text-left text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-white/70 hover:text-[var(--text)] dark:hover:bg-slate-800"
+                            >
+                              <span
+                                className="h-2 w-2 shrink-0 rounded-full"
+                                style={{ backgroundColor: service.color }}
+                                aria-hidden="true"
+                              />
+                              <span>{service.title}</span>
+                            </button>
+                          ))}
+                        </motion.div>
+                      )}
+                    </div>
+                  );
+                }
+
+                if (item.id === "products") {
                     return (
                       <div key={item.id} className="flex flex-col">
                         <button

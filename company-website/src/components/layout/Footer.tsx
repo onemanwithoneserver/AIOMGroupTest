@@ -10,6 +10,7 @@ interface FooterLinkItem {
 
 const NAVIGATION_LINKS: FooterLinkItem[] = [
   { label: "Home", href: "#home", page: "home", hash: "#home" },
+  { label: "Services", href: "/services", page: "services" },
   { label: "Platforms", href: "#products", page: "home", hash: "#products" },
   { label: "About Us", href: "/about", page: "about" },
   { label: "Contact", href: "/contact", page: "contact" },

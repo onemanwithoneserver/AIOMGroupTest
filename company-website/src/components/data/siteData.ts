@@ -57,7 +57,7 @@ export function assetUrl(path: string): string {
 
 // Refined luxury navigation terms (AIOM logo itself acts as the Home link)
 export const navItems: NavItem[] = [
-  { id: "services", label: "Capabilities", href: "#services" },
+  { id: "services", label: "Services", href: "/services" },
   { id: "products", label: "Platforms", href: "#products" },
   { id: "about", label: "About Us", href: "/about" },
   { id: "contact", label: "Contact", href: "/contact" },

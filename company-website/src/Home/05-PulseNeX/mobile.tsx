@@ -53,7 +53,7 @@ export default function PulseNeXMobile() {
 
       <div className="relative z-10 mx-auto w-full px-5">
         <ScrollReveal className="liquid-glass-dark rounded-[8px] p-6">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3.5 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.09em] text-[#5EEAD4]">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-red-400/20 bg-red-600/20 px-3.5 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.09em] text-[#EF4444]">
             <FavoriteBorderIcon sx={{ fontSize: 15 }} aria-hidden="true" />
             <span>{pulsenexData.badge}</span>
           </div>

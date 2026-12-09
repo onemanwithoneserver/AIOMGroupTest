@@ -1,8 +1,32 @@
 import { create } from "zustand";
 
 export type ThemeMode = "light" | "dark";
-export type PageView = "home" | "about" | "contact";
+export type PageView = "home" | "services" | "about" | "contact";
 export type ProductFilter = "all" | "healthcare" | "enterprise";
+export type ServiceId =
+  | "software"
+  | "ai"
+  | "cloud"
+  | "mobile"
+  | "web"
+  | "uiux"
+  | "cybersecurity"
+  | "data";
+
+const VALID_SERVICE_IDS: ServiceId[] = [
+  "software",
+  "ai",
+  "cloud",
+  "mobile",
+  "web",
+  "uiux",
+  "cybersecurity",
+  "data",
+];
+
+export function isValidServiceId(value: string): value is ServiceId {
+  return (VALID_SERVICE_IDS as string[]).includes(value);
+}
 
 interface AppState {
   theme: ThemeMode;
@@ -12,6 +36,7 @@ interface AppState {
   robotWaveCount: number;
   soundEnabled: boolean;
   productFilter: ProductFilter;
+  selectedServiceId: ServiceId;
 
   setTheme: (theme: ThemeMode) => void;
   toggleTheme: () => void;
@@ -21,6 +46,7 @@ interface AppState {
   triggerRobotWave: () => void;
   toggleSound: () => void;
   setProductFilter: (filter: ProductFilter) => void;
+  setSelectedServiceId: (id: ServiceId) => void;
 }
 
 function getInitialTheme(): ThemeMode {
@@ -33,24 +59,38 @@ function getInitialTheme(): ThemeMode {
 function getInitialPage(): PageView {
   if (typeof window === "undefined") return "home";
   const path = window.location.pathname.toLowerCase();
+  if (path.includes("/services")) return "services";
   if (path.endsWith("/about") || path.endsWith("/about/")) return "about";
   if (path.endsWith("/contact") || path.endsWith("/contact/")) return "contact";
   return "home";
+}
+
+function getInitialServiceId(): ServiceId {
+  if (typeof window === "undefined") return "software";
+  const segments = window.location.pathname.toLowerCase().split("/").filter(Boolean);
+  const last = segments[segments.length - 1] ?? "";
+  if (isValidServiceId(last)) return last;
+  const hash = window.location.hash.replace(/^#/, "").toLowerCase();
+  if (isValidServiceId(hash)) return hash;
+  return "software";
 }
 
 export const useAppStore = create<AppState>((set, get) => ({
   theme: getInitialTheme(),
   page: getInitialPage(),
   activeSection:
-    getInitialPage() === "about"
-      ? "about"
-      : getInitialPage() === "contact"
-        ? "contact"
-        : "home",
+    getInitialPage() === "services"
+      ? "services"
+      : getInitialPage() === "about"
+        ? "about"
+        : getInitialPage() === "contact"
+          ? "contact"
+          : "home",
   activeRobotIndex: 0,
   robotWaveCount: 0,
   soundEnabled: true,
   productFilter: "all",
+  selectedServiceId: getInitialServiceId(),
 
   setTheme: (theme) => {
     if (typeof document !== "undefined") {
@@ -76,4 +116,5 @@ export const useAppStore = create<AppState>((set, get) => ({
     set((s) => ({ robotWaveCount: s.robotWaveCount + 1 })),
   toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
   setProductFilter: (productFilter) => set({ productFilter }),
+  setSelectedServiceId: (selectedServiceId) => set({ selectedServiceId }),
 }));

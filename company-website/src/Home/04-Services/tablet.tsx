@@ -8,9 +8,10 @@ import {
   exactServiceCards,
   handleServiceInquiry,
   servicesHeader,
+  type ServicesSectionProps,
 } from "./data";
 
-export default function ServicesTablet() {
+export default function ServicesTablet({ onNavigate }: ServicesSectionProps) {
   return (
     <section id="services" className="relative overflow-hidden bg-[#F7FAFE] py-16 dark:bg-[var(--bg)]">
       <div className="mx-auto w-full max-w-[960px] px-7">
@@ -35,8 +36,8 @@ export default function ServicesTablet() {
           {exactServiceCards.map((service, idx) => (
             <ScrollReveal key={service.id} delay={(idx % 2) * 0.06}>
               <motion.a
-                href={service.href}
-                onClick={(e) => handleServiceInquiry(e, service.title)}
+                href={`/services#${service.id}`}
+                onClick={(e) => handleServiceInquiry(e, service.id, onNavigate)}
                 whileHover={{ y: -5 }}
                 className="group liquid-glass relative flex h-full flex-col items-start overflow-hidden rounded-[8px] border border-[#e2e8f0] p-6 pb-[66px] dark:border-white/15"
               >

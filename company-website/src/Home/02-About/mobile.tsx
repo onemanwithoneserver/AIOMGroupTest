@@ -1,6 +1,7 @@
 import BusinessOutlinedIcon from "@mui/icons-material/BusinessOutlined";
 import { assetUrl } from "../../components/data/siteData";
 import { HoverArrow } from "../../components/ui/HoverArrow";
+import type { PageView } from "../../components/store/useAppStore";
 import {
   homeAboutHighlights,
   homeAboutOverview,
@@ -9,7 +10,7 @@ import {
 
 export default function AboutMobile({ onNavigate }: AboutSectionProps) {
   function openPage(
-    targetPage: "about" | "contact" | "home",
+    targetPage: PageView,
     hash?: string
   ) {
     if (onNavigate) {

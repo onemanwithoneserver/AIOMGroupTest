@@ -1,7 +1,16 @@
 import type { Icon3DName } from "../../components/ui/Icon3D";
+import {
+  useAppStore,
+  type PageView,
+  type ServiceId,
+} from "../../components/store/useAppStore";
+
+export interface ServicesSectionProps {
+  onNavigate?: (page: PageView, hash?: string) => void;
+}
 
 export interface ExactServiceCardItem {
-  id: string;
+  id: ServiceId;
   href: string;
   title: string;
   desc: string;
@@ -139,12 +148,12 @@ export const exactServiceCards: ExactServiceCardItem[] = [
 
 export function handleServiceInquiry(
   e: React.MouseEvent<HTMLAnchorElement>,
-  serviceTitle: string
+  serviceId: ServiceId,
+  onNavigate?: (page: PageView, hash?: string) => void
 ) {
   e.preventDefault();
-  const contactEl = document.getElementById("contact");
-  if (contactEl) {
-    contactEl.scrollIntoView({ behavior: "smooth" });
-    contactEl.setAttribute("data-selected-service", serviceTitle);
+  useAppStore.getState().setSelectedServiceId(serviceId);
+  if (onNavigate) {
+    onNavigate("services", `#service-${serviceId}`);
   }
 }

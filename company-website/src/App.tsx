@@ -1,8 +1,10 @@
 import { useCallback, useEffect } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import SmoothScroll from "./components/providers/SmoothScroll";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import Home from "./Home";
+import Services from "./Services";
 import AboutUs from "./AboutUs";
 import ContactUs from "./ContactUs";
 import { useAppStore, type PageView } from "./components/store/useAppStore";
@@ -16,6 +18,7 @@ function getBasePath(): string {
 
 function pageFromPathname(pathname: string): PageView {
   const lower = pathname.toLowerCase();
+  if (lower.includes("/services")) return "services";
   if (lower.endsWith("/about") || lower.endsWith("/about/")) return "about";
   if (lower.endsWith("/contact") || lower.endsWith("/contact/")) {
     return "contact";
@@ -44,12 +47,13 @@ export default function App() {
     (hash: string) => {
       const element = document.querySelector(hash);
       if (!element) return;
+      const offset = hash.startsWith("#service-") ? -60 : -80;
       lenis?.scrollTo(element, {
-        offset: -80,
-        immediate: true,
+        offset,
+        immediate: false,
         force: true,
       });
-      element.scrollIntoView({ block: "start", behavior: "auto" });
+      element.scrollIntoView({ block: "start", behavior: "smooth" });
     },
     [lenis]
   );
@@ -58,6 +62,21 @@ export default function App() {
     (nextPage: PageView, hash?: string) => {
       const base = getBasePath();
       setPage(nextPage);
+
+      if (nextPage === "services") {
+        setActiveSection("services");
+        const nextUrl = hash ? `${base}/services${hash}` : `${base}/services`;
+        window.history.pushState({}, "", nextUrl);
+        if (hash) {
+          window.setTimeout(() => {
+            scrollToHash(hash);
+            ScrollTrigger.refresh();
+          }, 260);
+        } else {
+          scrollToTop();
+        }
+        return;
+      }
 
       if (nextPage === "about") {
         setActiveSection("about");
@@ -191,13 +210,25 @@ export default function App() {
       <Navbar onNavigate={handleNavigate} />
 
       <main id="main-content">
-        {page === "about" ? (
-          <AboutUs onNavigate={handleNavigate} />
-        ) : page === "contact" ? (
-          <ContactUs onNavigate={handleNavigate} />
-        ) : (
-          <Home onNavigate={handleNavigate} />
-        )}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={page}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+          >
+            {page === "services" ? (
+              <Services onNavigate={handleNavigate} />
+            ) : page === "about" ? (
+              <AboutUs onNavigate={handleNavigate} />
+            ) : page === "contact" ? (
+              <ContactUs onNavigate={handleNavigate} />
+            ) : (
+              <Home onNavigate={handleNavigate} />
+            )}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       <Footer onNavigate={handleNavigate} />

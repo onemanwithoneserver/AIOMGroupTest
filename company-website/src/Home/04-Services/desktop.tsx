@@ -8,9 +8,10 @@ import {
   exactServiceCards,
   handleServiceInquiry,
   servicesHeader,
+  type ServicesSectionProps,
 } from "./data";
 
-export default function ServicesDesktop() {
+export default function ServicesDesktop({ onNavigate }: ServicesSectionProps) {
   return (
     <section
       id="services"
@@ -38,8 +39,8 @@ export default function ServicesDesktop() {
           {exactServiceCards.map((service, idx) => (
             <ScrollReveal key={service.id} delay={(idx % 4) * 0.07}>
               <motion.a
-                href={service.href}
-                onClick={(e) => handleServiceInquiry(e, service.title)}
+                href={`/services#${service.id}`}
+                onClick={(e) => handleServiceInquiry(e, service.id, onNavigate)}
                 whileHover={{ y: -8, scale: 1.015 }}
                 transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
                 className="group liquid-glass glass-spotlight relative flex h-full flex-col items-start overflow-hidden rounded-[8px] border border-[#e2e8f0] p-6 pb-[70px] dark:border-white/15"

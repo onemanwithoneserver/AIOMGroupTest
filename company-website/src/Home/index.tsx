@@ -26,7 +26,7 @@ export function Home({ onNavigate }: HomeProps) {
     <>
       <Hero />
       <Clients />
-      <Services />
+      <Services onNavigate={onNavigate} />
       <PulseNeX />
       <Industries />
       <About onNavigate={onNavigate} />

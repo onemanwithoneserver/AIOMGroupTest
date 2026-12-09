@@ -7,9 +7,10 @@ import {
   exactServiceCards,
   handleServiceInquiry,
   servicesHeader,
+  type ServicesSectionProps,
 } from "./data";
 
-export default function ServicesMobile() {
+export default function ServicesMobile({ onNavigate }: ServicesSectionProps) {
   return (
     <section id="services" className="relative overflow-hidden bg-[#F7FAFE] py-14 dark:bg-[var(--bg)]">
       <div className="mx-auto w-full px-5">
@@ -34,8 +35,8 @@ export default function ServicesMobile() {
           {exactServiceCards.map((service, idx) => (
             <ScrollReveal key={service.id} delay={idx * 0.04}>
               <a
-                href={service.href}
-                onClick={(e) => handleServiceInquiry(e, service.title)}
+                href={`/services#${service.id}`}
+                onClick={(e) => handleServiceInquiry(e, service.id, onNavigate)}
                 className="group liquid-glass relative flex flex-col items-start overflow-hidden rounded-[8px] border border-[#e2e8f0] p-6 pb-[66px] dark:border-white/15"
               >
                 <div

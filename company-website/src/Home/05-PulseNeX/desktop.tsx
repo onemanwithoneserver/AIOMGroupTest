@@ -59,7 +59,7 @@ export default function PulseNeXDesktop() {
           {/* Sticky left overview card — aligns flush with right column top */}
           <div className="sticky top-[96px]">
             <ScrollReveal className="liquid-glass-dark glass-spotlight rounded-[8px] p-8">
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.09em] text-[#5EEAD4]">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-red-400/20 bg-red-600/20 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.09em] text-[#EF4444]">
                 <FavoriteBorderIcon sx={{ fontSize: 15 }} aria-hidden="true" />
                 <span>{pulsenexData.badge}</span>
               </div>
