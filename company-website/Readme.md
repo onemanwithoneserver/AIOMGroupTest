@@ -62,22 +62,27 @@ The dev server prints both a local URL and a network URL. Devices on the same
 network can use the network URL; the server is accessible to other devices on
 your network while it is running.
 
+The production build inlines JavaScript and CSS into `dist/index.html` rather
+than creating a `dist/assets` folder. Images and other files from `public`
+remain separate in `dist`.
+
 To publish without a custom workflow, configure the repository's Pages source
 as **Deploy from a branch**, selecting `gh-pages` and `/ (root)`. From this
 directory, build and publish in PowerShell:
 
 ```powershell
-$env:NEXT_PUBLIC_BASE_PATH='/AIOMGroupTest'
+$env:VITE_BASE_PATH='/AIOMGroupTest/'
 npm run build
-npx gh-pages@6.3.0 -d out --dotfiles
+Copy-Item dist\index.html dist\404.html
+New-Item -ItemType File -Path dist\.nojekyll -Force
+npx gh-pages@6.3.0 -d dist --dotfiles
 ```
 
 Publishing replaces the site on `gh-pages` and requires GitHub push access.
 GitHub Pages may still use its own built-in deployment workflow. The base path
 is needed for this repository's project URL; local development uses the root
-path. GitHub Pages cannot run Next.js server actions or other server-side
-features; the planned contact form will need an external backend or a different
-host.
+path. GitHub Pages cannot run server-side features; a contact form that sends
+data will need an external backend or a different host.
 
 For a fresh project, the original setup commands are:
 

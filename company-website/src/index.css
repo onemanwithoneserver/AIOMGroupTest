@@ -180,6 +180,14 @@ section {
   -webkit-backdrop-filter: blur(30px) saturate(200%) brightness(1.04);
 }
 
+.service-quick-nav {
+  scrollbar-width: none;
+}
+
+.service-quick-nav::-webkit-scrollbar {
+  display: none;
+}
+
 .liquid-glass-card {
   background: linear-gradient(
     145deg,

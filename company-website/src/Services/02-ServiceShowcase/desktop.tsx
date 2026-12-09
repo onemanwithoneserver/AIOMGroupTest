@@ -2,10 +2,8 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutlined";
 import ScheduleOutlinedIcon from "@mui/icons-material/ScheduleOutlined";
 import WorkspacesOutlinedIcon from "@mui/icons-material/WorkspacesOutlined";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { Icon3D } from "../../components/ui/Icon3D";
 import { useReducedMotion } from "../../components/hooks/useReducedMotion";
 import { useAppStore, type ServiceId } from "../../components/store/useAppStore";
@@ -25,9 +23,6 @@ export default function ServiceShowcaseDesktop({
 
   const [scrolledId, setScrolledId] = useState<ServiceId | null>(null);
   const [showSectionBar, setShowSectionBar] = useState(false);
-  const [expandedDeliverables, setExpandedDeliverables] = useState<
-    Record<string, boolean>
-  >({});
   const inViewId = scrolledId ?? selectedServiceId;
 
   useEffect(() => {
@@ -92,10 +87,6 @@ export default function ServiceShowcaseDesktop({
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  function toggleDeliverables(id: string) {
-    setExpandedDeliverables((prev) => ({ ...prev, [id]: !prev[id] }));
-  }
-
   return (
     <div id="service-showcase" className="relative">
       <AnimatePresence>
@@ -152,7 +143,6 @@ export default function ServiceShowcaseDesktop({
       {serviceCatalog.map((service, idx) => {
         const isTinted = idx % 2 === 1;
         const visualOnLeft = idx % 2 === 0;
-        const isExpanded = Boolean(expandedDeliverables[service.id]);
 
         return (
           <section
@@ -267,101 +257,6 @@ export default function ServiceShowcaseDesktop({
                         </div>
                       </div>
                     ))}
-                  </div>
-
-                  <div className="mt-5 rounded-xl border border-[#E1E9F5] bg-white/85 px-4 py-3.5 dark:border-slate-800 dark:bg-slate-900/65">
-                    <button
-                      type="button"
-                      onClick={() => toggleDeliverables(service.id)}
-                      aria-expanded={isExpanded}
-                      className="flex w-full cursor-pointer items-center justify-between gap-3 text-left"
-                    >
-                      <div>
-                        <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
-                          Deliverables &amp; Expected Outcomes
-                        </span>
-                        <div className="mt-0.5 text-[13px] font-semibold text-[#0F172A] dark:text-white">
-                          {service.deliverables.length} tangible deliverables ·
-                          Ideal for {service.idealFor.toLowerCase()}
-                        </div>
-                      </div>
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#CBD5E1] bg-[#F7FAFE] px-3 py-1 text-[11.5px] font-bold text-[#1D4ED8] dark:border-slate-700 dark:bg-slate-800 dark:text-sky-300">
-                        <span>{isExpanded ? "Hide" : "Expand"}</span>
-                        <KeyboardArrowDownIcon
-                          sx={{ fontSize: 16 }}
-                          className={`transition-transform duration-200 ${
-                            isExpanded ? "rotate-180" : ""
-                          }`}
-                          aria-hidden="true"
-                        />
-                      </span>
-                    </button>
-
-                    <AnimatePresence initial={false}>
-                      {isExpanded && (
-                        <motion.div
-                          initial={
-                            reducedMotion
-                              ? { opacity: 1 }
-                              : { height: 0, opacity: 0 }
-                          }
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={
-                            reducedMotion
-                              ? { opacity: 0 }
-                              : { height: 0, opacity: 0 }
-                          }
-                          transition={{ duration: 0.24, ease: "easeOut" }}
-                          className="overflow-hidden"
-                        >
-                          <div className="mt-4 grid grid-cols-2 gap-5 border-t border-[#E1E9F5] pt-4 dark:border-slate-800">
-                            <div>
-                              <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#64748B] dark:text-slate-400">
-                                What You Receive
-                              </div>
-                              <ul className="mt-2.5 space-y-2">
-                                {service.deliverables.map((item) => (
-                                  <li
-                                    key={item}
-                                    className="flex items-start gap-2 text-[12.5px] leading-snug text-[#1E293B] dark:text-slate-200"
-                                  >
-                                    <CheckCircleOutlineIcon
-                                      sx={{
-                                        fontSize: 15,
-                                        color: service.color,
-                                      }}
-                                      className="mt-0.5 shrink-0"
-                                      aria-hidden="true"
-                                    />
-                                    <span>{item}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-
-                            <div>
-                              <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#64748B] dark:text-slate-400">
-                                Delivery Outcomes
-                              </div>
-                              <ul className="mt-2.5 space-y-2">
-                                {service.outcomes.map((outcome) => (
-                                  <li
-                                    key={outcome}
-                                    className="flex items-start gap-2 text-[12.5px] leading-snug text-[#334155] dark:text-slate-300"
-                                  >
-                                    <span
-                                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F766E]"
-                                      aria-hidden="true"
-                                    />
-                                    <span>{outcome}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
                   </div>
 
                   <div className="mt-6 flex items-center justify-between gap-4">
