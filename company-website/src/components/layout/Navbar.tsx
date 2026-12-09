@@ -226,7 +226,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
       <div
         className={`relative mx-auto grid grid-cols-[1fr_auto_1fr] items-center transition-all duration-300 ${
           scrolled
-            ? "h-[60px] max-w-[980px] rounded-full border border-[#E1E9F5] bg-white/95 px-4 shadow-sm backdrop-blur-xl sm:px-6 dark:border-slate-700/80 dark:bg-slate-900/95"
+            ? "h-[60px] max-w-[980px] rounded-full border border-[#E1E9F5]/90 bg-white/95 px-4 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.42)] ring-1 ring-black/[0.025] backdrop-blur-xl sm:px-6 dark:border-slate-700/80 dark:bg-slate-900/95 dark:ring-white/[0.04]"
             : "liquid-glass-bar h-[72px] w-full px-5 sm:px-8 lg:px-12"
         }`}
       >
@@ -311,7 +311,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                     page === "services" ||
                     (page === "home" && activeSection === "services")
                       ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                      : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
+                      : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
                   }`}
                 >
                   <span>Services</span>
@@ -340,8 +340,8 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
                     openMenu === "products" ||
                     (page === "home" && activeSection === "products")
-                      ? "text-[#1D4ED8] dark:text-sky-300"
-                      : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
+                      ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
+                      : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
                   }`}
                 >
                   <span>Platforms</span>
@@ -440,8 +440,8 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
                     openMenu === "products" ||
                     (page === "home" && activeSection === "products")
-                      ? "text-[#1D4ED8] dark:text-sky-300"
-                      : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
+                      ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
+                      : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
                   }`}
                 >
                   <span>Platforms</span>
@@ -464,8 +464,8 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 }}
                 className={`relative rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
                   page === "about"
-                    ? "text-[#1D4ED8] dark:text-sky-300"
-                    : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
+                    ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
                 }`}
               >
                 About Us
@@ -480,8 +480,8 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 }}
                 className={`relative rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
                   page === "contact"
-                    ? "text-[#1D4ED8] dark:text-sky-300"
-                    : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
+                    ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
                 }`}
               >
                 Contact
@@ -538,8 +538,8 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 }}
                 className={`rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
                   page === "about"
-                    ? "text-[#1D4ED8] dark:text-sky-300"
-                    : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
+                    ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
                 }`}
               >
                 About Us
@@ -553,8 +553,8 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 }}
                 className={`rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
                   page === "contact"
-                    ? "text-[#1D4ED8] dark:text-sky-300"
-                    : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
+                    ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
                 }`}
               >
                 Contact
@@ -621,10 +621,10 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             initial={{ opacity: 0, y: -8, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.985 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
+            transition={{ type: "spring", stiffness: 360, damping: 30 }}
             onMouseEnter={() => openDropdown(openMenu)}
             onMouseLeave={scheduleCloseDropdown}
-            className="relative mx-auto mt-2.5 hidden max-w-[980px] overflow-hidden rounded-[8px] border border-[#E1E9F5] bg-white/95 p-5 shadow-[0_26px_64px_-16px_rgba(15,23,42,0.22)] backdrop-blur-xl lg:block dark:border-slate-700/80 dark:bg-slate-900/95"
+            className="relative mx-auto mt-2.5 hidden max-w-[980px] overflow-hidden rounded-[18px] border border-[#E1E9F5]/90 bg-white/95 p-5 shadow-[0_26px_64px_-16px_rgba(15,23,42,0.22)] ring-1 ring-black/[0.025] backdrop-blur-xl lg:block dark:border-slate-700/80 dark:bg-slate-900/95 dark:ring-white/[0.04]"
           >
             {openMenu === "services" ? (
               <div>
@@ -862,9 +862,9 @@ export default function Navbar({ onNavigate }: NavbarProps) {
               initial={{ opacity: 0, y: -12, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
-              transition={{ duration: 0.2 }}
+              transition={{ type: "spring", stiffness: 360, damping: 30 }}
               aria-label="Mobile navigation"
-              className="liquid-glass-card relative z-50 mx-3 mt-2.5 flex flex-col gap-1 rounded-[8px] p-3.5 sm:mx-6 lg:hidden"
+              className="liquid-glass-card relative z-50 mx-3 mt-2.5 flex max-h-[calc(100dvh-6rem)] flex-col gap-1 overflow-y-auto rounded-[18px] border border-white/70 p-3.5 shadow-[0_24px_60px_-24px_rgba(15,23,42,0.48)] ring-1 ring-black/[0.04] sm:mx-6 lg:hidden dark:border-slate-700/80 dark:ring-white/[0.05]"
             >
               {navItems.map((item) => {
                 const isActive =
