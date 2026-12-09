@@ -96,7 +96,7 @@ export const contactOffices: ContactOfficeLocation[] = [
     email: contactChannels.email,
     hours: "By Appointment · GST (GMT+4)",
     focus: "GCC Healthcare Ecosystems & Sovereign Cloud Partnerships",
-    accent: "#047857",
+    accent: "#EA580C",
     mapEmbedUrl:
       "https://maps.google.com/maps?q=Dubai+United+Arab+Emirates&t=&z=11&ie=UTF8&iwloc=&output=embed",
     directionsUrl:

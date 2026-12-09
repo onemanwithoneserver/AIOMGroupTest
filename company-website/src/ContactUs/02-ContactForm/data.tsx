@@ -29,8 +29,8 @@ export const directContactCards: DirectContactCard[] = [
     helper: "General, sales & enterprise RFPs",
     href: `mailto:${contactChannels.email}`,
     icon: "mail",
-    accentBar: "linear-gradient(90deg, #2563EB, #38BDF8, #60A5FA)",
-    iconBgGradient: "linear-gradient(140deg, #93C5FD 0%, #2563EB 52%, #1E3A8A 100%)",
+    accentBar: "#2563EB",
+    iconBgGradient: "#2563EB",
     iconGlowColor: "rgba(37, 99, 235, 0.45)",
   },
   {
@@ -40,8 +40,8 @@ export const directContactCards: DirectContactCard[] = [
     helper: "Kuala Lumpur · Mon–Fri, 9:00 AM – 6:00 PM MYT",
     href: `tel:${contactChannels.malaysiaPhone.replace(/\s+/g, "")}`,
     icon: "call",
-    accentBar: "linear-gradient(90deg, #0D9488, #2DD4BF, #10B981)",
-    iconBgGradient: "linear-gradient(140deg, #5EEAD4 0%, #0D9488 52%, #115E59 100%)",
+    accentBar: "#0D9488",
+    iconBgGradient: "#0D9488",
     iconGlowColor: "rgba(13, 148, 136, 0.45)",
   },
   {
@@ -51,8 +51,8 @@ export const directContactCards: DirectContactCard[] = [
     helper: "Hyderabad · Mon–Fri, 9:30 AM – 6:30 PM IST",
     href: `tel:${contactChannels.indiaPhone.replace(/\s+/g, "")}`,
     icon: "phone",
-    accentBar: "linear-gradient(90deg, #7C3AED, #C084FC, #8B5CF6)",
-    iconBgGradient: "linear-gradient(140deg, #D8B4FE 0%, #7C3AED 52%, #4C1D95 100%)",
+    accentBar: "#7C3AED",
+    iconBgGradient: "#7C3AED",
     iconGlowColor: "rgba(124, 58, 237, 0.45)",
   },
   {
@@ -62,9 +62,9 @@ export const directContactCards: DirectContactCard[] = [
     helper: "Artificial Intelligence Operating Models Sdn Bhd",
     href: `https://${contactChannels.website}`,
     icon: "browser",
-    accentBar: "linear-gradient(90deg, #EA580C, #FBBF24, #F59E0B)",
-    iconBgGradient: "linear-gradient(140deg, #FDE68A 0%, #F59E0B 52%, #B45309 100%)",
-    iconGlowColor: "rgba(245, 158, 11, 0.45)",
+    accentBar: "#EA580C",
+    iconBgGradient: "#EA580C",
+    iconGlowColor: "rgba(234, 88, 12, 0.45)",
   },
 ];
 

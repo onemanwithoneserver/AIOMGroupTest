@@ -212,15 +212,15 @@ export default function Navbar({ onNavigate }: NavbarProps) {
     onNavigate("services", `#service-${serviceId}`);
   }
 
-  const hideForServicesBar = page === "services" && servicesSubNavActive;
+  const hideForPageSubNav = page !== "home" && servicesSubNavActive;
 
   return (
     <header
       ref={headerRef}
       onMouseLeave={scheduleCloseDropdown}
-      aria-hidden={hideForServicesBar}
+      aria-hidden={hideForPageSubNav}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        hideForServicesBar
+        hideForPageSubNav
           ? "pointer-events-none -translate-y-full opacity-0"
           : scrolled
             ? "px-3 pt-2.5 sm:px-6 sm:pt-3"
@@ -230,7 +230,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
       <div
         className={`relative mx-auto grid grid-cols-[1fr_auto_1fr] items-center transition-all duration-300 ${
           scrolled
-            ? "h-[60px] max-w-[1060px] rounded-full border border-[#E1E9F5]/90 bg-white/95 px-4 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.42)] ring-1 ring-black/[0.025] backdrop-blur-xl sm:px-6 dark:border-slate-700/80 dark:bg-slate-900/95 dark:ring-white/[0.04]"
+            ? "h-[60px] max-w-fit rounded-full border border-[#E1E9F5]/90 bg-white/95 px-4 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.42)] ring-1 ring-black/[0.025] backdrop-blur-xl sm:px-6 dark:border-slate-700/80 dark:bg-slate-900/95 dark:ring-white/[0.04]"
             : "liquid-glass-bar h-[72px] w-full px-5 sm:px-8 lg:px-12"
         }`}
       >

@@ -1,8 +1,11 @@
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
-import { assetUrl } from "../../components/data/siteData";
+import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { contactHeroData, type ContactHeroProps } from "./data";
+import ContactHeroGlobe from "./ContactHeroGlobe";
 
 export default function ContactHeroMobile({ onNavigate }: ContactHeroProps) {
+
   function scrollToAnchor(href: string) {
     document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
   }
@@ -12,6 +15,11 @@ export default function ContactHeroMobile({ onNavigate }: ContactHeroProps) {
       id="contact-hero"
       className="hero-surface relative overflow-hidden pt-24 pb-10"
     >
+      <div
+        className="hero-grid pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      />
+
       <div className="relative z-10 mx-auto w-full px-5">
         <nav
           aria-label="Breadcrumb"
@@ -31,17 +39,14 @@ export default function ContactHeroMobile({ onNavigate }: ContactHeroProps) {
           <span className="text-[#1D4ED8] dark:text-sky-300">Contact Us</span>
         </nav>
 
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/75 bg-white/90 px-3.5 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.09em] text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
-          <SupportAgentOutlinedIcon
-            sx={{ fontSize: 15, color: "#1D4ED8" }}
-            aria-hidden="true"
-          />
+        <div className="inline-flex items-center gap-2 rounded-full bg-[#1D4ED8]/[0.08] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300">
+          <SupportAgentOutlinedIcon sx={{ fontSize: 14 }} aria-hidden="true" />
           <span>{contactHeroData.badge}</span>
         </div>
 
-        <h1 className="mt-3.5 font-display text-[30px] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#0F172A] dark:text-white">
-          {contactHeroData.headlineLead}{" "}
-          <span className="bg-[linear-gradient(90deg,#1D4ED8,#0D9488)] bg-clip-text text-transparent">
+        <h1 className="mt-3.5 font-display text-[30px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#0F172A] dark:text-white">
+          <span className="block">{contactHeroData.headlineLead}</span>
+          <span className="block bg-[linear-gradient(90deg,#1D4ED8,#0D9488)] bg-clip-text text-transparent">
             {contactHeroData.headlineAccent}
           </span>
         </h1>
@@ -50,12 +55,13 @@ export default function ContactHeroMobile({ onNavigate }: ContactHeroProps) {
           {contactHeroData.subtitle}
         </p>
 
-        <div className="liquid-glass mt-5 overflow-hidden rounded-[8px] p-2">
-          <img
-            src={assetUrl(contactHeroData.image)}
-            alt={contactHeroData.imageAlt}
-            className="h-[190px] w-full rounded-[8px] object-cover object-center"
-          />
+        <div className="mt-2.5 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#0F766E] dark:text-teal-300">
+          <VerifiedOutlinedIcon sx={{ fontSize: 14 }} aria-hidden="true" />
+          <span>{contactHeroData.slaNote}</span>
+        </div>
+
+        <div className="mt-4 flex justify-center">
+          <ContactHeroGlobe />
         </div>
 
         <div className="mt-4 flex flex-col gap-2.5">
@@ -65,9 +71,10 @@ export default function ContactHeroMobile({ onNavigate }: ContactHeroProps) {
               e.preventDefault();
               scrollToAnchor("#contact-form");
             }}
-            className="liquid-glass-cta inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-5 text-[14px] font-semibold text-white"
+            className="liquid-glass-cta inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-5 text-[14px] font-semibold text-white"
           >
-            {contactHeroData.primaryCta}
+            <span>{contactHeroData.primaryCta}</span>
+            <ArrowForwardIcon sx={{ fontSize: 16 }} aria-hidden="true" />
           </a>
           <a
             href="#locations-map"
@@ -75,7 +82,7 @@ export default function ContactHeroMobile({ onNavigate }: ContactHeroProps) {
               e.preventDefault();
               scrollToAnchor("#locations-map");
             }}
-            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-[#CBD5E1] bg-white/90 px-5 text-[14px] font-semibold text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-white/90 px-5 text-[14px] font-semibold text-[#0F172A] shadow-xs dark:bg-slate-800 dark:text-slate-100"
           >
             {contactHeroData.secondaryCta}
           </a>
