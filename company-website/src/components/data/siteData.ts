@@ -59,6 +59,7 @@ export const navItems: NavItem[] = [
   { id: "services", label: "Services", href: "/services" },
   { id: "products", label: "Platforms", href: "#products" },
   { id: "about", label: "About Us", href: "/about" },
+  { id: "leadership", label: "Leadership", href: "/leadership" },
   { id: "contact", label: "Contact", href: "/contact" },
 ];
 

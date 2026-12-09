@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
 export type ThemeMode = "light" | "dark";
-export type PageView = "home" | "services" | "about" | "contact";
+export type PageView = "home" | "services" | "about" | "leadership" | "contact";
 export type ProductFilter = "all" | "healthcare" | "enterprise";
 export type ServiceId =
   | "software"
@@ -62,6 +62,9 @@ function getInitialPage(): PageView {
   if (typeof window === "undefined") return "home";
   const path = window.location.pathname.toLowerCase();
   if (path.includes("/services")) return "services";
+  if (path.endsWith("/leadership") || path.endsWith("/leadership/")) {
+    return "leadership";
+  }
   if (path.endsWith("/about") || path.endsWith("/about/")) return "about";
   if (path.endsWith("/contact") || path.endsWith("/contact/")) return "contact";
   return "home";
@@ -83,11 +86,13 @@ export const useAppStore = create<AppState>((set, get) => ({
   activeSection:
     getInitialPage() === "services"
       ? "services"
-      : getInitialPage() === "about"
-        ? "about"
-        : getInitialPage() === "contact"
-          ? "contact"
-          : "home",
+      : getInitialPage() === "leadership"
+        ? "leadership"
+        : getInitialPage() === "about"
+          ? "about"
+          : getInitialPage() === "contact"
+            ? "contact"
+            : "home",
   activeRobotIndex: 0,
   robotWaveCount: 0,
   soundEnabled: true,

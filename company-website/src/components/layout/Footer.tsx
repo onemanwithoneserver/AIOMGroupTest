@@ -13,6 +13,7 @@ const NAVIGATION_LINKS: FooterLinkItem[] = [
   { label: "Services", href: "/services", page: "services" },
   { label: "Platforms", href: "#products", page: "home", hash: "#products" },
   { label: "About Us", href: "/about", page: "about" },
+  { label: "Leadership", href: "/leadership", page: "leadership" },
   { label: "Contact", href: "/contact", page: "contact" },
 ];
 
@@ -29,7 +30,8 @@ const PLATFORM_LINKS: FooterLinkItem[] = [
 const CONTACT_LINKS: FooterLinkItem[] = [
   { label: "Contact Support", href: "/contact", page: "contact" },
   { label: "Global Presence", href: "/contact#locations-map", page: "contact", hash: "#locations-map" },
-  { label: "Our Leadership", href: "/about#leadership", page: "about", hash: "#leadership" },
+  { label: "Our Leadership", href: "/leadership#our-leadership", page: "leadership", hash: "#our-leadership" },
+  { label: "Our Team", href: "/leadership#our-team", page: "leadership", hash: "#our-team" },
   { label: "Certifications", href: "/about#certifications", page: "about", hash: "#certifications" },
 ];
 

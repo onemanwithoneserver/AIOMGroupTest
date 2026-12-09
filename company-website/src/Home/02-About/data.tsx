@@ -29,7 +29,7 @@ export const homeAboutOverview = {
   ctaLabel: aboutData.ctaLabel,
   secondaryLinks: [
     { label: "Impact & Scale", page: "about", hash: "#impact-stats" },
-    { label: "Leadership", page: "about", hash: "#leadership" },
+    { label: "Leadership", page: "leadership", hash: "#our-leadership" },
     { label: "Certifications", page: "about", hash: "#certifications" },
     { label: "Global Hubs", page: "contact", hash: "#locations-map" },
   ] as HomeAboutSecondaryLink[],

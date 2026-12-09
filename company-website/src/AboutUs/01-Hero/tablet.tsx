@@ -79,10 +79,11 @@ export default function AboutHeroTablet({ onNavigate }: AboutHeroProps) {
               <span>{aboutHeroData.primaryCta}</span>
             </a>
             <a
-              href="#leadership"
+              href="/leadership"
               onClick={(e) => {
+                if (!onNavigate) return;
                 e.preventDefault();
-                scrollToAnchor("#leadership");
+                onNavigate("leadership");
               }}
               className="inline-flex min-h-[44px] items-center rounded-full border border-[#CBD5E1] bg-white/90 px-5 text-[14px] font-semibold text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             >
@@ -120,7 +121,11 @@ export default function AboutHeroTablet({ onNavigate }: AboutHeroProps) {
               href={item.href}
               onClick={(e) => {
                 e.preventDefault();
-                scrollToAnchor(item.href);
+                if (item.page && onNavigate) {
+                  onNavigate(item.page);
+                } else {
+                  scrollToAnchor(item.href);
+                }
               }}
               className="inline-flex min-h-[34px] items-center rounded-full border border-[#CBD5E1]/80 bg-white/85 px-3.5 text-[12.5px] font-semibold text-[#1E3A8A] dark:border-slate-700 dark:bg-slate-800 dark:text-sky-300"
             >

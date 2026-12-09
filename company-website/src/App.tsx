@@ -6,6 +6,7 @@ import Footer from "./components/layout/Footer";
 import Home from "./Home";
 import Services from "./Services";
 import AboutUs from "./AboutUs";
+import LeadershipPage from "./Leadership";
 import ContactUs from "./ContactUs";
 import { useAppStore, type PageView } from "./components/store/useAppStore";
 import { ScrollTrigger } from "./components/lib/gsap";
@@ -19,6 +20,9 @@ function getBasePath(): string {
 function pageFromPathname(pathname: string): PageView {
   const lower = pathname.toLowerCase();
   if (lower.includes("/services")) return "services";
+  if (lower.endsWith("/leadership") || lower.endsWith("/leadership/")) {
+    return "leadership";
+  }
   if (lower.endsWith("/about") || lower.endsWith("/about/")) return "about";
   if (lower.endsWith("/contact") || lower.endsWith("/contact/")) {
     return "contact";
@@ -81,6 +85,23 @@ export default function App() {
       if (nextPage === "about") {
         setActiveSection("about");
         const nextUrl = hash ? `${base}/about${hash}` : `${base}/about`;
+        window.history.pushState({}, "", nextUrl);
+        if (hash) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              scrollToHash(hash);
+              ScrollTrigger.refresh();
+            });
+          });
+        } else {
+          scrollToTop();
+        }
+        return;
+      }
+
+      if (nextPage === "leadership") {
+        setActiveSection("leadership");
+        const nextUrl = hash ? `${base}/leadership${hash}` : `${base}/leadership`;
         window.history.pushState({}, "", nextUrl);
         if (hash) {
           requestAnimationFrame(() => {
@@ -222,6 +243,8 @@ export default function App() {
               <Services onNavigate={handleNavigate} />
             ) : page === "about" ? (
               <AboutUs onNavigate={handleNavigate} />
+            ) : page === "leadership" ? (
+              <LeadershipPage onNavigate={handleNavigate} />
             ) : page === "contact" ? (
               <ContactUs onNavigate={handleNavigate} />
             ) : (

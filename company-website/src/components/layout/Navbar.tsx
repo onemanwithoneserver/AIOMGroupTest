@@ -177,6 +177,10 @@ export default function Navbar({ onNavigate }: NavbarProps) {
       onNavigate("about");
       return;
     }
+    if (id === "leadership" || href === "/leadership") {
+      onNavigate("leadership");
+      return;
+    }
     if (id === "contact" || href === "/contact") {
       onNavigate("contact");
       return;
@@ -226,7 +230,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
       <div
         className={`relative mx-auto grid grid-cols-[1fr_auto_1fr] items-center transition-all duration-300 ${
           scrolled
-            ? "h-[60px] max-w-[980px] rounded-full border border-[#E1E9F5]/90 bg-white/95 px-4 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.42)] ring-1 ring-black/[0.025] backdrop-blur-xl sm:px-6 dark:border-slate-700/80 dark:bg-slate-900/95 dark:ring-white/[0.04]"
+            ? "h-[60px] max-w-[1060px] rounded-full border border-[#E1E9F5]/90 bg-white/95 px-4 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.42)] ring-1 ring-black/[0.025] backdrop-blur-xl sm:px-6 dark:border-slate-700/80 dark:bg-slate-900/95 dark:ring-white/[0.04]"
             : "liquid-glass-bar h-[72px] w-full px-5 sm:px-8 lg:px-12"
         }`}
       >
@@ -289,10 +293,28 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             </motion.a>
           )}
 
+          {!scrolled && (
+            <a
+              href="/leadership"
+              onMouseEnter={() => setOpenMenu(null)}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick("leadership", "/leadership");
+              }}
+              className={`hidden rounded-full px-3 py-2 text-[13px] font-semibold whitespace-nowrap transition-colors lg:inline-flex ${
+                page === "leadership"
+                  ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
+                  : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+              }`}
+            >
+              Leadership
+            </a>
+          )}
+
           {scrolled && (
             <nav
               className="hidden items-center gap-0.5 lg:flex"
-              aria-label="Services and Platforms navigation"
+              aria-label="Services, Platforms, and Leadership navigation"
             >
               <div
                 onMouseEnter={() => openDropdown("services")}
@@ -354,6 +376,22 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   />
                 </button>
               </div>
+
+              <a
+                href="/leadership"
+                onMouseEnter={() => setOpenMenu(null)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick("leadership", "/leadership");
+                }}
+                className={`rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
+                  page === "leadership"
+                    ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                }`}
+              >
+                Leadership
+              </a>
             </nav>
           )}
         </div>
@@ -536,7 +574,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick("about", "/about");
                 }}
-                className={`rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
+                className={`rounded-full px-3 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
                   page === "about"
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
                     : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
@@ -551,7 +589,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick("contact", "/contact");
                 }}
-                className={`rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
+                className={`rounded-full px-3 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
                   page === "contact"
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
                     : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
@@ -872,9 +910,11 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                     ? page === "services"
                     : item.id === "about"
                       ? page === "about"
-                      : item.id === "contact"
-                        ? page === "contact"
-                        : page === "home" && activeSection === item.id;
+                      : item.id === "leadership"
+                        ? page === "leadership"
+                        : item.id === "contact"
+                          ? page === "contact"
+                          : page === "home" && activeSection === item.id;
 
                 if (item.id === "services") {
                   return (

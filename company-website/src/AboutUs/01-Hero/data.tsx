@@ -20,10 +20,14 @@ export const aboutHeroData = {
   secondaryCta: "Meet Our Leadership",
 };
 
-export const aboutHeroJumpLinks = [
+export const aboutHeroJumpLinks: {
+  label: string;
+  href: string;
+  page?: PageView;
+}[] = [
   { label: "Impact", href: "#impact-stats" },
   { label: "Vision & Mission", href: "#story-mission" },
   { label: "Core Values", href: "#values-advantage" },
-  { label: "Leadership", href: "#leadership" },
+  { label: "Leadership", href: "/leadership", page: "leadership" },
   { label: "Certifications", href: "#certifications" },
 ];
