@@ -14,7 +14,7 @@ export default function CommonQuestionAccordion() {
     <motion.div
       initial={reducedMotion ? "show" : "hidden"}
       whileInView="show"
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ amount: 0.2 }}
       variants={{ show: { transition: { staggerChildren: 0.08 } } }}
       className="liquid-glass-card relative rounded-[14px] p-2 sm:p-3"
     >

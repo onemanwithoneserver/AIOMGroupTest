@@ -24,6 +24,12 @@ export default function HeroTablet() {
         stagger: 0.08,
         ease: "power3.out",
         clearProps: "transform",
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          toggleActions: "play reset play reset",
+        },
       });
     },
     { scope: heroRef, dependencies: [reducedMotion] }

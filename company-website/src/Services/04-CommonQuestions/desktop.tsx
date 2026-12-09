@@ -25,7 +25,7 @@ export default function CommonQuestionsDesktop() {
         <motion.div
           initial={reducedMotion ? undefined : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
+          viewport={{ amount: 0.5 }}
           transition={{ duration: 0.45 }}
           className="col-span-4 pt-3"
         >
@@ -39,7 +39,7 @@ export default function CommonQuestionsDesktop() {
             aria-hidden="true"
             initial={reducedMotion ? undefined : { scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, amount: 0.5 }}
+            viewport={{ amount: 0.5 }}
             transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
             className="mt-4 block h-[3px] w-14 origin-left rounded-full bg-[linear-gradient(90deg,#3B82F6,#14B8A6)]"
           />

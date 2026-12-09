@@ -10,8 +10,7 @@ export const impactStatsHeader = {
 
 export function AnimatedStatValue({ raw }: { raw: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const hasRunRef = useRef(false);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const inView = useInView(ref, { margin: "-40px" });
   const reducedMotion = useReducedMotion();
 
   const match = raw.match(/^(\d+(?:\.\d+)?)(.*)$/);
@@ -24,8 +23,7 @@ export function AnimatedStatValue({ raw }: { raw: string }) {
   const [display, setDisplay] = useState(raw);
 
   useEffect(() => {
-    if (!inView || reducedMotion || !hasNum || hasRunRef.current) return;
-    hasRunRef.current = true;
+    if (!inView || reducedMotion || !hasNum) return;
     let raf = 0;
     const duration = 950;
     const start = performance.now();
@@ -50,7 +48,7 @@ export function AnimatedStatValue({ raw }: { raw: string }) {
       ref={ref}
       className="font-display text-[clamp(40px,3.8vw,54px)] font-bold leading-none tracking-[-0.02em] text-[#5EEAD4]"
     >
-      {display}
+      {reducedMotion ? raw : display}
     </div>
   );
 }

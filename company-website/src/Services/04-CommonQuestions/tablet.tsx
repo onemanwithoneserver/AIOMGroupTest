@@ -20,7 +20,7 @@ export default function CommonQuestionsTablet() {
         <motion.div
           initial={reducedMotion ? undefined : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
+          viewport={{ amount: 0.5 }}
           transition={{ duration: 0.42 }}
         >
           <SectionEyebrow>Answers to get started</SectionEyebrow>

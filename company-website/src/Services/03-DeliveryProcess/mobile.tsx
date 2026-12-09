@@ -19,7 +19,7 @@ export default function DeliveryProcessMobile() {
         <motion.div
           initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.6 }}
+          viewport={{ amount: 0.6 }}
           transition={{ duration: 0.4 }}
         >
           <SectionEyebrow className="text-[10.5px] tracking-[0.13em]">
@@ -33,7 +33,7 @@ export default function DeliveryProcessMobile() {
         <motion.div
           initial={reducedMotion ? "show" : "hidden"}
           whileInView="show"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ amount: 0.15 }}
           className="relative mt-7 space-y-3"
         >
           {/* Rail is centred on the badges: card ml-3 (12px) + badge left -8px + half badge (16px) = 20px. */}

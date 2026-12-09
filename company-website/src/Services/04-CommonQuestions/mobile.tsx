@@ -20,7 +20,7 @@ export default function CommonQuestionsMobile() {
         <motion.div
           initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
+          viewport={{ amount: 0.5 }}
           transition={{ duration: 0.4 }}
         >
           <SectionEyebrow className="text-[10.5px] tracking-[0.13em]">

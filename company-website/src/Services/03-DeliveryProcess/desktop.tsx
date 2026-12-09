@@ -27,7 +27,7 @@ export default function DeliveryProcessDesktop() {
         <motion.div
           initial={reducedMotion ? undefined : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.6 }}
+          viewport={{ amount: 0.6 }}
           transition={{ duration: 0.45 }}
         >
           <SectionEyebrow className="text-[11.5px] tracking-[0.14em]">
@@ -41,7 +41,7 @@ export default function DeliveryProcessDesktop() {
         <motion.div
           initial={reducedMotion ? "show" : "hidden"}
           whileInView="show"
-          viewport={{ once: true, amount: 0.35 }}
+          viewport={{ amount: 0.35 }}
           className="relative mt-11"
         >
           {/* Rail runs between the centres of the first and last badges (12.5% / 87.5% of a 4-column grid). */}

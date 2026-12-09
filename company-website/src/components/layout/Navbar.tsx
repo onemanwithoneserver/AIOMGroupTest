@@ -81,7 +81,6 @@ export default function Navbar({ onNavigate }: NavbarProps) {
   const activeSection = useAppStore((s) => s.activeSection);
   const setActiveSection = useAppStore((s) => s.setActiveSection);
   const setProductFilter = useAppStore((s) => s.setProductFilter);
-  const selectedServiceId = useAppStore((s) => s.selectedServiceId);
   const setSelectedServiceId = useAppStore((s) => s.setSelectedServiceId);
   const servicesSubNavActive = useAppStore((s) => s.servicesSubNavActive);
 
@@ -92,6 +91,8 @@ export default function Navbar({ onNavigate }: NavbarProps) {
   const [openMenu, setOpenMenu] = useState<MegaMenuKey>(null);
   const closeTimerRef = useRef<number | null>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const servicesTriggerRef = useRef<HTMLButtonElement>(null);
+  const servicesOpenedByHoverRef = useRef(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -100,6 +101,9 @@ export default function Navbar({ onNavigate }: NavbarProps) {
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        if (document.getElementById("services-mega-menu")?.contains(document.activeElement)) {
+          servicesTriggerRef.current?.focus();
+        }
         setOpenMenu(null);
         setMobileOpen(false);
         setMobileServicesOpen(false);
@@ -122,6 +126,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
         window.removeEventListener("scroll", onScroll);
         window.removeEventListener("keydown", onKeyDown);
         document.removeEventListener("mousedown", onClickOutside);
+        if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
       };
     }
 
@@ -144,6 +149,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("mousedown", onClickOutside);
+      if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
       observer.disconnect();
     };
   }, [page, setActiveSection]);
@@ -159,8 +165,29 @@ export default function Navbar({ onNavigate }: NavbarProps) {
   function scheduleCloseDropdown() {
     if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
     closeTimerRef.current = window.setTimeout(() => {
-      setOpenMenu(null);
+      if (!document.getElementById("services-mega-menu")?.contains(document.activeElement)) {
+        setOpenMenu(null);
+      }
+      closeTimerRef.current = null;
     }, 150);
+  }
+
+  function hoverServices() {
+    if (openMenu !== "services") servicesOpenedByHoverRef.current = true;
+    openDropdown("services");
+  }
+
+  function toggleServices(fromPointer: boolean) {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    if (fromPointer && servicesOpenedByHoverRef.current && openMenu === "services") {
+      servicesOpenedByHoverRef.current = false;
+      return;
+    }
+    servicesOpenedByHoverRef.current = false;
+    setOpenMenu((prev) => (prev === "services" ? null : "services"));
   }
 
   function handleNavClick(id: string, href: string, filter?: ProductFilter) {
@@ -203,12 +230,6 @@ export default function Navbar({ onNavigate }: NavbarProps) {
     setOpenMenu(null);
     setMobileOpen(false);
     setMobileServicesOpen(false);
-    if (page === "services") {
-      document
-        .getElementById(`service-${serviceId}`)
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
-      return;
-    }
     onNavigate("services", `#service-${serviceId}`);
   }
 
@@ -218,6 +239,9 @@ export default function Navbar({ onNavigate }: NavbarProps) {
     <header
       ref={headerRef}
       onMouseLeave={scheduleCloseDropdown}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpenMenu(null);
+      }}
       aria-hidden={hideForPageSubNav}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         hideForPageSubNav
@@ -299,17 +323,15 @@ export default function Navbar({ onNavigate }: NavbarProps) {
               aria-label="Services, Platforms, and Leadership navigation"
             >
               <div
-                onMouseEnter={() => openDropdown("services")}
+                onMouseEnter={hoverServices}
                 className="relative"
               >
                 <button
+                  ref={servicesTriggerRef}
                   type="button"
                   aria-expanded={openMenu === "services"}
-                  onClick={() =>
-                    setOpenMenu((prev) =>
-                      prev === "services" ? null : "services"
-                    )
-                  }
+                  aria-controls={openMenu === "services" ? "services-mega-menu" : undefined}
+                  onClick={(e) => toggleServices(e.detail > 0)}
                   className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
                     openMenu === "services" ||
                     page === "services" ||
@@ -415,17 +437,15 @@ export default function Navbar({ onNavigate }: NavbarProps) {
               aria-label="Primary navigation"
             >
               <div
-                onMouseEnter={() => openDropdown("services")}
+                onMouseEnter={hoverServices}
                 className="relative"
               >
                 <button
+                  ref={servicesTriggerRef}
                   type="button"
                   aria-expanded={openMenu === "services"}
-                  onClick={() =>
-                    setOpenMenu((prev) =>
-                      prev === "services" ? null : "services"
-                    )
-                  }
+                  aria-controls={openMenu === "services" ? "services-mega-menu" : undefined}
+                  onClick={(e) => toggleServices(e.detail > 0)}
                   className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
                     openMenu === "services" ||
                     page === "services" ||
@@ -660,68 +680,59 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             transition={{ type: "spring", stiffness: 360, damping: 30 }}
             onMouseEnter={() => openDropdown(openMenu)}
             onMouseLeave={scheduleCloseDropdown}
-            className="relative mx-auto mt-2.5 hidden max-w-[980px] overflow-hidden rounded-[18px] border border-[#E1E9F5]/90 bg-white/95 p-5 shadow-[0_26px_64px_-16px_rgba(15,23,42,0.22)] ring-1 ring-black/[0.025] backdrop-blur-xl lg:block dark:border-slate-700/80 dark:bg-slate-900/95 dark:ring-white/[0.04]"
+            className="relative mx-auto mt-2.5 hidden max-h-[calc(100dvh-6rem)] max-w-[980px] overflow-y-auto rounded-[18px] border border-[#E1E9F5]/90 bg-white/95 p-5 shadow-[0_26px_64px_-16px_rgba(15,23,42,0.22)] ring-1 ring-black/[0.025] backdrop-blur-xl lg:block dark:border-slate-700/80 dark:bg-slate-900/95 dark:ring-white/[0.04]"
           >
             {openMenu === "services" ? (
-              <div>
-                <div className="mb-4 flex items-center justify-between border-b border-[var(--border)] px-1 pb-3">
-                  <div className="flex items-center gap-2.5">
-                    <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" aria-hidden="true" />
-                    <span className="text-[11px] font-bold tracking-[0.14em] text-[var(--text-muted)] uppercase">
-                      End-to-End Technology Services
-                    </span>
+              <div id="services-mega-menu">
+                <div className="mb-4 flex items-center justify-between gap-4 border-b border-[var(--border)] px-1 pb-4">
+                  <div>
+                    <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                      Explore our technology expertise
+                    </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleNavClick("services", "/services")}
-                    className="group inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] bg-[#1D4ED8] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#1E40AF]"
+                    className="group inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1E40AF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
                   >
                     <span>Explore all services</span>
                     <HoverArrow size={14} />
                   </button>
                 </div>
 
-                <div className="grid grid-cols-4 gap-2.5">
-                  {serviceCatalog.map((service) => {
-                    const isCurrent =
-                      page === "services" && selectedServiceId === service.id;
-                    return (
+                <div className="grid grid-cols-4 gap-2">
+                  {serviceCatalog.map((service) => (
                       <a
                         key={service.id}
-                        href={`/services#${service.id}`}
+                        href={assetUrl(`/services#service-${service.id}`)}
                         onClick={(e) => {
+                          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                           e.preventDefault();
+                          e.stopPropagation();
                           handleServiceSelect(service.id);
                         }}
-                        className={`group flex flex-col justify-between rounded-[8px] border p-3.5 transition-all hover:-translate-y-0.5 hover:shadow-sm ${
-                          isCurrent
-                            ? "border-[#1D4ED8] bg-[#F7FAFE] dark:border-sky-400 dark:bg-slate-800/80"
-                            : "border-[#E1E9F5] bg-white hover:border-[#1D4ED8]/45 dark:border-slate-800 dark:bg-slate-900/75 dark:hover:border-sky-400/45"
-                        }`}
+                        className="group flex min-w-0 items-start gap-3 rounded-xl border border-transparent p-3 transition-colors hover:border-[#D5E2F8] hover:bg-[#F3F7FD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] dark:hover:border-slate-700 dark:hover:bg-slate-800"
                       >
-                        <div className="flex items-start justify-between gap-2">
-                          <Icon3D
-                            name={service.icon}
-                            size={34}
-                            bgGradient={service.color}
-                            flat
-                          />
-                          <HoverArrow
-                            size={14}
-                            className="mt-1 text-[var(--text-muted)] transition-colors group-hover:text-[#1D4ED8] dark:group-hover:text-sky-300"
-                          />
-                        </div>
-                        <div className="mt-3">
+                        <Icon3D
+                          name={service.icon}
+                          size={36}
+                          bgGradient={service.color}
+                          flat
+                        />
+                        <div className="min-w-0 flex-1">
                           <div className="font-display text-[13.5px] font-bold leading-snug text-[#0F172A] dark:text-white">
                             {service.title}
                           </div>
-                          <p className="mt-0.5 truncate text-[11.5px] text-[#64748B] dark:text-slate-400">
+                          <p className="mt-1 text-[11.5px] leading-snug text-[#64748B] dark:text-slate-400">
                             {service.bullets[0]}
                           </p>
                         </div>
+                        <HoverArrow
+                          size={14}
+                          className="mt-1 shrink-0 text-[var(--text-muted)] transition-colors group-hover:text-[#1D4ED8] dark:group-hover:text-sky-300"
+                        />
                       </a>
-                    );
-                  })}
+                  ))}
                 </div>
               </div>
             ) : (
@@ -920,6 +931,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                       <button
                         type="button"
                         aria-expanded={mobileServicesOpen}
+                        aria-controls={mobileServicesOpen ? "mobile-services-menu" : undefined}
                         onClick={() =>
                           setMobileServicesOpen((open) => !open)
                         }
@@ -940,25 +952,40 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                       </button>
                       {mobileServicesOpen && (
                         <motion.div
+                          id="mobile-services-menu"
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: "auto" }}
                           exit={{ opacity: 0, height: 0 }}
                           className="mx-2 mb-1 grid grid-cols-1 gap-0.5 overflow-hidden rounded-[8px] border border-[var(--border)] bg-[var(--bg-muted)]/60 p-1"
                         >
+                          <button
+                            type="button"
+                            onClick={() => handleNavClick("services", "/services")}
+                            className="flex items-center justify-between rounded-[4px] px-3 py-2.5 text-left text-sm font-bold text-[#1D4ED8] hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-[#1D4ED8] dark:text-sky-300 dark:hover:bg-slate-800"
+                          >
+                            <span>Explore all services</span>
+                            <HoverArrow size={14} />
+                          </button>
                           {serviceCatalog.map((service) => (
-                            <button
+                            <a
                               key={service.id}
-                              type="button"
-                              onClick={() => handleServiceSelect(service.id)}
-                              className="flex items-center gap-2.5 rounded-[4px] px-3 py-2 text-left text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-white/70 hover:text-[var(--text)] dark:hover:bg-slate-800"
+                              href={assetUrl(`/services#service-${service.id}`)}
+                              onClick={(e) => {
+                                if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                                e.preventDefault();
+                                e.stopPropagation();
+                                handleServiceSelect(service.id);
+                              }}
+                              className="flex items-center gap-2.5 rounded-[4px] px-3 py-2 text-left text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-white/70 hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-[#1D4ED8] dark:hover:bg-slate-800"
                             >
-                              <span
-                                className="h-2 w-2 shrink-0 rounded-full"
-                                style={{ backgroundColor: service.color }}
-                                aria-hidden="true"
+                              <Icon3D
+                                name={service.icon}
+                                size={28}
+                                bgGradient={service.color}
+                                flat
                               />
                               <span>{service.title}</span>
-                            </button>
+                            </a>
                           ))}
                         </motion.div>
                       )}

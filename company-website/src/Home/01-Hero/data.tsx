@@ -7,8 +7,7 @@ export { heroData, robotSquad };
 
 export function AnimatedMetric({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const hasRunRef = useRef(false);
-  const inView = useInView(ref, { once: true });
+  const inView = useInView(ref);
   const reducedMotion = useReducedMotion();
   const match = value.match(/^(\d+)(.*)$/);
   const hasNumber = Boolean(match);
@@ -17,8 +16,7 @@ export function AnimatedMetric({ value }: { value: string }) {
   const [count, setCount] = useState(target);
 
   useEffect(() => {
-    if (!inView || reducedMotion || !hasNumber || hasRunRef.current) return;
-    hasRunRef.current = true;
+    if (!inView || reducedMotion || !hasNumber) return;
     let raf = 0;
     const duration = 900;
     const start = performance.now();
@@ -33,5 +31,5 @@ export function AnimatedMetric({ value }: { value: string }) {
     return () => cancelAnimationFrame(raf);
   }, [inView, reducedMotion, hasNumber, target]);
 
-  return <span ref={ref}>{hasNumber ? `${count}${suffix}` : value}</span>;
+  return <span ref={ref}>{hasNumber && !reducedMotion ? `${count}${suffix}` : value}</span>;
 }

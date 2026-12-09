@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import SmoothScroll from "./components/providers/SmoothScroll";
 import Navbar from "./components/layout/Navbar";
@@ -35,6 +35,7 @@ export default function App() {
   const setPage = useAppStore((s) => s.setPage);
   const setActiveSection = useAppStore((s) => s.setActiveSection);
   const lenis = useLenis();
+  const pendingServiceHash = useRef<string | null>(null);
 
   const resetNativeScroll = useCallback(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
@@ -52,6 +53,11 @@ export default function App() {
       const element = document.querySelector(hash);
       if (!element) return;
       const offset = hash.startsWith("#service-") ? -68 : -80;
+      if (lenis && hash.startsWith("#service-")) {
+        lenis.resize();
+        lenis.scrollTo(element, { offset, force: true });
+        return;
+      }
       lenis?.scrollTo(element, {
         offset,
         immediate: false,
@@ -65,19 +71,19 @@ export default function App() {
   const handleNavigate = useCallback(
     (nextPage: PageView, hash?: string) => {
       const base = getBasePath();
+      pendingServiceHash.current =
+        nextPage === "services" && page !== "services" && hash ? hash : null;
       setPage(nextPage);
 
       if (nextPage === "services") {
         setActiveSection("services");
         const nextUrl = hash ? `${base}/services${hash}` : `${base}/services`;
         window.history.pushState({}, "", nextUrl);
-        if (hash) {
-          window.setTimeout(() => {
-            scrollToHash(hash);
-            ScrollTrigger.refresh();
-          }, 260);
-        } else {
+        if (!hash) {
           scrollToTop();
+        } else if (page === "services") {
+          scrollToHash(hash);
+          ScrollTrigger.refresh();
         }
         return;
       }
@@ -149,7 +155,7 @@ export default function App() {
         scrollToTop();
       }
     },
-    [setPage, setActiveSection, scrollToTop, scrollToHash]
+    [page, setPage, setActiveSection, scrollToTop, scrollToHash]
   );
 
   useEffect(() => {
@@ -184,11 +190,18 @@ export default function App() {
   useEffect(() => {
     const onPopState = () => {
       const next = pageFromPathname(window.location.pathname);
+      const hash = window.location.hash;
+      pendingServiceHash.current =
+        next === "services" && next !== page && hash.startsWith("#service-")
+          ? hash
+          : null;
       setPage(next);
       setActiveSection(next === "home" ? "home" : next);
       requestAnimationFrame(() => {
-        if (window.location.hash) {
-          scrollToHash(window.location.hash);
+        if (hash && !pendingServiceHash.current) {
+          scrollToHash(hash);
+        } else if (pendingServiceHash.current) {
+          return;
         } else {
           scrollToTop();
         }
@@ -197,7 +210,7 @@ export default function App() {
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-  }, [setPage, setActiveSection, scrollToTop, scrollToHash]);
+  }, [page, setPage, setActiveSection, scrollToTop, scrollToHash]);
 
   useEffect(() => {
     const onDocumentClick = (e: MouseEvent) => {
@@ -238,6 +251,14 @@ export default function App() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
+            onAnimationComplete={() => {
+              const hash = pendingServiceHash.current;
+              if (page === "services" && hash && window.location.hash === hash) {
+                pendingServiceHash.current = null;
+                scrollToHash(hash);
+                ScrollTrigger.refresh();
+              }
+            }}
           >
             {page === "services" ? (
               <Services onNavigate={handleNavigate} />

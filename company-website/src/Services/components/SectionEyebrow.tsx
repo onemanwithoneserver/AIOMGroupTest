@@ -20,14 +20,14 @@ export default function SectionEyebrow({
         aria-hidden="true"
         initial={reducedMotion ? undefined : { width: 0, opacity: 0 }}
         whileInView={{ width: 28, opacity: 1 }}
-        viewport={{ once: true, amount: 0.6 }}
+        viewport={{ amount: 0.6 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="block h-[2px] rounded-full bg-[linear-gradient(90deg,#3B82F6,#14B8A6)]"
       />
       <motion.span
         initial={reducedMotion ? undefined : { opacity: 0, x: -8 }}
         whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.6 }}
+        viewport={{ amount: 0.6 }}
         transition={{ duration: 0.5, delay: reducedMotion ? 0 : 0.15 }}
       >
         {children}

@@ -75,7 +75,7 @@ function getInitialServiceId(): ServiceId {
   const segments = window.location.pathname.toLowerCase().split("/").filter(Boolean);
   const last = segments[segments.length - 1] ?? "";
   if (isValidServiceId(last)) return last;
-  const hash = window.location.hash.replace(/^#/, "").toLowerCase();
+  const hash = window.location.hash.replace(/^#(?:service-)?/, "").toLowerCase();
   if (isValidServiceId(hash)) return hash;
   return "software";
 }

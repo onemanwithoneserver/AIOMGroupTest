@@ -37,7 +37,7 @@ export default function ScrollReveal({
           scrollTrigger: {
             trigger: containerRef.current,
             start: "top 88%",
-            once: true,
+            toggleActions: "play reset play reset",
           },
         }
       );

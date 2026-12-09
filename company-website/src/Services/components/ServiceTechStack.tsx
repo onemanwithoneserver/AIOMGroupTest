@@ -31,7 +31,7 @@ export default function ServiceTechStack({
           key={`${item.logo}-${item.label}`}
           initial={reducedMotion ? undefined : { opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.6 }}
+          viewport={{ amount: 0.6 }}
           transition={{ duration: 0.35, delay: reducedMotion ? 0 : index * 0.04 }}
           style={{ borderColor: `${item.brandColor}38` }}
           className="inline-flex min-h-9 items-center gap-2 rounded-full border bg-white/75 px-3 text-[11px] font-semibold text-[#334155] shadow-sm dark:bg-slate-900/70 dark:text-slate-200"

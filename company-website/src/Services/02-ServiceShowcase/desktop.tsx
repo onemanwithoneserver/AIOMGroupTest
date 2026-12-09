@@ -163,7 +163,7 @@ export default function ServiceShowcaseDesktop({
                       : { opacity: 0, x: visualOnLeft ? -22 : 22, y: 10 }
                   }
                   whileInView={{ opacity: 1, x: 0, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ amount: 0.2 }}
                   transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
                   className={`col-span-5 ${
                     visualOnLeft ? "order-1" : "order-2"
@@ -179,7 +179,7 @@ export default function ServiceShowcaseDesktop({
                       : { opacity: 0, x: visualOnLeft ? 22 : -22, y: 10 }
                   }
                   whileInView={{ opacity: 1, x: 0, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ amount: 0.2 }}
                   transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
                   className={`col-span-7 ${
                     visualOnLeft ? "order-2 pl-2" : "order-1 pr-2"

@@ -19,7 +19,7 @@ export default function DeliveryProcessTablet() {
         <motion.div
           initial={reducedMotion ? undefined : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.6 }}
+          viewport={{ amount: 0.6 }}
           transition={{ duration: 0.45 }}
         >
           <SectionEyebrow>A clear path from idea to impact</SectionEyebrow>
@@ -31,7 +31,7 @@ export default function DeliveryProcessTablet() {
         <motion.div
           initial={reducedMotion ? "show" : "hidden"}
           whileInView="show"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ amount: 0.15 }}
           className="mt-8 grid grid-cols-2 gap-4"
         >
           {deliverySteps.map((step, index) => (
