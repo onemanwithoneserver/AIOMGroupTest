@@ -37,6 +37,7 @@ interface AppState {
   soundEnabled: boolean;
   productFilter: ProductFilter;
   selectedServiceId: ServiceId;
+  servicesSubNavActive: boolean;
 
   setTheme: (theme: ThemeMode) => void;
   toggleTheme: () => void;
@@ -47,6 +48,7 @@ interface AppState {
   toggleSound: () => void;
   setProductFilter: (filter: ProductFilter) => void;
   setSelectedServiceId: (id: ServiceId) => void;
+  setServicesSubNavActive: (active: boolean) => void;
 }
 
 function getInitialTheme(): ThemeMode {
@@ -91,6 +93,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   soundEnabled: true,
   productFilter: "all",
   selectedServiceId: getInitialServiceId(),
+  servicesSubNavActive: false,
 
   setTheme: (theme) => {
     if (typeof document !== "undefined") {
@@ -99,7 +102,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     try {
       localStorage.setItem("aiom-theme", theme);
     } catch {
-      // ignore storage errors
+      void 0;
     }
     set({ theme });
   },
@@ -117,4 +120,5 @@ export const useAppStore = create<AppState>((set, get) => ({
   toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
   setProductFilter: (productFilter) => set({ productFilter }),
   setSelectedServiceId: (selectedServiceId) => set({ selectedServiceId }),
+  setServicesSubNavActive: (servicesSubNavActive) => set({ servicesSubNavActive }),
 }));

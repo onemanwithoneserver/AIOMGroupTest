@@ -55,9 +55,7 @@ export default function PulseNeXDesktop() {
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1360px] px-[clamp(20px,3.5vw,48px)]">
-        <div className="grid grid-cols-[0.94fr_1.3fr] items-start gap-10 xl:gap-12">
-          {/* Sticky left overview card — aligns flush with right column top */}
-          <div className="sticky top-[96px]">
+        <div className="grid grid-cols-[0.94fr_1.3fr] items-start gap-10 xl:gap-12">          <div className="sticky top-[96px]">
             <ScrollReveal className="liquid-glass-dark glass-spotlight rounded-[8px] p-8">
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-red-400/20 bg-red-600/20 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.09em] text-[#EF4444]">
                 <FavoriteBorderIcon sx={{ fontSize: 15 }} aria-hidden="true" />
@@ -103,10 +101,7 @@ export default function PulseNeXDesktop() {
                 ))}
               </div>
             </ScrollReveal>
-          </div>
-
-          {/* Right ecosystem showcase with real product UI previews */}
-          <div>
+          </div>          <div>
             <ScrollReveal className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="mb-1.5 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#5EEAD4]">

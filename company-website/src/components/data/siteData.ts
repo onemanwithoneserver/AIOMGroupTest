@@ -55,7 +55,6 @@ export function assetUrl(path: string): string {
   return `${cleanBase}${cleanPath}`;
 }
 
-// Refined luxury navigation terms (AIOM logo itself acts as the Home link)
 export const navItems: NavItem[] = [
   { id: "services", label: "Services", href: "/services" },
   { id: "products", label: "Platforms", href: "#products" },
@@ -76,7 +75,6 @@ export const heroData = {
   ],
 };
 
-// 5 Unified AIOM Specialist Mascot Robots (1200x1200 transparent PNGs, identical body)
 export const robotSquad: RobotMascot[] = [
   {
     id: "healthcare",
@@ -135,7 +133,6 @@ export const robotSquad: RobotMascot[] = [
   },
 ];
 
-// Real client logos extracted directly from AIOM-Profile New.pdf (Page 19)
 export const clientLogos: ClientLogo[] = [
   { name: "AFFIN Bank", file: "affin.png" },
   { name: "Malaysia Aviation Group", file: "mag.png" },
@@ -157,7 +154,6 @@ export const clientLogos: ClientLogo[] = [
   { name: "MCC Est. 1958", file: "mcc.png" },
 ];
 
-// 4 Luxury Capability Cards paired with each transparent AIOM Specialist Robot
 export const serviceCards: ServiceCard[] = [
   {
     id: "cloud",

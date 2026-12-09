@@ -24,9 +24,7 @@ export function ContactMobile(_props: FloatingContactProps) {
     contactOffices.find((o) => o.id === selectedOfficeId) ?? contactOffices[0];
 
   return (
-    <>
-      {/* Floating Contact Icon Button */}
-      <div className="fixed right-4 bottom-4 z-40">
+    <>      <div className="fixed right-4 bottom-4 z-40">
         <button
           type="button"
           onClick={() => setOpen(true)}
@@ -55,10 +53,7 @@ export function ContactMobile(_props: FloatingContactProps) {
             className="absolute top-2.5 right-2.5 h-2.5 w-2.5 rounded-full border-2 border-[#1D4ED8] bg-[#5EEAD4]"
           />
         </button>
-      </div>
-
-      {/* Compact Mobile Contact Dialog Sheet */}
-      <AnimatePresence>
+      </div>      <AnimatePresence>
         {open && (
           <div
             className="fixed inset-0 z-50 flex items-end justify-center p-2.5 sm:items-center"

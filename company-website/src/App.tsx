@@ -47,7 +47,7 @@ export default function App() {
     (hash: string) => {
       const element = document.querySelector(hash);
       if (!element) return;
-      const offset = hash.startsWith("#service-") ? -60 : -80;
+      const offset = hash.startsWith("#service-") ? -68 : -80;
       lenis?.scrollTo(element, {
         offset,
         immediate: false,

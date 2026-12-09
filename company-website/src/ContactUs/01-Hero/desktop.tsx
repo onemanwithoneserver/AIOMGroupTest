@@ -96,10 +96,7 @@ export default function ContactHeroDesktop({ onNavigate }: ContactHeroProps) {
                 {contactHeroData.secondaryCta}
               </a>
             </div>
-          </motion.div>
-
-          {/* Right: Human-Centered Consultation Card */}
-          <ParallaxFrame offset={16}>
+          </motion.div>          <ParallaxFrame offset={16}>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}

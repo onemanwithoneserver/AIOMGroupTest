@@ -475,7 +475,7 @@ section {
 }
 
 @layer components {
-  /* ── Apple-Inspired Liquid Glass & Morphism Surfaces ── */
+  
   .liquid-glass {
     position: relative;
     background: linear-gradient(
@@ -560,7 +560,7 @@ section {
       inset 0 1.5px 1px rgba(255, 255, 255, 0.3);
   }
 
-  /* Cursor-reactive specular refraction for GlassSpotlightCard */
+  
   .glass-spotlight {
     --mx: 50%;
     --my: 50%;
@@ -595,7 +595,7 @@ section {
     );
   }
 
-  /* Subtle architectural ambient grid for section backdrops */
+  
   .ambient-dot-mesh {
     background-image: radial-gradient(
       rgba(29, 78, 216, 0.08) 1px,

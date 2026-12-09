@@ -55,9 +55,7 @@ function FlipSectorCard({
           transformStyle: "preserve-3d",
           transform: isActive ? "rotateY(180deg)" : "rotateY(0deg)",
         }}
-      >
-        {/* Front Face */}
-        <div
+      >        <div
           className="liquid-glass absolute inset-0 flex flex-col items-center justify-center gap-3.5 overflow-hidden rounded-[8px] px-3 py-4"
           style={{
             backfaceVisibility: "hidden",
@@ -84,10 +82,7 @@ function FlipSectorCard({
           <h4 className="font-display text-[15px] font-bold leading-snug tracking-[-0.015em] text-[#0F172A] dark:text-white">
             {item.title}
           </h4>
-        </div>
-
-        {/* Back Face */}
-        <div
+        </div>        <div
           className="absolute inset-0 flex flex-col items-center justify-center rounded-[8px] border border-white/30 px-4 py-3 text-center text-white shadow-[0_22px_44px_-8px_rgba(15,23,42,0.32)]"
           style={{
             background: item.backGradient,

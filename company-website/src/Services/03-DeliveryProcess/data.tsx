@@ -2,35 +2,36 @@ export interface DeliveryStep {
   number: string;
   title: string;
   desc: string;
+  accent: string;
 }
 
 export const deliveryProcessHeader = {
-  eyebrow: "Delivery Methodology",
-  headlineLead: "How we take projects",
-  headlineAccent: "to production",
-  subtitle:
-    "Every AIOM engagement follows a transparent four-phase cadence from architecture blueprint to long-term operational support.",
+  title: "How we work",
 };
 
 export const deliverySteps: DeliveryStep[] = [
   {
-    number: "01",
-    title: "Discovery & Architecture",
-    desc: "Technical workshops with solutions architects to map workflows, compliance requirements, and integration boundaries.",
+    number: "1",
+    title: "1. Discover",
+    desc: "We align on your goals, technical environment, and success criteria.",
+    accent: "#3B82F6",
   },
   {
-    number: "02",
-    title: "Iterative Engineering",
-    desc: "Two-week sprints delivering working software with peer code reviews, automated CI checks, and staging previews.",
+    number: "2",
+    title: "2. Plan",
+    desc: "We define the architecture blueprint, clear timeline, and milestone costs.",
+    accent: "#14B8A6",
   },
   {
-    number: "03",
-    title: "Security & QA Verification",
-    desc: "End-to-end automated regression testing, load benchmarking, vulnerability scans, and UAT sign-off.",
+    number: "3",
+    title: "3. Deliver",
+    desc: "We build, test, and verify production increments with regular demos.",
+    accent: "#3B82F6",
   },
   {
-    number: "04",
-    title: "Launch & Managed CoE",
-    desc: "Zero-downtime rollout, observability dashboards, team handover, and optional SLA-backed production support.",
+    number: "4",
+    title: "4. Support",
+    desc: "We stay close after launch with monitoring, SLAs, and iteration.",
+    accent: "#14B8A6",
   },
 ];

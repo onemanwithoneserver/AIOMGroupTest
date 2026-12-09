@@ -1,10 +1,5 @@
 import { Howl, Howler } from "howler";
 
-/**
- * Generates clean PCM WAV data URLs in memory and plays them via Howler.js.
- * - Ambient futuristic synth loop (warm pentatonic pad chords, seamless loop)
- * - Crisp interactive UI click / chime / robot wave greeting tones
- */
 function encodeWavDataUri(samples: Float32Array, sampleRate: number): string {
   const numSamples = samples.length;
   const buffer = new ArrayBuffer(44 + numSamples * 2);
@@ -21,8 +16,8 @@ function encodeWavDataUri(samples: Float32Array, sampleRate: number): string {
   writeStr(8, "WAVE");
   writeStr(12, "fmt ");
   view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true); // PCM
-  view.setUint16(22, 1, true); // mono
+  view.setUint16(20, 1, true); 
+  view.setUint16(22, 1, true); 
   view.setUint32(24, sampleRate, true);
   view.setUint32(28, sampleRate * 2, true);
   view.setUint16(32, 2, true);
@@ -72,7 +67,7 @@ function createAmbientLoopWav(): string {
   const len = Math.floor(totalSec * sampleRate);
   const data = new Float32Array(len);
 
-  // Calm futuristic Cmaj9 -> Fmaj7 ambient synth progression
+  
   const chords = [
     { start: 0, dur: 4, freqs: [130.81, 196.0, 246.94, 293.66, 392.0] },
     { start: 4, dur: 4, freqs: [174.61, 220.0, 261.63, 329.63, 392.0] },
@@ -84,7 +79,7 @@ function createAmbientLoopWav(): string {
     for (let i = sIdx; i < eIdx; i++) {
       const localT = (i - sIdx) / sampleRate;
       const norm = localT / chord.dur;
-      const fade = Math.sin(norm * Math.PI); // smooth loopable swell
+      const fade = Math.sin(norm * Math.PI); 
       let sum = 0;
       for (let fIdx = 0; fIdx < chord.freqs.length; fIdx++) {
         const f = chord.freqs[fIdx];
@@ -95,7 +90,7 @@ function createAmbientLoopWav(): string {
     }
   }
 
-  // Gentle soft bell arpeggio sparkles
+  
   const arps = [523.25, 659.25, 783.99, 987.77, 659.25, 783.99, 587.33, 523.25];
   arps.forEach((freq, idx) => {
     const start = idx * 1.0 + 0.2;

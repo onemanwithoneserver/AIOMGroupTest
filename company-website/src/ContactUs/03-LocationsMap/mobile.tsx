@@ -32,10 +32,7 @@ export default function LocationsMapMobile() {
 
         <p className="mt-2.5 text-[14.5px] leading-[1.65] text-[#334155] dark:text-slate-200">
           {locationsMapHeader.subtitle}
-        </p>
-
-        {/* 4 Global Location Cards */}
-        <div className="mt-5 space-y-3.5">
+        </p>        <div className="mt-5 space-y-3.5">
           {contactOffices.map((office) => {
             const isSelected = office.id === activeOffice.id;
             return (
@@ -132,7 +129,7 @@ export default function LocationsMapMobile() {
           })}
         </div>
 
-        {/* Detailed Map */}
+        
         <div className="liquid-glass mt-5 overflow-hidden rounded-[8px] p-3">
           <div className="overflow-hidden rounded-[4px] border border-[#CBD5E1]/75 dark:border-slate-700">
             <iframe

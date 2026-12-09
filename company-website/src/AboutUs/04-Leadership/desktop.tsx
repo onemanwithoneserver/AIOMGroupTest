@@ -133,9 +133,7 @@ export function ProfileOrbitAvatar({
     <div
       className="relative mx-auto mb-6"
       style={{ width: size, height: size }}
-    >
-      {/* Animated dashed orbital ring on hover */}
-      <motion.div
+    >      <motion.div
         aria-hidden="true"
         animate={
           isHovered
@@ -153,20 +151,14 @@ export function ProfileOrbitAvatar({
         }
         className="pointer-events-none absolute -inset-2 rounded-full border border-dashed"
         style={{ borderColor: member.borderTopColor }}
-      />
-
-      {/* Avatar circle */}
-      <div
+      />      <div
         className="flex h-full w-full items-center justify-center rounded-full border-4 border-white text-[2.2rem] font-extrabold text-white shadow-[0_10px_28px_rgba(16,185,129,0.22)] transition-transform duration-400 group-hover:scale-[1.06] dark:border-[#1f2937]"
         style={{
           background: member.avatarBg,
         }}
       >
         {member.initials}
-      </div>
-
-      {/* Orbiting / Jumping 3D Colored Badge with White Icon */}
-      <motion.div
+      </div>      <motion.div
         animate={orbitAnimate}
         transition={orbitTransition}
         className="pointer-events-none absolute inset-0 z-30"

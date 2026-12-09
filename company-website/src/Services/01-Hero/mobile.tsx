@@ -1,81 +1,97 @@
-import { motion } from "motion/react";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import TrendingUpIcon from "@mui/icons-material/TrendingUp";
-import ServicesHeroStage from "../components/ServicesHeroStage";
+import { useAppStore, type ServiceId } from "../../components/store/useAppStore";
+import { serviceCatalog } from "../serviceCatalog";
 import { servicesHeroData, type ServicesHeroProps } from "./data";
 
 export default function ServicesHeroMobile({ onNavigate }: ServicesHeroProps) {
-  function scrollToFirstDiscipline() {
+  const setSelectedServiceId = useAppStore((s) => s.setSelectedServiceId);
+
+  function jumpToService(id: ServiceId) {
+    setSelectedServiceId(id);
     document
-      .getElementById("service-software")
+      .getElementById(`service-${id}`)
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   return (
     <section
       id="services-hero"
-      className="hero-surface relative overflow-hidden pt-24 pb-10"
+      className="relative overflow-hidden bg-[linear-gradient(155deg,#050D1E_0%,#0B2545_58%,#081C38_100%)] pt-22 pb-12 text-white"
     >
-      <div
-        className="hero-grid pointer-events-none absolute inset-0"
-        aria-hidden="true"
-      />
-      <div className="relative z-10 mx-auto w-full px-5">
-        <div className="flex flex-col items-start gap-5">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#DCE6F5] bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:border-slate-700 dark:bg-slate-900/90 dark:text-teal-400">
-            <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" />
-            <span>{servicesHeroData.eyebrow}</span>
+      <div className="mx-auto w-full px-5">
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-5 flex items-center gap-2 text-[11.5px] font-medium text-slate-400"
+        >
+          <a
+            href="/"
+            onClick={(e) => {
+              if (!onNavigate) return;
+              e.preventDefault();
+              onNavigate("home");
+            }}
+            className="hover:text-white"
+          >
+            Home
+          </a>
+          <span aria-hidden="true">/</span>
+          <span className="text-[#5EEAD4]">Services</span>
+        </nav>
+
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5EEAD4]">
+          {servicesHeroData.eyebrow}
+        </p>
+
+        <h1 className="mt-2.5 font-display text-[34px] font-bold leading-[1.06] tracking-[-0.02em] text-white">
+          <span className="block">{servicesHeroData.headlineTop}</span>
+          <span className="block text-[#5EEAD4]">
+            {servicesHeroData.headlineAccent}
           </span>
+        </h1>
 
-          <h1 className="font-display text-[2.25rem] leading-[1.05] font-bold tracking-[-0.025em] text-[var(--text)]">
-            <span className="block text-[var(--text-secondary)]">
-              {servicesHeroData.headlineTop}
-            </span>
-            <span className="gradient-text block">
-              {servicesHeroData.headlineAccent}
-            </span>
-            <span className="block">{servicesHeroData.headlineEnd}</span>
-          </h1>
+        <p className="mt-3 text-[14.5px] leading-[1.65] text-slate-300">
+          {servicesHeroData.subtitle}
+        </p>
 
-          <p className="text-[15px] leading-[1.6] text-[var(--text-muted)]">
-            {servicesHeroData.subtitle}
-          </p>
+        <a
+          href="/contact"
+          onClick={(e) => {
+            if (!onNavigate) return;
+            e.preventDefault();
+            onNavigate("contact");
+          }}
+          className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-[8px] bg-[#1D4ED8] px-6 text-[14px] font-semibold text-white"
+        >
+          <span>{servicesHeroData.primaryCta}</span>
+          <ArrowForwardIcon sx={{ fontSize: 15 }} aria-hidden="true" />
+        </a>
 
-          <div className="flex w-full flex-col gap-2.5">
-            <motion.a
-              href="/contact"
-              onClick={(e) => {
-                if (!onNavigate) return;
-                e.preventDefault();
-                onNavigate("contact");
-              }}
-              whileTap={{ scale: 0.98 }}
-              className="shimmer-btn liquid-glass-cta group relative inline-flex min-h-[46px] w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[14.5px] font-semibold text-white"
+        <div className="mt-8 divide-y divide-white/15 border-y border-white/15">
+          {serviceCatalog.map((service) => (
+            <button
+              key={service.id}
+              type="button"
+              onClick={() => jumpToService(service.id)}
+              className="flex w-full cursor-pointer items-center justify-between gap-3 py-3 text-left"
             >
-              <span className="relative z-10">{servicesHeroData.primaryCta}</span>
-              <span className="relative z-10 inline-flex h-[18px] w-[18px] items-center justify-center" aria-hidden="true">
-                <ChevronRightIcon sx={{ fontSize: 19 }} className="absolute transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-0" />
-                <ArrowForwardIcon sx={{ fontSize: 17 }} className="absolute -translate-x-1.5 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100" />
-              </span>
-            </motion.a>
-
-            <a
-              href="#service-software"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToFirstDiscipline();
-              }}
-              className="liquid-glass-pill inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-5 text-[14px] font-semibold text-[var(--text)]"
-            >
-              <span>{servicesHeroData.secondaryCta}</span>
-              <TrendingUpIcon sx={{ fontSize: 17 }} aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="flex w-full justify-center pt-1">
-            <ServicesHeroStage />
-          </div>
+              <div className="flex items-center gap-3">
+                <span
+                  className="font-display text-[12px] font-bold"
+                  style={{ color: service.accentLight }}
+                >
+                  {service.indexLabel}
+                </span>
+                <span className="font-display text-[14.5px] font-semibold text-white">
+                  {service.title}
+                </span>
+              </div>
+              <ArrowForwardIcon
+                sx={{ fontSize: 15 }}
+                className="text-slate-400"
+                aria-hidden="true"
+              />
+            </button>
+          ))}
         </div>
       </div>
     </section>

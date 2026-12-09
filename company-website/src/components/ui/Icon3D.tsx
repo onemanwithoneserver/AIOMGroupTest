@@ -183,14 +183,14 @@ function renderWhiteIconPath(name: Icon3DName) {
     case "agent":
       return (
         <>
-          {/* Outer AI circuit pins */}
+          
           <path
             d="M9.5 3V6M14.5 3V6M9.5 18V21M14.5 18V21M3 9.5H6M3 14.5H6M18 9.5H21M18 14.5H21"
             stroke={stroke}
             strokeWidth="1.9"
             strokeLinecap="round"
           />
-          {/* AI core housing */}
+          
           <rect
             x="6"
             y="6"
@@ -202,7 +202,7 @@ function renderWhiteIconPath(name: Icon3DName) {
             stroke={stroke}
             strokeWidth="2"
           />
-          {/* Crisp neural intelligence core spark */}
+          
           <path
             d="M12 8.4L13.1 10.9L15.6 12L13.1 13.1L12 15.6L10.9 13.1L8.4 12L10.9 10.9Z"
             fill={fill}

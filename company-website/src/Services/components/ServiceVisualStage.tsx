@@ -54,7 +54,7 @@ export default function ServiceVisualStage({
       style={{ perspective: 1200 }}
       className="relative flex flex-col gap-5 select-none"
     >
-      {/* Main 3D Perspective Luxury Showcase Stage */}
+      
       <motion.div
         style={{
           rotateX: reducedMotion ? 0 : rotateX,
@@ -67,14 +67,14 @@ export default function ServiceVisualStage({
             : "border-[#DCE6F5] bg-[linear-gradient(150deg,rgba(255,255,255,0.96)_0%,rgba(244,248,255,0.94)_100%)] shadow-[0_24px_56px_-18px_rgba(15,23,42,0.14)] dark:border-slate-700/80 dark:bg-slate-900/90"
         }`}
       >
-        {/* Top Accent Hairline Beam */}
+        
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[3px] rounded-t-[8px]"
           style={{ backgroundColor: service.color }}
         />
 
-        {/* Cursor-Following Subtle Sheen */}
+        
         {!reducedMotion && (
           <motion.div
             aria-hidden="true"
@@ -83,7 +83,7 @@ export default function ServiceVisualStage({
           />
         )}
 
-        {/* Window Chrome Header */}
+        
         <div className="relative z-10 mb-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span
@@ -111,7 +111,7 @@ export default function ServiceVisualStage({
           </span>
         </div>
 
-        {/* Framed Product / Architecture Showcase Visual */}
+        
         <div
           className={`relative z-10 overflow-hidden rounded-[8px] border ${
             darkSurface
@@ -130,7 +130,7 @@ export default function ServiceVisualStage({
             className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(6,16,34,0.68)_100%)]"
           />
 
-          {/* Floating Bottom-Left Glass Telemetry Badge */}
+          
           <motion.div
             whileHover={reducedMotion ? undefined : { y: -3, scale: 1.03 }}
             transition={{ type: "spring", stiffness: 360, damping: 18 }}
@@ -148,7 +148,7 @@ export default function ServiceVisualStage({
           </motion.div>
         </div>
 
-        {/* Floating Specialist Robot Companion */}
+        
         <motion.div
           style={
             reducedMotion
@@ -178,21 +178,11 @@ export default function ServiceVisualStage({
         </motion.div>
       </motion.div>
 
-      {/* Playable Floating Real-Logo Tech Orbs + Floor Ball Shades */}
       <div
-        className={`relative rounded-[8px] border px-4 pt-4 pb-3 ${
-          darkSurface
-            ? "border-white/10 bg-white/[0.04]"
-            : "border-[#E1E9F5] bg-[#F7FAFE]/90 dark:border-slate-800 dark:bg-slate-900/70"
+        className={`relative px-4 pt-4 pb-3 ${
+          darkSurface ? "bg-white/[0.04]" : "bg-[#F7FAFE]/90"
         }`}
       >
-        <div
-          className={`mb-2 text-center text-[10.5px] font-bold uppercase tracking-[0.14em] ${
-            darkSurface ? "text-slate-400" : "text-[#64748B] dark:text-slate-400"
-          }`}
-        >
-          Interactive Stack · Hover, Drag, or Click Orbs
-        </div>
         <ServiceFloatingOrbs
           techStack={service.techStack}
           accentColor={service.color}

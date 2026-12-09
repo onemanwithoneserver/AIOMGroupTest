@@ -29,9 +29,7 @@ export default function AboutHeroDesktop({ onNavigate }: AboutHeroProps) {
         className="pointer-events-none absolute right-8 bottom-0 h-80 w-80 rounded-full bg-[#2DD4BF]/16 blur-3xl"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-[clamp(20px,3.5vw,48px)]">
-        {/* Breadcrumb */}
-        <nav
+      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-[clamp(20px,3.5vw,48px)]">        <nav
           aria-label="Breadcrumb"
           className="mb-6 flex items-center gap-2 text-[13px] font-semibold text-[var(--text-muted)]"
         >
@@ -50,9 +48,7 @@ export default function AboutHeroDesktop({ onNavigate }: AboutHeroProps) {
           <span className="text-[#1D4ED8] dark:text-sky-300">About Us</span>
         </nav>
 
-        <div className="grid grid-cols-[1.08fr_0.92fr] items-center gap-12">
-          {/* Left Column */}
-          <motion.div
+        <div className="grid grid-cols-[1.08fr_0.92fr] items-center gap-12">          <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
@@ -77,10 +73,7 @@ export default function AboutHeroDesktop({ onNavigate }: AboutHeroProps) {
             </p>
             <p className="mt-3 max-w-[630px] text-[15px] leading-[1.7] text-[#475569] dark:text-slate-300">
               {aboutHeroData.introSecondary}
-            </p>
-
-            {/* CTAs */}
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            </p>            <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <motion.a
                 href="/contact"
                 whileHover={{ scale: 1.025, y: -1 }}
@@ -107,10 +100,7 @@ export default function AboutHeroDesktop({ onNavigate }: AboutHeroProps) {
                 <span>{aboutHeroData.secondaryCta}</span>
               </a>
             </div>
-          </motion.div>
-
-          {/* Right Column: Human-Centered Team Visual */}
-          <ParallaxFrame offset={16}>
+          </motion.div>          <ParallaxFrame offset={16}>
             <motion.div
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
@@ -141,10 +131,7 @@ export default function AboutHeroDesktop({ onNavigate }: AboutHeroProps) {
               </div>
             </motion.div>
           </ParallaxFrame>
-        </div>
-
-        {/* Section Quick-Jump Bar */}
-        <div className="mt-10 flex flex-wrap items-center gap-2.5 border-t border-[#CBD5E1]/60 pt-6 dark:border-slate-800">
+        </div>        <div className="mt-10 flex flex-wrap items-center gap-2.5 border-t border-[#CBD5E1]/60 pt-6 dark:border-slate-800">
           <span className="mr-2 text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--text-muted)]">
             Explore:
           </span>

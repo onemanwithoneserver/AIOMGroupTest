@@ -12,15 +12,6 @@ import { useAppStore } from "../store/useAppStore";
 import { playRobotWaveSound } from "../lib/sound";
 import FloatingTechStack from "./FloatingTechStack";
 
-/**
- * AIOM Hero Robot Stage:
- *  - Compact wrapped layout with zero unnecessary gaps
- *  - Top-right wrapped message card with animated progress hairline
- *  - Pure luminous 3D WebGL hologram orbital rings, crystal prisms & rising motes (NO black shapes)
- *  - Round two-tier white glass hologram pedestal with glowing {COLOR} ring & 4 slim docked cables
- *  - 5 identical-body 1200x1200 transparent robots resting cleanly on the top pedestal ring
- *  - Centered tab pills below base: glossy spheres for unselected, clean label-only pill (NO dot) for selected
- */
 export default function HeroScene() {
   const stageRef = useRef<HTMLDivElement>(null);
   const svgUid = useId().replace(/:/g, "");
@@ -37,7 +28,7 @@ export default function HeroScene() {
   const [isHoveringStage, setIsHoveringStage] = useState(false);
   const [pulse, setPulse] = useState(false);
 
-  // Interactive 3D perspective tilt
+  
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const smoothX = useSpring(mx, { stiffness: 190, damping: 24 });
@@ -45,7 +36,7 @@ export default function HeroScene() {
   const rotateY = useTransform(smoothX, [-0.5, 0.5], [-12, 12]);
   const rotateX = useTransform(smoothY, [-0.5, 0.5], [8, -8]);
 
-  // Preload remaining robot WebPs after first paint
+  
   useEffect(() => {
     const loadDeferredAssets = () => {
       robotSquad.slice(1).forEach((r) => {
@@ -70,7 +61,7 @@ export default function HeroScene() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  // Pause timers/3D when off-screen or hidden
+  
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
@@ -88,7 +79,7 @@ export default function HeroScene() {
     };
   }, []);
 
-  // Auto-advance one-by-one through all 5 robots every 5 seconds (paused while hovering)
+  
   useEffect(() => {
     if (!isVisible || !tabVisible || isHoveringStage) return;
     const timer = window.setInterval(() => {
@@ -171,19 +162,19 @@ export default function HeroScene() {
           </AnimatePresence>
         </div>
 
-        {/* Seamless Speech-Bubble Pointer + Animated Progress Border Matched to 8px Card Radius */}
+        
         <svg
           viewBox="0 0 460 22"
           preserveAspectRatio="none"
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-[16px] left-0 z-20 h-[22px] w-full overflow-visible"
         >
-          {/* Seamless fill bridge erasing the card's bottom border inside the pointer width */}
+          
           <path
             d="M 215 4 L 245 4 L 245 6 L 231 18 Q 230 19 229 18 L 215 6 Z"
             className="fill-[#F6FAFF] dark:fill-[#121D3A]"
           />
-          {/* Continuous subtle border track along bottom edge & pointer notch */}
+          
           <path
             d="M 1 -2 Q 1 6 9 6 L 215 6 L 229 18 Q 230 19 231 18 L 245 6 L 451 6 Q 459 6 459 -2"
             fill="none"
@@ -209,7 +200,7 @@ export default function HeroScene() {
         </svg>
       </div>
 
-      {/* Interactive 3D Robot + White Glass Pedestal Stage */}
+      
       <div
         onPointerEnter={() => setIsHoveringStage(true)}
         onPointerMove={handlePointerMove}
@@ -217,7 +208,7 @@ export default function HeroScene() {
         style={{ perspective: 1100 }}
         className="relative aspect-[540/505] w-full select-none"
       >
-        {/* Round Two-Tier White Glass Hologram Pedestal + 4 Slim Docked Cables */}
+        
         <svg
           viewBox="0 0 640 250"
           role="img"
@@ -329,7 +320,7 @@ export default function HeroScene() {
             </filter>
           </defs>
 
-          {/* Soft Ambient Shadow + Colored Glow (NO black fill) */}
+          
           <ellipse
             cx="320"
             cy="208"
@@ -349,7 +340,7 @@ export default function HeroScene() {
             filter={`url(#${blur14Id})`}
           />
 
-          {/* 4 Slim Cables Plugged into Sides of Base â€” Fully Inside Frame */}
+          
           <path
             d="M 86 159 C 54 158 44 128 12 118"
             fill="none"
@@ -415,7 +406,7 @@ export default function HeroScene() {
             className="pedestal-cable-pulse"
           />
 
-          {/* Lower Silver-White Glass Base Tier */}
+          
           <path
             d="M 90 150 L 90 182 A 230 48 0 0 0 550 182 L 550 150 Z"
             fill={`url(#${sideSilverId})`}
@@ -451,7 +442,7 @@ export default function HeroScene() {
             opacity="0.85"
           />
 
-          {/* Upper White Glass Hologram Tier + Thin {COLOR} Glowing Ring */}
+          
           <path
             d="M 150 118 L 150 142 A 170 36 0 0 0 490 142 L 490 118 Z"
             fill={`url(#${sideGlassId})`}
@@ -514,14 +505,14 @@ export default function HeroScene() {
             className="pedestal-ring-ripple"
           />
 
-          {/* 4 Cable Dock Connectors */}
+          
           <rect x="82" y="154" width="14" height="10" rx="3" fill="#5B6B8A" />
           <rect x="82" y="169" width="14" height="10" rx="3" fill="#5B6B8A" />
           <rect x="544" y="154" width="14" height="10" rx="3" fill="#5B6B8A" />
           <rect x="544" y="169" width="14" height="10" rx="3" fill="#5B6B8A" />
         </svg>
 
-        {/* 1200 x 1200 Transparent Robot PNG â€” Centered, Feet Touching Top Pedestal Ring */}
+        
         <motion.div
           role="button"
           tabIndex={0}
@@ -581,7 +572,7 @@ export default function HeroScene() {
           </AnimatePresence>
         </motion.div>
 
-        {/* Playable Floating Tech Stack Orbs Orbiting Across & Behind Robot */}
+        
         <FloatingTechStack
           robotId={currentRobot.id}
           accentColor={currentRobot.accent}
@@ -589,7 +580,7 @@ export default function HeroScene() {
           reducedMotion={reducedMotion}
         />
 
-        {/* Liquid Glass Tab Dock Below Base: NO Dot for Selected Tab, Glossy 3D Spheres for Unselected */}
+        
         <div
           role="tablist"
           aria-label="AIOM Specialist Services"

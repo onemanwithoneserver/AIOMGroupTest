@@ -38,11 +38,7 @@ export default function LocationsMapDesktop() {
             </span>
           </h2>
 
-
-        </ScrollReveal>
-
-        {/* 4 Global Locations Grid with Map Location Icons */}
-        <div className="mt-9 grid grid-cols-4 gap-5">
+        </ScrollReveal>        <div className="mt-9 grid grid-cols-4 gap-5">
           {contactOffices.map((office, idx) => {
             const isSelected = office.id === activeOffice.id;
             return (
@@ -145,7 +141,7 @@ export default function LocationsMapDesktop() {
           })}
         </div>
 
-        {/* Detailed Interactive Map & Active Office Info Panel */}
+        
         <ScrollReveal delay={0.14}>
           <div className="liquid-glass mt-7 overflow-hidden rounded-[8px] p-4">
             <div className="grid grid-cols-12 items-stretch gap-5">

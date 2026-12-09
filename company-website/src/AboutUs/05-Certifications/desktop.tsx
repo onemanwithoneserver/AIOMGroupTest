@@ -107,7 +107,7 @@ export default function CertificationsDesktop({
           ))}
         </div>
 
-        {/* Bottom CTA Banner */}
+        
         <ScrollReveal delay={0.14}>
           <div className="mt-12 overflow-hidden rounded-[8px] bg-[linear-gradient(135deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] p-9 text-white shadow-xl">
             <div className="flex items-center justify-between gap-8">

@@ -89,7 +89,7 @@ function OrbitingTechOrb({
   const [isFront, setIsFront] = useState(index % 2 === 0);
   const [clickPulse, setClickPulse] = useState(0);
 
-  // Orbit simulation clock & plane MotionValues (updates at 60fps without re-renders)
+  
   const orbitAngleRef = useRef((index / Math.max(1, total)) * Math.PI * 2);
   const frontRef = useRef(isFront);
 
@@ -99,7 +99,7 @@ function OrbitingTechOrb({
   const depthOpacity = useMotionValue(1);
   const bobOffset = useMotionValue(0);
 
-  // Playful spring interactions: hover lift, cursor nudge, click jump + spin
+  
   const rawHoverLift = useMotionValue(0);
   const rawHoverScale = useMotionValue(1);
   const rawNudgeX = useMotionValue(0);
@@ -126,7 +126,7 @@ function OrbitingTechOrb({
     mass: 0.7,
   });
 
-  // Floor ball shade tracks lift height inversely
+  
   const shadeScaleX = useTransform(springLift, [-28, 0], [0.58, 1]);
   const shadeScaleY = useTransform(springLift, [-28, 0], [0.64, 1]);
   const shadeOpacity = useTransform(springLift, [-28, 0], [0.32, 0.85]);
@@ -142,7 +142,7 @@ function OrbitingTechOrb({
     const cosA = Math.cos(angle);
     const sinA = Math.sin(angle);
 
-    // Elliptical 3D orbit crossing in front of & behind the robot's lower torso/pedestal
+    
     const rx = Math.max(118, stageSize.width * 0.43);
     const ry = Math.max(28, stageSize.height * 0.115);
 
@@ -155,7 +155,7 @@ function OrbitingTechOrb({
       bobOffset.set(0);
     }
 
-    const depth = (sinA + 1) * 0.5; // 0 = far back behind robot, 1 = front foreground
+    const depth = (sinA + 1) * 0.5; 
     depthScale.set(0.74 + depth * 0.34);
     depthOpacity.set(0.72 + depth * 0.28);
 
@@ -166,7 +166,7 @@ function OrbitingTechOrb({
     }
   });
 
-  // Settle click jump after bounce peak
+  
   useEffect(() => {
     if (clickPulse === 0) return;
     const timer = window.setTimeout(() => {
@@ -269,7 +269,7 @@ function OrbitingTechOrb({
           )}
         </AnimatePresence>
 
-        {/* Bouncy hover lift, drag response & click spin */}
+        
         <motion.div
           style={
             reducedMotion
@@ -305,7 +305,7 @@ function OrbitingTechOrb({
           </motion.div>
         </motion.div>
 
-        {/* Floor Ball Shade Beneath Each Orb */}
+        
         <motion.div
           aria-hidden="true"
           style={

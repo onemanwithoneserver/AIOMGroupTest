@@ -36,9 +36,7 @@ export default function AboutDesktop({ onNavigate }: AboutSectionProps) {
 
       <div className="relative z-10 mx-auto w-full max-w-[1360px] px-[clamp(20px,3.5vw,48px)]">
         <ScrollReveal className="liquid-glass glass-spotlight rounded-[8px] p-9">
-          <div className="grid grid-cols-[1.12fr_0.88fr] items-center gap-10">
-            {/* Left: Concise Company Overview */}
-            <div>
+          <div className="grid grid-cols-[1.12fr_0.88fr] items-center gap-10">            <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-white/90 px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
                 <BusinessOutlinedIcon
                   sx={{ fontSize: 16, color: "#1D4ED8" }}
@@ -98,7 +96,7 @@ export default function AboutDesktop({ onNavigate }: AboutSectionProps) {
               </div>
             </div>
 
-            {/* Right: 3 Compact Essential Highlights */}
+            
             <div className="flex flex-col gap-3.5">
               {homeAboutHighlights.map((item) => (
                 <motion.a

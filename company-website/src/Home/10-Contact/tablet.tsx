@@ -24,9 +24,7 @@ export function ContactTablet(_props: FloatingContactProps) {
     contactOffices.find((o) => o.id === selectedOfficeId) ?? contactOffices[0];
 
   return (
-    <>
-      {/* Floating Contact Action Button */}
-      <div className="fixed right-5 bottom-5 z-40">
+    <>      <div className="fixed right-5 bottom-5 z-40">
         <motion.button
           type="button"
           onClick={() => setOpen(true)}
@@ -57,10 +55,7 @@ export function ContactTablet(_props: FloatingContactProps) {
             {floatingContactContent.fabLabel}
           </span>
         </motion.button>
-      </div>
-
-      {/* Compact No-Scroll Contact Dialog */}
-      <AnimatePresence>
+      </div>      <AnimatePresence>
         {open && (
           <div
             className="fixed inset-0 z-50 flex items-center justify-center p-5"
@@ -90,10 +85,7 @@ export function ContactTablet(_props: FloatingContactProps) {
                 style={{
                   background: "linear-gradient(90deg, #1D4ED8, #0D9488, #38BDF8)",
                 }}
-              />
-
-              {/* Compact Header */}
-              <div className="flex items-center justify-between gap-3 border-b border-[#E1E9F5] bg-white px-5 py-3.5 dark:border-slate-800 dark:bg-slate-900">
+              />              <div className="flex items-center justify-between gap-3 border-b border-[#E1E9F5] bg-white px-5 py-3.5 dark:border-slate-800 dark:bg-slate-900">
                 <h2
                   id="contact-dialog-tab-title"
                   className="font-display text-[19px] font-extrabold text-[#0F172A] dark:text-white"
@@ -109,10 +101,7 @@ export function ContactTablet(_props: FloatingContactProps) {
                 >
                   <CloseIcon sx={{ fontSize: 18 }} aria-hidden="true" />
                 </button>
-              </div>
-
-              {/* Compact Tab Bar */}
-              <div className="flex gap-2 border-b border-[#E1E9F5] bg-white/80 px-5 py-2.5 dark:border-slate-800 dark:bg-slate-900/70">
+              </div>              <div className="flex gap-2 border-b border-[#E1E9F5] bg-white/80 px-5 py-2.5 dark:border-slate-800 dark:bg-slate-900/70">
                 <button
                   type="button"
                   onClick={() => setActiveTab("message")}
@@ -137,7 +126,7 @@ export function ContactTablet(_props: FloatingContactProps) {
                 </button>
               </div>
 
-              {/* Compact Body — No Scroll */}
+              
               <div className="overflow-hidden p-5">
                 {activeTab === "message" ? (
                   <div className="rounded-[8px] border border-[#CBD5E1]/80 bg-white p-5 dark:border-slate-700 dark:bg-slate-900/80">

@@ -83,6 +83,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
   const setProductFilter = useAppStore((s) => s.setProductFilter);
   const selectedServiceId = useAppStore((s) => s.selectedServiceId);
   const setSelectedServiceId = useAppStore((s) => s.setSelectedServiceId);
+  const servicesSubNavActive = useAppStore((s) => s.servicesSubNavActive);
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -207,25 +208,29 @@ export default function Navbar({ onNavigate }: NavbarProps) {
     onNavigate("services", `#service-${serviceId}`);
   }
 
-  const isServicesPage = page === "services";
-  const showScrolledBar = scrolled && !isServicesPage;
+  const hideForServicesBar = page === "services" && servicesSubNavActive;
 
   return (
     <header
       ref={headerRef}
       onMouseLeave={scheduleCloseDropdown}
-      className={`${isServicesPage ? "absolute" : "fixed"} inset-x-0 top-0 z-50 transition-all duration-300 ${
-        showScrolledBar ? "px-3 pt-2.5 sm:px-6 sm:pt-3" : "px-0 pt-0"
+      aria-hidden={hideForServicesBar}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        hideForServicesBar
+          ? "pointer-events-none -translate-y-full opacity-0"
+          : scrolled
+            ? "px-3 pt-2.5 sm:px-6 sm:pt-3"
+            : "px-0 pt-0"
       }`}
     >
       <div
         className={`relative mx-auto grid grid-cols-[1fr_auto_1fr] items-center transition-all duration-300 ${
-          showScrolledBar
+          scrolled
             ? "h-[60px] max-w-[980px] rounded-full border border-[#E1E9F5] bg-white/95 px-4 shadow-sm backdrop-blur-xl sm:px-6 dark:border-slate-700/80 dark:bg-slate-900/95"
             : "liquid-glass-bar h-[72px] w-full px-5 sm:px-8 lg:px-12"
         }`}
       >
-        {/* SLOT 1 (LEFT): Mobile Menu Toggle + Default AIOM Logo OR Scrolled Platforms */}
+        
         <div className="flex items-center justify-start gap-1">
           <button
             type="button"
@@ -249,7 +254,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             )}
           </button>
 
-          {!showScrolledBar && (
+          {!scrolled && (
             <motion.a
               layoutId="aiomBrandLogo"
               href="#home"
@@ -284,7 +289,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             </motion.a>
           )}
 
-          {showScrolledBar && (
+          {scrolled && (
             <nav
               className="hidden items-center gap-0.5 lg:flex"
               aria-label="Services and Platforms navigation"
@@ -303,6 +308,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   }
                   className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
                     openMenu === "services" ||
+                    page === "services" ||
                     (page === "home" && activeSection === "services")
                       ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
                       : "text-[#0F172A] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-sky-300"
@@ -352,7 +358,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
           )}
         </div>
 
-        {/* SLOT 2 (CENTER): Mobile Logo + Default Desktop Nav OR Scrolled Centered Logo */}
+        
         <div className="flex items-center justify-center justify-self-center">
           <a
             href="#home"
@@ -383,7 +389,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             </span>
           </a>
 
-          {!showScrolledBar && (
+          {!scrolled && (
             <nav
               className="hidden items-center gap-1 lg:flex"
               aria-label="Primary navigation"
@@ -483,7 +489,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             </nav>
           )}
 
-          {showScrolledBar && (
+          {scrolled && (
             <motion.a
               layoutId="aiomBrandLogo"
               href="#home"
@@ -519,9 +525,9 @@ export default function Navbar({ onNavigate }: NavbarProps) {
           )}
         </div>
 
-        {/* SLOT 3 (RIGHT): Scrolled Right Links + Theme Toggle + Book a Demo CTA */}
+        
         <div className="flex items-center justify-end gap-2 sm:gap-2.5">
-          {showScrolledBar && (
+          {scrolled && (
             <div className="hidden items-center gap-0.5 lg:flex">
               <a
                 href="/about"
@@ -607,7 +613,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
         </div>
       </div>
 
-      {/* Floating Multi-Column Mega-Menu Panel */}
+      
       <AnimatePresence>
         {openMenu && (
           <motion.div
@@ -710,7 +716,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 </div>
 
                 <div className="grid grid-cols-[1.08fr_1fr] items-stretch gap-4">
-                  {/* Left: Featured Healthcare AI Ecosystem Card */}
+                  
                   <a
                     href="#products"
                     onClick={(e) => {
@@ -743,7 +749,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                         automated insurance claims, patient apps, and analytics.
                       </p>
 
-                      {/* 6 Integrated PulseNeX Suite Apps */}
+                      
                       <div className="mt-4 grid grid-cols-3 gap-1.5">
                         {[
                           "MEDISYS HMS",
@@ -778,7 +784,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                     </div>
                   </a>
 
-                  {/* Right: Enterprise Products Column */}
+                  
                   <div className="flex flex-col justify-between gap-2.5">
                     {enterpriseProducts.map((prod) => {
                       const domainBadge =
@@ -844,7 +850,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
         )}
       </AnimatePresence>
 
-      {/* Mobile Drawer */}
+      
       <AnimatePresence>
         {mobileOpen && (
           <>

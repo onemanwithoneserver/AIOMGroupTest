@@ -21,9 +21,7 @@ export function ContactDesktop(_props: FloatingContactProps) {
     contactOffices.find((o) => o.id === selectedOfficeId) ?? contactOffices[0];
 
   return (
-    <>
-      {/* Floating Contact Action Button */}
-      <div className="fixed right-6 bottom-6 z-40 flex items-center gap-2.5">
+    <>      <div className="fixed right-6 bottom-6 z-40 flex items-center gap-2.5">
         <motion.button
           type="button"
           onClick={() => setOpen(true)}
@@ -64,47 +62,34 @@ export function ContactDesktop(_props: FloatingContactProps) {
             {floatingContactContent.fabLabel}
           </span>
         </motion.button>
-      </div>
-
-      {/* Compact No-Scroll Contact Dialog */}
-      <AnimatePresence>
+      </div>      <AnimatePresence>
         {open && (
           <div
             className="fixed inset-0 z-50 flex items-center justify-center p-5"
             role="dialog"
             aria-modal="true"
             aria-labelledby="contact-dialog-title"
-          >
-            {/* Backdrop */}
-            <motion.div
+          >            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={closeDialog}
               className="fixed inset-0 bg-slate-950/55 backdrop-blur-sm"
-            />
-
-            {/* Modal Container */}
-            <motion.div
+            />            <motion.div
               initial={{ opacity: 0, y: 18, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 14, scale: 0.97 }}
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
               data-lenis-prevent
               className="relative z-10 flex w-full max-w-[980px] flex-col overflow-hidden rounded-[8px] border border-[#CBD5E1]/80 bg-[#F8FBFF] shadow-[0_32px_90px_-16px_rgba(15,23,42,0.45)] dark:border-slate-700/80 dark:bg-[#0B1224]"
-            >
-              {/* Top Gradient Accent */}
-              <div
+            >              <div
                 aria-hidden="true"
                 className="h-[3px] w-full shrink-0"
                 style={{
                   background: "linear-gradient(90deg, #1D4ED8, #0D9488, #38BDF8)",
                 }}
-              />
-
-              {/* Compact Dialog Header */}
-              <div className="flex items-center justify-between gap-4 border-b border-[#E1E9F5] bg-white/90 px-6 py-3.5 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90">
+              />              <div className="flex items-center justify-between gap-4 border-b border-[#E1E9F5] bg-white/90 px-6 py-3.5 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90">
                 <div className="flex items-center gap-3">
                   <h2
                     id="contact-dialog-title"
@@ -126,12 +111,7 @@ export function ContactDesktop(_props: FloatingContactProps) {
                 >
                   <CloseIcon sx={{ fontSize: 19 }} aria-hidden="true" />
                 </button>
-              </div>
-
-              {/* Dialog Body — Compact, Balanced, Zero Scroll */}
-              <div className="grid grid-cols-12 items-stretch gap-5 overflow-hidden p-5">
-                {/* Left Column: Compact Office Switcher, Map & Summary */}
-                <div className="col-span-5 flex flex-col gap-3">
+              </div>              <div className="grid grid-cols-12 items-stretch gap-5 overflow-hidden p-5">                <div className="col-span-5 flex flex-col gap-3">
                   <div className="grid grid-cols-4 gap-1.5">
                     {contactOffices.map((office) => {
                       const active = office.id === activeOffice.id;
@@ -154,7 +134,7 @@ export function ContactDesktop(_props: FloatingContactProps) {
                     })}
                   </div>
 
-                  {/* Interactive Map */}
+                  
                   <div className="overflow-hidden rounded-[8px] border border-[#CBD5E1]/80 bg-white p-1 shadow-2xs dark:border-slate-700 dark:bg-slate-900">
                     <div className="overflow-hidden rounded-[4px]">
                       <iframe
@@ -169,7 +149,7 @@ export function ContactDesktop(_props: FloatingContactProps) {
                     </div>
                   </div>
 
-                  {/* Compact Office Details Card */}
+                  
                   <div
                     className="flex flex-1 flex-col justify-between rounded-[8px] border border-[#CBD5E1]/80 bg-white p-3.5 shadow-2xs dark:border-slate-700 dark:bg-slate-900/80"
                     style={{
@@ -224,7 +204,7 @@ export function ContactDesktop(_props: FloatingContactProps) {
                   </div>
                 </div>
 
-                {/* Right Column: Compact Quick Message Form */}
+                
                 <div className="col-span-7 flex flex-col justify-center rounded-[8px] border border-[#CBD5E1]/80 bg-white p-5 shadow-2xs dark:border-slate-700 dark:bg-slate-900/80">
                   <div className="mb-3 flex items-center justify-between gap-2">
                     <h3 className="font-display text-[17px] font-bold text-[#0F172A] dark:text-white">

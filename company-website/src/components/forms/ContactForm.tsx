@@ -125,16 +125,16 @@ export default function ContactForm({
     const chosenService = values.service;
     setSentSummary({ name, service: chosenService });
 
-    // Phase 1: Slow charge buildup (0ms -> 580ms)
+    
     setSendStage("charging");
 
-    // Phase 2: High-velocity blast-off with radial shockwave + sparks (580ms -> 1180ms)
+    
     const blastTimer = window.setTimeout(() => {
       setSendStage("blasting");
       playRobotWaveSound(soundEnabled);
     }, 580);
 
-    // Phase 3: Transition smoothly to "Message Sent" confirmation card
+    
     const sentTimer = window.setTimeout(() => {
       setSendStage("sent");
     }, 1180);
@@ -168,7 +168,7 @@ export default function ContactForm({
           }`}
         >
           <div className="relative mb-5 flex items-center justify-center">
-            {/* 3D Glass Emerald Sent Badge */}
+            
             <motion.div
               initial={{ scale: 0.5, rotate: -18 }}
               animate={{ scale: 1, rotate: 0 }}
@@ -484,10 +484,10 @@ export default function ContactForm({
             </AnimatePresence>
           </div>
 
-          {/* Right-aligned Send Message CTA with slow-to-blast animation */}
+          
           <div className="flex justify-end pt-1">
             <div className="relative inline-flex items-center justify-center">
-              {/* Blast shockwave ring + radial energy particles */}
+              
               {sendStage === "blasting" && (
                 <>
                   <motion.span
@@ -546,7 +546,7 @@ export default function ContactForm({
                     : "min-h-[48px] min-w-[200px] px-8 text-[15px]"
                 }`}
               >
-                {/* Slow charging energy sweep inside button */}
+                
                 {isLaunching && (
                   <motion.span
                     aria-hidden="true"
@@ -564,7 +564,7 @@ export default function ContactForm({
                   />
                 )}
 
-                {/* Paper-plane icon: slow pull-back charge -> explosive blast-off */}
+                
                 <motion.span
                   aria-hidden="true"
                   className="relative z-10 inline-flex items-center justify-center"

@@ -198,7 +198,7 @@ function PlayableTechOrb({
         </motion.div>
       </motion.div>
 
-      {/* Elliptical Ball Shade on the Floor */}
+      
       <motion.div
         aria-hidden="true"
         style={
