@@ -153,13 +153,8 @@ export default function ServiceShowcaseDesktop({
                           aria-hidden="true"
                         />
                       )}
-                      <span
-                        className="relative z-10 h-2 w-2 rounded-full"
-                        style={{ backgroundColor: svc.color }}
-                        aria-hidden="true"
-                      />
                       <span className="relative z-10 whitespace-nowrap">
-                        {svc.indexLabel} · {svc.shortLabel}
+                        {svc.shortLabel}
                       </span>
                     </button>
                   );

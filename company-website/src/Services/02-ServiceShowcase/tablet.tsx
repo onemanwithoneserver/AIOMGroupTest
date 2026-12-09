@@ -109,11 +109,6 @@ export default function ServiceShowcaseTablet({
                         : "border-transparent text-[#475569] dark:text-slate-400"
                     }`}
                   >
-                    <span
-                      className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: svc.color }}
-                      aria-hidden="true"
-                    />
                     <span>{svc.shortLabel}</span>
                   </button>
                 );

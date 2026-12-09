@@ -107,11 +107,6 @@ export default function ServiceShowcaseMobile({
                         : "border-[#E1E9F5] bg-[#F7FAFE] text-[#0F172A] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                     }`}
                   >
-                    <span
-                      className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: svc.color }}
-                      aria-hidden="true"
-                    />
                     <span>{svc.shortLabel}</span>
                   </button>
                 );
