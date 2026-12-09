@@ -143,8 +143,8 @@ function OrbitingTechOrb({
     const sinA = Math.sin(angle);
 
     
-    const rx = Math.max(118, stageSize.width * 0.43);
-    const ry = Math.max(28, stageSize.height * 0.115);
+    const rx = Math.max(72, stageSize.width * 0.25);
+    const ry = Math.max(16, stageSize.height * 0.065);
 
     orbitX.set(cosA * rx);
     orbitY.set(sinA * ry + Math.cos(angle * 2 + index) * 4);
@@ -223,7 +223,7 @@ function OrbitingTechOrb({
     <motion.div
       style={{
         left: "50%",
-        top: "56%",
+        top: "44%",
         x: orbitX,
         y: orbitY,
         scale: depthScale,

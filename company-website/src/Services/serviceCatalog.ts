@@ -28,6 +28,9 @@ export interface ServiceDetailItem {
     brandColor: string;
   }[];
   engagementModel: string;
+  timeline: string;
+  idealFor: string;
+  outcomes: string[];
 }
 
 export const serviceCatalog: ServiceDetailItem[] = [
@@ -89,6 +92,12 @@ export const serviceCatalog: ServiceDetailItem[] = [
       { label: "PostgreSQL", logo: "postgresql", brandColor: "#336791" },
     ],
     engagementModel: "Dedicated CoE Squad or Fixed-Scope Milestones",
+    timeline: "First Release",
+    idealFor: "Enterprises replacing legacy monoliths or scaling mission-critical core systems",
+    outcomes: [
+      "Zero-downtime strangler-fig migrations off brittle legacy stacks",
+      "Clean, documented repositories with full client IP handover",
+    ],
   },
   {
     id: "ai",
@@ -148,6 +157,12 @@ export const serviceCatalog: ServiceDetailItem[] = [
       { label: "PostgreSQL", logo: "postgresql", brandColor: "#336791" },
     ],
     engagementModel: "4-Week PoC Sprint to Production Rollout",
+    timeline: "PoC to Production",
+    idealFor: "Hospitals, banks, and operations teams automating document & decision workflows",
+    outcomes: [
+      "Private tenant-isolated inference with auditable source citations",
+      "Continuous accuracy evaluation and drift guardrails in production",
+    ],
   },
   {
     id: "cloud",
@@ -203,6 +218,12 @@ export const serviceCatalog: ServiceDetailItem[] = [
       { label: "Docker", logo: "docker", brandColor: "#2496ED" },
     ],
     engagementModel: "Cloud Advisory, Migration, or 24/7 Managed SRE",
+    timeline: "Landing Zone & Migration",
+    idealFor: "Regulated organizations moving to sovereign multi-cloud or Kubernetes",
+    outcomes: [
+      "Reproducible Terraform infrastructure with automated failover drills",
+      "Continuous cost optimization and real-time SLA observability",
+    ],
   },
   {
     id: "mobile",
@@ -262,6 +283,12 @@ export const serviceCatalog: ServiceDetailItem[] = [
       { label: "AWS", logo: "aws", brandColor: "#FF9900" },
     ],
     engagementModel: "Full-Cycle App Build & Ongoing Release Management",
+    timeline: "iOS & Android Launch",
+    idealFor: "Clinicians, patient ecosystems, and distributed enterprise field teams",
+    outcomes: [
+      "Encrypted offline-first workflows with automatic conflict-free sync",
+      "Single maintainable codebase with native camera, BLE, and biometric bridges",
+    ],
   },
   {
     id: "web",
@@ -321,6 +348,12 @@ export const serviceCatalog: ServiceDetailItem[] = [
       { label: "Docker", logo: "docker", brandColor: "#2496ED" },
     ],
     engagementModel: "Product Engineering Pod or Co-Delivery Team",
+    timeline: "Production Portal",
+    idealFor: "B2B SaaS products, hospital command centers, and government citizen portals",
+    outcomes: [
+      "Fast initial loads with modular architecture and strict TypeScript safety",
+      "Multi-tenant RBAC, SSO integration, and WCAG-accessible interfaces",
+    ],
   },
   {
     id: "uiux",
@@ -379,6 +412,12 @@ export const serviceCatalog: ServiceDetailItem[] = [
       { label: "GraphQL", logo: "graphql", brandColor: "#E10098" },
     ],
     engagementModel: "2–4 Week Design Sprint or Embedded Product Design",
+    timeline: "Discovery to Design System",
+    idealFor: "Teams modernizing dense enterprise software or launching flagship products",
+    outcomes: [
+      "Validated interactive prototypes before writing production code",
+      "Tokenized light/dark component libraries ready for direct engineering handoff",
+    ],
   },
   {
     id: "cybersecurity",
@@ -438,6 +477,12 @@ export const serviceCatalog: ServiceDetailItem[] = [
       { label: "PyTorch", logo: "pytorch", brandColor: "#EE4C2C" },
     ],
     engagementModel: "Security Audit, Hardening Sprint, or Ongoing AppSec",
+    timeline: "Audit & Hardening",
+    idealFor: "Healthcare networks, fintechs, and public-sector workloads preparing for audits",
+    outcomes: [
+      "Prioritized remediation playbooks aligned with ISO 27001, HIPAA, and PDPA",
+      "Automated CI/CD security scanning, KMS encryption, and least-privilege IAM",
+    ],
   },
   {
     id: "data",
@@ -497,6 +542,12 @@ export const serviceCatalog: ServiceDetailItem[] = [
       { label: "Google Cloud", logo: "gcp", brandColor: "#4285F4" },
     ],
     engagementModel: "Data Platform Build or Pipeline Modernization",
+    timeline: "Governed Lakehouse",
+    idealFor: "Organizations unifying siloed ERP, EMR, and telemetry data for BI and AI",
+    outcomes: [
+      "Automated data freshness monitoring, PII masking, and full lineage tracking",
+      "Curated analytical gold tables feeding executive dashboards and ML models",
+    ],
   },
 ];
 

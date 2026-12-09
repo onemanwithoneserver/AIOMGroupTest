@@ -293,24 +293,6 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             </motion.a>
           )}
 
-          {!scrolled && (
-            <a
-              href="/leadership"
-              onMouseEnter={() => setOpenMenu(null)}
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick("leadership", "/leadership");
-              }}
-              className={`hidden rounded-full px-3 py-2 text-[13px] font-semibold whitespace-nowrap transition-colors lg:inline-flex ${
-                page === "leadership"
-                  ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                  : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
-              }`}
-            >
-              Leadership
-            </a>
-          )}
-
           {scrolled && (
             <nav
               className="hidden items-center gap-0.5 lg:flex"
@@ -492,6 +474,22 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   />
                 </button>
               </div>
+
+              <a
+                href="/leadership"
+                onMouseEnter={() => setOpenMenu(null)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick("leadership", "/leadership");
+                }}
+                className={`rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
+                  page === "leadership"
+                    ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                }`}
+              >
+                Leadership
+              </a>
 
               <a
                 href="/about"
