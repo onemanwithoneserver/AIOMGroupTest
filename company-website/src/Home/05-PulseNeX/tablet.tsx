@@ -5,6 +5,7 @@ import { GlassSpotlightCard } from "../../components/animations/LiquidPrimitives
 import { assetUrl } from "../../components/data/siteData";
 import { HoverArrow } from "../../components/ui/HoverArrow";
 import { Icon3D, type Icon3DName } from "../../components/ui/Icon3D";
+import { AppPreviewFrame } from "./AppPreviewFrame";
 import {
   pulsenexData,
   type PulseNeXEcosystemApp,
@@ -26,6 +27,8 @@ const APP_ICON_MAP: Record<PulseNeXEcosystemApp["icon"], Icon3DName> = {
   network: "network",
   lock: "lock",
   chart: "chart",
+  org: "network",
+  workforce: "agent",
 };
 
 export default function PulseNeXTablet() {
@@ -130,7 +133,11 @@ export default function PulseNeXTablet() {
                     <div className="flex flex-col gap-3">
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-3">
-                          <Icon3D name={APP_ICON_MAP[app.icon]} size={38} />
+                          <Icon3D
+                            name={APP_ICON_MAP[app.icon]}
+                            size={38}
+                            bgGradient={app.iconColor ?? app.iconBgGradient}
+                          />
                           <h4 className="font-display text-[1.15rem] font-bold text-white">
                             {app.name}
                           </h4>
@@ -143,30 +150,48 @@ export default function PulseNeXTablet() {
                         {app.desc}
                       </p>
                     </div>
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-white/12 bg-[#050C1F]">
-                      <img
-                        src={assetUrl(app.image)}
-                        alt={app.imageAlt}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                      />
+                    <div
+                      className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] border bg-[#050C1F]"
+                      style={{ borderColor: app.borderColor }}
+                    >
+                      {app.image ? (
+                        <img
+                          src={assetUrl(app.image)}
+                          alt={app.imageAlt ?? app.name}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                        />
+                      ) : (
+                        <AppPreviewFrame app={app} iconName={APP_ICON_MAP[app.icon]} />
+                      )}
                     </div>
                   </>
                 ) : (
                   <>
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-white/12 bg-[#050C1F]">
-                      <img
-                        src={assetUrl(app.image)}
-                        alt={app.imageAlt}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                      />
+                    <div
+                      className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] border bg-[#050C1F]"
+                      style={{ borderColor: app.borderColor }}
+                    >
+                      {app.image ? (
+                        <img
+                          src={assetUrl(app.image)}
+                          alt={app.imageAlt ?? app.name}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                        />
+                      ) : (
+                        <AppPreviewFrame app={app} iconName={APP_ICON_MAP[app.icon]} />
+                      )}
                       <span className="absolute top-2 right-2 rounded-full border border-white/18 bg-[#020617]/75 px-2.5 py-0.5 text-[10px] font-semibold text-[#E2E8F0] backdrop-blur-md">
                         {app.tag}
                       </span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Icon3D name={APP_ICON_MAP[app.icon]} size={36} />
+                      <Icon3D
+                        name={APP_ICON_MAP[app.icon]}
+                        size={36}
+                        bgGradient={app.iconColor ?? app.iconBgGradient}
+                      />
                       <h4 className="font-display text-[1.12rem] font-bold text-white">
                         {app.name}
                       </h4>

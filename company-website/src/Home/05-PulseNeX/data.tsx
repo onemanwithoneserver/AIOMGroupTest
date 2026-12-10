@@ -8,13 +8,15 @@ export interface PulseNeXEcosystemApp {
   name: string;
   tag: string;
   desc: string;
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
+  highlights?: string[];
   fullWidth?: boolean;
   borderColor: string;
   topBarGradient: string;
   iconBgGradient: string;
-  icon: "clinic" | "doc" | "network" | "lock" | "chart";
+  iconColor?: string;
+  icon: "clinic" | "doc" | "network" | "lock" | "chart" | "org" | "workforce";
 }
 
 export const pulsenexData = {
@@ -115,12 +117,47 @@ export const pulsenexData = {
       desc: "Advanced data analytics & population-health insights, customizable clinical dashboards, and AI-driven predictive modeling for better patient outcomes.",
       image: "/images/products/insight-health.png",
       imageAlt: "Insight Health population health analytics dashboard with predictive outcome trends and AI insights",
-      fullWidth: true,
       borderColor: "rgba(244, 114, 182, 0.34)",
       topBarGradient:
         "linear-gradient(90deg, #db2777, #f472b6, #ec4899, #db2777)",
       iconBgGradient: "linear-gradient(135deg, #db2777 0%, #ec4899 100%)",
       icon: "chart",
     },
-  ] satisfies PulseNeXEcosystemApp[],
+    {
+      name: "ClinicPro",
+      tag: "Clinic OS",
+      desc: "AI-ready outpatient & specialty clinic management uniting digital patient queues, e-prescriptions, and automated claims billing.",
+      highlights: ["Smart Queues", "E-Prescribe", "Claims Sync"],
+      borderColor: "rgba(163, 230, 53, 0.34)",
+      topBarGradient:
+        "linear-gradient(90deg, #65a30d, #a3e635, #84cc16, #65a30d)",
+      iconBgGradient: "linear-gradient(135deg, #65a30d 0%, #a3e635 100%)",
+      iconColor: "#65A30D",
+      icon: "clinic",
+    },
+    {
+      name: "Organest",
+      tag: "Org Hub",
+      desc: "Centralized organizational governance for multi-entity operations, cross-department approvals, and real-time resource coordination.",
+      highlights: ["Multi-Entity", "Approvals", "Governance"],
+      borderColor: "rgba(250, 204, 21, 0.34)",
+      topBarGradient:
+        "linear-gradient(90deg, #ca8a04, #facc15, #eab308, #ca8a04)",
+      iconBgGradient: "linear-gradient(135deg, #ca8a04 0%, #facc15 100%)",
+      iconColor: "#CA8A04",
+      icon: "org",
+    },
+    {
+      name: "Emplos",
+      tag: "Workforce OS",
+      desc: "Intelligent employee lifecycle and workforce platform for shift rostering, attendance intelligence, onboarding, and payroll sync.",
+      highlights: ["Shift Roster", "Attendance", "Payroll Sync"],
+      borderColor: "rgba(251, 113, 133, 0.34)",
+      topBarGradient:
+        "linear-gradient(90deg, #e11d48, #fb7185, #f43f5e, #e11d48)",
+      iconBgGradient: "linear-gradient(135deg, #e11d48 0%, #fb7185 100%)",
+      iconColor: "#E11D48",
+      icon: "workforce",
+    },
+  ] as PulseNeXEcosystemApp[],
 };

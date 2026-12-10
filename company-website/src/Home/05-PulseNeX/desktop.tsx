@@ -6,6 +6,7 @@ import { GlassSpotlightCard } from "../../components/animations/LiquidPrimitives
 import { assetUrl } from "../../components/data/siteData";
 import { HoverArrow } from "../../components/ui/HoverArrow";
 import { Icon3D, type Icon3DName } from "../../components/ui/Icon3D";
+import { AppPreviewFrame } from "./AppPreviewFrame";
 import {
   pulsenexData,
   type PulseNeXEcosystemApp,
@@ -27,13 +28,15 @@ const APP_ICON_MAP: Record<PulseNeXEcosystemApp["icon"], Icon3DName> = {
   network: "network",
   lock: "lock",
   chart: "chart",
+  org: "network",
+  workforce: "agent",
 };
 
 export default function PulseNeXDesktop() {
   return (
     <section
       id="pulseneX"
-      className="pulseneX-premium relative overflow-x-clip bg-[#020617] py-20 text-[#f8fafc]"
+      className="pulseneX-premium relative bg-[#020617] py-20 text-[#f8fafc]"
     >
       <span
         id="pulsenex"
@@ -55,8 +58,10 @@ export default function PulseNeXDesktop() {
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1360px] px-[clamp(20px,3.5vw,48px)]">
-        <div className="grid grid-cols-[0.94fr_1.3fr] items-start gap-10 xl:gap-12">          <div className="sticky top-[96px]">
-            <ScrollReveal className="liquid-glass-dark glass-spotlight rounded-[8px] p-8">
+        <div className="grid grid-cols-[0.94fr_1.3fr] gap-10 xl:gap-12">
+          <div>
+            <div className="sticky top-[88px]">
+              <div className="liquid-glass-dark glass-spotlight rounded-[8px] p-8">
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-red-400/20 bg-red-600/20 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.09em] text-[#EF4444]">
                 <FavoriteBorderIcon sx={{ fontSize: 15 }} aria-hidden="true" />
                 <span>{pulsenexData.badge}</span>
@@ -100,8 +105,10 @@ export default function PulseNeXDesktop() {
                   </div>
                 ))}
               </div>
-            </ScrollReveal>
-          </div>          <div>
+            </div>
+            </div>
+          </div>
+          <div>
             <ScrollReveal className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="mb-1.5 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#5EEAD4]">
@@ -123,11 +130,10 @@ export default function PulseNeXDesktop() {
                   <GlassSpotlightCard
                     dark
                     lift={-5}
-                    className={`group relative h-full overflow-hidden ${
-                      app.fullWidth
+                    className={`group relative h-full overflow-hidden ${app.fullWidth
                         ? "grid grid-cols-[1fr_1.18fr] items-center gap-6 p-6"
                         : "flex flex-col gap-4 p-5"
-                    }`}
+                      }`}
                     style={{ borderColor: app.borderColor }}
                   >
                     <div
@@ -140,7 +146,11 @@ export default function PulseNeXDesktop() {
                         <div className="flex flex-col gap-3.5">
                           <div className="flex items-center justify-between gap-3">
                             <div className="flex items-center gap-3">
-                              <Icon3D name={APP_ICON_MAP[app.icon]} size={42} />
+                              <Icon3D
+                                name={APP_ICON_MAP[app.icon]}
+                                size={42}
+                                bgGradient={app.iconColor ?? app.iconBgGradient}
+                              />
                               <h4 className="font-display text-[1.22rem] font-bold text-white">
                                 {app.name}
                               </h4>
@@ -155,12 +165,16 @@ export default function PulseNeXDesktop() {
                         </div>
 
                         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-white/12 bg-[#050C1F] shadow-[0_14px_30px_-10px_rgba(2,6,23,0.75)]">
-                          <img
-                            src={assetUrl(app.image)}
-                            alt={app.imageAlt}
-                            loading="lazy"
-                            className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-                          />
+                          {app.image ? (
+                            <img
+                              src={assetUrl(app.image)}
+                              alt={app.imageAlt ?? app.name}
+                              loading="lazy"
+                              className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                            />
+                          ) : (
+                            <AppPreviewFrame app={app} iconName={APP_ICON_MAP[app.icon]} />
+                          )}
                           <div
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.05)_0%,transparent_35%,rgba(2,6,23,0.22)_100%)]"
@@ -169,13 +183,20 @@ export default function PulseNeXDesktop() {
                       </>
                     ) : (
                       <>
-                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-white/12 bg-[#050C1F] shadow-[0_12px_26px_-10px_rgba(2,6,23,0.7)]">
-                          <img
-                            src={assetUrl(app.image)}
-                            alt={app.imageAlt}
-                            loading="lazy"
-                            className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-                          />
+                        <div
+                          className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] border bg-[#050C1F] shadow-[0_12px_26px_-10px_rgba(2,6,23,0.7)]"
+                          style={{ borderColor: app.borderColor }}
+                        >
+                          {app.image ? (
+                            <img
+                              src={assetUrl(app.image)}
+                              alt={app.imageAlt ?? app.name}
+                              loading="lazy"
+                              className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                            />
+                          ) : (
+                            <AppPreviewFrame app={app} iconName={APP_ICON_MAP[app.icon]} />
+                          )}
                           <div
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.04)_0%,transparent_40%,rgba(2,6,23,0.25)_100%)]"
@@ -187,7 +208,11 @@ export default function PulseNeXDesktop() {
 
                         <div className="flex flex-1 flex-col gap-2.5">
                           <div className="flex items-center gap-3">
-                            <Icon3D name={APP_ICON_MAP[app.icon]} size={38} />
+                            <Icon3D
+                              name={APP_ICON_MAP[app.icon]}
+                              size={38}
+                              bgGradient={app.iconColor ?? app.iconBgGradient}
+                            />
                             <h4 className="font-display text-[1.14rem] font-bold text-white">
                               {app.name}
                             </h4>

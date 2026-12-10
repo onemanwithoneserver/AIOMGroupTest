@@ -4,6 +4,7 @@ import ScrollReveal from "../../components/animations/ScrollReveal";
 import { assetUrl } from "../../components/data/siteData";
 import { HoverArrow } from "../../components/ui/HoverArrow";
 import { Icon3D, type Icon3DName } from "../../components/ui/Icon3D";
+import { AppPreviewFrame } from "./AppPreviewFrame";
 import {
   pulsenexData,
   type PulseNeXEcosystemApp,
@@ -25,6 +26,8 @@ const APP_ICON_MAP: Record<PulseNeXEcosystemApp["icon"], Icon3DName> = {
   network: "network",
   lock: "lock",
   chart: "chart",
+  org: "network",
+  workforce: "agent",
 };
 
 export default function PulseNeXMobile() {
@@ -117,20 +120,31 @@ export default function PulseNeXMobile() {
                   style={{ background: app.topBarGradient }}
                 />
 
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-white/12 bg-[#050C1F]">
-                  <img
-                    src={assetUrl(app.image)}
-                    alt={app.imageAlt}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
+                <div
+                  className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] border bg-[#050C1F]"
+                  style={{ borderColor: app.borderColor }}
+                >
+                  {app.image ? (
+                    <img
+                      src={assetUrl(app.image)}
+                      alt={app.imageAlt ?? app.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <AppPreviewFrame app={app} iconName={APP_ICON_MAP[app.icon]} />
+                  )}
                   <span className="absolute top-2 right-2 rounded-full border border-white/18 bg-[#020617]/75 px-2.5 py-0.5 text-[10px] font-semibold text-[#E2E8F0] backdrop-blur-md">
                     {app.tag}
                   </span>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <Icon3D name={APP_ICON_MAP[app.icon]} size={36} />
+                  <Icon3D
+                    name={APP_ICON_MAP[app.icon]}
+                    size={36}
+                    bgGradient={app.iconColor ?? app.iconBgGradient}
+                  />
                   <h4 className="font-display text-[1.08rem] font-bold text-white">
                     {app.name}
                   </h4>

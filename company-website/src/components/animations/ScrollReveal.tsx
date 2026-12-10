@@ -36,8 +36,8 @@ export default function ScrollReveal({
           clearProps: "transform",
           scrollTrigger: {
             trigger: containerRef.current,
-            start: "top 88%",
-            toggleActions: "play reset play reset",
+            start: "top 90%",
+            once: true,
           },
         }
       );

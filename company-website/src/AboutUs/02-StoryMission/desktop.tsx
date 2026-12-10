@@ -24,7 +24,8 @@ export default function StoryMissionDesktop() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1360px] px-[clamp(20px,3.5vw,48px)]">
-        <div className="grid grid-cols-[1.05fr_0.95fr] items-center gap-10">          <div>
+        <div className="grid grid-cols-[1.05fr_0.95fr] items-center gap-10">
+          <div>
             <ScrollReveal>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-white/90 px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.09em] text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
                 <FlagOutlinedIcon
@@ -67,9 +68,10 @@ export default function StoryMissionDesktop() {
                 </ScrollReveal>
               ))}
             </div>
-          </div>          <ScrollReveal delay={0.1}>
+          </div>
+          <ScrollReveal delay={0.1}>
             <ParallaxFrame offset={18}>
-              <div className="liquid-glass relative overflow-hidden rounded-[8px] p-3">
+              <div className="liquid-glass relative overflow-hidden rounded-[8px]">
                 <div className="relative overflow-hidden rounded-[8px]">
                   <img
                     src={assetUrl(storyMissionHeader.careImage)}
@@ -92,7 +94,8 @@ export default function StoryMissionDesktop() {
               </div>
             </ParallaxFrame>
           </ScrollReveal>
-        </div>        <div className="mt-8 grid grid-cols-3 gap-6">
+        </div>
+        <div className="mt-8 grid grid-cols-3 gap-6">
           {missionPillars.map((pillar, idx) => (
             <ScrollReveal key={pillar.id} delay={idx * 0.08}>
               <GlassSpotlightCard

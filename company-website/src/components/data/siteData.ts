@@ -41,11 +41,21 @@ export interface StatItem {
 export interface EnterpriseProduct {
   name: string;
   tagline: string;
-  logo: string;
+  logo?: string;
   logoOnDark?: boolean;
+  domainBadge?: string;
   accent: string;
   summary: string;
   highlights: string[];
+}
+
+export interface RDLabItem {
+  id: string;
+  title: string;
+  badge: string;
+  desc: string;
+  icon: "agent" | "ehr" | "shield" | "network" | "spark";
+  serviceId: "ai" | "software" | "cybersecurity" | "data";
 }
 
 export function assetUrl(path: string): string {
@@ -58,9 +68,21 @@ export function assetUrl(path: string): string {
 export const navItems: NavItem[] = [
   { id: "services", label: "Services", href: "/services" },
   { id: "products", label: "Platforms", href: "#products" },
+  { id: "rd", label: "R&D Labs", href: "#rd-labs" },
   { id: "about", label: "About Us", href: "/about" },
   { id: "leadership", label: "Leadership", href: "/leadership" },
   { id: "contact", label: "Contact", href: "/contact" },
+];
+
+export const rdLabsItems: RDLabItem[] = [
+  {
+    id: "quantum-computing",
+    title: "Quantum Computing & Algorithms",
+    badge: "Quantum",
+    desc: "Quantum-inspired optimization, post-quantum cryptography, and hybrid classical-quantum simulation.",
+    icon: "spark",
+    serviceId: "data",
+  },
 ];
 
 export const heroData = {
@@ -262,6 +284,7 @@ export const enterpriseProducts: EnterpriseProduct[] = [
     tagline: "One Platform. Every Student. Every Campus.",
     logo: "/images/products/campus-x.png",
     logoOnDark: true,
+    domainBadge: "Smart Campus",
     accent: "#2563eb",
     summary:
       "AI-powered smart campus & student lifecycle platform for schools, colleges, and universities.",
@@ -275,6 +298,7 @@ export const enterpriseProducts: EnterpriseProduct[] = [
     name: "BIOGATE",
     tagline: "Predict. Protect. Prevent. — Airport Biosecurity.",
     logo: "/images/products/biogate.png",
+    domainBadge: "Biosecurity AI",
     accent: "#10b981",
     summary:
       "Contactless multi-modal airport health screening and Digital Twin biosecurity command center.",
@@ -288,6 +312,7 @@ export const enterpriseProducts: EnterpriseProduct[] = [
     name: "NexDrift",
     tagline: "Control Change. Prevent Drift.",
     logo: "/images/products/nexdrift.png",
+    domainBadge: "Drift Assurance",
     accent: "#7c3aed",
     summary:
       "Enterprise change governance and automated configuration drift assurance across IT environments.",
@@ -295,6 +320,45 @@ export const enterpriseProducts: EnterpriseProduct[] = [
       "Centralized application & infrastructure change lifecycle",
       "Real-time baseline vs. actual drift detection",
       "Risk approvals, full audit trail & automated alerts",
+    ],
+  },
+  {
+    name: "ClinicPro",
+    tagline: "Smart Clinic Operations. Connected Care.",
+    domainBadge: "Clinic OS",
+    accent: "#65a30d",
+    summary:
+      "AI-ready outpatient and specialty clinic management with digital queues, e-prescriptions, and automated billing.",
+    highlights: [
+      "Outpatient scheduling, triage queues & specialty workflows",
+      "Integrated e-prescriptions, labs & digital claims sync",
+      "Multi-branch clinic analytics & patient engagement",
+    ],
+  },
+  {
+    name: "Organest",
+    tagline: "Unified Enterprise & Organization Management.",
+    domainBadge: "Org Hub",
+    accent: "#ca8a04",
+    summary:
+      "Centralized organizational governance for multi-entity operations, department workflows, and resource coordination.",
+    highlights: [
+      "Multi-entity hierarchy, policy & access governance",
+      "Cross-department approvals & operational visibility",
+      "Resource allocation & executive compliance tracking",
+    ],
+  },
+  {
+    name: "Emplos",
+    tagline: "Intelligent Employee Lifecycle & Workforce Platform.",
+    domainBadge: "Workforce OS",
+    accent: "#e11d48",
+    summary:
+      "Modern workforce management uniting shift rostering, attendance intelligence, payroll sync, and performance.",
+    highlights: [
+      "Automated shift rostering, leave & attendance tracking",
+      "Role-based onboarding, credentials & compliance",
+      "Payroll-ready exports & workforce productivity insights",
     ],
   },
 ];

@@ -1,6 +1,6 @@
 import ForumOutlinedIcon from "@mui/icons-material/ForumOutlined";
 import ContactForm from "../../components/forms/ContactForm";
-import { Icon3D } from "../../components/ui/Icon3D";
+import { DirectContactCards } from "./DirectContactCards";
 import { contactFormSectionHeader, directContactCards } from "./data";
 
 export default function ContactFormSectionMobile() {
@@ -26,56 +26,8 @@ export default function ContactFormSectionMobile() {
           <ContactForm idPrefix="contact-page-mob" />
         </div>
 
-        <div className="mt-4 flex flex-col items-start gap-2.5">
-          {directContactCards.map((card) => {
-            const inner = (
-              <>
-                <div
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
-                  style={{ background: card.accentBar }}
-                />
-                <Icon3D
-                  name={card.icon}
-                  size={34}
-                  bgGradient={card.iconBgGradient}
-                  glowColor={card.iconGlowColor}
-                />
-                <div className="min-w-0">
-                  <div className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#475569] dark:text-slate-300">
-                    {card.label}
-                  </div>
-                  <div className="font-display text-[14.5px] font-bold text-[#0F172A] dark:text-white">
-                    {card.value}
-                  </div>
-                  <div className="text-[11.5px] text-[#64748B] dark:text-slate-400">
-                    {card.helper}
-                  </div>
-                </div>
-              </>
-            );
-            return card.href ? (
-              <a
-                key={card.id}
-                href={card.href}
-                target={card.href.startsWith("http") ? "_blank" : undefined}
-                rel={
-                  card.href.startsWith("http")
-                    ? "noopener noreferrer"
-                    : undefined
-                }
-                className="relative flex w-fit max-w-full items-center gap-3 overflow-hidden rounded-xl border border-[#E1E9F5] bg-white px-3.5 py-3 shadow-2xs dark:border-slate-800 dark:bg-slate-900/90"
-              >
-                {inner}
-              </a>
-            ) : (
-              <div
-                key={card.id}
-                className="relative flex w-fit max-w-full items-center gap-3 overflow-hidden rounded-xl border border-[#E1E9F5] bg-white px-3.5 py-3 shadow-2xs dark:border-slate-800 dark:bg-slate-900/90"
-              >
-                {inner}
-              </div>
-            );
-          })}
+        <div className="mt-4">
+          <DirectContactCards cards={directContactCards} layout="stack" iconSize={36} />
         </div>
       </div>
     </section>

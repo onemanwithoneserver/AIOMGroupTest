@@ -69,7 +69,7 @@ export default function LocationsMapDesktop() {
 
         <LayoutGroup id="locations-desktop-group">
           <div
-            className={`mt-9 grid items-start gap-6 ${
+            className={`mt-9 grid items-stretch gap-6 ${
               isExpanded ? "grid-cols-[340px_minmax(0,1fr)]" : "grid-cols-1"
             }`}
           >
@@ -264,15 +264,15 @@ export default function LocationsMapDesktop() {
                   }
                   transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                   role="tabpanel"
-                  className="overflow-hidden rounded-2xl border border-[#E1E9F5] bg-[#F7FAFE] p-5 shadow-[0_22px_52px_-20px_rgba(15,23,42,0.16)] dark:border-slate-800 dark:bg-slate-900/75"
+                  className="flex h-full flex-col bg-[#F7FAFE] p-2 dark:bg-transparent"
                 >
-                  <div className="grid grid-cols-12 items-stretch gap-5">
+                  <div className="grid flex-1 grid-cols-12 items-stretch gap-5">
                     <div className="col-span-7 flex flex-col gap-2.5">
-                      <div className="overflow-hidden rounded-xl border border-[#CBD5E1]/75 bg-white dark:border-slate-700">
+                      <div className="flex-1 overflow-hidden rounded-[8px]">
                         <iframe
                           title={`AIOM ${activeOffice.country} - ${activeOffice.city} Map`}
                           src={activeOffice.mapEmbedUrl}
-                          className="h-[340px] w-full border-0"
+                          className="h-full min-h-[340px] w-full border-0"
                           allowFullScreen
                           loading="lazy"
                           referrerPolicy="no-referrer-when-downgrade"

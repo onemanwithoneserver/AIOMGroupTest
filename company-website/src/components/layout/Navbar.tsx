@@ -14,6 +14,7 @@ import {
   assetUrl,
   enterpriseProducts,
   navItems,
+  rdLabsItems,
 } from "../data/siteData";
 import { serviceCatalog } from "../../Services/serviceCatalog";
 import {
@@ -27,36 +28,45 @@ interface NavbarProps {
   onNavigate: (page: PageView, hash?: string) => void;
 }
 
-type MegaMenuKey = "services" | "products" | null;
+type MegaMenuKey = "services" | "products" | "rd" | null;
 
 const PRODUCT_FALLBACK_ICON: Record<string, Icon3DName> = {
   "Campus-X": "education",
   BIOGATE: "shield",
   NexDrift: "code",
+  ClinicPro: "hospital",
+  Organest: "network",
+  Emplos: "agent",
 };
 
 function ProductThumb({
   logo,
   name,
   logoOnDark,
+  accent,
 }: {
-  logo: string;
+  logo?: string;
   name: string;
   logoOnDark?: boolean;
+  accent?: string;
 }) {
   const [failed, setFailed] = useState(false);
 
-  if (failed) {
+  if (!logo || failed) {
     return (
-      <div className="grid h-14 w-[96px] shrink-0 place-items-center rounded-[8px] border border-[#CBD5E1]/70 bg-[#F8FBFF] dark:border-slate-700 dark:bg-slate-800">
-        <Icon3D name={PRODUCT_FALLBACK_ICON[name] ?? "code"} size={36} />
+      <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[8px] border border-[#CBD5E1]/70 bg-[#F8FBFF] dark:border-slate-700 dark:bg-slate-800">
+        <Icon3D
+          name={PRODUCT_FALLBACK_ICON[name] ?? "code"}
+          size={32}
+          bgGradient={accent}
+        />
       </div>
     );
   }
 
   return (
     <div
-      className={`grid h-14 w-[96px] shrink-0 place-items-center overflow-hidden rounded-[8px] px-2.5 py-2 transition-transform duration-200 group-hover:scale-[1.03] ${
+      className={`grid h-11 w-14 shrink-0 place-items-center overflow-hidden rounded-[8px] px-1.5 py-1 transition-transform duration-200 group-hover:scale-[1.03] ${
         logoOnDark
           ? "border border-slate-800 bg-[#050810] shadow-xs"
           : "border border-[#CBD5E1]/75 bg-white shadow-2xs"
@@ -65,10 +75,10 @@ function ProductThumb({
       <img
         src={assetUrl(logo)}
         alt={name}
-        width={80}
-        height={40}
+        width={52}
+        height={28}
         onError={() => setFailed(true)}
-        className="max-h-9 w-auto max-w-full object-contain"
+        className="max-h-6 w-auto max-w-full object-contain"
       />
     </div>
   );
@@ -88,6 +98,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [mobilePlatformsOpen, setMobilePlatformsOpen] = useState(false);
+  const [mobileRdOpen, setMobileRdOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<MegaMenuKey>(null);
   const closeTimerRef = useRef<number | null>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -108,6 +119,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
         setMobileOpen(false);
         setMobileServicesOpen(false);
         setMobilePlatformsOpen(false);
+        setMobileRdOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -117,6 +129,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
         setOpenMenu(null);
         setMobileServicesOpen(false);
         setMobilePlatformsOpen(false);
+        setMobileRdOpen(false);
       }
     };
     document.addEventListener("mousedown", onClickOutside);
@@ -196,6 +209,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
     setMobileOpen(false);
     setMobileServicesOpen(false);
     setMobilePlatformsOpen(false);
+    setMobileRdOpen(false);
     if (id === "services" || href === "/services") {
       onNavigate("services");
       return;
@@ -230,6 +244,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
     setOpenMenu(null);
     setMobileOpen(false);
     setMobileServicesOpen(false);
+    setMobileRdOpen(false);
     onNavigate("services", `#service-${serviceId}`);
   }
 
@@ -403,6 +418,33 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 </button>
               </div>
 
+              <div
+                onMouseEnter={() => openDropdown("rd")}
+                className="relative"
+              >
+                <button
+                  type="button"
+                  aria-expanded={openMenu === "rd"}
+                  onClick={() =>
+                    setOpenMenu((prev) => (prev === "rd" ? null : "rd"))
+                  }
+                  className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
+                    openMenu === "rd"
+                      ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
+                      : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                  }`}
+                >
+                  <span>R&amp;D Labs</span>
+                  <KeyboardArrowDownIcon
+                    sx={{ fontSize: 16 }}
+                    className={`transition-transform duration-200 ${
+                      openMenu === "rd" ? "rotate-180" : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+
               <a
                 href="/leadership"
                 onMouseEnter={() => setOpenMenu(null)}
@@ -533,6 +575,33 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                     sx={{ fontSize: 16 }}
                     className={`transition-transform duration-200 ${
                       openMenu === "products" ? "rotate-180" : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+
+              <div
+                onMouseEnter={() => openDropdown("rd")}
+                className="relative"
+              >
+                <button
+                  type="button"
+                  aria-expanded={openMenu === "rd"}
+                  onClick={() =>
+                    setOpenMenu((prev) => (prev === "rd" ? null : "rd"))
+                  }
+                  className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
+                    openMenu === "rd"
+                      ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
+                      : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                  }`}
+                >
+                  <span>R&amp;D Labs</span>
+                  <KeyboardArrowDownIcon
+                    sx={{ fontSize: 16 }}
+                    className={`transition-transform duration-200 ${
+                      openMenu === "rd" ? "rotate-180" : ""
                     }`}
                     aria-hidden="true"
                   />
@@ -714,17 +783,19 @@ export default function Navbar({ onNavigate }: NavbarProps) {
       </div>
 
       
-      <AnimatePresence>
+      <AnimatePresence mode="wait" initial={false}>
         {openMenu && (
           <motion.div
             key={openMenu}
-            initial={{ opacity: 0, y: -8, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.985 }}
-            transition={{ type: "spring", stiffness: 360, damping: 30 }}
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.16, ease: "easeOut" }}
             onMouseEnter={() => openDropdown(openMenu)}
             onMouseLeave={scheduleCloseDropdown}
-            className="relative mx-auto mt-2.5 hidden max-h-[calc(100dvh-6rem)] max-w-[980px] overflow-y-auto rounded-[18px] border border-[#E1E9F5]/90 bg-white/95 p-5 shadow-[0_26px_64px_-16px_rgba(15,23,42,0.22)] ring-1 ring-black/[0.025] backdrop-blur-xl lg:block dark:border-slate-700/80 dark:bg-slate-900/95 dark:ring-white/[0.04]"
+            className={`relative mx-auto mt-2.5 hidden max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[18px] border border-[#E1E9F5]/90 bg-white/95 p-5 shadow-[0_26px_64px_-16px_rgba(15,23,42,0.22)] ring-1 ring-black/[0.025] backdrop-blur-xl lg:block dark:border-slate-700/80 dark:bg-slate-900/95 dark:ring-white/[0.04] ${
+              openMenu === "rd" ? "max-w-[540px]" : "max-w-[1060px]"
+            }`}
           >
             {openMenu === "services" ? (
               <div id="services-mega-menu">
@@ -763,14 +834,45 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   ))}
                 </div>
               </div>
+            ) : openMenu === "rd" ? (
+              <div className="grid grid-cols-1 gap-2.5">
+                {rdLabsItems.map((lab) => (
+                  <a
+                    key={lab.id}
+                    href={assetUrl(`/services#service-${lab.serviceId}`)}
+                    onClick={(e) => {
+                      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                      e.preventDefault();
+                      e.stopPropagation();
+                      handleServiceSelect(lab.serviceId);
+                    }}
+                    className="group flex min-w-0 items-center gap-4 rounded-xl border border-[#CBD5E1]/70 bg-white/88 p-4 shadow-2xs transition-all hover:border-[#1D4ED8]/35 hover:bg-white hover:shadow-md dark:border-slate-700/75 dark:bg-slate-900/75 dark:hover:border-sky-400/45 dark:hover:bg-slate-800/90"
+                  >
+                    <Icon3D name={lab.icon} size={40} flat />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-display text-[15px] font-bold text-[#0F172A] dark:text-white">
+                          {lab.title}
+                        </span>
+                        <span className="rounded-full bg-[#1D4ED8]/10 px-2.5 py-0.5 text-[10.5px] font-bold text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300">
+                          {lab.badge}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-[12.5px] leading-relaxed text-[#475569] dark:text-slate-300">
+                        {lab.desc}
+                      </p>
+                    </div>
+                    <span
+                      className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[#CBD5E1]/70 bg-[#F8FBFF] text-[#475569] transition-all duration-200 group-hover:border-transparent group-hover:bg-[#1D4ED8] group-hover:text-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                      aria-hidden="true"
+                    >
+                      <HoverArrow size={14} />
+                    </span>
+                  </a>
+                ))}
+              </div>
             ) : (
-              <div>
-                <div className="mb-3.5 flex items-center justify-between px-1">
-                  <div className="flex items-center gap-2.5">
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-[1.08fr_1fr] items-stretch gap-4">
+              <div className="grid grid-cols-[0.82fr_1.35fr] items-stretch gap-4">
                   
                   <a
                     href="#products"
@@ -840,14 +942,9 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   </a>
 
                   
-                  <div className="flex flex-col justify-between gap-2.5">
+                  <div className="grid grid-cols-2 gap-2.5">
                     {enterpriseProducts.map((prod) => {
-                      const domainBadge =
-                        prod.name === "Campus-X"
-                          ? "Smart Campus"
-                          : prod.name === "BIOGATE"
-                            ? "Biosecurity AI"
-                            : "Drift Assurance";
+                      const domainBadge = prod.domainBadge ?? "Enterprise";
                       return (
                         <a
                           key={prod.name}
@@ -860,21 +957,22 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                               "enterprise"
                             );
                           }}
-                          className="group flex flex-1 items-center gap-3.5 rounded-[8px] border border-[#CBD5E1]/70 bg-white/88 p-3.5 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-[#1D4ED8]/35 hover:bg-white hover:shadow-md dark:border-slate-700/75 dark:bg-slate-900/75 dark:hover:border-sky-400/45 dark:hover:bg-slate-800/90"
+                          className="group flex items-start gap-3 rounded-[8px] border border-[#CBD5E1]/70 bg-white/88 p-3.5 shadow-2xs transition-all hover:border-[#1D4ED8]/35 hover:bg-white hover:shadow-md dark:border-slate-700/75 dark:bg-slate-900/75 dark:hover:border-sky-400/45 dark:hover:bg-slate-800/90"
                         >
                           <ProductThumb
                             logo={prod.logo}
                             name={prod.name}
                             logoOnDark={prod.logoOnDark}
+                            accent={prod.accent}
                           />
 
                           <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-2">
-                              <span className="font-display text-[14.5px] font-bold text-[#0F172A] dark:text-white">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="font-display text-[14px] font-bold text-[#0F172A] dark:text-white">
                                 {prod.name}
                               </span>
                               <span
-                                className="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                                className="rounded-full px-2 py-0.5 text-[9.5px] font-bold"
                                 style={{
                                   backgroundColor: `${prod.accent}15`,
                                   color: prod.accent,
@@ -883,23 +981,20 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                                 {domainBadge}
                               </span>
                             </div>
-                            <p className="mt-0.5 line-clamp-1 text-[12px] text-[#475569] dark:text-slate-300">
+                            <p className="mt-1 text-[11.5px] leading-snug text-[#475569] dark:text-slate-300">
                               {prod.tagline}
                             </p>
                           </div>
 
-                          <span
-                            className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[#CBD5E1]/70 bg-[#F8FBFF] text-[#475569] transition-all duration-200 group-hover:border-transparent group-hover:bg-[#1D4ED8] group-hover:text-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                            aria-hidden="true"
-                          >
-                            <HoverArrow size={14} />
-                          </span>
+                          <HoverArrow
+                            size={13}
+                            className="mt-1 shrink-0 text-[#64748B] transition-colors group-hover:text-[#1D4ED8] dark:text-slate-400 dark:group-hover:text-sky-300"
+                          />
                         </a>
                       );
                     })}
                   </div>
                 </div>
-              </div>
             )}
           </motion.div>
         )}
@@ -1092,9 +1187,51 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                     );
                   }
 
+                if (item.id === "rd") {
                   return (
-                    <a
-                      key={item.id}
+                    <div key={item.id} className="flex flex-col">
+                      <button
+                        type="button"
+                        aria-expanded={mobileRdOpen}
+                        onClick={() => setMobileRdOpen((open) => !open)}
+                        className="flex w-full items-center justify-between rounded-[8px] px-4 py-3 text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-muted)]"
+                      >
+                        <span>R&amp;D Labs</span>
+                        <KeyboardArrowDownIcon
+                          sx={{ fontSize: 18 }}
+                          className={`transition-transform duration-200 ${
+                            mobileRdOpen ? "rotate-180" : ""
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                      {mobileRdOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          className="mx-2 mb-1 flex flex-col gap-0.5 overflow-hidden rounded-[8px] border border-[var(--border)] bg-[var(--bg-muted)]/60 p-1"
+                        >
+                          {rdLabsItems.map((lab) => (
+                            <button
+                              key={lab.id}
+                              type="button"
+                              onClick={() => handleServiceSelect(lab.serviceId)}
+                              className="flex items-center gap-2.5 rounded-[4px] px-3 py-2 text-left text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-white/70 hover:text-[var(--text)] dark:hover:bg-slate-800"
+                            >
+                              <Icon3D name={lab.icon} size={26} flat />
+                              <span>{lab.title}</span>
+                            </button>
+                          ))}
+                        </motion.div>
+                      )}
+                    </div>
+                  );
+                }
+
+                return (
+                  <a
+                    key={item.id}
                       href={item.href}
                       onClick={(e) => {
                         e.preventDefault();
