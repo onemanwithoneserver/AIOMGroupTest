@@ -75,7 +75,7 @@ $env:VITE_BASE_PATH='/AIOMGroupTest/'
 npm run build
 Copy-Item dist\index.html dist\404.html
 New-Item -ItemType File -Path dist\.nojekyll -Force
-npx gh-pages@6.3.0 -d dist --dotfiles
+npm run deploy
 ```
 
 Publishing replaces the site on `gh-pages` and requires GitHub push access.

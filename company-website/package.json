@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "deploy": "npx gh-pages@6.3.0 -d dist --dotfiles",
     "preview": "vite preview",
     "lint": "eslint ."
   },
