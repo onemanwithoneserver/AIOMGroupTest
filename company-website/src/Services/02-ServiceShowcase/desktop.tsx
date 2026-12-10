@@ -162,6 +162,11 @@ export default function ServiceShowcaseDesktop({
                       ? undefined
                       : { opacity: 0, x: visualOnLeft ? -22 : 22, y: 10 }
                   }
+                  animate={
+                    reducedMotion
+                      ? { opacity: 1, x: 0, y: 0 }
+                      : { opacity: 0, x: visualOnLeft ? -22 : 22, y: 10 }
+                  }
                   whileInView={{ opacity: 1, x: 0, y: 0 }}
                   viewport={{ amount: 0.2 }}
                   transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
@@ -176,6 +181,11 @@ export default function ServiceShowcaseDesktop({
                   initial={
                     reducedMotion
                       ? undefined
+                      : { opacity: 0, x: visualOnLeft ? 22 : -22, y: 10 }
+                  }
+                  animate={
+                    reducedMotion
+                      ? { opacity: 1, x: 0, y: 0 }
                       : { opacity: 0, x: visualOnLeft ? 22 : -22, y: 10 }
                   }
                   whileInView={{ opacity: 1, x: 0, y: 0 }}

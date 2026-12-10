@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { motion } from "motion/react";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import { HoverArrow } from "../../components/ui/HoverArrow";
 import BusinessOutlinedIcon from "@mui/icons-material/BusinessOutlined";
 import { assetUrl } from "../../components/data/siteData";
 import { ensureGsapRegistered, gsap } from "../../components/lib/gsap";
@@ -99,11 +99,7 @@ export default function AboutHeroDesktop({ onNavigate }: AboutHeroProps) {
                 className="liquid-glass-cta group inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[14.5px] font-semibold text-white"
               >
                 <span>{aboutHeroData.primaryCta}</span>
-                <ArrowForwardIcon
-                  sx={{ fontSize: 17 }}
-                  className="transition-transform group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
+                <HoverArrow size={17} />
               </motion.a>
 
               <a

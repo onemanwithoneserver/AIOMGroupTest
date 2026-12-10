@@ -1,5 +1,5 @@
 import AutoAwesomeOutlinedIcon from "@mui/icons-material/AutoAwesomeOutlined";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import { HoverArrow } from "../../components/ui/HoverArrow";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { motion } from "motion/react";
 import { useReducedMotion } from "../../components/hooks/useReducedMotion";
@@ -79,10 +79,10 @@ export default function ServicesHeroMobile({ onNavigate }: ServicesHeroProps) {
               onNavigate("contact");
             }}
             whileTap={{ scale: 0.98 }}
-            className="liquid-glass-cta inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-5 text-[14px] font-semibold text-white"
+            className="liquid-glass-cta group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-5 text-[14px] font-semibold text-white"
           >
             <span>{servicesHeroData.primaryCta}</span>
-            <ArrowForwardIcon sx={{ fontSize: 16 }} aria-hidden="true" />
+            <HoverArrow size={16} />
           </motion.a>
           <a
             href="#service-showcase"

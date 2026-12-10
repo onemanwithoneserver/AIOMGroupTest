@@ -18,6 +18,7 @@ export default function DeliveryProcessMobile() {
       <div className="relative z-10 mx-auto w-full px-5">
         <motion.div
           initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
+          animate={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ amount: 0.6 }}
           transition={{ duration: 0.4 }}
@@ -32,6 +33,7 @@ export default function DeliveryProcessMobile() {
 
         <motion.div
           initial={reducedMotion ? "show" : "hidden"}
+          animate={reducedMotion ? "show" : "hidden"}
           whileInView="show"
           viewport={{ amount: 0.15 }}
           className="relative mt-7 space-y-3"

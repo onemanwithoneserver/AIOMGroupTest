@@ -30,6 +30,7 @@ export default function ServiceTechStack({
         <motion.li
           key={`${item.logo}-${item.label}`}
           initial={reducedMotion ? undefined : { opacity: 0, y: 8 }}
+          animate={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ amount: 0.6 }}
           transition={{ duration: 0.35, delay: reducedMotion ? 0 : index * 0.04 }}

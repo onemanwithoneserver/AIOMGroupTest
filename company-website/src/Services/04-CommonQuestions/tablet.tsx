@@ -19,6 +19,7 @@ export default function CommonQuestionsTablet() {
       <div className="relative z-10 mx-auto w-full max-w-[820px] px-7">
         <motion.div
           initial={reducedMotion ? undefined : { opacity: 0, y: 14 }}
+          animate={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ amount: 0.5 }}
           transition={{ duration: 0.42 }}

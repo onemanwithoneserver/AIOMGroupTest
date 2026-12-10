@@ -24,6 +24,7 @@ export default function CommonQuestionsDesktop() {
       <div className="relative z-10 mx-auto grid w-full max-w-[1180px] grid-cols-12 items-start gap-10 px-[clamp(20px,3.5vw,48px)]">
         <motion.div
           initial={reducedMotion ? undefined : { opacity: 0, y: 14 }}
+          animate={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ amount: 0.5 }}
           transition={{ duration: 0.45 }}
@@ -38,6 +39,7 @@ export default function CommonQuestionsDesktop() {
           <motion.span
             aria-hidden="true"
             initial={reducedMotion ? undefined : { scaleX: 0 }}
+            animate={reducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ amount: 0.5 }}
             transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}

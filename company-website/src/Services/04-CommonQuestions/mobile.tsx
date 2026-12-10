@@ -19,6 +19,7 @@ export default function CommonQuestionsMobile() {
       <div className="relative z-10 mx-auto w-full px-5">
         <motion.div
           initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
+          animate={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ amount: 0.5 }}
           transition={{ duration: 0.4 }}

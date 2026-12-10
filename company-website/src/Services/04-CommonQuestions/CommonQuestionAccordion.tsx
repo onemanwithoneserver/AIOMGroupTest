@@ -13,6 +13,7 @@ export default function CommonQuestionAccordion() {
   return (
     <motion.div
       initial={reducedMotion ? "show" : "hidden"}
+      animate={reducedMotion ? "show" : "hidden"}
       whileInView="show"
       viewport={{ amount: 0.2 }}
       variants={{ show: { transition: { staggerChildren: 0.08 } } }}

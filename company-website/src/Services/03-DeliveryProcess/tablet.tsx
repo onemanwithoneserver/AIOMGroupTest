@@ -18,6 +18,7 @@ export default function DeliveryProcessTablet() {
       <div className="relative z-10 mx-auto w-full max-w-[1040px] px-7">
         <motion.div
           initial={reducedMotion ? undefined : { opacity: 0, y: 14 }}
+          animate={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ amount: 0.6 }}
           transition={{ duration: 0.45 }}
@@ -30,6 +31,7 @@ export default function DeliveryProcessTablet() {
 
         <motion.div
           initial={reducedMotion ? "show" : "hidden"}
+          animate={reducedMotion ? "show" : "hidden"}
           whileInView="show"
           viewport={{ amount: 0.15 }}
           className="mt-8 grid grid-cols-2 gap-4"

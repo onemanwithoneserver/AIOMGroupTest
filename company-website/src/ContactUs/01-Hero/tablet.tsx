@@ -1,4 +1,4 @@
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import { HoverArrow } from "../../components/ui/HoverArrow";
 import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { contactHeroData, type ContactHeroProps } from "./data";
@@ -68,10 +68,10 @@ export default function ContactHeroTablet({ onNavigate }: ContactHeroProps) {
               e.preventDefault();
               scrollToAnchor("#contact-form");
             }}
-            className="liquid-glass-cta inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[14px] font-semibold text-white"
+            className="liquid-glass-cta group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[14px] font-semibold text-white"
           >
             <span>{contactHeroData.primaryCta}</span>
-            <ArrowForwardIcon sx={{ fontSize: 16 }} aria-hidden="true" />
+            <HoverArrow size={16} />
           </a>
           <a
             href="#locations-map"

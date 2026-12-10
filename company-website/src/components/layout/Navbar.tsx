@@ -324,23 +324,34 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             >
               <div
                 onMouseEnter={hoverServices}
-                className="relative"
+                className={`relative inline-flex items-center rounded-full transition-colors ${
+                  openMenu === "services" ||
+                  page === "services" ||
+                  (page === "home" && activeSection === "services")
+                    ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                }`}
               >
+                <a
+                  href={assetUrl("/services")}
+                  onClick={(e) => {
+                    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    e.preventDefault();
+                    handleNavClick("services", "/services");
+                  }}
+                  className="cursor-pointer rounded-l-full py-2 pl-3.5 pr-1 text-[13.5px] font-semibold whitespace-nowrap transition-colors"
+                >
+                  Services
+                </a>
                 <button
                   ref={servicesTriggerRef}
                   type="button"
+                  aria-label="Toggle Services menu"
                   aria-expanded={openMenu === "services"}
                   aria-controls={openMenu === "services" ? "services-mega-menu" : undefined}
                   onClick={(e) => toggleServices(e.detail > 0)}
-                  className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
-                    openMenu === "services" ||
-                    page === "services" ||
-                    (page === "home" && activeSection === "services")
-                      ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                      : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
-                  }`}
+                  className="inline-flex cursor-pointer items-center justify-center rounded-r-full py-2 pl-0.5 pr-2.5 transition-colors hover:bg-[#1D4ED8]/10 dark:hover:bg-sky-400/15"
                 >
-                  <span>Services</span>
                   <KeyboardArrowDownIcon
                     sx={{ fontSize: 16 }}
                     className={`transition-transform duration-200 ${
@@ -353,24 +364,35 @@ export default function Navbar({ onNavigate }: NavbarProps) {
 
               <div
                 onMouseEnter={() => openDropdown("products")}
-                className="relative"
+                className={`relative inline-flex items-center rounded-full transition-colors ${
+                  openMenu === "products" ||
+                  (page === "home" && activeSection === "products")
+                    ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                }`}
               >
+                <a
+                  href="#products"
+                  onClick={(e) => {
+                    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    e.preventDefault();
+                    handleNavClick("products", "#products", "all");
+                  }}
+                  className="cursor-pointer rounded-l-full py-2 pl-3.5 pr-1 text-[13.5px] font-semibold whitespace-nowrap transition-colors"
+                >
+                  Platforms
+                </a>
                 <button
                   type="button"
+                  aria-label="Toggle Platforms menu"
                   aria-expanded={openMenu === "products"}
                   onClick={() =>
                     setOpenMenu((prev) =>
                       prev === "products" ? null : "products"
                     )
                   }
-                  className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
-                    openMenu === "products" ||
-                    (page === "home" && activeSection === "products")
-                      ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                      : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
-                  }`}
+                  className="inline-flex cursor-pointer items-center justify-center rounded-r-full py-2 pl-0.5 pr-2.5 transition-colors hover:bg-[#1D4ED8]/10 dark:hover:bg-sky-400/15"
                 >
-                  <span>Platforms</span>
                   <KeyboardArrowDownIcon
                     sx={{ fontSize: 16 }}
                     className={`transition-transform duration-200 ${
@@ -438,23 +460,34 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             >
               <div
                 onMouseEnter={hoverServices}
-                className="relative"
+                className={`relative inline-flex items-center rounded-full transition-colors ${
+                  openMenu === "services" ||
+                  page === "services" ||
+                  (page === "home" && activeSection === "services")
+                    ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                }`}
               >
+                <a
+                  href={assetUrl("/services")}
+                  onClick={(e) => {
+                    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    e.preventDefault();
+                    handleNavClick("services", "/services");
+                  }}
+                  className="cursor-pointer rounded-l-full py-2 pl-4 pr-1 text-[14px] font-semibold whitespace-nowrap transition-colors"
+                >
+                  Services
+                </a>
                 <button
                   ref={servicesTriggerRef}
                   type="button"
+                  aria-label="Toggle Services menu"
                   aria-expanded={openMenu === "services"}
                   aria-controls={openMenu === "services" ? "services-mega-menu" : undefined}
                   onClick={(e) => toggleServices(e.detail > 0)}
-                  className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
-                    openMenu === "services" ||
-                    page === "services" ||
-                    (page === "home" && activeSection === "services")
-                      ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                      : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
-                  }`}
+                  className="inline-flex cursor-pointer items-center justify-center rounded-r-full py-2 pl-0.5 pr-3 transition-colors hover:bg-[#1D4ED8]/10 dark:hover:bg-sky-400/15"
                 >
-                  <span>Services</span>
                   <KeyboardArrowDownIcon
                     sx={{ fontSize: 16 }}
                     className={`transition-transform duration-200 ${
@@ -467,24 +500,35 @@ export default function Navbar({ onNavigate }: NavbarProps) {
 
               <div
                 onMouseEnter={() => openDropdown("products")}
-                className="relative"
+                className={`relative inline-flex items-center rounded-full transition-colors ${
+                  openMenu === "products" ||
+                  (page === "home" && activeSection === "products")
+                    ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                }`}
               >
+                <a
+                  href="#products"
+                  onClick={(e) => {
+                    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    e.preventDefault();
+                    handleNavClick("products", "#products", "all");
+                  }}
+                  className="cursor-pointer rounded-l-full py-2 pl-4 pr-1 text-[14px] font-semibold whitespace-nowrap transition-colors"
+                >
+                  Platforms
+                </a>
                 <button
                   type="button"
+                  aria-label="Toggle Platforms menu"
                   aria-expanded={openMenu === "products"}
                   onClick={() =>
                     setOpenMenu((prev) =>
                       prev === "products" ? null : "products"
                     )
                   }
-                  className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
-                    openMenu === "products" ||
-                    (page === "home" && activeSection === "products")
-                      ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                      : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
-                  }`}
+                  className="inline-flex cursor-pointer items-center justify-center rounded-r-full py-2 pl-0.5 pr-3 transition-colors hover:bg-[#1D4ED8]/10 dark:hover:bg-sky-400/15"
                 >
-                  <span>Platforms</span>
                   <KeyboardArrowDownIcon
                     sx={{ fontSize: 16 }}
                     className={`transition-transform duration-200 ${
@@ -684,22 +728,6 @@ export default function Navbar({ onNavigate }: NavbarProps) {
           >
             {openMenu === "services" ? (
               <div id="services-mega-menu">
-                <div className="mb-4 flex items-center justify-between gap-4 border-b border-[var(--border)] px-1 pb-4">
-                  <div>
-                    <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                      Explore our technology expertise
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleNavClick("services", "/services")}
-                    className="group inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1E40AF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
-                  >
-                    <span>Explore all services</span>
-                    <HoverArrow size={14} />
-                  </button>
-                </div>
-
                 <div className="grid grid-cols-4 gap-2">
                   {serviceCatalog.map((service) => (
                       <a
@@ -737,26 +765,9 @@ export default function Navbar({ onNavigate }: NavbarProps) {
               </div>
             ) : (
               <div>
-                <div className="mb-3.5 flex items-center justify-between border-b border-[var(--border)] px-1 pb-3">
+                <div className="mb-3.5 flex items-center justify-between px-1">
                   <div className="flex items-center gap-2.5">
-                    <span className="h-2 w-2 rounded-full bg-[#0D9488]" aria-hidden="true" />
-                    <span className="text-[11px] font-bold tracking-[0.14em] text-[var(--text-muted)] uppercase">
-                      Flagship AIOM Platforms
-                    </span>
-                    <span className="rounded-full border border-[#CBD5E1]/80 bg-white/85 px-2.5 py-0.5 text-[10.5px] font-bold text-[#0F766E] dark:border-slate-700 dark:bg-slate-800 dark:text-teal-300">
-                      Healthcare &amp; Enterprise Suite
-                    </span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleNavClick("products", "#products", "all")
-                    }
-                    className="group inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#1D4ED8]/8 px-3 py-1 text-xs font-bold text-[#1D4ED8] transition-colors hover:bg-[#1D4ED8]/14 dark:bg-sky-400/12 dark:text-sky-300"
-                  >
-                    <span>View full platform suite</span>
-                    <HoverArrow size={14} />
-                  </button>
                 </div>
 
                 <div className="grid grid-cols-[1.08fr_1fr] items-stretch gap-4">
@@ -928,28 +939,43 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 if (item.id === "services") {
                   return (
                     <div key={item.id} className="flex flex-col">
-                      <button
-                        type="button"
-                        aria-expanded={mobileServicesOpen}
-                        aria-controls={mobileServicesOpen ? "mobile-services-menu" : undefined}
-                        onClick={() =>
-                          setMobileServicesOpen((open) => !open)
-                        }
-                        className={`flex w-full items-center justify-between rounded-[8px] px-4 py-3 text-sm font-semibold transition-colors ${
+                      <div
+                        className={`flex w-full items-center justify-between rounded-[8px] transition-colors ${
                           isActive
                             ? "bg-[var(--primary-soft)] text-[#1D4ED8] dark:text-sky-300"
                             : "text-[var(--text-secondary)] hover:bg-[var(--bg-muted)]"
                         }`}
                       >
-                        <span>Services</span>
-                        <KeyboardArrowDownIcon
-                          sx={{ fontSize: 18 }}
-                          className={`transition-transform duration-200 ${
-                            mobileServicesOpen ? "rotate-180" : ""
-                          }`}
-                          aria-hidden="true"
-                        />
-                      </button>
+                        <a
+                          href={assetUrl("/services")}
+                          onClick={(e) => {
+                            if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                            e.preventDefault();
+                            handleNavClick("services", "/services");
+                          }}
+                          className="flex-1 rounded-l-[8px] px-4 py-3 text-left text-sm font-semibold"
+                        >
+                          Services
+                        </a>
+                        <button
+                          type="button"
+                          aria-label="Toggle Services menu"
+                          aria-expanded={mobileServicesOpen}
+                          aria-controls={mobileServicesOpen ? "mobile-services-menu" : undefined}
+                          onClick={() =>
+                            setMobileServicesOpen((open) => !open)
+                          }
+                          className="inline-flex cursor-pointer items-center justify-center rounded-r-[8px] px-3.5 py-3 transition-colors hover:bg-black/5 dark:hover:bg-white/5"
+                        >
+                          <KeyboardArrowDownIcon
+                            sx={{ fontSize: 18 }}
+                            className={`transition-transform duration-200 ${
+                              mobileServicesOpen ? "rotate-180" : ""
+                            }`}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      </div>
                       {mobileServicesOpen && (
                         <motion.div
                           id="mobile-services-menu"
@@ -958,14 +984,6 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                           exit={{ opacity: 0, height: 0 }}
                           className="mx-2 mb-1 grid grid-cols-1 gap-0.5 overflow-hidden rounded-[8px] border border-[var(--border)] bg-[var(--bg-muted)]/60 p-1"
                         >
-                          <button
-                            type="button"
-                            onClick={() => handleNavClick("services", "/services")}
-                            className="flex items-center justify-between rounded-[4px] px-3 py-2.5 text-left text-sm font-bold text-[#1D4ED8] hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-[#1D4ED8] dark:text-sky-300 dark:hover:bg-slate-800"
-                          >
-                            <span>Explore all services</span>
-                            <HoverArrow size={14} />
-                          </button>
                           {serviceCatalog.map((service) => (
                             <a
                               key={service.id}
@@ -996,27 +1014,42 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 if (item.id === "products") {
                     return (
                       <div key={item.id} className="flex flex-col">
-                        <button
-                          type="button"
-                          aria-expanded={mobilePlatformsOpen}
-                          onClick={() =>
-                            setMobilePlatformsOpen((open) => !open)
-                          }
-                          className={`flex w-full items-center justify-between rounded-[8px] px-4 py-3 text-sm font-semibold transition-colors ${
+                        <div
+                          className={`flex w-full items-center justify-between rounded-[8px] transition-colors ${
                             isActive
                               ? "bg-[var(--primary-soft)] text-[#1D4ED8] dark:text-sky-300"
                               : "text-[var(--text-secondary)] hover:bg-[var(--bg-muted)]"
                           }`}
                         >
-                          <span>Platforms</span>
-                          <KeyboardArrowDownIcon
-                            sx={{ fontSize: 18 }}
-                            className={`transition-transform duration-200 ${
-                              mobilePlatformsOpen ? "rotate-180" : ""
-                            }`}
-                            aria-hidden="true"
-                          />
-                        </button>
+                          <a
+                            href="#products"
+                            onClick={(e) => {
+                              if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                              e.preventDefault();
+                              handleNavClick("products", "#products", "all");
+                            }}
+                            className="flex-1 rounded-l-[8px] px-4 py-3 text-left text-sm font-semibold"
+                          >
+                            Platforms
+                          </a>
+                          <button
+                            type="button"
+                            aria-label="Toggle Platforms menu"
+                            aria-expanded={mobilePlatformsOpen}
+                            onClick={() =>
+                              setMobilePlatformsOpen((open) => !open)
+                            }
+                            className="inline-flex cursor-pointer items-center justify-center rounded-r-[8px] px-3.5 py-3 transition-colors hover:bg-black/5 dark:hover:bg-white/5"
+                          >
+                            <KeyboardArrowDownIcon
+                              sx={{ fontSize: 18 }}
+                              className={`transition-transform duration-200 ${
+                                mobilePlatformsOpen ? "rotate-180" : ""
+                              }`}
+                              aria-hidden="true"
+                            />
+                          </button>
+                        </div>
                         {mobilePlatformsOpen && (
                           <motion.div
                             initial={{ opacity: 0, height: 0 }}
