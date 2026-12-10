@@ -13,7 +13,15 @@ import { ScrollTrigger } from "./components/lib/gsap";
 import { useLenis } from "lenis/react";
 
 function getBasePath(): string {
-  const base = import.meta.env.BASE_URL || "/";
+  let base = import.meta.env.BASE_URL || "/";
+
+  if (
+    window.location.hostname === "onemanwithoneserver.github.io" &&
+    window.location.pathname.startsWith("/AIOMGroupTest/")
+  ) {
+    base = "/AIOMGroupTest/";
+  }
+
   return base.endsWith("/") ? base.slice(0, -1) : base;
 }
 
