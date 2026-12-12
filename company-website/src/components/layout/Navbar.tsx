@@ -210,6 +210,10 @@ export default function Navbar({ onNavigate }: NavbarProps) {
     setMobileServicesOpen(false);
     setMobilePlatformsOpen(false);
     setMobileRdOpen(false);
+    if (id === "medisys" || href === "/platform/medisys") {
+      onNavigate("medisys");
+      return;
+    }
     if (id === "services" || href === "/services") {
       onNavigate("services");
       return;
@@ -381,6 +385,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 onMouseEnter={() => openDropdown("products")}
                 className={`relative inline-flex items-center rounded-full transition-colors ${
                   openMenu === "products" ||
+                  page === "medisys" ||
                   (page === "home" && activeSection === "products")
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
                     : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
@@ -544,6 +549,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 onMouseEnter={() => openDropdown("products")}
                 className={`relative inline-flex items-center rounded-full transition-colors ${
                   openMenu === "products" ||
+                  page === "medisys" ||
                   (page === "home" && activeSection === "products")
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
                     : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
@@ -875,10 +881,11 @@ export default function Navbar({ onNavigate }: NavbarProps) {
               <div className="grid grid-cols-[0.82fr_1.35fr] items-stretch gap-4">
                   
                   <a
-                    href="#products"
+                    href={assetUrl("/platform/medisys")}
                     onClick={(e) => {
+                      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                       e.preventDefault();
-                      handleNavClick("products", "#products", "healthcare");
+                      handleNavClick("medisys", "/platform/medisys");
                     }}
                     className="group relative flex flex-col justify-between overflow-hidden rounded-[8px] border border-emerald-500/25 bg-[linear-gradient(145deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] p-5 text-white shadow-lg transition-all hover:-translate-y-0.5 hover:border-teal-300/50 hover:shadow-xl"
                   >
@@ -1155,11 +1162,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                             <button
                               type="button"
                               onClick={() =>
-                                handleNavClick(
-                                  "products",
-                                  "#products",
-                                  "healthcare"
-                                )
+                                handleNavClick("medisys", "/platform/medisys")
                               }
                               className="rounded-[4px] px-3 py-2.5 text-left text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-white/70 hover:text-[var(--text)] dark:hover:bg-slate-800"
                             >

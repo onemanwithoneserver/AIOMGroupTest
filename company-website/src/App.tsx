@@ -8,6 +8,7 @@ import Services from "./Services";
 import AboutUs from "./AboutUs";
 import LeadershipPage from "./Leadership";
 import ContactUs from "./ContactUs";
+import MedisysPage from "./platform/01_Medisys";
 import { useAppStore, type PageView } from "./components/store/useAppStore";
 import { ScrollTrigger } from "./components/lib/gsap";
 import { useLenis } from "lenis/react";
@@ -27,6 +28,7 @@ function getBasePath(): string {
 
 function pageFromPathname(pathname: string): PageView {
   const lower = pathname.toLowerCase();
+  if (lower.includes("/medisys")) return "medisys";
   if (lower.includes("/services")) return "services";
   if (lower.endsWith("/leadership") || lower.endsWith("/leadership/")) {
     return "leadership";
@@ -92,6 +94,23 @@ export default function App() {
         } else if (page === "services") {
           scrollToHash(hash);
           ScrollTrigger.refresh();
+        }
+        return;
+      }
+
+      if (nextPage === "medisys") {
+        setActiveSection("products");
+        const nextUrl = hash ? `${base}/platform/medisys${hash}` : `${base}/platform/medisys`;
+        window.history.pushState({}, "", nextUrl);
+        if (hash) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              scrollToHash(hash);
+              ScrollTrigger.refresh();
+            });
+          });
+        } else {
+          scrollToTop();
         }
         return;
       }
@@ -270,6 +289,8 @@ export default function App() {
           >
             {page === "services" ? (
               <Services onNavigate={handleNavigate} />
+            ) : page === "medisys" ? (
+              <MedisysPage onNavigate={handleNavigate} />
             ) : page === "about" ? (
               <AboutUs onNavigate={handleNavigate} />
             ) : page === "leadership" ? (

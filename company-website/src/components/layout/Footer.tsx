@@ -18,7 +18,7 @@ const NAVIGATION_LINKS: FooterLinkItem[] = [
 ];
 
 const PLATFORM_LINKS: FooterLinkItem[] = [
-  { label: "PulseNeX & MEDISYS", href: "#products", page: "home", hash: "#products" },
+  { label: "PulseNeX & MEDISYS", href: "/platform/medisys", page: "medisys" },
   ...enterpriseProducts.map((product) => ({
     label: product.name,
     href: "#products",

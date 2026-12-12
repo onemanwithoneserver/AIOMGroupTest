@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
 export type ThemeMode = "light" | "dark";
-export type PageView = "home" | "services" | "about" | "leadership" | "contact";
+export type PageView = "home" | "services" | "about" | "leadership" | "contact" | "medisys";
 export type ProductFilter = "all" | "healthcare" | "enterprise";
 export type ServiceId =
   | "software"

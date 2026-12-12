@@ -1,0 +1,320 @@
+import type { MedisysIconKey } from "../shared";
+
+export const lataData = {
+  eyebrow: "INSURANCE · CLAIMS · CONNECTED CARE",
+  titleLead: "LATA —",
+  titleAccent: "Insurance Integration,",
+  titleEnd: "Built into MEDISYS",
+  subtitle:
+    "Connect hospital operations with payer workflows through a coordinated, trackable insurance journey.",
+  floatingBadges: [
+    { label: "TPA Integration", icon: "verified" as MedisysIconKey },
+    { label: "Real-time Eligibility", icon: "document" as MedisysIconKey },
+    { label: "Cashless Authorisation", icon: "wallet" as MedisysIconKey },
+  ],
+  workflowCard: {
+    eyebrow: "ONE CONNECTED WORKFLOW",
+    titleLead: "From patient registration to",
+    titleAccent: "claim coordination",
+    description:
+      "LATA is MEDISYS' inbuilt insurance integration platform, helping teams coordinate insurance-related information alongside hospital workflows.",
+    nodes: [
+      { label: "PATIENT", icon: "user" as MedisysIconKey, color: "#00A5A8" },
+      { label: "HOSPITAL", icon: "hospital" as MedisysIconKey, color: "#0070D2" },
+      { label: "PAYER", icon: "shield" as MedisysIconKey, color: "#EA6B1F" },
+    ],
+  },
+  benefits: [
+    {
+      num: "01",
+      title: "Insurance data in context",
+      detail:
+        "Keep relevant insurance details connected to the patient and encounter workflow.",
+      icon: "storage" as MedisysIconKey,
+      color: "#0070D2",
+      softBg: "#EEF6FF",
+    },
+    {
+      num: "02",
+      title: "Coordinated claim journey",
+      detail:
+        "Support hand-offs between hospital teams and insurance processes.",
+      icon: "workflow" as MedisysIconKey,
+      color: "#EA6B1F",
+      softBg: "#FFF5EB",
+    },
+    {
+      num: "03",
+      title: "Status visibility",
+      detail:
+        "Make insurance-related progress easier for authorised users to follow.",
+      icon: "reports" as MedisysIconKey,
+      color: "#0D7A7E",
+      softBg: "#EAF8F7",
+    },
+    {
+      num: "04",
+      title: "Reduced manual hand-offs",
+      detail:
+        "Help limit duplicate entry and disconnected follow-up across teams.",
+      icon: "document" as MedisysIconKey,
+      color: "#7C3AED",
+      softBg: "#F5F0FF",
+    },
+  ],
+  positioningNote:
+    "Insurance integration as part of the hospital information system — not a disconnected add-on.",
+  journeyEyebrow: "END-TO-END INSURANCE JOURNEY",
+  journeyTitleLead: "A Connected Path from",
+  journeyTitleAccent: "Encounter to Claim",
+  journeySubtitle:
+    "LATA can coordinate insurance-related steps within the MEDISYS patient and billing journey.",
+  journeySteps: [
+    {
+      num: "01",
+      title: "Patient & Encounter",
+      desc: "Registration and visit details.",
+      icon: "personAdd" as MedisysIconKey,
+      color: "#0B1E47",
+    },
+    {
+      num: "02",
+      title: "Coverage & Eligibility",
+      desc: "Insurance details and checks.",
+      icon: "verified" as MedisysIconKey,
+      color: "#0D7A7E",
+    },
+    {
+      num: "03",
+      title: "Pre-authorisation",
+      desc: "Required documents and requests.",
+      icon: "audit" as MedisysIconKey,
+      color: "#0070D2",
+    },
+    {
+      num: "04",
+      title: "Care & Charges",
+      desc: "Services, orders and bill items.",
+      icon: "bed" as MedisysIconKey,
+      color: "#0D7A7E",
+    },
+    {
+      num: "05",
+      title: "Claim Preparation",
+      desc: "Assemble supporting information.",
+      icon: "document" as MedisysIconKey,
+      color: "#EA6B1F",
+    },
+    {
+      num: "06",
+      title: "Submission & Follow-up",
+      desc: "Track responses and next actions.",
+      icon: "receipt" as MedisysIconKey,
+      color: "#0B1E47",
+    },
+  ],
+  stakeholders: [
+    {
+      role: "Hospital teams",
+      detail: "Registration, clinical, billing and insurance desk.",
+      icon: "groups" as MedisysIconKey,
+      color: "#0070D2",
+      bg: "#EFF6FF",
+      border: "#D2E5FA",
+    },
+    {
+      role: "Insurer / TPA",
+      detail: "Payer requirements, responses and clarifications.",
+      icon: "bank" as MedisysIconKey,
+      color: "#EA6B1F",
+      bg: "#FFF6EE",
+      border: "#FCD9B6",
+    },
+    {
+      role: "Patient",
+      detail: "Clearer process visibility and fewer repeated requests.",
+      icon: "user" as MedisysIconKey,
+      color: "#0D7A7E",
+      bg: "#ECF9F8",
+      border: "#C3EAE6",
+    },
+  ],
+  operationalValue: [
+    {
+      text: "Better visibility of insurance status",
+      icon: "reports" as MedisysIconKey,
+      color: "#0B1E47",
+    },
+    {
+      text: "More structured claim documentation",
+      icon: "document" as MedisysIconKey,
+      color: "#0D7A7E",
+    },
+    {
+      text: "Fewer disconnected follow-up steps",
+      icon: "settings" as MedisysIconKey,
+      color: "#EA6B1F",
+    },
+  ],
+  note: "Integration details, payer connectivity, eligibility checks, pre-authorisation and claim status capabilities should be confirmed against the deployed LATA scope.",
+};
+
+export const easyDocData = {
+  eyebrow: "PATIENT-CENTRED DIGITAL HEALTHCARE · EASYDOC",
+  titleTop: "Healthcare made simpler.",
+  titleAccentTeal: "Wherever life",
+  titleAccentBlue: "takes you.",
+  subtitle:
+    "A single digital front door for appointments, consultations, home visits and ongoing health support.",
+  highlightsTitle: "Your care, connected.",
+  highlightsBody:
+    "Brings everyday healthcare services together in one convenient experience — helping people access care, manage appointments and stay connected beyond the clinic.",
+  highlights: [
+    {
+      num: "01",
+      title: "Convenient access",
+      detail: "Book and manage care in fewer steps.",
+      icon: "calendar" as MedisysIconKey,
+      color: "#0D7A7E",
+      softBg: "#EAF8F7",
+    },
+    {
+      num: "02",
+      title: "More ways to consult",
+      detail: "Clinic, video or a requested home visit.",
+      icon: "video" as MedisysIconKey,
+      color: "#0070D2",
+      softBg: "#EEF6FF",
+    },
+    {
+      num: "03",
+      title: "Continuity of care",
+      detail: "Keep follow-ups and health journeys moving.",
+      icon: "heart" as MedisysIconKey,
+      color: "#EA6B1F",
+      softBg: "#FFF5EB",
+    },
+  ],
+  pathwaysEyebrow: "ONE APP · MULTIPLE CARE PATHWAYS",
+  pathwaysTitleLead: "Comprehensive care for",
+  pathwaysTitleAccent: "every stage of life",
+  pathwaysSubtitle:
+    "Connect with healthcare professionals and services through a consistent, patient-friendly experience.",
+  pathways: [
+    {
+      title: "Doctor & specialist booking",
+      detail: "Find clinicians and request appointment slots.",
+      icon: "doctor" as MedisysIconKey,
+      color: "#0D7A7E",
+      softBg: "#EAF8F7",
+      image: "/images/medisys/clinical-care.jpg",
+    },
+    {
+      title: "Home visit services",
+      detail: "Request doctor, nurse or specialist visits at home.",
+      icon: "home" as MedisysIconKey,
+      color: "#0070D2",
+      softBg: "#EEF6FF",
+      image: "/images/medisys/home-visit.jpg",
+    },
+    {
+      title: "Video consultations",
+      detail: "Connect remotely for convenient follow-up care.",
+      icon: "video" as MedisysIconKey,
+      color: "#7C3AED",
+      softBg: "#F5F0FF",
+      image: "/images/medisys/telehealth-care.jpg",
+    },
+    {
+      title: "Maternity tracking",
+      detail: "Follow pregnancy milestones, guidance and reminders.",
+      icon: "maternity" as MedisysIconKey,
+      color: "#EC4899",
+      softBg: "#FDF2F8",
+      image: "/images/medisys/maternity-care.jpg",
+    },
+    {
+      title: "Physiotherapy",
+      detail: "Access guided sessions and track progress.",
+      icon: "physio" as MedisysIconKey,
+      color: "#EA6B1F",
+      softBg: "#FFF5EB",
+      image: "/images/medisys/physiotherapy.jpg",
+    },
+    {
+      title: "Family health management",
+      detail: "Keep appointments and care needs organised.",
+      icon: "family" as MedisysIconKey,
+      color: "#0D7A7E",
+      softBg: "#EAF8F7",
+      image: "/images/medisys/family-health.jpg",
+    },
+  ],
+  trustBar: [
+    { label: "EASY BOOKING", icon: "calendar" as MedisysIconKey },
+    { label: "TRUSTED PROFESSIONALS", icon: "verified" as MedisysIconKey },
+    { label: "ACCESSIBLE CARE", icon: "groups" as MedisysIconKey },
+    { label: "CONTINUITY BEYOND THE VISIT", icon: "heart" as MedisysIconKey },
+  ],
+  seamlessEyebrow: "FROM ACCESS TO ONGOING SUPPORT",
+  seamlessTitle: "A seamless patient journey",
+  seamlessSubtitle:
+    "EasyDoc supports patients before, during and after a healthcare interaction.",
+  patientFlow: [
+    {
+      num: "01",
+      title: "Find & book",
+      detail: "Search for a provider, choose a service and request a suitable time.",
+      icon: "calendar" as MedisysIconKey,
+      color: "#0070D2",
+      softBg: "#F2F8FF",
+    },
+    {
+      num: "02",
+      title: "Connect",
+      detail: "Attend a visit, video consultation or requested home appointment.",
+      icon: "video" as MedisysIconKey,
+      color: "#0D7A7E",
+      softBg: "#EFFBF9",
+    },
+    {
+      num: "03",
+      title: "Track health",
+      detail: "Follow maternity milestones, therapy progress and care reminders.",
+      icon: "heart" as MedisysIconKey,
+      color: "#EA6B1F",
+      softBg: "#FFF7EE",
+    },
+    {
+      num: "04",
+      title: "Continue care",
+      detail: "Manage follow-ups and keep the next step visible.",
+      icon: "sync" as MedisysIconKey,
+      color: "#7C3AED",
+      softBg: "#F7F3FF",
+    },
+  ],
+  conveniencePillars: [
+    {
+      title: "Access",
+      detail: "Care options across settings",
+      icon: "settings" as MedisysIconKey,
+      color: "#0D7A7E",
+      softBg: "#DCF5F2",
+    },
+    {
+      title: "Continuity",
+      detail: "Reminders and follow-up support",
+      icon: "bell" as MedisysIconKey,
+      color: "#0070D2",
+      softBg: "#DCECFD",
+    },
+    {
+      title: "Choice",
+      detail: "In-person, remote and home care",
+      icon: "groups" as MedisysIconKey,
+      color: "#EA6B1F",
+      softBg: "#FEE8D6",
+    },
+  ],
+};

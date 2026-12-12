@@ -1,0 +1,38 @@
+import MedisysHero from "./01-Hero";
+import PatientJourney from "./02-PatientJourney";
+import ClinicalWorkflows from "./03-ClinicalWorkflows";
+import HospitalEcosystem from "./04-HospitalEcosystem";
+import ConnectedExtensions from "./05-ConnectedExtensions";
+import IntelligenceGovernance from "./06-IntelligenceGovernance";
+import MedisysClosing from "./07-ClosingCTA";
+import type { PageView } from "../../components/store/useAppStore";
+
+export {
+  MedisysHero,
+  PatientJourney,
+  ClinicalWorkflows,
+  HospitalEcosystem,
+  ConnectedExtensions,
+  IntelligenceGovernance,
+  MedisysClosing,
+};
+
+interface MedisysPageProps {
+  onNavigate?: (page: PageView, hash?: string) => void;
+}
+
+export function MedisysPage({ onNavigate }: MedisysPageProps) {
+  return (
+    <>
+      <MedisysHero onNavigate={onNavigate} />
+      <PatientJourney />
+      <ClinicalWorkflows />
+      <HospitalEcosystem onNavigate={onNavigate} />
+      <ConnectedExtensions />
+      <IntelligenceGovernance />
+      <MedisysClosing onNavigate={onNavigate} />
+    </>
+  );
+}
+
+export default MedisysPage;
