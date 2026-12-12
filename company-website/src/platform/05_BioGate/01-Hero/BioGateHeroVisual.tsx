@@ -77,8 +77,8 @@ export default function BioGateHeroVisual() {
           <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-          <span className="ml-2 font-mono text-[11px] font-semibold text-slate-300">
-            BIOGATE 2035 · AI Command Console
+          <span className="ml-2 text-[12px] font-semibold text-slate-200">
+            BIOGATE 2035 AI Command Console
           </span>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#5EEAD4]/30 bg-[#0F766E]/25 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#5EEAD4]">
@@ -128,11 +128,11 @@ export default function BioGateHeroVisual() {
               transition={{ duration: 0.22 }}
               className="space-y-3"
             >
-              <div className="flex items-center justify-between text-[11px]">
+              <div className="flex items-center justify-between text-[11.5px]">
                 <span className="font-semibold text-[#5EEAD4]">
-                  CONTACTLESS MULTI-MODAL SENSOR FUSION
+                  Contactless multi-modal sensor fusion
                 </span>
-                <span className="font-mono text-slate-400">Zero Physical Contact</span>
+                <span className="text-slate-400">Zero physical contact</span>
               </div>
               <div className="grid grid-cols-2 gap-2.5">
                 {SENSOR_FEEDS.map((sensor) => (
@@ -148,7 +148,7 @@ export default function BioGateHeroVisual() {
                         {sensor.state}
                       </span>
                     </div>
-                    <div className="mt-1 font-mono text-[11px] text-[#5EEAD4]">
+                    <div className="mt-1 text-[11.5px] text-[#5EEAD4] tabular-nums">
                       {sensor.reading}
                     </div>
                   </div>
@@ -307,7 +307,7 @@ export default function BioGateHeroVisual() {
 
       <div className="mt-3 flex items-center justify-between text-[11px] text-slate-400">
         <span>Building Safer Airports. Enabling Smarter Health Security.</span>
-        <span className="font-mono text-[#5EEAD4]">Edge-to-Cloud · Encrypted</span>
+        <span className="font-medium text-[#5EEAD4]">Edge-to-Cloud Encrypted</span>
       </div>
     </div>
   );

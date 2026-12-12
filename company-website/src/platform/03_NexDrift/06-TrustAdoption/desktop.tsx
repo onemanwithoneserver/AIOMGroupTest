@@ -4,7 +4,6 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CheckIcon from "@mui/icons-material/Check";
 import ScheduleOutlinedIcon from "@mui/icons-material/ScheduleOutlined";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
-import { PlatformReveal, PlatformSpotlightCard } from "../../_shared/PlatformPrimitives";
 import { NexDriftIcon } from "../shared";
 import { trustAdoptionData } from "./data";
 
@@ -27,14 +26,14 @@ export default function TrustAdoptionDesktop() {
     >
       <div className="mx-auto w-full max-w-[1320px] px-[clamp(24px,3.5vw,48px)]">
         {/* Header + Tab Switcher */}
-        <PlatformReveal className="flex flex-wrap items-end justify-between gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-[640px]">
-            <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-              {trustAdoptionData.eyebrow}
+            <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
+              Trust, adoption, and availability
             </div>
-            <h2 className="mt-2 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+            <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
               {trustAdoptionData.titleStart}
-              <span className="text-[#1D4ED8]">{trustAdoptionData.titleAccent}</span>
+              {trustAdoptionData.titleAccent}
             </h2>
             <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569] dark:text-[var(--text-muted)]">
               {trustAdoptionData.subtitle}
@@ -68,7 +67,7 @@ export default function TrustAdoptionDesktop() {
               );
             })}
           </div>
-        </PlatformReveal>
+        </div>
 
         <AnimatePresence mode="wait">
           {activeTab === "trust" && (
@@ -82,9 +81,9 @@ export default function TrustAdoptionDesktop() {
             >
               <div className="grid grid-cols-4 gap-4">
                 {trustAdoptionData.trustPillars.map((item) => (
-                  <PlatformSpotlightCard
+                  <div
                     key={item.title}
-                    className="liquid-glass rounded-xl p-5"
+                    className="rounded-xl border border-[#E1E9F5] bg-white p-5 transition-colors hover:border-[#1D4ED8]/40 dark:border-[var(--border)] dark:bg-[var(--bg)]"
                   >
                     <span
                       className="flex h-10 w-10 items-center justify-center rounded-lg text-white shadow-xs"
@@ -98,7 +97,7 @@ export default function TrustAdoptionDesktop() {
                     <p className="mt-1.5 text-[13px] leading-[1.5] text-[#475569] dark:text-[var(--text-muted)]">
                       {item.desc}
                     </p>
-                  </PlatformSpotlightCard>
+                  </div>
                 ))}
               </div>
 
@@ -109,11 +108,11 @@ export default function TrustAdoptionDesktop() {
                     <NexDriftIcon name="server" size={18} />
                   </span>
                   <div>
-                    <div className="text-[11px] font-bold tracking-[0.12em] text-[#5EEAD4] uppercase">
-                      Deployment Footprint
+                    <div className="text-[12px] font-semibold text-[#5EEAD4]">
+                      Deployment footprint
                     </div>
                     <div className="font-display text-[15px] font-bold text-white">
-                      Self-hosted, sovereign & air-gap ready
+                      Self-hosted, sovereign, and air-gap ready
                     </div>
                   </div>
                 </div>

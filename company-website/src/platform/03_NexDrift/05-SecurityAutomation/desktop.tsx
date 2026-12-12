@@ -31,12 +31,12 @@ export default function SecurityAutomationDesktop() {
         <div>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-[650px]">
-              <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-                {securityAutomationData.eyebrow}
+              <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
+                Security, automation, and evidence
               </div>
-              <h2 className="mt-2 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+              <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
                 {securityAutomationData.titleStart}
-                <span className="text-[#1D4ED8]">{securityAutomationData.titleAccent}</span>
+                {securityAutomationData.titleAccent}
               </h2>
               <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569] dark:text-[var(--text-muted)]">
                 {securityAutomationData.subtitle}
@@ -243,14 +243,12 @@ export default function SecurityAutomationDesktop() {
           <div className="grid grid-cols-[1fr_1.15fr] items-start gap-8">
             {/* Left: Audit Chain & Evidence */}
             <div>
-              <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-                {securityAutomationData.evidenceEyebrow}
+              <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
+                Evidence, audit, and integrations
               </div>
-              <h3 className="mt-2 font-display text-[clamp(26px,2.8vw,36px)] leading-[1.12] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+              <h3 className="mt-1.5 font-display text-[clamp(26px,2.8vw,36px)] leading-[1.12] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
                 {securityAutomationData.evidenceTitleStart}
-                <span className="text-[#1D4ED8]">
-                  {securityAutomationData.evidenceTitleAccent}
-                </span>
+                {securityAutomationData.evidenceTitleAccent}
               </h3>
 
               {/* 3 Ledger Badges */}
@@ -303,7 +301,7 @@ export default function SecurityAutomationDesktop() {
             <div className="rounded-2xl border border-[#E1E9F5] bg-[#F7FAFE] p-6 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]">
               <div className="flex items-center justify-between border-b border-[#E1E9F5] pb-4 dark:border-[var(--border)]">
                 <div>
-                  <div className="text-[11px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
+                  <div className="text-[12px] font-semibold text-[#0F766E]">
                     28 Built-In Adapters
                   </div>
                   <div className="mt-0.5 font-display text-[19px] font-bold text-[#0F172A] dark:text-[var(--text)]">

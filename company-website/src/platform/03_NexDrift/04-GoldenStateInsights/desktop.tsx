@@ -26,12 +26,12 @@ export default function GoldenStateInsightsDesktop() {
         {/* Header + 3-Tab Switcher */}
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-[640px]">
-            <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-              {goldenStateData.eyebrow}
+            <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
+              Golden State, inventory, and predictive insights
             </div>
-            <h2 className="mt-2 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+            <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
               {goldenStateData.titleStart}
-              <span className="text-[#1D4ED8]">{goldenStateData.titleAccent}</span>
+              {goldenStateData.titleAccent}
             </h2>
             <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569] dark:text-[var(--text-muted)]">
               {goldenStateData.subtitle}
@@ -85,7 +85,7 @@ export default function GoldenStateInsightsDesktop() {
                     <span className="font-display text-[16px] font-bold text-[#0F172A] dark:text-[var(--text)]">
                       Golden State
                     </span>
-                    <span className="rounded-full bg-[#0F766E] px-3 py-0.5 text-[11px] font-bold tracking-[0.06em] text-white uppercase">
+                    <span className="rounded-full bg-[#0F766E] px-3 py-0.5 text-[11px] font-semibold text-white">
                       Signed
                     </span>
                   </div>
@@ -116,7 +116,7 @@ export default function GoldenStateInsightsDesktop() {
                     <span className="font-display text-[16px] font-bold text-[#0F172A] dark:text-[var(--text)]">
                       Actual state
                     </span>
-                    <span className="rounded-full bg-[#1D4ED8] px-3 py-0.5 text-[11px] font-bold tracking-[0.06em] text-white uppercase">
+                    <span className="rounded-full bg-[#1D4ED8] px-3 py-0.5 text-[11px] font-semibold text-white">
                       09:30 Scan
                     </span>
                   </div>

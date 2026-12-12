@@ -6,7 +6,6 @@ import CloseIcon from "@mui/icons-material/Close";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
 import type { PageView } from "../../../components/store/useAppStore";
 import PlatformFloatingNav from "../../_shared/PlatformFloatingNav";
-import { PlatformReveal, PlatformSpotlightCard } from "../../_shared/PlatformPrimitives";
 import { NexDriftIcon } from "../shared";
 import { howItWorksData } from "./data";
 
@@ -54,14 +53,14 @@ export default function HowItWorksDesktop({
       >
         <div className="mx-auto w-full max-w-[1320px] px-[clamp(24px,3.5vw,48px)]">
           {/* Header Row */}
-          <PlatformReveal className="flex flex-wrap items-end justify-between gap-6">
+          <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-[660px]">
-              <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-                {howItWorksData.eyebrow}
+              <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
+                How it works
               </div>
-              <h2 className="mt-2 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+              <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
                 {howItWorksData.titleStart}
-                <span className="text-[#1D4ED8]">{howItWorksData.titleAccent}</span>
+                {howItWorksData.titleAccent}
               </h2>
               <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569] dark:text-[var(--text-muted)]">
                 {howItWorksData.subtitle}
@@ -96,17 +95,17 @@ export default function HowItWorksDesktop({
                 );
               })}
             </div>
-          </PlatformReveal>
+          </div>
 
-          {/* 3 Core Solution Pillars Strip */}
-          <div className="mt-8 grid grid-cols-3 gap-4">
+          {/* 3 Core Solution Pillars Strip (Editorial Divided Band) */}
+          <div className="mt-8 grid grid-cols-3 divide-x divide-[#E1E9F5] rounded-xl border border-[#E1E9F5] bg-white dark:divide-[var(--border)] dark:border-[var(--border)] dark:bg-[var(--bg)]">
             {howItWorksData.pillars.map((pillar) => (
-              <PlatformSpotlightCard
+              <div
                 key={pillar.title}
-                className="liquid-glass flex items-center gap-3.5 rounded-xl px-4 py-3.5"
+                className="flex items-center gap-3.5 px-5 py-4"
               >
                 <span
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white shadow-xs"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white"
                   style={{ backgroundColor: pillar.accent }}
                 >
                   <NexDriftIcon name={pillar.icon} size={19} />
@@ -119,7 +118,7 @@ export default function HowItWorksDesktop({
                     {pillar.desc}
                   </div>
                 </div>
-              </PlatformSpotlightCard>
+              </div>
             ))}
           </div>
 

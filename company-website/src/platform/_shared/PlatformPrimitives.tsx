@@ -1,43 +1,30 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import ViewInArOutlinedIcon from "@mui/icons-material/ViewInArOutlined";
 import DashboardCustomizeOutlinedIcon from "@mui/icons-material/DashboardCustomizeOutlined";
 import { useReducedMotion } from "../../components/hooks/useReducedMotion";
-import { HoverArrow } from "../../components/ui/HoverArrow";
 import type { PageView } from "../../components/store/useAppStore";
 import Platform3DScene from "./Platform3DScene";
 import type { Platform3DVariant } from "./Platform3DCore";
 
-/** Smooth scroll-triggered reveal wrapper respecting prefers-reduced-motion */
+/**
+ * Clean container wrapper — avoids generic scroll-triggered fade-ups on static text/cards
+ * so information remains immediately scannable as visitors navigate.
+ */
 export function PlatformReveal({
   children,
-  delay = 0,
   className = "",
 }: {
   children: React.ReactNode;
   delay?: number;
   className?: string;
 }) {
-  const reducedMotion = useReducedMotion();
-  if (reducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.16 }}
-      transition={{ duration: 0.48, delay, ease: [0.16, 1, 0.3, 1] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
-/** Interactive liquid-glass spotlight card with pointer glow & spring hover lift */
+/**
+ * Restrained architectural surface card (solid surface, crisp 1px border, subtle hover border shift).
+ */
 export function PlatformSpotlightCard({
   children,
   className = "",
@@ -49,48 +36,26 @@ export function PlatformSpotlightCard({
   onClick?: () => void;
   asButton?: boolean;
 }) {
-  const cardRef = useRef<HTMLDivElement & HTMLButtonElement>(null);
-  const rafRef = useRef<number>(0);
-
-  function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
-    const el = cardRef.current;
-    if (!el || rafRef.current) return;
-    const clientX = e.clientX;
-    const clientY = e.clientY;
-    rafRef.current = window.requestAnimationFrame(() => {
-      rafRef.current = 0;
-      const rect = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${clientX - rect.left}px`);
-      el.style.setProperty("--my", `${clientY - rect.top}px`);
-    });
-  }
-
-  const baseClass = `glass-spotlight relative overflow-hidden transition-all duration-300 hover:-translate-y-0.5 ${className}`;
+  const baseClass = `rounded-xl border border-[#E1E9F5] bg-white transition-colors duration-200 hover:border-[#1D4ED8]/45 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-400/45 ${className}`;
 
   if (asButton) {
     return (
-      <button
-        ref={cardRef}
-        type="button"
-        onClick={onClick}
-        onMouseMove={handleMouseMove}
-        className={baseClass}
-      >
+      <button type="button" onClick={onClick} className={baseClass}>
         {children}
       </button>
     );
   }
 
   return (
-    <div ref={cardRef} onClick={onClick} onMouseMove={handleMouseMove} className={baseClass}>
+    <div onClick={onClick} className={baseClass}>
       {children}
     </div>
   );
 }
 
 /**
- * Interactive Hero Stage with mouse-reactive 3D perspective tilt
- * AND built-in "Live Console" <-> "3D Architecture" view switcher!
+ * Interactive Hero Stage with mouse-reactive perspective tilt and
+ * Live Console <-> 3D Architecture mode switcher (with Animate.css feedback).
  */
 export function PlatformHeroStage({
   variant,
@@ -121,8 +86,8 @@ export function PlatformHeroStage({
     const rect = stageRef.current.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    rawRotateX.set(-ny * 5.5);
-    rawRotateY.set(nx * 6.5);
+    rawRotateX.set(-ny * 4.5);
+    rawRotateY.set(nx * 5.5);
   }
 
   function handlePointerLeave() {
@@ -132,33 +97,23 @@ export function PlatformHeroStage({
 
   return (
     <div className="relative" style={{ perspective: 1200 }}>
-      {/* Ambient Halo Glow behind stage */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-3 -z-10 rounded-3xl bg-[radial-gradient(ellipse_at_center,rgba(29,78,216,0.18)_0%,rgba(13,148,136,0.12)_45%,transparent_75%)] blur-xl"
-      />
-
-      {/* Mode Switcher Bar (Live Console vs Interactive 3D) */}
+      {/* Clean Mode Switcher Bar (Live Console vs Interactive 3D) */}
       <div className="mb-2.5 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#475569] dark:text-slate-300">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-          </span>
-          Interactive Product Preview
+        <span className="text-[12px] font-semibold text-[#475569] dark:text-slate-300">
+          Product preview
         </span>
 
         <div
           role="tablist"
           aria-label="Hero visualization mode"
-          className="liquid-glass-chip inline-flex items-center gap-1 rounded-full p-0.5"
+          className="inline-flex items-center gap-1 rounded-full border border-[#DCE7F6] bg-white p-0.5 shadow-2xs dark:border-slate-700 dark:bg-slate-900"
         >
           <button
             type="button"
             role="tab"
             aria-selected={mode === "console"}
             onClick={() => setMode("console")}
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-[11.5px] font-bold transition-all ${
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-[11.5px] font-bold transition-colors ${
               mode === "console"
                 ? "bg-[#1D4ED8] text-white shadow-xs"
                 : "text-[#334155] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
@@ -176,7 +131,7 @@ export function PlatformHeroStage({
               rawRotateY.set(0);
               setMode("3d");
             }}
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-[11.5px] font-bold transition-all ${
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-[11.5px] font-bold transition-colors ${
               mode === "3d"
                 ? "bg-[#0F766E] text-white shadow-xs"
                 : "text-[#334155] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
@@ -202,21 +157,24 @@ export function PlatformHeroStage({
           {mode === "console" ? (
             <motion.div
               key="console"
-              initial={reducedMotion ? false : { opacity: 0, scale: 0.985 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={reducedMotion ? undefined : { opacity: 0, scale: 0.985 }}
-              transition={{ duration: 0.22 }}
+              initial={reducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={reducedMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className={reducedMotion ? "" : "animate__animated animate__fadeIn"}
             >
               {children}
             </motion.div>
           ) : (
             <motion.div
               key="3d"
-              initial={reducedMotion ? false : { opacity: 0, scale: 0.985 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={reducedMotion ? undefined : { opacity: 0, scale: 0.985 }}
-              transition={{ duration: 0.24 }}
-              className="overflow-hidden rounded-2xl border border-[#1E293B] bg-[#0B172A] p-3 shadow-[0_24px_64px_-20px_rgba(11,37,69,0.58)]"
+              initial={reducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={reducedMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className={`overflow-hidden rounded-2xl border border-[#1E293B] bg-[#0B172A] p-3 shadow-[0_24px_56px_-20px_rgba(11,37,69,0.52)] ${
+                reducedMotion ? "" : "animate__animated animate__fadeIn"
+              }`}
             >
               <Platform3DScene variant={variant} heightClass={height3DClass} />
             </motion.div>
@@ -242,7 +200,7 @@ const PLATFORM_SUITE_ITEMS: PlatformProductEntry[] = [
     href: "/platform/medisys",
     name: "MEDISYS™",
     badge: "Hospital OS",
-    tagline: "10-module connected hospital & clinical EMR platform",
+    tagline: "10-module connected hospital and clinical EMR platform",
     accent: "#1D4ED8",
   },
   {
@@ -250,7 +208,7 @@ const PLATFORM_SUITE_ITEMS: PlatformProductEntry[] = [
     href: "/platform/clinicpro",
     name: "ClinicPro",
     badge: "Clinic OS",
-    tagline: "Specialty GP, dental & multi-branch clinic operations",
+    tagline: "Specialty GP, dental, and multi-branch clinic operations",
     accent: "#0F766E",
   },
   {
@@ -258,7 +216,7 @@ const PLATFORM_SUITE_ITEMS: PlatformProductEntry[] = [
     href: "/platform/nexdrift",
     name: "NexDrift",
     badge: "Drift Assurance",
-    tagline: "Signed Golden States, drift detection & audit chain",
+    tagline: "Signed Golden States, drift detection, and audit chain",
     accent: "#1D4ED8",
   },
   {
@@ -274,20 +232,20 @@ const PLATFORM_SUITE_ITEMS: PlatformProductEntry[] = [
     href: "/platform/biogate",
     name: "BIOGATE 2035",
     badge: "Biosecurity AI",
-    tagline: "Contactless multi-modal airport biosecurity & Digital Twin",
+    tagline: "Contactless multi-modal airport biosecurity and Digital Twin",
     accent: "#1D4ED8",
   },
 ];
 
 /**
- * Cohesive Enterprise Closing CTA + Cross-Platform Suite Explorer Dock
+ * Cohesive Closing CTA + Peer Platform Directory (restraint-aligned, crisp white explorer cards).
  */
 export function PlatformClosingSuite({
   currentPage,
-  eyebrow = "Take the Next Step",
+  eyebrow = "Next step",
   title,
   primaryCta,
-  secondaryCta = "Explore Other Products",
+  secondaryCta = "Explore other platforms",
   onNavigate,
 }: {
   currentPage: PageView;
@@ -314,75 +272,56 @@ export function PlatformClosingSuite({
   return (
     <section className="relative bg-white py-14 dark:bg-[var(--bg)]">
       <div className="mx-auto w-full max-w-[1320px] space-y-8 px-[clamp(20px,3.5vw,48px)]">
-        {/* Cross-Platform Suite Explorer */}
+        {/* Peer Platforms Directory */}
         <div>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="text-[11.5px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-              AIOM Platform Ecosystem · Continue Exploring
-            </div>
-            <span className="text-[12px] font-medium text-[#64748B] dark:text-slate-400">
-              5 Enterprise & Industry Platforms
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="font-display text-[17px] font-bold text-[#0F172A] dark:text-white">
+              AIOM Platform Ecosystem
+            </h3>
+            <span className="text-[12.5px] font-medium text-[#475569] dark:text-slate-400">
+              5 enterprise and industry platforms
             </span>
           </div>
 
           <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {peerPlatforms.map((item) => (
-              <PlatformSpotlightCard
+              <a
                 key={item.page}
-                className="liquid-glass group rounded-xl p-4"
+                href={item.href}
+                onClick={(e) => {
+                  if (!onNavigate) return;
+                  e.preventDefault();
+                  onNavigate(item.page);
+                }}
+                className="group flex flex-col justify-between rounded-xl border border-[#E1E9F5] bg-[#F7FAFE]/75 p-4 transition-colors duration-200 hover:border-[#1D4ED8]/45 hover:bg-white dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-400/45"
               >
-                <a
-                  href={item.href}
-                  onClick={(e) => {
-                    if (!onNavigate) return;
-                    e.preventDefault();
-                    onNavigate(item.page);
-                  }}
-                  className="flex h-full flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className="rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-[0.06em] text-white uppercase"
-                        style={{ backgroundColor: item.accent }}
-                      >
-                        {item.badge}
-                      </span>
-                      <ArrowForwardIcon
-                        sx={{ fontSize: 15 }}
-                        className="text-[#64748B] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#1D4ED8]"
-                      />
-                    </div>
-                    <div className="mt-2.5 font-display text-[16px] font-extrabold text-[#0F172A] dark:text-white">
-                      {item.name}
-                    </div>
-                    <p className="mt-1 text-[12.5px] leading-snug text-[#475569] dark:text-slate-300">
-                      {item.tagline}
-                    </p>
+                <div>
+                  <span
+                    className="inline-block rounded-md px-2 py-0.5 text-[11px] font-semibold text-white"
+                    style={{ backgroundColor: item.accent }}
+                  >
+                    {item.badge}
+                  </span>
+                  <div className="mt-2.5 font-display text-[16px] font-bold text-[#0F172A] transition-colors group-hover:text-[#1D4ED8] dark:text-white dark:group-hover:text-sky-300">
+                    {item.name}
                   </div>
-                </a>
-              </PlatformSpotlightCard>
+                  <p className="mt-1 text-[13px] leading-snug text-[#475569] dark:text-slate-300">
+                    {item.tagline}
+                  </p>
+                </div>
+              </a>
             ))}
           </div>
         </div>
 
-        {/* Signature "Take the Next Step" Conversion Banner */}
-        <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[linear-gradient(135deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] px-6 py-7 text-white shadow-[0_24px_54px_-18px_rgba(11,37,69,0.55)] sm:px-9">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-[#38BDF8]/20 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-[#2DD4BF]/20 blur-3xl"
-          />
-
+        {/* Clean Dark Conversion Banner */}
+        <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[linear-gradient(135deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] px-6 py-7 text-white shadow-xl sm:px-9">
           <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="min-w-0 flex-1">
-              <div className="text-[11px] font-bold tracking-[0.14em] text-[#5EEAD4] uppercase">
+              <div className="text-[12.5px] font-semibold text-[#5EEAD4]">
                 {eyebrow}
               </div>
-              <h2 className="mt-1.5 font-display text-[clamp(24px,2.7vw,36px)] leading-[1.12] font-extrabold tracking-[-0.025em] text-white">
+              <h2 className="mt-1 font-display text-[clamp(24px,2.7vw,34px)] leading-[1.15] font-extrabold tracking-[-0.025em] text-white">
                 {title}
               </h2>
             </div>
@@ -391,24 +330,16 @@ export function PlatformClosingSuite({
               <a
                 href="/contact"
                 onClick={handleContactClick}
-                className="platform-keep-white shimmer-btn group relative inline-flex min-h-[46px] items-center justify-center gap-2 overflow-hidden rounded-full bg-white px-6 font-display text-[14px] font-bold whitespace-nowrap text-[#0B2545] shadow-md transition-transform hover:-translate-y-0.5"
+                className="platform-keep-white inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-6 font-display text-[14px] font-bold whitespace-nowrap text-[#0B2545] shadow-md transition-colors hover:bg-slate-100"
               >
-                <span>{primaryCta}</span>
-                <HoverArrow size={15} />
+                {primaryCta}
               </a>
               <a
                 href="/#pulseneX"
                 onClick={handleExploreProductsClick}
-                className="platform-dark-glass group inline-flex min-h-[46px] items-center justify-center gap-0 rounded-full border border-white/25 bg-white/10 px-5 text-[13.5px] font-semibold whitespace-nowrap text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:gap-2 hover:border-white/45 hover:bg-white/20"
+                className="platform-dark-glass inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/30 bg-white/10 px-5 text-[13.5px] font-semibold whitespace-nowrap text-white backdrop-blur-md transition-colors hover:border-white/55 hover:bg-white/20"
               >
-                <span>{secondaryCta}</span>
-                <span className="inline-flex max-w-0 items-center overflow-hidden opacity-0 transition-all duration-200 group-hover:max-w-[20px] group-hover:opacity-100">
-                  <TrendingUpIcon
-                    sx={{ fontSize: 17 }}
-                    className="-translate-x-1 translate-y-0.5 transition-transform duration-200 group-hover:translate-x-0 group-hover:translate-y-0"
-                    aria-hidden="true"
-                  />
-                </span>
+                {secondaryCta}
               </a>
             </div>
           </div>

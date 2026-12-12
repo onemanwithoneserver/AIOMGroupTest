@@ -33,23 +33,14 @@ export default function HospitalEcosystemDesktop({
       className="relative scroll-mt-[68px] border-b border-[#E1E9F5] bg-[#F7FAFE] py-20 dark:border-slate-800 dark:bg-[var(--bg-subtle)]"
     >
       <div className="mx-auto w-full max-w-[1280px] px-[clamp(24px,3.5vw,48px)]">
-        {/* Header + Animated Mode Switcher */}
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-          className="flex flex-wrap items-end justify-between gap-6"
-        >
+        {/* Header + Mode Switcher */}
+        <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-[660px]">
-            <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
-              MEDISYS™ ARCHITECTURE
+            <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
+              MEDISYS™ architecture
             </div>
-            <h2 className="mt-2 font-display text-[clamp(30px,3vw,42px)] font-extrabold leading-[1.1] tracking-[-0.025em] text-[#0F172A] dark:text-white">
-              One Connected{" "}
-              <span className="text-[#1D4ED8] dark:text-sky-400">
-                Hospital Platform
-              </span>
+            <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+              One Connected Hospital Platform
             </h2>
             <p className="mt-2 text-[15px] leading-[1.65] text-[#475569] dark:text-slate-300">
               Ten core hospital modules anchored to a unified patient record,
@@ -92,7 +83,7 @@ export default function HospitalEcosystemDesktop({
               );
             })}
           </div>
-        </motion.div>
+        </div>
 
         <div className="mt-10">
           <AnimatePresence mode="wait">
@@ -156,36 +147,30 @@ export default function HospitalEcosystemDesktop({
                     {hospitalHubData.leftModules.map((mod) => {
                       const isSelected = activeModId === mod.id;
                       return (
-                        <motion.button
+                        <button
                           key={mod.id}
                           type="button"
                           onMouseEnter={() => setActiveModId(mod.id)}
                           onClick={() => setActiveModId(mod.id)}
-                          whileHover={reducedMotion ? undefined : { x: 4 }}
                           className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all ${
                             isSelected
-                              ? "border-[#1D4ED8] bg-white shadow-[0_12px_26px_-14px_rgba(29,78,216,0.32)] dark:border-sky-400 dark:bg-slate-900"
-                              : "border-[#E1E9F5] bg-white/85 hover:border-[#CBD5E1] dark:border-slate-800 dark:bg-slate-900/75"
+                              ? "border-[#1D4ED8] bg-white shadow-sm dark:border-sky-400 dark:bg-slate-900"
+                              : "border-[#E1E9F5] bg-white/90 hover:border-[#CBD5E1] dark:border-slate-800 dark:bg-slate-900/75"
                           }`}
                         >
                           <div className="flex min-w-0 items-center gap-3">
                             <span
-                              className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg font-display text-[11.5px] font-extrabold ${
-                                isSelected
-                                  ? "bg-[#1D4ED8] text-white"
-                                  : "bg-[#EEF3FD] text-[#1D4ED8] dark:bg-sky-950 dark:text-sky-300"
+                              className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg text-white ${
+                                isSelected ? "bg-[#1D4ED8]" : "bg-[#1D4ED8]/85"
                               }`}
                             >
-                              {mod.num}
+                              <MedisysIcon name={mod.icon} size={16} />
                             </span>
                             <span className="truncate font-display text-[13.5px] font-bold text-[#0F172A] dark:text-white">
                               {mod.title}
                             </span>
                           </div>
-                          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#1D4ED8] text-white shadow-2xs">
-                            <MedisysIcon name={mod.icon} size={16} />
-                          </span>
-                        </motion.button>
+                        </button>
                       );
                     })}
                   </div>
@@ -247,34 +232,28 @@ export default function HospitalEcosystemDesktop({
                     {hospitalHubData.rightModules.map((mod) => {
                       const isSelected = activeModId === mod.id;
                       return (
-                        <motion.button
+                        <button
                           key={mod.id}
                           type="button"
                           onMouseEnter={() => setActiveModId(mod.id)}
                           onClick={() => setActiveModId(mod.id)}
-                          whileHover={reducedMotion ? undefined : { x: -4 }}
                           className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-left transition-all ${
                             isSelected
-                              ? "border-[#0F766E] bg-white shadow-[0_12px_26px_-14px_rgba(15,118,110,0.3)] dark:border-teal-400 dark:bg-slate-900"
-                              : "border-[#E1E9F5] bg-white/85 hover:border-[#CBD5E1] dark:border-slate-800 dark:bg-slate-900/75"
+                              ? "border-[#0F766E] bg-white shadow-sm dark:border-teal-400 dark:bg-slate-900"
+                              : "border-[#E1E9F5] bg-white/90 hover:border-[#CBD5E1] dark:border-slate-800 dark:bg-slate-900/75"
                           }`}
                         >
-                          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#0F766E] text-white shadow-2xs">
+                          <span
+                            className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg text-white ${
+                              isSelected ? "bg-[#0F766E]" : "bg-[#0F766E]/85"
+                            }`}
+                          >
                             <MedisysIcon name={mod.icon} size={16} />
                           </span>
                           <span className="min-w-0 flex-1 truncate font-display text-[13.5px] font-bold text-[#0F172A] dark:text-white">
                             {mod.title}
                           </span>
-                          <span
-                            className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg font-display text-[11.5px] font-extrabold ${
-                              isSelected
-                                ? "bg-[#0F766E] text-white"
-                                : "bg-[#EAF8F7] text-[#0F766E] dark:bg-teal-950 dark:text-teal-300"
-                            }`}
-                          >
-                            {mod.num}
-                          </span>
-                        </motion.button>
+                        </button>
                       );
                     })}
                   </div>
@@ -288,7 +267,7 @@ export default function HospitalEcosystemDesktop({
                     </span>
                     <div>
                       <span className="font-display text-[14px] font-bold text-[#0F172A] dark:text-white">
-                        {activeMod.num} · {activeMod.title}
+                        {activeMod.title}
                       </span>
                       <span className="mx-2 text-[#CBD5E1]">|</span>
                       <span className="text-[13.5px] text-[#475569] dark:text-slate-300">
@@ -296,8 +275,8 @@ export default function HospitalEcosystemDesktop({
                       </span>
                     </div>
                   </div>
-                  <span className="text-[11.5px] font-bold uppercase tracking-[0.1em] text-[#0F766E] dark:text-teal-300">
-                    Synced Across 6 Care Stages
+                  <span className="text-[12px] font-semibold text-[#0F766E] dark:text-teal-300">
+                    Synced across 6 care stages
                   </span>
                 </div>
 

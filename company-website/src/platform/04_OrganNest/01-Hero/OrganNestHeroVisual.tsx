@@ -93,8 +93,8 @@ export default function OrganNestHeroVisual() {
           <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-          <span className="ml-2 font-mono text-[11px] font-semibold text-slate-300">
-            OrganNest · Direct Marketplace
+          <span className="ml-2 text-[12px] font-semibold text-slate-200">
+            OrganNest Direct Marketplace
           </span>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#5EEAD4]/30 bg-[#0F766E]/25 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#5EEAD4]">
@@ -144,11 +144,11 @@ export default function OrganNestHeroVisual() {
               transition={{ duration: 0.22 }}
               className="space-y-2.5"
             >
-              <div className="flex items-center justify-between text-[11px]">
+              <div className="flex items-center justify-between text-[11.5px]">
                 <span className="font-semibold text-[#5EEAD4]">
-                  NEARBY REGISTERED FARMS · FRESH HARVEST
+                  Nearby registered farms · fresh harvest
                 </span>
-                <span className="font-mono text-slate-400">Direct Farm Prices</span>
+                <span className="text-slate-400">Direct farm prices</span>
               </div>
               {PRODUCE_ITEMS.map((item) => (
                 <div
@@ -169,10 +169,10 @@ export default function OrganNestHeroVisual() {
                     </div>
                   </div>
                   <div className="shrink-0 text-right">
-                    <div className="font-mono text-[12.5px] font-bold text-[#5EEAD4]">
+                    <div className="text-[12.5px] font-bold text-[#5EEAD4] tabular-nums">
                       {item.price}
                     </div>
-                    <div className="text-[10px] text-slate-400">{item.stock}</div>
+                    <div className="text-[10.5px] text-slate-400">{item.stock}</div>
                   </div>
                 </div>
               ))}
@@ -311,7 +311,7 @@ export default function OrganNestHeroVisual() {
       {/* Footer Telemetry Strip */}
       <div className="mt-3 flex items-center justify-between text-[11px] text-slate-400">
         <span>Direct Farm-to-Consumer Marketplace</span>
-        <span className="font-mono text-[#5EEAD4]">OrganNest · AIOM Group</span>
+        <span className="font-medium text-[#5EEAD4]">An AIOM Group Initiative</span>
       </div>
     </div>
   );

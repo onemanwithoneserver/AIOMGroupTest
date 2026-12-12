@@ -20,18 +20,12 @@ export default function ConnectedExtensionsDesktop() {
       <div className="mx-auto w-full max-w-[1280px] space-y-20 px-[clamp(24px,3.5vw,48px)]">
         {/* Band 1: LATA — Services-Style Split (Visual Left, Editorial Right) */}
         <div className="grid grid-cols-12 items-center gap-12 xl:gap-14">
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-            className="col-span-5"
-          >
+          <div className="col-span-5">
             <div className="overflow-hidden rounded-2xl border border-[#DCE7F6] bg-[#0B2545] p-6 text-white shadow-[0_24px_54px_-22px_rgba(11,37,69,0.5)]">
               {/* Top Header */}
               <div className="flex items-center justify-between border-b border-white/12 pb-4">
                 <div>
-                  <div className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#5EEAD4]">
+                  <div className="text-[11.5px] font-semibold text-[#5EEAD4]">
                     LATA Inbuilt Insurance Engine
                   </div>
                   <div className="mt-0.5 font-display text-[17px] font-extrabold">
@@ -122,23 +116,14 @@ export default function ConnectedExtensionsDesktop() {
                 </AnimatePresence>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.06, ease: "easeOut" }}
-            className="col-span-7"
-          >
-            <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
+          <div className="col-span-7">
+            <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
               {lataData.eyebrow}
             </div>
-            <h2 className="mt-2 font-display text-[clamp(28px,3vw,40px)] font-extrabold leading-[1.1] tracking-[-0.025em] text-[#0F172A] dark:text-white">
-              LATA Insurance Integration,{" "}
-              <span className="text-[#1D4ED8] dark:text-sky-400">
-                Built into MEDISYS
-              </span>
+            <h2 className="mt-1.5 font-display text-[clamp(28px,3vw,40px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+              LATA Insurance Integration, Built into MEDISYS
             </h2>
             <p className="mt-3 text-[15px] leading-[1.68] text-[#475569] dark:text-slate-300">
               {lataData.subtitle}
@@ -186,26 +171,17 @@ export default function ConnectedExtensionsDesktop() {
             <p className="mt-3 text-[11.5px] text-[#64748B] dark:text-slate-400">
               {lataData.note}
             </p>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Band 2: EasyDoc — Alternating Services-Style Split (Editorial Left, Phone Visual Right) */}
+        {/* Band 2: EasyDoc — Alternating Split (Editorial Left, Phone Visual Right) */}
         <div className="grid grid-cols-12 items-center gap-12 border-t border-[#E1E9F5] pt-16 xl:gap-14 dark:border-slate-800">
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-            className="col-span-7"
-          >
-            <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
+          <div className="col-span-7">
+            <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
               {easyDocData.eyebrow}
             </div>
-            <h2 className="mt-2 font-display text-[clamp(28px,3vw,40px)] font-extrabold leading-[1.1] tracking-[-0.025em] text-[#0F172A] dark:text-white">
-              EasyDoc Patient App,{" "}
-              <span className="text-[#0F766E] dark:text-teal-300">
-                Care Beyond the Hospital
-              </span>
+            <h2 className="mt-1.5 font-display text-[clamp(28px,3vw,40px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+              EasyDoc Patient App, Care Beyond the Hospital
             </h2>
             <p className="mt-3 text-[15px] leading-[1.68] text-[#475569] dark:text-slate-300">
               {easyDocData.subtitle}
@@ -264,16 +240,10 @@ export default function ConnectedExtensionsDesktop() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Animated Floating EasyDoc Mobile Frame */}
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
-            className="col-span-5 flex justify-center"
-          >
+          <div className="col-span-5 flex justify-center">
             <div className="relative">
               <motion.div
                 animate={reducedMotion ? undefined : { y: [0, -6, 0] }}
@@ -341,7 +311,7 @@ export default function ConnectedExtensionsDesktop() {
                 </div>
               </motion.div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

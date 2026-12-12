@@ -17,12 +17,12 @@ export default function HowOrganNestDesktop() {
     >
       <div className="mx-auto w-full max-w-[1320px] px-[clamp(24px,3.5vw,48px)]">
         <div className="max-w-[680px]">
-          <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-            {howOrganNestData.eyebrow}
+          <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
+            How OrganNest works
           </div>
-          <h2 className="mt-2 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+          <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
             {howOrganNestData.titleStart}
-            <span className="text-[#1D4ED8]">{howOrganNestData.titleAccent}</span>
+            {howOrganNestData.titleAccent}
           </h2>
           <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569] dark:text-[var(--text-muted)]">
             {howOrganNestData.subtitle}
@@ -110,8 +110,8 @@ export default function HowOrganNestDesktop() {
               </span>
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[11px] font-bold text-[#0F766E]">
-                    STEP {activeStep.num}
+                  <span className="text-[12px] font-bold text-[#0F766E] tabular-nums">
+                    Step {activeStep.num}:
                   </span>
                   <span className="font-display text-[15px] font-bold text-[#0F172A] dark:text-[var(--text)]">
                     {activeStep.title}

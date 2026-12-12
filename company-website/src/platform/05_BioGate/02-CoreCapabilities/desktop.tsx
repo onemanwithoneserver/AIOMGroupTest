@@ -4,7 +4,6 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
 import type { PageView } from "../../../components/store/useAppStore";
 import PlatformFloatingNav from "../../_shared/PlatformFloatingNav";
-import { PlatformReveal, PlatformSpotlightCard } from "../../_shared/PlatformPrimitives";
 import { BioGateIcon } from "../shared";
 import { coreCapabilitiesData } from "./data";
 
@@ -47,16 +46,14 @@ export default function CoreCapabilitiesDesktop({
         className="scroll-mt-20 border-b border-[#E1E9F5] bg-[#F7FAFE] py-16 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
       >
         <div className="mx-auto w-full max-w-[1320px] px-[clamp(24px,3.5vw,48px)]">
-          <PlatformReveal className="flex flex-wrap items-end justify-between gap-6">
+          <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-[660px]">
-              <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-                {coreCapabilitiesData.eyebrow}
+              <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
+                Core capabilities
               </div>
-              <h2 className="mt-2 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+              <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
                 {coreCapabilitiesData.titleStart}
-                <span className="text-[#1D4ED8]">
-                  {coreCapabilitiesData.titleAccent}
-                </span>
+                {coreCapabilitiesData.titleAccent}
               </h2>
               <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569] dark:text-[var(--text-muted)]">
                 {coreCapabilitiesData.subtitle}
@@ -90,7 +87,7 @@ export default function CoreCapabilitiesDesktop({
                 );
               })}
             </div>
-          </PlatformReveal>
+          </div>
 
           <AnimatePresence mode="wait">
             {activeTab === "capabilities" ? (
@@ -100,32 +97,26 @@ export default function CoreCapabilitiesDesktop({
                 animate={{ opacity: 1, y: 0 }}
                 exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
                 transition={{ duration: 0.24 }}
-                className="mt-8 grid grid-cols-3 gap-4"
+                className="mt-8 grid grid-cols-3 gap-5"
               >
                 {coreCapabilitiesData.capabilities.map((cap) => (
-                  <PlatformSpotlightCard
-                    key={cap.num}
-                    className="liquid-glass flex flex-col rounded-xl p-5"
+                  <div
+                    key={cap.title}
+                    className="flex flex-col rounded-xl border border-[#E1E9F5] bg-white p-5 transition-colors hover:border-[#1D4ED8]/45 dark:border-[var(--border)] dark:bg-[var(--bg)]"
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
                       <span
-                        className="flex h-10 w-10 items-center justify-center rounded-lg text-white shadow-xs"
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white shadow-xs"
                         style={{ backgroundColor: cap.accent }}
                       >
                         <BioGateIcon name={cap.icon} size={20} />
                       </span>
-                      <span
-                        className="font-mono text-[12px] font-bold"
-                        style={{ color: cap.accent }}
-                      >
-                        {cap.num}
-                      </span>
+                      <h3 className="font-display text-[16.5px] font-bold text-[#0F172A] dark:text-[var(--text)]">
+                        {cap.title}
+                      </h3>
                     </div>
 
-                    <h3 className="mt-4 font-display text-[17px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                      {cap.title}
-                    </h3>
-                    <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#475569] dark:text-[var(--text-muted)]">
+                    <p className="mt-3 text-[13.5px] leading-[1.55] text-[#475569] dark:text-[var(--text-muted)]">
                       {cap.desc}
                     </p>
 
@@ -139,7 +130,7 @@ export default function CoreCapabilitiesDesktop({
                         </span>
                       ))}
                     </div>
-                  </PlatformSpotlightCard>
+                  </div>
                 ))}
               </motion.div>
             ) : (
@@ -153,9 +144,9 @@ export default function CoreCapabilitiesDesktop({
               >
                 <div className="grid grid-cols-3 gap-4">
                   {coreCapabilitiesData.sensors.map((sensor) => (
-                    <PlatformSpotlightCard
+                    <div
                       key={sensor.name}
-                      className="liquid-glass flex items-start gap-3.5 rounded-xl p-4"
+                      className="flex items-start gap-3.5 rounded-xl border border-[#E1E9F5] bg-white p-4 dark:border-[var(--border)] dark:bg-[var(--bg)]"
                     >
                       <span
                         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white shadow-xs"
@@ -171,14 +162,14 @@ export default function CoreCapabilitiesDesktop({
                           {sensor.signal}
                         </p>
                       </div>
-                    </PlatformSpotlightCard>
+                    </div>
                   ))}
                 </div>
 
                 {/* Edge-to-Cloud Fusion Flow Strip */}
                 <div className="platform-dark-console flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#1E293B] bg-[#0B172A] px-6 py-4 text-white">
-                  <div className="text-[11px] font-bold tracking-[0.12em] text-[#5EEAD4] uppercase">
-                    Edge-to-Cloud Screening Pipeline
+                  <div className="text-[12px] font-semibold text-[#5EEAD4]">
+                    Edge-to-cloud screening pipeline
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-[12.5px] font-bold">
                     {[

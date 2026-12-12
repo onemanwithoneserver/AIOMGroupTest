@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
-import { PlatformReveal, PlatformSpotlightCard } from "../../_shared/PlatformPrimitives";
 import { NexDriftIcon } from "../shared";
 import { estateModulesData } from "./data";
 
@@ -23,14 +22,14 @@ export default function EstateModulesDesktop() {
     >
       <div className="mx-auto w-full max-w-[1320px] px-[clamp(24px,3.5vw,48px)]">
         {/* Header + Tab Switcher */}
-        <PlatformReveal className="flex flex-wrap items-end justify-between gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-[660px]">
-            <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-              {estateModulesData.eyebrow}
+            <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
+              Coverage and workspaces
             </div>
-            <h2 className="mt-2 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+            <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
               {estateModulesData.titleStart}
-              <span className="text-[#1D4ED8]">{estateModulesData.titleAccent}</span>
+              {estateModulesData.titleAccent}
             </h2>
             <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569] dark:text-[var(--text-muted)]">
               {estateModulesData.subtitle}
@@ -64,7 +63,7 @@ export default function EstateModulesDesktop() {
               );
             })}
           </div>
-        </PlatformReveal>
+        </div>
 
         <AnimatePresence mode="wait">
           {activeTab === "coverage" ? (
@@ -96,12 +95,12 @@ export default function EstateModulesDesktop() {
                 ))}
               </div>
 
-              {/* Right 8 Coverage Domain Cards */}
+              {/* Right 8 Coverage Domain Rows */}
               <div className="grid grid-cols-2 gap-3.5">
                 {estateModulesData.domains.map((domain) => (
-                  <PlatformSpotlightCard
+                  <div
                     key={domain.title}
-                    className="liquid-glass flex items-start gap-3.5 rounded-xl p-4"
+                    className="flex items-start gap-3.5 rounded-xl border border-[#E1E9F5] bg-white p-4 transition-colors hover:border-[#1D4ED8]/40 dark:border-[var(--border)] dark:bg-[var(--bg)]"
                   >
                     <span
                       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white shadow-xs"
@@ -124,7 +123,7 @@ export default function EstateModulesDesktop() {
                         ))}
                       </div>
                     </div>
-                  </PlatformSpotlightCard>
+                  </div>
                 ))}
               </div>
             </motion.div>
@@ -138,9 +137,9 @@ export default function EstateModulesDesktop() {
               className="mt-8 grid grid-cols-4 gap-4"
             >
               {estateModulesData.workspaces.map((ws) => (
-                <PlatformSpotlightCard
+                <div
                   key={ws.title}
-                  className="liquid-glass flex flex-col rounded-xl p-5"
+                  className="flex flex-col rounded-xl border border-[#E1E9F5] bg-[#F7FAFE]/75 p-5 transition-colors hover:border-[#1D4ED8]/40 hover:bg-white dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
                 >
                   <span
                     className="flex h-10 w-10 items-center justify-center rounded-lg text-white shadow-xs"
@@ -165,7 +164,7 @@ export default function EstateModulesDesktop() {
                       </li>
                     ))}
                   </ul>
-                </PlatformSpotlightCard>
+                </div>
               ))}
             </motion.div>
           )}

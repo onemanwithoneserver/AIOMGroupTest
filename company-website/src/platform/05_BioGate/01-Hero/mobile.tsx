@@ -1,7 +1,5 @@
-import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { HoverArrow } from "../../../components/ui/HoverArrow";
 import { PlatformHeroStage } from "../../_shared/PlatformPrimitives";
-import { BioGateIcon } from "../shared";
 import { bioGateHeroData, type BioGateSectionProps } from "./data";
 import BioGateHeroVisual from "./BioGateHeroVisual";
 
@@ -38,18 +36,13 @@ export default function BioGateHeroMobile({
           <span className="text-[#1D4ED8] dark:text-sky-300">BIOGATE 2035</span>
         </nav>
 
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/75 bg-white/90 py-1 pr-3 pl-1.5 text-[10.5px] font-bold tracking-[0.08em] text-[#0F172A] uppercase dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
-          <span className="grid h-5 w-5 place-items-center rounded-full bg-[#1D4ED8] text-white">
-            <BioGateIcon name="shield" size={12} />
-          </span>
-          <span>{bioGateHeroData.eyebrow}</span>
+        <div className="text-[12px] font-semibold text-[#0F766E] dark:text-teal-300">
+          {bioGateHeroData.eyebrow}
         </div>
 
-        <h1 className="mt-3.5 font-display text-[31px] leading-[1.08] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white">
+        <h1 className="mt-2 font-display text-[31px] leading-[1.08] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white">
           <span className="block">{bioGateHeroData.headlineTop}</span>
-          <span className="block bg-[linear-gradient(90deg,#1D4ED8,#0D9488)] bg-clip-text text-transparent">
-            {bioGateHeroData.headlineAccent}
-          </span>
+          <span className="block">{bioGateHeroData.headlineAccent}</span>
         </h1>
 
         <p className="mt-3 text-[14.5px] leading-[1.65] text-[#334155] dark:text-slate-200">
@@ -64,31 +57,29 @@ export default function BioGateHeroMobile({
               e.preventDefault();
               onNavigate("contact");
             }}
-            className="liquid-glass-cta group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-5 text-[14px] font-semibold text-white"
+            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#1D4ED8] px-5 font-display text-[14px] font-semibold text-white"
           >
-            <span>{bioGateHeroData.primaryCta}</span>
-            <HoverArrow size={15} />
+            {bioGateHeroData.primaryCta}
           </a>
           <button
             type="button"
             onClick={scrollToCapabilities}
-            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-[#CBD5E1] bg-white/90 px-5 text-[14px] font-semibold text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"
+            className="group inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full border border-[#CBD5E1] bg-white px-5 text-[14px] font-semibold text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"
           >
-            {bioGateHeroData.secondaryCta}
+            <span>{bioGateHeroData.secondaryCta}</span>
+            <HoverArrow size={14} />
           </button>
         </div>
 
         <div className="mt-6 space-y-2 border-t border-[#CBD5E1]/75 pt-4 dark:border-slate-700/75">
           {bioGateHeroData.standards.map((item) => (
-            <div key={item.title} className="flex items-center gap-2">
-              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-[#0F766E] text-white">
-                <VerifiedOutlinedIcon sx={{ fontSize: 12 }} aria-hidden="true" />
-              </span>
-              <span className="text-[12.5px] font-bold text-[#0F172A] dark:text-white">
+            <div key={item.title} className="text-[12.5px]">
+              <span className="font-bold text-[#0F172A] dark:text-white">
                 {item.title}
               </span>
-              <span className="text-[12px] text-[#475569] dark:text-slate-300">
-                · {item.detail}
+              <span className="text-[#475569] dark:text-slate-300">
+                {" — "}
+                {item.detail}
               </span>
             </div>
           ))}

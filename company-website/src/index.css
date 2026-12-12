@@ -483,6 +483,16 @@ section {
   .pedestal-ring-ripple {
     animation: none;
   }
+  .animate__animated {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Calibrated Animate.css timing for restrained UI feedback */
+:root {
+  --animate-duration: 0.42s;
+  --animate-delay: 0.08s;
 }
 
 @layer components {

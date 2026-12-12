@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 import { useReducedMotion } from "../../components/hooks/useReducedMotion";
+import { ensureGsapRegistered, gsap } from "../../components/lib/gsap";
 import { useAppStore, type PageView } from "../../components/store/useAppStore";
 
 export interface PlatformSectionNavItem {
@@ -98,27 +98,36 @@ export default function PlatformFloatingNav({
 
   function jumpTo(id: string) {
     setActiveId(id);
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (reducedMotion) {
+      el.scrollIntoView({ behavior: "auto", block: "start" });
+      return;
+    }
+    ensureGsapRegistered();
+    gsap.to(window, {
+      duration: 0.55,
+      scrollTo: { y: el, offsetY: 72 },
+      ease: "power2.out",
+    });
   }
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
-          initial={reducedMotion ? { opacity: 1 } : { y: -72, opacity: 0, scale: 0.97 }}
-          animate={{ y: 0, opacity: 1, scale: 1 }}
-          exit={reducedMotion ? { opacity: 0 } : { y: -72, opacity: 0, scale: 0.97 }}
-          transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+          initial={reducedMotion ? { opacity: 1 } : { y: -72, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={reducedMotion ? { opacity: 0 } : { y: -72, opacity: 0 }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
           className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6"
         >
-          <div className="liquid-glass-pill pointer-events-auto relative mx-auto flex h-[56px] w-fit max-w-full items-center gap-2 overflow-hidden rounded-full px-3 shadow-lg">
+          <div className="liquid-glass-pill pointer-events-auto relative mx-auto flex h-[54px] w-fit max-w-full items-center gap-2 overflow-hidden rounded-full px-3 shadow-lg">
             {/* Product Identity Chip */}
             <button
               type="button"
               onClick={() => jumpTo(heroId)}
-              className="hidden cursor-pointer items-center gap-2 rounded-full border border-[#CBD5E1]/60 bg-white/75 px-3 py-1 text-[12px] font-extrabold tracking-[-0.01em] text-[#0F172A] transition-colors hover:border-[#1D4ED8]/45 lg:inline-flex dark:border-slate-700 dark:bg-slate-900/70 dark:text-white"
+              className="hidden cursor-pointer items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-white/85 px-3 py-1 text-[12px] font-bold tracking-[-0.01em] text-[#0F172A] transition-colors hover:border-[#1D4ED8]/45 lg:inline-flex dark:border-slate-700 dark:bg-slate-900/80 dark:text-white"
             >
               <span
                 className="h-2 w-2 rounded-full"
@@ -159,7 +168,7 @@ export default function PlatformFloatingNav({
               })}
             </nav>
 
-            {/* Quick Demo CTA */}
+            {/* Quick Demo Action */}
             <a
               href="/contact"
               onClick={(e) => {
@@ -167,10 +176,9 @@ export default function PlatformFloatingNav({
                 e.preventDefault();
                 onNavigate("contact");
               }}
-              className="hidden shrink-0 items-center gap-1 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-3.5 py-1.5 text-[12px] font-bold text-white shadow-xs transition-transform hover:-translate-y-0.5 md:inline-flex"
+              className="hidden shrink-0 items-center rounded-full bg-[#1D4ED8] px-3.5 py-1.5 text-[12px] font-bold text-white shadow-xs transition-colors hover:bg-[#1E40AF] md:inline-flex"
             >
-              <span>Book Demo</span>
-              <ArrowOutwardIcon sx={{ fontSize: 13 }} aria-hidden="true" />
+              Book demo
             </a>
 
             {/* Live Scroll Progress Track */}
@@ -179,7 +187,7 @@ export default function PlatformFloatingNav({
               className="pointer-events-none absolute inset-x-5 bottom-0 h-[2px] overflow-hidden rounded-full bg-slate-900/5 dark:bg-white/10"
             >
               <div
-                className="h-full rounded-full bg-[linear-gradient(90deg,#1D4ED8,#0D9488)] transition-[width] duration-150 ease-out"
+                className="h-full rounded-full bg-[#1D4ED8] transition-[width] duration-150 ease-out"
                 style={{ width: `${Math.round(progress * 100)}%` }}
               />
             </div>

@@ -59,22 +59,13 @@ export default function PatientJourneyDesktop({
       >
         <div className="mx-auto w-full max-w-[1280px] px-[clamp(24px,3.5vw,48px)]">
           {/* Header + Pathway Filter Tabs */}
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-            className="flex flex-wrap items-end justify-between gap-6"
-          >
+          <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-[660px]">
-              <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
+              <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
                 {patientJourneyData.eyebrow}
               </div>
-              <h2 className="mt-2 font-display text-[clamp(30px,3vw,42px)] font-extrabold leading-[1.1] tracking-[-0.025em] text-[#0F172A] dark:text-white">
-                Captured Once,{" "}
-                <span className="text-[#1D4ED8] dark:text-sky-400">
-                  Used Everywhere
-                </span>
+              <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+                Captured Once, Used Everywhere
               </h2>
               <p className="mt-2.5 text-[15px] leading-[1.65] text-[#475569] dark:text-slate-300">
                 Registration to discharge on a single continuous record — select a
@@ -115,7 +106,7 @@ export default function PatientJourneyDesktop({
                 );
               })}
             </div>
-          </motion.div>
+          </div>
 
           {/* Animated 8-Stage Connected Timeline Rail */}
           <div className="relative mt-11">
@@ -212,7 +203,7 @@ export default function PatientJourneyDesktop({
                   transition={{ duration: 0.2 }}
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
+                    <span className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#0F766E] dark:text-teal-300">
                       <span className="grid h-6 w-6 place-items-center rounded-md bg-[#0F766E] text-white">
                         <MedisysIcon
                           name={activePathway ? activePathway.icon : activeStep.icon}
@@ -222,7 +213,7 @@ export default function PatientJourneyDesktop({
                       <span>
                         {activePathway
                           ? `${activePathway.title} Flow`
-                          : `Stage 0${activeStep.num} · ${activeStep.title}`}
+                          : `Stage ${activeStep.num}: ${activeStep.title}`}
                       </span>
                     </span>
                     <span className="rounded-full bg-[#EEF3FD] px-3 py-0.5 text-[11px] font-bold text-[#1D4ED8] dark:bg-sky-950 dark:text-sky-300">

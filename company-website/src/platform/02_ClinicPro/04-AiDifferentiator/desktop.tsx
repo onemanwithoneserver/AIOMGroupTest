@@ -20,14 +20,8 @@ export default function AiDifferentiatorDesktop() {
       <div className="mx-auto w-full max-w-[1280px] px-[clamp(24px,3.5vw,48px)]">
         <div className="grid grid-cols-12 items-center gap-12 xl:gap-14">
           {/* Left: Interactive Dark AI Command Preview */}
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-            className="col-span-5"
-          >
-            <div className="overflow-hidden rounded-2xl border border-[#1E3A6D] bg-[#0B1E47] p-6 text-white shadow-[0_26px_58px_-20px_rgba(11,30,71,0.52)]">
+          <div className="col-span-5">
+            <div className="platform-dark-console overflow-hidden rounded-2xl border border-[#1E3A6D] bg-[#0B1E47] p-6 text-white shadow-[0_26px_58px_-20px_rgba(11,30,71,0.52)]">
               <div className="flex items-center justify-between border-b border-white/12 pb-4">
                 <div className="flex items-center gap-2.5">
                   <span
@@ -80,7 +74,7 @@ export default function AiDifferentiatorDesktop() {
                     className="space-y-3.5"
                   >
                     <div className="rounded-xl border border-white/12 bg-white/[0.06] p-4">
-                      <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-slate-300">
+                      <div className="text-[11.5px] font-semibold text-slate-300">
                         Input
                       </div>
                       <p className="mt-1.5 text-[13px] leading-[1.58] text-white">
@@ -89,7 +83,7 @@ export default function AiDifferentiatorDesktop() {
                     </div>
 
                     <div className="rounded-xl border border-[#4ADE80]/30 bg-[#0F766E]/25 p-4">
-                      <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#4ADE80]">
+                      <div className="flex items-center gap-1.5 text-[11.5px] font-semibold text-[#4ADE80]">
                         <ClinicProIcon name="check" size={13} />
                         <span>ClinicPro Output</span>
                       </div>
@@ -106,24 +100,15 @@ export default function AiDifferentiatorDesktop() {
                 <span className="font-bold text-[#4ADE80]">Human-in-the-Loop</span>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Right: Editorial Split with Interactive Capability Cards */}
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.06, ease: "easeOut" }}
-            className="col-span-7"
-          >
-            <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
-              {aiDifferentiatorData.eyebrow}
+          {/* Right: Editorial Split with Interactive Capability Rows */}
+          <div className="col-span-7">
+            <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
+              AI-powered administration
             </div>
-            <h2 className="mt-2 font-display text-[clamp(30px,3vw,42px)] font-extrabold leading-[1.1] tracking-[-0.025em] text-[#0F172A] dark:text-white">
-              {aiDifferentiatorData.titleLead}{" "}
-              <span className="text-[#1D4ED8] dark:text-sky-400">
-                {aiDifferentiatorData.titleAccent}
-              </span>
+            <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+              {aiDifferentiatorData.titleLead} {aiDifferentiatorData.titleAccent}
             </h2>
             <p className="mt-2.5 text-[15px] leading-[1.68] text-[#475569] dark:text-slate-300">
               {aiDifferentiatorData.subtitle}
@@ -166,7 +151,7 @@ export default function AiDifferentiatorDesktop() {
             <p className="mt-4 text-[12px] text-[#64748B] dark:text-slate-400">
               {aiDifferentiatorData.disclaimer}
             </p>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
-import { PlatformReveal } from "../../_shared/PlatformPrimitives";
 import { BioGateIcon } from "../shared";
 import { commandModulesData } from "./data";
 
@@ -19,18 +18,18 @@ export default function CommandModulesDesktop() {
       className="scroll-mt-20 border-b border-[#E1E9F5] bg-white py-16 dark:border-[var(--border)] dark:bg-[var(--bg)]"
     >
       <div className="mx-auto w-full max-w-[1320px] px-[clamp(24px,3.5vw,48px)]">
-        <PlatformReveal className="max-w-[700px]">
-          <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-            {commandModulesData.eyebrow}
+        <div className="max-w-[700px]">
+          <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
+            Operational suite
           </div>
-          <h2 className="mt-2 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+          <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
             {commandModulesData.titleStart}
-            <span className="text-[#1D4ED8]">{commandModulesData.titleAccent}</span>
+            {commandModulesData.titleAccent}
           </h2>
           <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569] dark:text-[var(--text-muted)]">
             {commandModulesData.subtitle}
           </p>
-        </PlatformReveal>
+        </div>
 
         {/* 4x2 Interactive Command Module Grid */}
         <div className="mt-8 grid grid-cols-4 gap-4">
@@ -108,8 +107,8 @@ export default function CommandModulesDesktop() {
                   </p>
                 </div>
               </div>
-              <span className="hidden shrink-0 font-mono text-[11px] text-[#5EEAD4] xl:inline">
-                BIOGATE 2035 · MODULE READY
+              <span className="hidden shrink-0 text-[12px] font-semibold text-[#5EEAD4] xl:inline">
+                Module ready
               </span>
             </motion.div>
           </AnimatePresence>

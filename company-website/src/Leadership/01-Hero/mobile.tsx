@@ -36,17 +36,6 @@ export default function LeadershipHeroMobile({
             Home
           </a>
           <span aria-hidden="true">/</span>
-          <a
-            href="/about"
-            onClick={(e) => {
-              if (!onNavigate) return;
-              e.preventDefault();
-              onNavigate("about");
-            }}
-          >
-            About Us
-          </a>
-          <span aria-hidden="true">/</span>
           <span className="text-[#1D4ED8] dark:text-sky-300">Leadership</span>
         </nav>
 

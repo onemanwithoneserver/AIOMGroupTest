@@ -1,7 +1,6 @@
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CheckIcon from "@mui/icons-material/Check";
 import CloseIcon from "@mui/icons-material/Close";
-import { PlatformReveal, PlatformSpotlightCard } from "../../_shared/PlatformPrimitives";
 import { BioGateIcon } from "../shared";
 import { connectedEcosystemData } from "./data";
 
@@ -14,26 +13,24 @@ export default function ConnectedEcosystemDesktop() {
       <div className="mx-auto w-full max-w-[1320px] space-y-16 px-[clamp(24px,3.5vw,48px)]">
         {/* Band 1: Connected Airport Stakeholders */}
         <div>
-          <PlatformReveal className="max-w-[700px]">
-            <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-              {connectedEcosystemData.eyebrow}
+          <div className="max-w-[700px]">
+            <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
+              Interoperable ecosystem
             </div>
-            <h2 className="mt-2 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+            <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
               {connectedEcosystemData.titleStart}
-              <span className="text-[#1D4ED8]">
-                {connectedEcosystemData.titleAccent}
-              </span>
+              {connectedEcosystemData.titleAccent}
             </h2>
             <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569] dark:text-[var(--text-muted)]">
               {connectedEcosystemData.subtitle}
             </p>
-          </PlatformReveal>
+          </div>
 
-          <div className="mt-8 grid grid-cols-3 gap-4">
+          <div className="mt-8 grid grid-cols-3 gap-5">
             {connectedEcosystemData.partners.map((partner) => (
-              <PlatformSpotlightCard
+              <div
                 key={partner.title}
-                className="liquid-glass flex items-start gap-3.5 rounded-xl p-5"
+                className="flex items-start gap-3.5 rounded-xl border border-[#E1E9F5] bg-white p-5 transition-colors hover:border-[#1D4ED8]/45 dark:border-[var(--border)] dark:bg-[var(--bg)]"
               >
                 <span
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white shadow-xs"
@@ -49,7 +46,7 @@ export default function ConnectedEcosystemDesktop() {
                     {partner.desc}
                   </p>
                 </div>
-              </PlatformSpotlightCard>
+              </div>
             ))}
           </div>
         </div>
@@ -60,19 +57,17 @@ export default function ConnectedEcosystemDesktop() {
           className="scroll-mt-24 border-t border-[#E1E9F5] pt-14 dark:border-[var(--border)]"
         >
           <div className="max-w-[660px]">
-            <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-              {connectedEcosystemData.transformEyebrow}
+            <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
+              Screening transformation
             </div>
-            <h2 className="mt-2 font-display text-[clamp(26px,3vw,38px)] leading-[1.12] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+            <h2 className="mt-1.5 font-display text-[clamp(26px,3vw,38px)] leading-[1.12] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
               {connectedEcosystemData.transformTitleStart}
-              <span className="text-[#1D4ED8]">
-                {connectedEcosystemData.transformTitleAccent}
-              </span>
+              {connectedEcosystemData.transformTitleAccent}
             </h2>
           </div>
 
           <div className="mt-7 overflow-hidden rounded-xl border border-[#E1E9F5] bg-white shadow-xs dark:border-[var(--border)] dark:bg-[var(--bg)]">
-            <div className="grid grid-cols-[1fr_44px_1fr] items-center border-b border-[#E1E9F5] bg-[#F7FAFE] px-6 py-3 text-[11px] font-bold tracking-[0.1em] uppercase dark:border-[var(--border)] dark:bg-[var(--bg-soft)]">
+            <div className="grid grid-cols-[1fr_44px_1fr] items-center border-b border-[#E1E9F5] bg-[#F7FAFE] px-6 py-3 text-[12px] font-bold dark:border-[var(--border)] dark:bg-[var(--bg-soft)]">
               <span className="text-[#DC2626]">Traditional Screening</span>
               <span />
               <span className="text-[#0F766E]">BIOGATE 2035</span>

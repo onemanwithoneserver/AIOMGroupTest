@@ -1,5 +1,3 @@
-import { HoverArrow } from "../../../components/ui/HoverArrow";
-import { PlatformReveal, PlatformSpotlightCard } from "../../_shared/PlatformPrimitives";
 import { OrganNestIcon } from "../shared";
 import { communityMissionData, type CommunityMissionProps } from "./data";
 
@@ -18,25 +16,25 @@ export default function CommunityMissionDesktop({
       className="scroll-mt-20 border-b border-[#E1E9F5] bg-white py-16 dark:border-[var(--border)] dark:bg-[var(--bg)]"
     >
       <div className="mx-auto w-full max-w-[1320px] px-[clamp(24px,3.5vw,48px)]">
-        <PlatformReveal className="max-w-[700px]">
-          <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-            {communityMissionData.eyebrow}
+        <div className="max-w-[700px]">
+          <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
+            One platform, two communities, one purpose
           </div>
-          <h2 className="mt-2 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+          <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
             {communityMissionData.titleStart}
-            <span className="text-[#1D4ED8]">{communityMissionData.titleAccent}</span>
+            {communityMissionData.titleAccent}
           </h2>
           <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569] dark:text-[var(--text-muted)]">
             {communityMissionData.subtitle}
           </p>
-        </PlatformReveal>
+        </div>
 
         {/* Two Community Action Cards */}
         <div className="mt-8 grid grid-cols-2 gap-6">
           {communityMissionData.cards.map((card) => (
-            <PlatformSpotlightCard
+            <div
               key={card.audience}
-              className="liquid-glass flex flex-col justify-between rounded-2xl p-6"
+              className="flex flex-col justify-between rounded-2xl border border-[#E1E9F5] bg-[#F7FAFE]/75 p-6 transition-colors hover:border-[#1D4ED8]/40 hover:bg-white dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
             >
               <div>
                 <div className="flex items-center justify-between gap-3">
@@ -47,7 +45,7 @@ export default function CommunityMissionDesktop({
                     <OrganNestIcon name={card.icon} size={22} />
                   </span>
                   <span
-                    className="rounded-full px-3 py-1 text-[11px] font-bold text-white uppercase"
+                    className="rounded-full px-3 py-1 text-[11px] font-semibold text-white"
                     style={{ backgroundColor: card.accent }}
                   >
                     {card.audience}
@@ -66,14 +64,13 @@ export default function CommunityMissionDesktop({
                 <a
                   href="/contact"
                   onClick={handleContactClick}
-                  className="group inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 font-display text-[14px] font-bold text-white shadow-xs transition-transform hover:-translate-y-0.5"
+                  className="inline-flex min-h-[44px] items-center rounded-full px-5 font-display text-[14px] font-bold text-white shadow-xs transition-opacity hover:opacity-95"
                   style={{ backgroundColor: card.accent }}
                 >
-                  <span>{card.cta}</span>
-                  <HoverArrow size={15} />
+                  {card.cta}
                 </a>
               </div>
-            </PlatformSpotlightCard>
+            </div>
           ))}
         </div>
 

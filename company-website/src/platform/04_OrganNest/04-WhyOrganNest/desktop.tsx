@@ -1,5 +1,4 @@
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { PlatformReveal, PlatformSpotlightCard } from "../../_shared/PlatformPrimitives";
 import { OrganNestIcon } from "../shared";
 import { whyOrganNestData } from "./data";
 
@@ -10,25 +9,25 @@ export default function WhyOrganNestDesktop() {
       className="scroll-mt-20 border-b border-[#E1E9F5] bg-[#F7FAFE] py-16 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
     >
       <div className="mx-auto w-full max-w-[1320px] px-[clamp(24px,3.5vw,48px)]">
-        <PlatformReveal className="max-w-[680px]">
-          <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-            {whyOrganNestData.eyebrow}
+        <div className="max-w-[680px]">
+          <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
+            Why OrganNest
           </div>
-          <h2 className="mt-2 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+          <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
             {whyOrganNestData.titleStart}
-            <span className="text-[#1D4ED8]">{whyOrganNestData.titleAccent}</span>
+            {whyOrganNestData.titleAccent}
           </h2>
           <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569] dark:text-[var(--text-muted)]">
             {whyOrganNestData.subtitle}
           </p>
-        </PlatformReveal>
+        </div>
 
-        {/* 6 Core Benefit Cards */}
-        <div className="mt-8 grid grid-cols-3 gap-4">
+        {/* 6 Core Benefit Editorial Grid */}
+        <div className="mt-8 grid grid-cols-3 gap-5">
           {whyOrganNestData.benefits.map((item) => (
-            <PlatformSpotlightCard
+            <div
               key={item.title}
-              className="liquid-glass rounded-xl p-5"
+              className="rounded-xl border border-[#E1E9F5] bg-white p-5 transition-colors hover:border-[#0F766E]/45 dark:border-[var(--border)] dark:bg-[var(--bg)]"
             >
               <span
                 className="flex h-10 w-10 items-center justify-center rounded-lg text-white shadow-xs"
@@ -42,15 +41,15 @@ export default function WhyOrganNestDesktop() {
               <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#475569] dark:text-[var(--text-muted)]">
                 {item.desc}
               </p>
-            </PlatformSpotlightCard>
+            </div>
           ))}
         </div>
 
         {/* Direct vs. Traditional Supply Chain Comparison Bar */}
         <div className="mt-6 grid grid-cols-2 gap-4">
           <div className="rounded-xl border border-[#E1E9F5] bg-white px-5 py-4 dark:border-[var(--border)] dark:bg-[var(--bg)]">
-            <div className="text-[11px] font-bold tracking-[0.1em] text-[#64748B] uppercase">
-              Traditional Multi-Layer Supply Chain
+            <div className="text-[12px] font-semibold text-[#64748B]">
+              Traditional multi-layer supply chain
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-1.5">
               {whyOrganNestData.traditionalFlow.map((node, idx) => (
@@ -67,8 +66,8 @@ export default function WhyOrganNestDesktop() {
           </div>
 
           <div className="platform-dark-console rounded-xl border border-[#0F766E]/30 bg-[#0B172A] px-5 py-4 text-white">
-            <div className="text-[11px] font-bold tracking-[0.1em] text-[#5EEAD4] uppercase">
-              OrganNest Direct Farm-to-Home
+            <div className="text-[12px] font-semibold text-[#5EEAD4]">
+              OrganNest direct farm-to-home
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               {whyOrganNestData.organNestFlow.map((node, idx) => (

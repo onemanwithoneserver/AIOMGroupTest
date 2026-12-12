@@ -51,23 +51,14 @@ export default function IntelligenceGovernanceDesktop() {
       className="relative scroll-mt-[68px] border-b border-[#E1E9F5] bg-[#F7FAFE] py-20 dark:border-slate-800 dark:bg-[var(--bg-subtle)]"
     >
       <div className="mx-auto w-full max-w-[1280px] px-[clamp(24px,3.5vw,48px)]">
-        {/* Header + Animated Tab Switcher */}
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-          className="flex flex-wrap items-end justify-between gap-6"
-        >
+        {/* Header + Tab Switcher */}
+        <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-[650px]">
-            <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
-              INTELLIGENCE · GOVERNANCE · DELIVERY
+            <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
+              Intelligence, governance, and delivery
             </div>
-            <h2 className="mt-2 font-display text-[clamp(30px,3vw,42px)] font-extrabold leading-[1.1] tracking-[-0.025em] text-[#0F172A] dark:text-white">
-              Visibility, Control &{" "}
-              <span className="text-[#1D4ED8] dark:text-sky-400">
-                Phased Go-Live
-              </span>
+            <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+              Visibility, Control, and Phased Go-Live
             </h2>
             <p className="mt-2 text-[15px] leading-[1.65] text-[#475569] dark:text-slate-300">
               Real-time hospital dashboards, role-based access governance, and a
@@ -107,7 +98,7 @@ export default function IntelligenceGovernanceDesktop() {
               );
             })}
           </div>
-        </motion.div>
+        </div>
 
         <div className="mt-9">
           <AnimatePresence mode="wait">

@@ -70,18 +70,6 @@ export default function LeadershipHeroDesktop({
             Home
           </a>
           <span aria-hidden="true">/</span>
-          <a
-            href="/about"
-            onClick={(e) => {
-              if (!onNavigate) return;
-              e.preventDefault();
-              onNavigate("about");
-            }}
-            className="transition-colors hover:text-[#1D4ED8] dark:hover:text-sky-400"
-          >
-            About Us
-          </a>
-          <span aria-hidden="true">/</span>
           <span className="text-[#1D4ED8] dark:text-sky-300">Leadership</span>
         </nav>
 
