@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import CheckIcon from "@mui/icons-material/Check";
 import ScheduleOutlinedIcon from "@mui/icons-material/ScheduleOutlined";
+import WorkspacesOutlinedIcon from "@mui/icons-material/WorkspacesOutlined";
+import { ShowcaseTechLogo } from "./ShowcaseTechLogo";
+import { HoverArrow } from "../../components/ui/HoverArrow";
 import { Icon3D } from "../../components/ui/Icon3D";
 import { useReducedMotion } from "../../components/hooks/useReducedMotion";
 import { useAppStore, type ServiceId } from "../../components/store/useAppStore";
-import { serviceCatalog } from "../serviceCatalog";
-import ServiceVisualStage from "../components/ServiceVisualStage";
 import ServiceQuickNav from "./ServiceQuickNav";
-import type { ServiceShowcaseProps } from "./data";
+import ShowcaseVisual from "./ShowcaseVisual";
+import { showcaseServices, type ServiceShowcaseProps } from "./data";
 
 export default function ServiceShowcaseTablet({
   onNavigate,
@@ -58,7 +59,7 @@ export default function ServiceShowcaseTablet({
   }, [setServicesSubNavActive]);
 
   useEffect(() => {
-    const els = serviceCatalog
+    const els = showcaseServices
       .map((s) => document.getElementById(`service-${s.id}`))
       .filter((el): el is HTMLElement => Boolean(el));
     if (els.length === 0) return;
@@ -103,14 +104,14 @@ export default function ServiceShowcaseTablet({
         )}
       </AnimatePresence>
 
-      {serviceCatalog.map((service, idx) => {
-        const isTinted = idx % 2 === 1;
+      {showcaseServices.map((service, idx) => {
+        const isTinted = idx % 2 === 0;
 
         return (
           <section
             key={service.id}
             id={`service-${service.id}`}
-            className={`relative scroll-mt-[64px] overflow-hidden border-b border-[#E1E9F5] py-16 dark:border-slate-800 ${
+            className={`relative scroll-mt-[64px] border-b border-[#E1E9F5] py-16 dark:border-slate-800 ${
               isTinted
                 ? "bg-[#F7FAFE] dark:bg-[var(--bg-subtle)]"
                 : "bg-white dark:bg-[var(--bg)]"
@@ -119,98 +120,165 @@ export default function ServiceShowcaseTablet({
             <div className="mx-auto w-full max-w-[980px] px-7">
               <div className="grid grid-cols-12 items-center gap-8">
                 <div className="col-span-5">
-                  <ServiceVisualStage service={service} />
+                  <ShowcaseVisual service={service} />
                 </div>
 
                 <div className="col-span-7">
-                  <div className="flex items-center gap-3.5">
+                  <div className="flex items-center gap-3">
                     <Icon3D
                       name={service.icon}
-                      size={44}
-                      bgGradient={service.color}
+                      size={30}
+                      bgGradient={service.accent}
                       flat
                     />
-                    <div>
-                      <span
-                        className="block text-[11px] font-bold uppercase tracking-[0.12em]"
-                        style={{ color: service.color }}
-                      >
-                        {service.indexLabel} / 08 · {service.stageBadge}
-                      </span>
-                      <h2 className="mt-0.5 font-display text-[26px] font-extrabold leading-[1.12] text-[#0F172A] dark:text-white">
-                        {service.title}
-                      </h2>
-                    </div>
+                    <span
+                      className="text-[11px] font-bold uppercase tracking-[0.12em]"
+                      style={{ color: service.accent }}
+                    >
+                      {service.eyebrow}
+                    </span>
                   </div>
 
-                  <p className="mt-3 text-[14.5px] leading-[1.68] text-[#334155] dark:text-slate-200">
+                  <h2 className="mt-2.5 font-display text-[28px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#0F172A] dark:text-white">
+                    {service.title}
+                  </h2>
+
+                  <p className="mt-3 text-[14.5px] leading-[1.68] text-[#334155] dark:text-slate-300">
                     {service.overview}
                   </p>
 
-                  <div className="mt-3 flex flex-wrap items-center gap-4 text-[12px] font-semibold text-[#475569] dark:text-slate-300">
-                    <span className="inline-flex items-center gap-1.5 text-[#0F172A] dark:text-white">
+                  <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-[#E1E9F5] py-2.5 text-[12px] dark:border-slate-800">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#0F172A] dark:text-white">
                       <ScheduleOutlinedIcon
-                        sx={{ fontSize: 15, color: service.color }}
+                        sx={{ fontSize: 15, color: service.accent }}
                         aria-hidden="true"
                       />
-                      {service.timeline}
+                      <span>{service.milestone}</span>
                     </span>
-                    <span>· {service.engagementModel}</span>
+                    <span className="inline-flex items-center gap-1.5 text-[#475569] dark:text-slate-300">
+                      <WorkspacesOutlinedIcon
+                        sx={{ fontSize: 15, color: service.accent }}
+                        aria-hidden="true"
+                      />
+                      <span>{service.engagementModel}</span>
+                    </span>
+                  </div>
+
+                  <div className="mt-5">
+                    <a
+                      href="/contact"
+                      onClick={(e) => {
+                        if (!onNavigate) return;
+                        e.preventDefault();
+                        setSelectedServiceId(service.id);
+                        onNavigate("contact");
+                      }}
+                      className="group inline-flex min-h-[40px] items-center gap-2 rounded-full px-5 font-display text-[13.5px] font-bold text-white shadow-xs"
+                      style={{ backgroundColor: service.accent }}
+                    >
+                      <span>{service.ctaLabel}</span>
+                      <HoverArrow size={15} />
+                    </a>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-7 grid grid-cols-2 gap-3.5">
+              <div className="mt-7 grid grid-cols-2 gap-x-7 gap-y-4">
                 {service.capabilities.map((cap) => (
                   <div
                     key={cap.title}
-                    className="rounded-xl border border-[#E1E9F5] bg-white p-4 dark:border-slate-800 dark:bg-slate-900/75"
+                    className="border-t border-[#E1E9F5] pt-3 dark:border-slate-800"
                   >
-                    <div className="flex items-start gap-2">
-                      <span
-                        className="mt-1.5 h-2 w-2 shrink-0 rounded-full"
-                        style={{ backgroundColor: service.color }}
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <h3 className="font-display text-[13.5px] font-bold text-[#0F172A] dark:text-white">
-                          {cap.title}
-                        </h3>
-                        <p className="mt-1 text-[12.5px] leading-[1.55] text-[#475569] dark:text-slate-300">
-                          {cap.detail}
-                        </p>
-                      </div>
+                    <span
+                      className="mb-1.5 block h-[2px] w-5 rounded-full"
+                      style={{ backgroundColor: service.accent }}
+                      aria-hidden="true"
+                    />
+                    <h3 className="font-display text-[13.5px] font-bold text-[#0F172A] dark:text-white">
+                      {cap.title}
+                    </h3>
+                    <p className="mt-1 text-[12.5px] leading-[1.55] text-[#475569] dark:text-slate-300">
+                      {cap.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-8 grid grid-cols-3 gap-5 rounded-xl border border-[#E1E9F5] bg-[#EEF2F7]/75 px-6 py-4 dark:border-slate-800 dark:bg-slate-900/70">
+                {service.outcomes.map((outcome) => (
+                  <div key={outcome.label}>
+                    <div
+                      className="font-display text-[21px] font-extrabold leading-tight"
+                      style={{ color: service.accent }}
+                    >
+                      {outcome.value}
+                    </div>
+                    <div className="mt-0.5 text-[12px] text-[#475569] dark:text-slate-300">
+                      {outcome.label}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-5">
-                <a
-                  href="/contact"
-                  onClick={(e) => {
-                    if (!onNavigate) return;
-                    e.preventDefault();
-                    setSelectedServiceId(service.id);
-                    onNavigate("contact");
-                  }}
-                  className="group inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#1D4ED8] px-5 font-display text-[13.5px] font-bold text-white"
-                >
-                  <span>Get {service.shortLabel}</span>
-                  <span
-                    className="relative inline-flex h-4 w-4 items-center justify-center"
-                    aria-hidden="true"
-                  >
-                    <ChevronRightIcon
-                      sx={{ fontSize: 18 }}
-                      className="absolute transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-0"
-                    />
-                    <ArrowForwardIcon
-                      sx={{ fontSize: 15 }}
-                      className="absolute -translate-x-1.5 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
-                    />
-                  </span>
-                </a>
+              <div className="mt-7 grid grid-cols-3 gap-7">
+                <div>
+                  <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#64748B] dark:text-slate-400">
+                    What you get
+                  </div>
+                  <ul className="mt-2.5 space-y-1.5">
+                    {service.whatYouGet.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-1.5 text-[12.5px] leading-[1.5] text-[#334155] dark:text-slate-200"
+                      >
+                        <CheckIcon
+                          sx={{ fontSize: 14, color: service.accent }}
+                          className="mt-0.5 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#64748B] dark:text-slate-400">
+                    Ideal for
+                  </div>
+                  <ul className="mt-2.5 space-y-1.5">
+                    {service.idealFor.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-1.5 text-[12.5px] leading-[1.5] text-[#334155] dark:text-slate-200"
+                      >
+                        <CheckIcon
+                          sx={{ fontSize: 14, color: service.accent }}
+                          className="mt-0.5 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#64748B] dark:text-slate-400">
+                    Built with
+                  </div>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {service.builtWith.map((tech) => (
+                      <span
+                        key={tech.label}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1]/85 bg-white px-2.5 py-1 text-[11.5px] font-semibold text-[#1E293B] shadow-2xs dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                      >
+                        <ShowcaseTechLogo id={tech.logo} className="h-3.5 w-3.5 shrink-0" />
+                        <span>{tech.label}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </section>

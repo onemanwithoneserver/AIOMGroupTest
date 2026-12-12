@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { motion } from "motion/react";
 import type { ServiceId } from "../../components/store/useAppStore";
-import { serviceCatalog } from "../serviceCatalog";
+import { showcaseServices } from "./data";
 
 interface ServiceQuickNavProps {
   activeId: ServiceId;
@@ -36,7 +36,7 @@ export default function ServiceQuickNav({
         className="service-quick-nav relative z-10 max-w-full overflow-x-auto"
       >
         <div className="inline-flex w-max items-center gap-0.5 p-1">
-          {serviceCatalog.map((service) => {
+          {showcaseServices.map((service) => {
             const isActive = activeId === service.id;
             return (
               <button
@@ -54,7 +54,8 @@ export default function ServiceQuickNav({
                   <motion.span
                     layoutId="section02ServicePillCompact"
                     transition={{ duration: 0.2 }}
-                    className="absolute inset-x-3 bottom-0 z-10 h-0.5 rounded-full bg-[#1D4ED8] dark:bg-sky-400"
+                    className="absolute inset-x-3 bottom-0 z-10 h-0.5 rounded-full"
+                    style={{ backgroundColor: service.accent }}
                     aria-hidden="true"
                   />
                 )}
