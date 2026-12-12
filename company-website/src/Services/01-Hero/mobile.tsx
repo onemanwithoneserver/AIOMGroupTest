@@ -1,4 +1,4 @@
-import AutoAwesomeOutlinedIcon from "@mui/icons-material/AutoAwesomeOutlined";
+import DevicesIcon from "@mui/icons-material/Devices";
 import { HoverArrow } from "../../components/ui/HoverArrow";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { motion } from "motion/react";
@@ -49,7 +49,7 @@ export default function ServicesHeroMobile({ onNavigate }: ServicesHeroProps) {
         </nav>
 
         <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/75 bg-white/90 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.09em] text-[#0F172A] shadow-2xs dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
-          <AutoAwesomeOutlinedIcon
+          <DevicesIcon
             sx={{ fontSize: 15, color: "#1D4ED8" }}
             aria-hidden="true"
           />

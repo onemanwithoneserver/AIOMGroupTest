@@ -19,12 +19,43 @@ const NAVIGATION_LINKS: FooterLinkItem[] = [
 
 const PLATFORM_LINKS: FooterLinkItem[] = [
   { label: "PulseNeX & MEDISYS", href: "/platform/medisys", page: "medisys" },
-  ...enterpriseProducts.map((product) => ({
-    label: product.name,
-    href: "#products",
-    page: "home" as PageView,
-    hash: "#products",
-  })),
+  ...enterpriseProducts.map((product) => {
+    const lowerName = product.name.toLowerCase();
+    if (lowerName === "clinicpro") {
+      return {
+        label: product.name,
+        href: "/platform/clinicpro",
+        page: "clinicpro" as PageView,
+      };
+    }
+    if (lowerName === "nexdrift") {
+      return {
+        label: product.name,
+        href: "/platform/nexdrift",
+        page: "nexdrift" as PageView,
+      };
+    }
+    if (lowerName === "organnest" || lowerName === "organest") {
+      return {
+        label: product.name,
+        href: "/platform/organnest",
+        page: "organnest" as PageView,
+      };
+    }
+    if (lowerName === "biogate") {
+      return {
+        label: product.name,
+        href: "/platform/biogate",
+        page: "biogate" as PageView,
+      };
+    }
+    return {
+      label: product.name,
+      href: "#products",
+      page: "home" as PageView,
+      hash: "#products",
+    };
+  }),
 ];
 
 const CONTACT_LINKS: FooterLinkItem[] = [

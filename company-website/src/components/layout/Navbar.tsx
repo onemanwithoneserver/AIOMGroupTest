@@ -35,6 +35,7 @@ const PRODUCT_FALLBACK_ICON: Record<string, Icon3DName> = {
   BIOGATE: "shield",
   NexDrift: "code",
   ClinicPro: "hospital",
+  OrganNest: "network",
   Organest: "network",
   Emplos: "agent",
 };
@@ -210,6 +211,22 @@ export default function Navbar({ onNavigate }: NavbarProps) {
     setMobileServicesOpen(false);
     setMobilePlatformsOpen(false);
     setMobileRdOpen(false);
+    if (id === "biogate" || href === "/platform/biogate") {
+      onNavigate("biogate");
+      return;
+    }
+    if (id === "organnest" || href === "/platform/organnest") {
+      onNavigate("organnest");
+      return;
+    }
+    if (id === "nexdrift" || href === "/platform/nexdrift") {
+      onNavigate("nexdrift");
+      return;
+    }
+    if (id === "clinicpro" || href === "/platform/clinicpro") {
+      onNavigate("clinicpro");
+      return;
+    }
     if (id === "medisys" || href === "/platform/medisys") {
       onNavigate("medisys");
       return;
@@ -386,6 +403,10 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 className={`relative inline-flex items-center rounded-full transition-colors ${
                   openMenu === "products" ||
                   page === "medisys" ||
+                  page === "clinicpro" ||
+                  page === "nexdrift" ||
+                  page === "organnest" ||
+                  page === "biogate" ||
                   (page === "home" && activeSection === "products")
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
                     : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
@@ -550,6 +571,10 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 className={`relative inline-flex items-center rounded-full transition-colors ${
                   openMenu === "products" ||
                   page === "medisys" ||
+                  page === "clinicpro" ||
+                  page === "nexdrift" ||
+                  page === "organnest" ||
+                  page === "biogate" ||
                   (page === "home" && activeSection === "products")
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
                     : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
@@ -952,12 +977,53 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   <div className="grid grid-cols-2 gap-2.5">
                     {enterpriseProducts.map((prod) => {
                       const domainBadge = prod.domainBadge ?? "Enterprise";
+                      const lowerName = prod.name.toLowerCase();
+                      const isClinicPro = lowerName === "clinicpro";
+                      const isNexDrift = lowerName === "nexdrift";
+                      const isOrganNest = lowerName === "organnest" || lowerName === "organest";
+                      const isBioGate = lowerName === "biogate";
+                      const hasProductPage = isClinicPro || isNexDrift || isOrganNest || isBioGate;
+                      const productHref = isClinicPro
+                        ? assetUrl("/platform/clinicpro")
+                        : isNexDrift
+                          ? assetUrl("/platform/nexdrift")
+                          : isOrganNest
+                            ? assetUrl("/platform/organnest")
+                            : isBioGate
+                              ? assetUrl("/platform/biogate")
+                              : "#products";
                       return (
                         <a
                           key={prod.name}
-                          href="#products"
+                          href={productHref}
                           onClick={(e) => {
+                            if (
+                              hasProductPage &&
+                              (e.button !== 0 ||
+                                e.metaKey ||
+                                e.ctrlKey ||
+                                e.shiftKey ||
+                                e.altKey)
+                            ) {
+                              return;
+                            }
                             e.preventDefault();
+                            if (isClinicPro) {
+                              handleNavClick("clinicpro", "/platform/clinicpro");
+                              return;
+                            }
+                            if (isNexDrift) {
+                              handleNavClick("nexdrift", "/platform/nexdrift");
+                              return;
+                            }
+                            if (isOrganNest) {
+                              handleNavClick("organnest", "/platform/organnest");
+                              return;
+                            }
+                            if (isBioGate) {
+                              handleNavClick("biogate", "/platform/biogate");
+                              return;
+                            }
                             handleNavClick(
                               "products",
                               "#products",
@@ -1168,22 +1234,50 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                             >
                               PulseNeX &amp; MEDISYS
                             </button>
-                            {enterpriseProducts.map((product) => (
-                              <button
-                                key={product.name}
-                                type="button"
-                                onClick={() =>
-                                  handleNavClick(
-                                    "products",
-                                    "#products",
-                                    "enterprise"
-                                  )
-                                }
-                                className="rounded-[4px] px-3 py-2.5 text-left text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-white/70 hover:text-[var(--text)] dark:hover:bg-slate-800"
-                              >
-                                {product.name}
-                              </button>
-                            ))}
+                            {enterpriseProducts.map((product) => {
+                              const lowerName = product.name.toLowerCase();
+                              const isClinicPro = lowerName === "clinicpro";
+                              const isNexDrift = lowerName === "nexdrift";
+                              const isOrganNest =
+                                lowerName === "organnest" || lowerName === "organest";
+                              const isBioGate = lowerName === "biogate";
+                              return (
+                                <button
+                                  key={product.name}
+                                  type="button"
+                                  onClick={() =>
+                                    isClinicPro
+                                      ? handleNavClick(
+                                          "clinicpro",
+                                          "/platform/clinicpro"
+                                        )
+                                      : isNexDrift
+                                        ? handleNavClick(
+                                            "nexdrift",
+                                            "/platform/nexdrift"
+                                          )
+                                        : isOrganNest
+                                          ? handleNavClick(
+                                              "organnest",
+                                              "/platform/organnest"
+                                            )
+                                          : isBioGate
+                                            ? handleNavClick(
+                                                "biogate",
+                                                "/platform/biogate"
+                                              )
+                                            : handleNavClick(
+                                                "products",
+                                                "#products",
+                                                "enterprise"
+                                              )
+                                  }
+                                  className="rounded-[4px] px-3 py-2.5 text-left text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-white/70 hover:text-[var(--text)] dark:hover:bg-slate-800"
+                                >
+                                  {product.name}
+                                </button>
+                              );
+                            })}
                           </motion.div>
                         )}
                       </div>

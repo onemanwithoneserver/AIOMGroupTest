@@ -345,16 +345,16 @@ export const enterpriseProducts: EnterpriseProduct[] = [
     ],
   },
   {
-    name: "Organest",
-    tagline: "Unified Enterprise & Organization Management.",
-    domainBadge: "Org Hub",
-    accent: "#ca8a04",
+    name: "OrganNest",
+    tagline: "From Our Farms to Your Homes.",
+    domainBadge: "Agri-Commerce",
+    accent: "#0F766E",
     summary:
-      "Centralized organizational governance for multi-entity operations, department workflows, and resource coordination.",
+      "A farmers-to-consumers digital marketplace connecting local growers directly with households—no unnecessary middlemen.",
     highlights: [
-      "Multi-entity hierarchy, policy & access governance",
-      "Cross-department approvals & operational visibility",
-      "Resource allocation & executive compliance tracking",
+      "Verified digital farm profiles & direct produce listings",
+      "Real-time stock confirmation & farmer-managed pricing",
+      "Direct farm-to-home delivery with origin transparency",
     ],
   },
   {

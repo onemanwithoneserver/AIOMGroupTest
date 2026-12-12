@@ -9,6 +9,10 @@ import AboutUs from "./AboutUs";
 import LeadershipPage from "./Leadership";
 import ContactUs from "./ContactUs";
 import MedisysPage from "./platform/01_Medisys";
+import ClinicProPage from "./platform/02_ClinicPro";
+import NexDriftPage from "./platform/03_NexDrift";
+import OrganNestPage from "./platform/04_OrganNest";
+import BioGatePage from "./platform/05_BioGate";
 import { useAppStore, type PageView } from "./components/store/useAppStore";
 import { ScrollTrigger } from "./components/lib/gsap";
 import { useLenis } from "lenis/react";
@@ -28,6 +32,10 @@ function getBasePath(): string {
 
 function pageFromPathname(pathname: string): PageView {
   const lower = pathname.toLowerCase();
+  if (lower.includes("/biogate")) return "biogate";
+  if (lower.includes("/organnest") || lower.includes("/organest")) return "organnest";
+  if (lower.includes("/nexdrift")) return "nexdrift";
+  if (lower.includes("/clinicpro")) return "clinicpro";
   if (lower.includes("/medisys")) return "medisys";
   if (lower.includes("/services")) return "services";
   if (lower.endsWith("/leadership") || lower.endsWith("/leadership/")) {
@@ -101,6 +109,74 @@ export default function App() {
       if (nextPage === "medisys") {
         setActiveSection("products");
         const nextUrl = hash ? `${base}/platform/medisys${hash}` : `${base}/platform/medisys`;
+        window.history.pushState({}, "", nextUrl);
+        if (hash) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              scrollToHash(hash);
+              ScrollTrigger.refresh();
+            });
+          });
+        } else {
+          scrollToTop();
+        }
+        return;
+      }
+
+      if (nextPage === "clinicpro") {
+        setActiveSection("products");
+        const nextUrl = hash ? `${base}/platform/clinicpro${hash}` : `${base}/platform/clinicpro`;
+        window.history.pushState({}, "", nextUrl);
+        if (hash) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              scrollToHash(hash);
+              ScrollTrigger.refresh();
+            });
+          });
+        } else {
+          scrollToTop();
+        }
+        return;
+      }
+
+      if (nextPage === "nexdrift") {
+        setActiveSection("products");
+        const nextUrl = hash ? `${base}/platform/nexdrift${hash}` : `${base}/platform/nexdrift`;
+        window.history.pushState({}, "", nextUrl);
+        if (hash) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              scrollToHash(hash);
+              ScrollTrigger.refresh();
+            });
+          });
+        } else {
+          scrollToTop();
+        }
+        return;
+      }
+
+      if (nextPage === "organnest") {
+        setActiveSection("products");
+        const nextUrl = hash ? `${base}/platform/organnest${hash}` : `${base}/platform/organnest`;
+        window.history.pushState({}, "", nextUrl);
+        if (hash) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              scrollToHash(hash);
+              ScrollTrigger.refresh();
+            });
+          });
+        } else {
+          scrollToTop();
+        }
+        return;
+      }
+
+      if (nextPage === "biogate") {
+        setActiveSection("products");
+        const nextUrl = hash ? `${base}/platform/biogate${hash}` : `${base}/platform/biogate`;
         window.history.pushState({}, "", nextUrl);
         if (hash) {
           requestAnimationFrame(() => {
@@ -291,6 +367,14 @@ export default function App() {
               <Services onNavigate={handleNavigate} />
             ) : page === "medisys" ? (
               <MedisysPage onNavigate={handleNavigate} />
+            ) : page === "clinicpro" ? (
+              <ClinicProPage onNavigate={handleNavigate} />
+            ) : page === "nexdrift" ? (
+              <NexDriftPage onNavigate={handleNavigate} />
+            ) : page === "organnest" ? (
+              <OrganNestPage onNavigate={handleNavigate} />
+            ) : page === "biogate" ? (
+              <BioGatePage onNavigate={handleNavigate} />
             ) : page === "about" ? (
               <AboutUs onNavigate={handleNavigate} />
             ) : page === "leadership" ? (

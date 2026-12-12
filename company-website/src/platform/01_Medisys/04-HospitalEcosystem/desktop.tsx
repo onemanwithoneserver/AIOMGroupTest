@@ -345,7 +345,7 @@ export default function HospitalEcosystemDesktop({
                             .getElementById("medisys-extensions")
                             ?.scrollIntoView({ behavior: "smooth", block: "start" });
                         } else if (prod.id === "clinicpro" && onNavigate) {
-                          onNavigate("contact");
+                          onNavigate("clinicpro");
                         }
                       }}
                       className={`flex cursor-pointer flex-col justify-between rounded-2xl border bg-white p-5 transition-shadow hover:shadow-md dark:bg-slate-900 ${
