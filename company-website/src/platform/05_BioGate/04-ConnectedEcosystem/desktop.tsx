@@ -1,6 +1,7 @@
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CheckIcon from "@mui/icons-material/Check";
 import CloseIcon from "@mui/icons-material/Close";
+import { PlatformReveal, PlatformSpotlightCard } from "../../_shared/PlatformPrimitives";
 import { BioGateIcon } from "../shared";
 import { connectedEcosystemData } from "./data";
 
@@ -13,7 +14,7 @@ export default function ConnectedEcosystemDesktop() {
       <div className="mx-auto w-full max-w-[1320px] space-y-16 px-[clamp(24px,3.5vw,48px)]">
         {/* Band 1: Connected Airport Stakeholders */}
         <div>
-          <div className="max-w-[700px]">
+          <PlatformReveal className="max-w-[700px]">
             <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
               {connectedEcosystemData.eyebrow}
             </div>
@@ -26,13 +27,13 @@ export default function ConnectedEcosystemDesktop() {
             <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569] dark:text-[var(--text-muted)]">
               {connectedEcosystemData.subtitle}
             </p>
-          </div>
+          </PlatformReveal>
 
           <div className="mt-8 grid grid-cols-3 gap-4">
             {connectedEcosystemData.partners.map((partner) => (
-              <div
+              <PlatformSpotlightCard
                 key={partner.title}
-                className="flex items-start gap-3.5 rounded-xl border border-[#E1E9F5] bg-white p-5 transition-shadow hover:shadow-md dark:border-[var(--border)] dark:bg-[var(--bg)]"
+                className="liquid-glass flex items-start gap-3.5 rounded-xl p-5"
               >
                 <span
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white shadow-xs"
@@ -48,7 +49,7 @@ export default function ConnectedEcosystemDesktop() {
                     {partner.desc}
                   </p>
                 </div>
-              </div>
+              </PlatformSpotlightCard>
             ))}
           </div>
         </div>

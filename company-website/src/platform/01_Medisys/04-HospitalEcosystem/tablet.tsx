@@ -7,7 +7,9 @@ import {
   type HospitalEcosystemProps,
 } from "./data";
 
-export default function HospitalEcosystemTablet(_props: HospitalEcosystemProps) {
+export default function HospitalEcosystemTablet({
+  onNavigate,
+}: HospitalEcosystemProps) {
   const [activeTab, setActiveTab] = useState<"hub" | "suite">("hub");
 
   return (
@@ -75,7 +77,12 @@ export default function HospitalEcosystemTablet(_props: HospitalEcosystemProps) 
               {pulseNexVisionData.products.map((prod) => (
                 <div
                   key={prod.id}
-                  className="rounded-2xl border border-[#E1E9F5] bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+                  onClick={() => {
+                    if (prod.id === "clinicpro" && onNavigate) {
+                      onNavigate("clinicpro");
+                    }
+                  }}
+                  className="cursor-pointer rounded-2xl border border-[#E1E9F5] bg-white p-4 transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
                 >
                   <div className="flex items-center gap-3">
                     <span

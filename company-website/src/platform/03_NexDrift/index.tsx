@@ -13,14 +13,14 @@ interface NexDriftPageProps {
 
 export default function NexDriftPage({ onNavigate }: NexDriftPageProps) {
   return (
-    <main id="main-content" className="relative bg-white dark:bg-[var(--bg)]">
+    <>
       <NexDriftHeroSection onNavigate={onNavigate} />
-      <HowItWorksSection />
+      <HowItWorksSection onNavigate={onNavigate} />
       <EstateModulesSection />
       <GoldenStateInsightsSection />
       <SecurityAutomationSection />
       <TrustAdoptionSection />
       <NexDriftClosingSection onNavigate={onNavigate} />
-    </main>
+    </>
   );
 }

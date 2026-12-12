@@ -25,7 +25,7 @@ export function MedisysPage({ onNavigate }: MedisysPageProps) {
   return (
     <>
       <MedisysHero onNavigate={onNavigate} />
-      <PatientJourney />
+      <PatientJourney onNavigate={onNavigate} />
       <ClinicalWorkflows />
       <HospitalEcosystem onNavigate={onNavigate} />
       <ConnectedExtensions />

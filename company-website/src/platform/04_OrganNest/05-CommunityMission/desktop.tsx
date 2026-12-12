@@ -1,4 +1,5 @@
 import { HoverArrow } from "../../../components/ui/HoverArrow";
+import { PlatformReveal, PlatformSpotlightCard } from "../../_shared/PlatformPrimitives";
 import { OrganNestIcon } from "../shared";
 import { communityMissionData, type CommunityMissionProps } from "./data";
 
@@ -17,7 +18,7 @@ export default function CommunityMissionDesktop({
       className="scroll-mt-20 border-b border-[#E1E9F5] bg-white py-16 dark:border-[var(--border)] dark:bg-[var(--bg)]"
     >
       <div className="mx-auto w-full max-w-[1320px] px-[clamp(24px,3.5vw,48px)]">
-        <div className="max-w-[700px]">
+        <PlatformReveal className="max-w-[700px]">
           <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
             {communityMissionData.eyebrow}
           </div>
@@ -28,14 +29,14 @@ export default function CommunityMissionDesktop({
           <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569] dark:text-[var(--text-muted)]">
             {communityMissionData.subtitle}
           </p>
-        </div>
+        </PlatformReveal>
 
         {/* Two Community Action Cards */}
         <div className="mt-8 grid grid-cols-2 gap-6">
           {communityMissionData.cards.map((card) => (
-            <div
+            <PlatformSpotlightCard
               key={card.audience}
-              className="flex flex-col justify-between rounded-2xl border border-[#E1E9F5] bg-[#F7FAFE] p-6 transition-shadow hover:shadow-md dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
+              className="liquid-glass flex flex-col justify-between rounded-2xl p-6"
             >
               <div>
                 <div className="flex items-center justify-between gap-3">
@@ -72,7 +73,7 @@ export default function CommunityMissionDesktop({
                   <HoverArrow size={15} />
                 </a>
               </div>
-            </div>
+            </PlatformSpotlightCard>
           ))}
         </div>
 

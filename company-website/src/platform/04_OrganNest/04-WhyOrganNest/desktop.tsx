@@ -1,4 +1,5 @@
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import { PlatformReveal, PlatformSpotlightCard } from "../../_shared/PlatformPrimitives";
 import { OrganNestIcon } from "../shared";
 import { whyOrganNestData } from "./data";
 
@@ -9,7 +10,7 @@ export default function WhyOrganNestDesktop() {
       className="scroll-mt-20 border-b border-[#E1E9F5] bg-[#F7FAFE] py-16 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
     >
       <div className="mx-auto w-full max-w-[1320px] px-[clamp(24px,3.5vw,48px)]">
-        <div className="max-w-[680px]">
+        <PlatformReveal className="max-w-[680px]">
           <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
             {whyOrganNestData.eyebrow}
           </div>
@@ -20,14 +21,14 @@ export default function WhyOrganNestDesktop() {
           <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569] dark:text-[var(--text-muted)]">
             {whyOrganNestData.subtitle}
           </p>
-        </div>
+        </PlatformReveal>
 
         {/* 6 Core Benefit Cards */}
         <div className="mt-8 grid grid-cols-3 gap-4">
           {whyOrganNestData.benefits.map((item) => (
-            <div
+            <PlatformSpotlightCard
               key={item.title}
-              className="rounded-xl border border-[#E1E9F5] bg-white p-5 transition-shadow hover:shadow-md dark:border-[var(--border)] dark:bg-[var(--bg)]"
+              className="liquid-glass rounded-xl p-5"
             >
               <span
                 className="flex h-10 w-10 items-center justify-center rounded-lg text-white shadow-xs"
@@ -41,7 +42,7 @@ export default function WhyOrganNestDesktop() {
               <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#475569] dark:text-[var(--text-muted)]">
                 {item.desc}
               </p>
-            </div>
+            </PlatformSpotlightCard>
           ))}
         </div>
 
@@ -65,7 +66,7 @@ export default function WhyOrganNestDesktop() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#0F766E]/30 bg-[#0B172A] px-5 py-4 text-white">
+          <div className="platform-dark-console rounded-xl border border-[#0F766E]/30 bg-[#0B172A] px-5 py-4 text-white">
             <div className="text-[11px] font-bold tracking-[0.1em] text-[#5EEAD4] uppercase">
               OrganNest Direct Farm-to-Home
             </div>

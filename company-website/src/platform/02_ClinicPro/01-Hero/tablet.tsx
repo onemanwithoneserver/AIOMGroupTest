@@ -3,6 +3,7 @@ import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { motion } from "motion/react";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
 import { HoverArrow } from "../../../components/ui/HoverArrow";
+import { PlatformHeroStage } from "../../_shared/PlatformPrimitives";
 import { clinicProHeroData, type ClinicProSectionProps } from "./data";
 import ClinicProHeroVisual from "./ClinicProHeroVisual";
 
@@ -110,7 +111,15 @@ export default function ClinicProHeroTablet({
         </div>
 
         <div className="mt-9">
-          <ClinicProHeroVisual />
+          <PlatformHeroStage
+            variant="clinicpro"
+            consoleLabel="Live Clinic Board"
+            meshLabel="3D Clinic Lattice"
+            height3DClass="h-[360px]"
+            enableTilt={false}
+          >
+            <ClinicProHeroVisual />
+          </PlatformHeroStage>
         </div>
       </div>
     </section>

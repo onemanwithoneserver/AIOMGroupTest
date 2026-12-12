@@ -6,6 +6,7 @@ import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { ensureGsapRegistered, gsap } from "../../../components/lib/gsap";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
 import { HoverArrow } from "../../../components/ui/HoverArrow";
+import { PlatformHeroStage } from "../../_shared/PlatformPrimitives";
 import { nexDriftHeroData, type NexDriftSectionProps } from "./data";
 import NexDriftHeroVisual from "./NexDriftHeroVisual";
 
@@ -124,7 +125,7 @@ export default function NexDriftHeroDesktop({
                 }}
                 whileHover={reducedMotion ? undefined : { scale: 1.025, y: -1 }}
                 whileTap={{ scale: 0.98 }}
-                className="liquid-glass-cta group inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[14.5px] font-semibold text-white"
+                className="liquid-glass-cta shimmer-btn group relative inline-flex min-h-[46px] items-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[14.5px] font-semibold text-white"
               >
                 <span>{nexDriftHeroData.primaryCta}</span>
                 <HoverArrow size={17} />
@@ -161,7 +162,14 @@ export default function NexDriftHeroDesktop({
           </div>
 
           <div className="nexdrift-hero-stagger py-3">
-            <NexDriftHeroVisual />
+            <PlatformHeroStage
+              variant="nexdrift"
+              consoleLabel="Live Drift Console"
+              meshLabel="3D Golden Shield"
+              height3DClass="h-[390px]"
+            >
+              <NexDriftHeroVisual />
+            </PlatformHeroStage>
           </div>
         </div>
       </div>

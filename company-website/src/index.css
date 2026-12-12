@@ -25,6 +25,7 @@
 
   --bg: #fafbff;
   --bg-subtle: #f3f6fc;
+  --bg-soft: #f3f6fc;
   --bg-muted: #ebf0f9;
   --surface: rgba(255, 255, 255, 0.88);
   --surface-solid: #ffffff;
@@ -64,6 +65,7 @@
 [data-theme="dark"] {
   --bg: #050814;
   --bg-subtle: #090f22;
+  --bg-soft: #090f22;
   --bg-muted: #111932;
   --surface: rgba(15, 23, 45, 0.74);
   --surface-solid: #0f172d;
@@ -663,12 +665,16 @@ section {
   color: #94a3b8 !important;
 }
 
-[data-theme="dark"] [class~="bg-white"],
-[data-theme="dark"] [class*="bg-white/"],
+[data-theme="dark"] [class~="bg-white"]:not(.platform-keep-white),
+[data-theme="dark"] [class*="bg-white/"]:not(.platform-dark-glass),
 [data-theme="dark"] [class*="bg-[#F8FBFF]"],
 [data-theme="dark"] [class*="bg-[#F7FAFE]"],
 [data-theme="dark"] [class*="bg-[#F4F8FD]"] {
   background-color: var(--surface-raised) !important;
+}
+
+[data-theme="dark"] .platform-dark-console [class*="bg-white/"] {
+  background-color: rgba(255, 255, 255, 0.06) !important;
 }
 
 [data-theme="dark"] [class*="border-[#CBD5E1]"],

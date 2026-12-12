@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
+import { PlatformReveal } from "../../_shared/PlatformPrimitives";
 import { BioGateIcon } from "../shared";
 import { commandModulesData } from "./data";
 
@@ -18,7 +19,7 @@ export default function CommandModulesDesktop() {
       className="scroll-mt-20 border-b border-[#E1E9F5] bg-white py-16 dark:border-[var(--border)] dark:bg-[var(--bg)]"
     >
       <div className="mx-auto w-full max-w-[1320px] px-[clamp(24px,3.5vw,48px)]">
-        <div className="max-w-[700px]">
+        <PlatformReveal className="max-w-[700px]">
           <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
             {commandModulesData.eyebrow}
           </div>
@@ -29,7 +30,7 @@ export default function CommandModulesDesktop() {
           <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569] dark:text-[var(--text-muted)]">
             {commandModulesData.subtitle}
           </p>
-        </div>
+        </PlatformReveal>
 
         {/* 4x2 Interactive Command Module Grid */}
         <div className="mt-8 grid grid-cols-4 gap-4">
@@ -84,7 +85,7 @@ export default function CommandModulesDesktop() {
               animate={{ opacity: 1, y: 0 }}
               exit={reducedMotion ? undefined : { opacity: 0, y: -4 }}
               transition={{ duration: 0.2 }}
-              className="flex items-center justify-between gap-6 rounded-xl border border-[#1E293B] bg-[#0B172A] px-6 py-4 text-white"
+              className="platform-dark-console flex items-center justify-between gap-6 rounded-xl border border-[#1E293B] bg-[#0B172A] px-6 py-4 text-white"
             >
               <div className="flex items-center gap-4 min-w-0">
                 <span

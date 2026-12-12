@@ -12,9 +12,9 @@ export const bioGateHeroData = {
     "BIOGATE 2035 transforms passenger health screening through contactless multi-modal sensors, AI-driven risk analysis, and real-time global health intelligence.",
   primaryCta: "Request a Demonstration",
   secondaryCta: "Explore BIOGATE 2035",
-  highlights: [
-    "Contactless Multi-Modal Screening",
-    "Digital Twin & Copilot AI",
-    "HL7 & FHIR Interoperable",
+  standards: [
+    { title: "6 Contactless Sensors", detail: "Thermal, NIR, mmWave & Acoustic" },
+    { title: "Digital Twin + Copilot", detail: "Live airport flow intelligence" },
+    { title: "HL7 · FHIR · WHO", detail: "Edge-to-cloud health security" },
   ],
 };

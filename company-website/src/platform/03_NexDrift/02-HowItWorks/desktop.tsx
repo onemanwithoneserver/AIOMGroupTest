@@ -1,10 +1,12 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CheckIcon from "@mui/icons-material/Check";
 import CloseIcon from "@mui/icons-material/Close";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
-import { useAppStore } from "../../../components/store/useAppStore";
+import type { PageView } from "../../../components/store/useAppStore";
+import PlatformFloatingNav from "../../_shared/PlatformFloatingNav";
+import { PlatformReveal, PlatformSpotlightCard } from "../../_shared/PlatformPrimitives";
 import { NexDriftIcon } from "../shared";
 import { howItWorksData } from "./data";
 
@@ -18,72 +20,14 @@ const NEXDRIFT_SECTIONS = [
 
 type HowTab = "flow" | "compare";
 
-export default function HowItWorksDesktop() {
+export default function HowItWorksDesktop({
+  onNavigate,
+}: {
+  onNavigate?: (page: PageView, hash?: string) => void;
+}) {
   const reducedMotion = useReducedMotion();
-  const setServicesSubNavActive = useAppStore((s) => s.setServicesSubNavActive);
-
-  const [showSectionBar, setShowSectionBar] = useState(false);
-  const [inViewSection, setInViewSection] = useState<string>("nexdrift-how");
   const [activeTab, setActiveTab] = useState<HowTab>("flow");
   const [activeStepIdx, setActiveStepIdx] = useState(0);
-
-  useEffect(() => {
-    let rafId = 0;
-
-    const evaluateBar = () => {
-      rafId = 0;
-      const heroEl = document.getElementById("nexdrift-hero");
-      const trustEl = document.getElementById("nexdrift-trust");
-      if (!heroEl || !trustEl) return;
-
-      const heroRect = heroEl.getBoundingClientRect();
-      const trustRect = trustEl.getBoundingClientRect();
-      const active = heroRect.bottom <= 12 && trustRect.bottom > 110;
-      setShowSectionBar(active);
-      setServicesSubNavActive(active);
-    };
-
-    const scheduleEval = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(evaluateBar);
-    };
-
-    evaluateBar();
-    window.addEventListener("scroll", scheduleEval, { passive: true });
-    window.addEventListener("resize", scheduleEval);
-
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", scheduleEval);
-      window.removeEventListener("resize", scheduleEval);
-      setServicesSubNavActive(false);
-    };
-  }, [setServicesSubNavActive]);
-
-  useEffect(() => {
-    const els = NEXDRIFT_SECTIONS.map((s) => document.getElementById(s.id)).filter(
-      (el): el is HTMLElement => Boolean(el)
-    );
-    if (els.length === 0) return;
-
-    const obs = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) setInViewSection(visible[0].target.id);
-      },
-      { rootMargin: "-20% 0px -45% 0px", threshold: [0.15, 0.35, 0.6] }
-    );
-    els.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
-  }, []);
-
-  function jumpToSection(id: string) {
-    setInViewSection(id);
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-  }
 
   const activeStep = howItWorksData.steps[activeStepIdx] ?? howItWorksData.steps[0];
 
@@ -94,50 +38,15 @@ export default function HowItWorksDesktop() {
 
   return (
     <>
-      <AnimatePresence>
-        {showSectionBar && (
-          <motion.div
-            initial={reducedMotion ? { opacity: 1 } : { y: -72, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={reducedMotion ? { opacity: 0 } : { y: -72, opacity: 0 }}
-            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6"
-          >
-            <div className="liquid-glass-pill pointer-events-auto relative mx-auto flex h-[54px] w-fit max-w-full items-center justify-center overflow-hidden rounded-full px-3.5">
-              <nav
-                aria-label="NexDrift sections"
-                className="relative z-10 flex items-center gap-0.5 overflow-x-auto p-1"
-              >
-                {NEXDRIFT_SECTIONS.map((sec) => {
-                  const isActive = inViewSection === sec.id;
-                  return (
-                    <button
-                      key={sec.id}
-                      type="button"
-                      onClick={() => jumpToSection(sec.id)}
-                      className={`relative cursor-pointer rounded-full px-4 py-1.5 text-[13px] font-semibold whitespace-nowrap transition-colors ${
-                        isActive
-                          ? "text-white"
-                          : "text-[#0F172A]/80 hover:text-[#1D4ED8] dark:text-slate-200 dark:hover:text-white"
-                      }`}
-                    >
-                      {isActive && (
-                        <motion.span
-                          layoutId="nexdriftQuickNavPill"
-                          transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                          className="absolute inset-0 -z-10 rounded-full shadow-sm"
-                          style={{ backgroundColor: sec.accent }}
-                        />
-                      )}
-                      {sec.label}
-                    </button>
-                  );
-                })}
-              </nav>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <PlatformFloatingNav
+        productName="NexDrift"
+        productAccent="#1D4ED8"
+        heroId="nexdrift-hero"
+        endSectionId="nexdrift-trust"
+        sections={NEXDRIFT_SECTIONS}
+        layoutId="nexdriftQuickNavPill"
+        onNavigate={onNavigate}
+      />
 
       <section
         id="nexdrift-how"
@@ -145,7 +54,7 @@ export default function HowItWorksDesktop() {
       >
         <div className="mx-auto w-full max-w-[1320px] px-[clamp(24px,3.5vw,48px)]">
           {/* Header Row */}
-          <div className="flex flex-wrap items-end justify-between gap-6">
+          <PlatformReveal className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-[660px]">
               <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
                 {howItWorksData.eyebrow}
@@ -187,14 +96,14 @@ export default function HowItWorksDesktop() {
                 );
               })}
             </div>
-          </div>
+          </PlatformReveal>
 
           {/* 3 Core Solution Pillars Strip */}
           <div className="mt-8 grid grid-cols-3 gap-4">
             {howItWorksData.pillars.map((pillar) => (
-              <div
+              <PlatformSpotlightCard
                 key={pillar.title}
-                className="flex items-center gap-3.5 rounded-xl border border-[#E1E9F5] bg-white px-4 py-3.5 shadow-xs dark:border-[var(--border)] dark:bg-[var(--bg)]"
+                className="liquid-glass flex items-center gap-3.5 rounded-xl px-4 py-3.5"
               >
                 <span
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white shadow-xs"
@@ -210,7 +119,7 @@ export default function HowItWorksDesktop() {
                     {pillar.desc}
                   </div>
                 </div>
-              </div>
+              </PlatformSpotlightCard>
             ))}
           </div>
 

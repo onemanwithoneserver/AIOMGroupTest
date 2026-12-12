@@ -12,9 +12,9 @@ export const organNestHeroData = {
     "OrganNest connects farmers directly with consumers through a simple digital marketplace—showcase fresh produce, manage orders, and deliver directly with no unnecessary middlemen.",
   primaryCta: "Explore Fresh Produce",
   secondaryCta: "Register as a Farmer",
-  highlights: [
-    "No Unnecessary Middlemen",
-    "Direct Farm-to-Home Delivery",
-    "An AIOM Group Initiative",
+  standards: [
+    { title: "Zero Middlemen", detail: "Direct farm-to-consumer link" },
+    { title: "Farmer-Set Prices", detail: "100% transparent margins" },
+    { title: "AIOM Initiative", detail: "Connected agri-commerce" },
   ],
 };

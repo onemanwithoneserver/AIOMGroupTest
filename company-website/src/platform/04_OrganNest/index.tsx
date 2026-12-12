@@ -12,13 +12,13 @@ interface OrganNestPageProps {
 
 export default function OrganNestPage({ onNavigate }: OrganNestPageProps) {
   return (
-    <main id="main-content" className="relative bg-white dark:bg-[var(--bg)]">
+    <>
       <OrganNestHeroSection onNavigate={onNavigate} />
-      <EcosystemSection />
+      <EcosystemSection onNavigate={onNavigate} />
       <HowOrganNestSection />
       <WhyOrganNestSection />
       <CommunityMissionSection onNavigate={onNavigate} />
       <OrganNestClosingSection onNavigate={onNavigate} />
-    </main>
+    </>
   );
 }

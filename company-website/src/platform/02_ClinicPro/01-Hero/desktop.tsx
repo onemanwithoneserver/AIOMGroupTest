@@ -6,6 +6,7 @@ import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { ensureGsapRegistered, gsap } from "../../../components/lib/gsap";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
 import { HoverArrow } from "../../../components/ui/HoverArrow";
+import { PlatformHeroStage } from "../../_shared/PlatformPrimitives";
 import { clinicProHeroData, type ClinicProSectionProps } from "./data";
 import ClinicProHeroVisual from "./ClinicProHeroVisual";
 
@@ -124,7 +125,7 @@ export default function ClinicProHeroDesktop({
                 }}
                 whileHover={reducedMotion ? undefined : { scale: 1.025, y: -1 }}
                 whileTap={{ scale: 0.98 }}
-                className="liquid-glass-cta group inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[14.5px] font-semibold text-white"
+                className="liquid-glass-cta shimmer-btn group relative inline-flex min-h-[46px] items-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[14.5px] font-semibold text-white"
               >
                 <span>{clinicProHeroData.primaryCta}</span>
                 <HoverArrow size={17} />
@@ -161,7 +162,14 @@ export default function ClinicProHeroDesktop({
           </div>
 
           <div className="clinicpro-hero-stagger py-3">
-            <ClinicProHeroVisual />
+            <PlatformHeroStage
+              variant="clinicpro"
+              consoleLabel="Live Clinic Board"
+              meshLabel="3D Clinic Lattice"
+              height3DClass="h-[400px]"
+            >
+              <ClinicProHeroVisual />
+            </PlatformHeroStage>
           </div>
         </div>
       </div>

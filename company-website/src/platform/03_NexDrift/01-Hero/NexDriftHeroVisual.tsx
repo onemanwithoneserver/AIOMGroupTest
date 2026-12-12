@@ -167,7 +167,7 @@ export default function NexDriftHeroVisual({
       )}
 
       {/* Dark Console Frame inspired by the real NexDrift dark UI */}
-      <div className="relative overflow-hidden rounded-[24px] border border-[#1E3356] bg-[#0B1221] p-4 text-white shadow-[0_32px_72px_-24px_rgba(11,18,33,0.62)] sm:p-5">
+      <div className="platform-dark-console relative overflow-hidden rounded-[24px] border border-[#1E3356] bg-[#0B1221] p-4 text-white shadow-[0_32px_72px_-24px_rgba(11,18,33,0.62)] sm:p-5">
         {/* Console Header */}
         <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-3.5">
           <div className="flex items-center gap-2.5">

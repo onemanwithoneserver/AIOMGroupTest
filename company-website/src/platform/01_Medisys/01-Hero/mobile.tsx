@@ -3,6 +3,7 @@ import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { motion } from "motion/react";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
 import { HoverArrow } from "../../../components/ui/HoverArrow";
+import { PlatformHeroStage } from "../../_shared/PlatformPrimitives";
 import { medisysHeroData, type MedisysSectionProps } from "./data";
 import MedisysHeroVisual from "./MedisysHeroVisual";
 
@@ -109,7 +110,15 @@ export default function MedisysHeroMobile({ onNavigate }: MedisysSectionProps) {
         </div>
 
         <div className="mt-6">
-          <MedisysHeroVisual compact />
+          <PlatformHeroStage
+            variant="medisys"
+            consoleLabel="Clinical Hub"
+            meshLabel="3D Core"
+            height3DClass="h-[300px]"
+            enableTilt={false}
+          >
+            <MedisysHeroVisual compact />
+          </PlatformHeroStage>
         </div>
       </div>
     </section>

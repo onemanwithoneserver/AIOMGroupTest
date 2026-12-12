@@ -1,9 +1,11 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { motion } from "motion/react";
+import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { ensureGsapRegistered, gsap } from "../../../components/lib/gsap";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
 import { HoverArrow } from "../../../components/ui/HoverArrow";
+import { PlatformHeroStage } from "../../_shared/PlatformPrimitives";
 import { OrganNestIcon } from "../shared";
 import { organNestHeroData, type OrganNestSectionProps } from "./data";
 import OrganNestHeroVisual from "./OrganNestHeroVisual";
@@ -117,47 +119,55 @@ export default function OrganNestHeroDesktop({
               <motion.button
                 type="button"
                 onClick={scrollToMarketplace}
-                whileHover={reducedMotion ? undefined : { y: -2 }}
-                whileTap={reducedMotion ? undefined : { scale: 0.98 }}
-                className="group inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full bg-[#0F766E] px-6 font-display text-[14.5px] font-bold text-white shadow-md transition-colors hover:bg-[#0B5D56]"
+                whileHover={reducedMotion ? undefined : { scale: 1.025, y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                className="liquid-glass-cta shimmer-btn group relative inline-flex min-h-[46px] cursor-pointer items-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-6 text-[14.5px] font-semibold text-white"
               >
                 <span>{organNestHeroData.primaryCta}</span>
-                <HoverArrow size={15} />
+                <HoverArrow size={17} />
               </motion.button>
 
-              <motion.a
+              <a
                 href="/contact"
                 onClick={(e) => {
                   if (!onNavigate) return;
                   e.preventDefault();
                   onNavigate("contact");
                 }}
-                whileHover={reducedMotion ? undefined : { y: -2 }}
-                whileTap={reducedMotion ? undefined : { scale: 0.98 }}
-                className="group inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-6 font-display text-[14.5px] font-bold text-[#0F172A] shadow-2xs transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#CBD5E1] bg-white/90 px-5 text-[14.5px] font-semibold text-[#0F172A] transition-colors hover:border-[#1D4ED8]/50 hover:text-[#1D4ED8] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100 dark:hover:border-sky-400/50"
               >
                 <span>{organNestHeroData.secondaryCta}</span>
-                <HoverArrow size={15} />
-              </motion.a>
+              </a>
             </div>
 
-            <div className="organnest-hero-stagger mt-7 flex flex-wrap items-center gap-3">
-              {organNestHeroData.highlights.map((item) => (
-                <span
-                  key={item}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#E1E9F5] bg-white/85 px-3.5 py-1.5 text-[12px] font-semibold text-[#334155] dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200"
-                >
-                  <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#1D4ED8] text-white">
-                    <OrganNestIcon name="check" size={11} />
+            <div className="organnest-hero-stagger mt-9 grid max-w-[600px] grid-cols-3 gap-4 border-t border-[#CBD5E1]/75 pt-5 dark:border-slate-700/75">
+              {organNestHeroData.standards.map((item) => (
+                <div key={item.title} className="flex items-start gap-2.5">
+                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md bg-[#0F766E] text-white">
+                    <VerifiedOutlinedIcon sx={{ fontSize: 13 }} aria-hidden="true" />
                   </span>
-                  {item}
-                </span>
+                  <div>
+                    <div className="text-[13px] leading-snug font-bold text-[#0F172A] dark:text-white">
+                      {item.title}
+                    </div>
+                    <div className="mt-0.5 text-[11.5px] leading-snug text-[#475569] dark:text-slate-300">
+                      {item.detail}
+                    </div>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
 
-          <div className="organnest-hero-stagger">
-            <OrganNestHeroVisual />
+          <div className="organnest-hero-stagger py-3">
+            <PlatformHeroStage
+              variant="organnest"
+              consoleLabel="Live Marketplace"
+              meshLabel="3D Agri-Biosphere"
+              height3DClass="h-[385px]"
+            >
+              <OrganNestHeroVisual />
+            </PlatformHeroStage>
           </div>
         </div>
       </div>

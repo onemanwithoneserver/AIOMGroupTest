@@ -6,7 +6,9 @@ import {
   type HospitalEcosystemProps,
 } from "./data";
 
-export default function HospitalEcosystemMobile(_props: HospitalEcosystemProps) {
+export default function HospitalEcosystemMobile({
+  onNavigate,
+}: HospitalEcosystemProps) {
   const [activeTab, setActiveTab] = useState<"hub" | "suite">("hub");
 
   return (
@@ -53,7 +55,7 @@ export default function HospitalEcosystemMobile(_props: HospitalEcosystemProps) 
                     key={mod.id}
                     className="flex items-center gap-3 rounded-xl border border-[#E1E9F5] bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900"
                   >
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#EEF3FD] font-display text-[11px] font-extrabold text-[#1D4ED8]">
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#1D4ED8] font-display text-[11px] font-extrabold text-white">
                       {mod.num}
                     </span>
                     <div className="min-w-0">
@@ -67,7 +69,12 @@ export default function HospitalEcosystemMobile(_props: HospitalEcosystemProps) 
             : pulseNexVisionData.products.map((prod) => (
                 <div
                   key={prod.id}
-                  className="flex items-start gap-3 rounded-xl border border-[#E1E9F5] bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+                  onClick={() => {
+                    if (prod.id === "clinicpro" && onNavigate) {
+                      onNavigate("clinicpro");
+                    }
+                  }}
+                  className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#E1E9F5] bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
                 >
                   <span
                     className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-white"

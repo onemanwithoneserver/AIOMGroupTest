@@ -4,6 +4,7 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CheckIcon from "@mui/icons-material/Check";
 import ScheduleOutlinedIcon from "@mui/icons-material/ScheduleOutlined";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
+import { PlatformReveal, PlatformSpotlightCard } from "../../_shared/PlatformPrimitives";
 import { NexDriftIcon } from "../shared";
 import { trustAdoptionData } from "./data";
 
@@ -26,7 +27,7 @@ export default function TrustAdoptionDesktop() {
     >
       <div className="mx-auto w-full max-w-[1320px] px-[clamp(24px,3.5vw,48px)]">
         {/* Header + Tab Switcher */}
-        <div className="flex flex-wrap items-end justify-between gap-6">
+        <PlatformReveal className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-[640px]">
             <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
               {trustAdoptionData.eyebrow}
@@ -67,7 +68,7 @@ export default function TrustAdoptionDesktop() {
               );
             })}
           </div>
-        </div>
+        </PlatformReveal>
 
         <AnimatePresence mode="wait">
           {activeTab === "trust" && (
@@ -81,9 +82,9 @@ export default function TrustAdoptionDesktop() {
             >
               <div className="grid grid-cols-4 gap-4">
                 {trustAdoptionData.trustPillars.map((item) => (
-                  <div
+                  <PlatformSpotlightCard
                     key={item.title}
-                    className="rounded-xl border border-[#E1E9F5] bg-white p-5 transition-shadow hover:shadow-md dark:border-[var(--border)] dark:bg-[var(--bg)]"
+                    className="liquid-glass rounded-xl p-5"
                   >
                     <span
                       className="flex h-10 w-10 items-center justify-center rounded-lg text-white shadow-xs"
@@ -97,12 +98,12 @@ export default function TrustAdoptionDesktop() {
                     <p className="mt-1.5 text-[13px] leading-[1.5] text-[#475569] dark:text-[var(--text-muted)]">
                       {item.desc}
                     </p>
-                  </div>
+                  </PlatformSpotlightCard>
                 ))}
               </div>
 
               {/* Deployment Architecture Strip */}
-              <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#1E293B] bg-[#0B172A] px-6 py-4 text-white">
+              <div className="platform-dark-console flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#1E293B] bg-[#0B172A] px-6 py-4 text-white">
                 <div className="flex items-center gap-3">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F766E] text-white">
                     <NexDriftIcon name="server" size={18} />

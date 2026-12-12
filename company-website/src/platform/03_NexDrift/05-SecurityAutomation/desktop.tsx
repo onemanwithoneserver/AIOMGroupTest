@@ -83,7 +83,7 @@ export default function SecurityAutomationDesktop() {
             >
               {/* Left Interactive Dark Console */}
               {mode === "findings" ? (
-                <div className="flex flex-col overflow-hidden rounded-2xl border border-[#1E293B] bg-[#0B172A] p-5 text-white shadow-lg">
+                <div className="platform-dark-console flex flex-col overflow-hidden rounded-2xl border border-[#1E293B] bg-[#0B172A] p-5 text-white shadow-lg">
                   <div className="flex items-center justify-between border-b border-white/10 pb-3">
                     <div>
                       <div className="text-[10px] font-bold tracking-[0.12em] text-[#5EEAD4] uppercase">
@@ -144,7 +144,7 @@ export default function SecurityAutomationDesktop() {
                   </div>
                 </div>
               ) : (
-                <div className="flex flex-col overflow-hidden rounded-2xl border border-[#1E293B] bg-[#0B172A] p-5 text-white shadow-lg">
+                <div className="platform-dark-console flex flex-col overflow-hidden rounded-2xl border border-[#1E293B] bg-[#0B172A] p-5 text-white shadow-lg">
                   <div className="flex items-center justify-between border-b border-white/10 pb-3">
                     <div>
                       <div className="text-[10px] font-bold tracking-[0.12em] text-[#5EEAD4] uppercase">

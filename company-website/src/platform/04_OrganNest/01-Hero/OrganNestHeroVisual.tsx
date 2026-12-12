@@ -75,8 +75,18 @@ export default function OrganNestHeroVisual() {
     <div
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative overflow-hidden rounded-2xl border border-[#1E293B] bg-[#0B172A] p-4 text-white shadow-[0_24px_64px_-20px_rgba(11,37,69,0.55)]"
+      className="platform-dark-console relative overflow-hidden rounded-2xl border border-[#1E293B] bg-[#0B172A] p-4 text-white shadow-[0_24px_64px_-20px_rgba(11,37,69,0.55)]"
     >
+      {/* Auto-cycle progress accent */}
+      {!reducedMotion && (
+        <motion.div
+          key={`${activeIdx}-${paused ? "p" : "r"}`}
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: paused ? 0.35 : 1 }}
+          transition={{ duration: paused ? 0.2 : 4.4, ease: "linear" }}
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left bg-[linear-gradient(90deg,#38BDF8,#2DD4BF)]"
+        />
+      )}
       {/* Window Chrome */}
       <div className="flex items-center justify-between border-b border-white/10 pb-3">
         <div className="flex items-center gap-2">

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
+import { PlatformReveal, PlatformSpotlightCard } from "../../_shared/PlatformPrimitives";
 import { NexDriftIcon } from "../shared";
 import { estateModulesData } from "./data";
 
@@ -22,7 +23,7 @@ export default function EstateModulesDesktop() {
     >
       <div className="mx-auto w-full max-w-[1320px] px-[clamp(24px,3.5vw,48px)]">
         {/* Header + Tab Switcher */}
-        <div className="flex flex-wrap items-end justify-between gap-6">
+        <PlatformReveal className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-[660px]">
             <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
               {estateModulesData.eyebrow}
@@ -63,7 +64,7 @@ export default function EstateModulesDesktop() {
               );
             })}
           </div>
-        </div>
+        </PlatformReveal>
 
         <AnimatePresence mode="wait">
           {activeTab === "coverage" ? (
@@ -98,9 +99,9 @@ export default function EstateModulesDesktop() {
               {/* Right 8 Coverage Domain Cards */}
               <div className="grid grid-cols-2 gap-3.5">
                 {estateModulesData.domains.map((domain) => (
-                  <div
+                  <PlatformSpotlightCard
                     key={domain.title}
-                    className="flex items-start gap-3.5 rounded-xl border border-[#E1E9F5] bg-white p-4 transition-shadow hover:shadow-md dark:border-[var(--border)] dark:bg-[var(--bg)]"
+                    className="liquid-glass flex items-start gap-3.5 rounded-xl p-4"
                   >
                     <span
                       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white shadow-xs"
@@ -123,7 +124,7 @@ export default function EstateModulesDesktop() {
                         ))}
                       </div>
                     </div>
-                  </div>
+                  </PlatformSpotlightCard>
                 ))}
               </div>
             </motion.div>
@@ -137,9 +138,9 @@ export default function EstateModulesDesktop() {
               className="mt-8 grid grid-cols-4 gap-4"
             >
               {estateModulesData.workspaces.map((ws) => (
-                <div
+                <PlatformSpotlightCard
                   key={ws.title}
-                  className="flex flex-col rounded-xl border border-[#E1E9F5] bg-[#F7FAFE]/75 p-5 transition-shadow hover:bg-white hover:shadow-md dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
+                  className="liquid-glass flex flex-col rounded-xl p-5"
                 >
                   <span
                     className="flex h-10 w-10 items-center justify-center rounded-lg text-white shadow-xs"
@@ -164,7 +165,7 @@ export default function EstateModulesDesktop() {
                       </li>
                     ))}
                   </ul>
-                </div>
+                </PlatformSpotlightCard>
               ))}
             </motion.div>
           )}

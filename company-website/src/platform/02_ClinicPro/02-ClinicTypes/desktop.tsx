@@ -1,136 +1,41 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import CheckIcon from "@mui/icons-material/Check";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
-import { useAppStore } from "../../../components/store/useAppStore";
+import type { PageView } from "../../../components/store/useAppStore";
+import PlatformFloatingNav from "../../_shared/PlatformFloatingNav";
 import { ClinicProIcon } from "../shared";
 import { clinicTypesData } from "./data";
 
 const CLINICPRO_SECTIONS = [
   { id: "clinicpro-types", label: "Clinic Types", accent: "#1D4ED8" },
   { id: "clinicpro-capabilities", label: "Capabilities", accent: "#0F766E" },
-  { id: "clinicpro-ai", label: "AI Administration", accent: "#16A34A" },
+  { id: "clinicpro-ai", label: "AI Administration", accent: "#0F766E" },
   { id: "clinicpro-multibranch", label: "Multi-Branch", accent: "#1D4ED8" },
   { id: "clinicpro-rollout", label: "Rollout & Advantage", accent: "#0F766E" },
 ] as const;
 
 type ViewMode = "specialties" | "challenges";
 
-export default function ClinicTypesDesktop() {
+export default function ClinicTypesDesktop({
+  onNavigate,
+}: {
+  onNavigate?: (page: PageView, hash?: string) => void;
+}) {
   const reducedMotion = useReducedMotion();
-  const setServicesSubNavActive = useAppStore((s) => s.setServicesSubNavActive);
-
-  const [showSectionBar, setShowSectionBar] = useState(false);
-  const [inViewSection, setInViewSection] = useState<string>("clinicpro-types");
   const [viewMode, setViewMode] = useState<ViewMode>("specialties");
-
-  useEffect(() => {
-    let rafId = 0;
-
-    const evaluateBar = () => {
-      rafId = 0;
-      const heroEl = document.getElementById("clinicpro-hero");
-      const rolloutEl = document.getElementById("clinicpro-rollout");
-      if (!heroEl || !rolloutEl) return;
-
-      const heroRect = heroEl.getBoundingClientRect();
-      const rolloutRect = rolloutEl.getBoundingClientRect();
-      const active = heroRect.bottom <= 12 && rolloutRect.bottom > 110;
-      setShowSectionBar(active);
-      setServicesSubNavActive(active);
-    };
-
-    const scheduleEval = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(evaluateBar);
-    };
-
-    evaluateBar();
-    window.addEventListener("scroll", scheduleEval, { passive: true });
-    window.addEventListener("resize", scheduleEval);
-
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", scheduleEval);
-      window.removeEventListener("resize", scheduleEval);
-      setServicesSubNavActive(false);
-    };
-  }, [setServicesSubNavActive]);
-
-  useEffect(() => {
-    const els = CLINICPRO_SECTIONS.map((s) => document.getElementById(s.id)).filter(
-      (el): el is HTMLElement => Boolean(el)
-    );
-    if (els.length === 0) return;
-
-    const obs = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) setInViewSection(visible[0].target.id);
-      },
-      { rootMargin: "-20% 0px -45% 0px", threshold: [0.15, 0.35, 0.6] }
-    );
-    els.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
-  }, []);
-
-  function jumpToSection(id: string) {
-    setInViewSection(id);
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-  }
 
   return (
     <>
-      <AnimatePresence>
-        {showSectionBar && (
-          <motion.div
-            initial={reducedMotion ? { opacity: 1 } : { y: -72, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={reducedMotion ? { opacity: 0 } : { y: -72, opacity: 0 }}
-            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6"
-          >
-            <div className="liquid-glass-pill pointer-events-auto relative mx-auto flex h-[54px] w-fit max-w-full items-center justify-center overflow-hidden rounded-full px-3.5">
-              <nav
-                aria-label="ClinicPro sections"
-                className="relative z-10 flex items-center gap-0.5 overflow-x-auto p-1"
-              >
-                {CLINICPRO_SECTIONS.map((sec) => {
-                  const isActive = inViewSection === sec.id;
-                  return (
-                    <button
-                      key={sec.id}
-                      type="button"
-                      onClick={() => jumpToSection(sec.id)}
-                      className={`relative inline-flex shrink-0 cursor-pointer items-center rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors ${
-                        isActive
-                          ? "font-bold text-[#0F172A] dark:text-white"
-                          : "text-[#475569] hover:text-[#0F172A] dark:text-slate-400 dark:hover:text-white"
-                      }`}
-                    >
-                      {isActive && (
-                        <motion.span
-                          layoutId="clinicProQuickNavPill"
-                          transition={{ duration: 0.22 }}
-                          className="absolute inset-x-3 bottom-0 z-10 h-0.5 rounded-full"
-                          style={{ backgroundColor: sec.accent }}
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span className="relative z-10 whitespace-nowrap">
-                        {sec.label}
-                      </span>
-                    </button>
-                  );
-                })}
-              </nav>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <PlatformFloatingNav
+        productName="ClinicPro"
+        productAccent="#0F766E"
+        heroId="clinicpro-hero"
+        endSectionId="clinicpro-rollout"
+        sections={CLINICPRO_SECTIONS}
+        layoutId="clinicProQuickNavPill"
+        onNavigate={onNavigate}
+      />
 
       <section
         id="clinicpro-types"

@@ -11,12 +11,12 @@ interface BioGatePageProps {
 
 export default function BioGatePage({ onNavigate }: BioGatePageProps) {
   return (
-    <main id="main-content" className="relative bg-white dark:bg-[var(--bg)]">
+    <>
       <BioGateHeroSection onNavigate={onNavigate} />
-      <CoreCapabilitiesSection />
+      <CoreCapabilitiesSection onNavigate={onNavigate} />
       <CommandModulesSection />
       <ConnectedEcosystemSection />
       <BioGateClosingSection onNavigate={onNavigate} />
-    </main>
+    </>
   );
 }

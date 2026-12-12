@@ -25,7 +25,7 @@ export function ClinicProPage({ onNavigate }: ClinicProPageProps) {
   return (
     <>
       <ClinicProHero onNavigate={onNavigate} />
-      <ClinicTypes />
+      <ClinicTypes onNavigate={onNavigate} />
       <CoreCapabilities />
       <AiDifferentiator />
       <MultiBranchArchitecture />

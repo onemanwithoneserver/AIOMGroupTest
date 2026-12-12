@@ -227,7 +227,7 @@ export default function GoldenStateInsightsDesktop() {
               className="mt-8 grid grid-cols-[1.25fr_1fr] items-stretch gap-6"
             >
               {/* Dark NexDrift Living Inventory Console */}
-              <div className="flex flex-col overflow-hidden rounded-2xl border border-[#1E293B] bg-[#0B172A] p-5 text-white shadow-lg">
+              <div className="platform-dark-console flex flex-col overflow-hidden rounded-2xl border border-[#1E293B] bg-[#0B172A] p-5 text-white shadow-lg">
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
                   <div>
                     <div className="text-[10px] font-bold tracking-[0.12em] text-[#5EEAD4] uppercase">
@@ -365,7 +365,7 @@ export default function GoldenStateInsightsDesktop() {
               </div>
 
               {/* Right Dark Anomalies & 14-Day Forecast Console */}
-              <div className="flex flex-col overflow-hidden rounded-2xl border border-[#1E293B] bg-[#0B172A] p-5 text-white shadow-lg">
+              <div className="platform-dark-console flex flex-col overflow-hidden rounded-2xl border border-[#1E293B] bg-[#0B172A] p-5 text-white shadow-lg">
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
                   <div>
                     <div className="text-[10px] font-bold tracking-[0.12em] text-[#5EEAD4] uppercase">

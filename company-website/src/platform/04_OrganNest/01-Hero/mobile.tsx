@@ -1,4 +1,6 @@
+import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { HoverArrow } from "../../../components/ui/HoverArrow";
+import { PlatformHeroStage } from "../../_shared/PlatformPrimitives";
 import { OrganNestIcon } from "../shared";
 import { organNestHeroData, type OrganNestSectionProps } from "./data";
 import OrganNestHeroVisual from "./OrganNestHeroVisual";
@@ -15,9 +17,27 @@ export default function OrganNestHeroMobile({
   return (
     <section
       id="organnest-hero"
-      className="hero-surface relative overflow-hidden pt-24 pb-12"
+      className="hero-surface relative overflow-hidden pt-24 pb-10"
     >
       <div className="mx-auto w-full px-5">
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-4 flex items-center gap-2 text-[12.5px] font-semibold text-[var(--text-muted)]"
+        >
+          <a
+            href="/"
+            onClick={(e) => {
+              if (!onNavigate) return;
+              e.preventDefault();
+              onNavigate("home");
+            }}
+          >
+            Home
+          </a>
+          <span aria-hidden="true">/</span>
+          <span className="text-[#1D4ED8] dark:text-sky-300">OrganNest</span>
+        </nav>
+
         <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/75 bg-white/90 py-1 pr-3 pl-1.5 text-[10.5px] font-bold tracking-[0.08em] text-[#0F172A] uppercase dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
           <span className="grid h-5 w-5 place-items-center rounded-full bg-[#0F766E] text-white">
             <OrganNestIcon name="eco" size={12} />
@@ -25,14 +45,14 @@ export default function OrganNestHeroMobile({
           <span>{organNestHeroData.eyebrow}</span>
         </div>
 
-        <h1 className="mt-4 font-display text-[32px] leading-[1.08] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+        <h1 className="mt-3.5 font-display text-[32px] leading-[1.08] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white">
           <span className="block">{organNestHeroData.headlineTop}</span>
           <span className="block bg-[linear-gradient(90deg,#1D4ED8,#0D9488)] bg-clip-text text-transparent">
             {organNestHeroData.headlineAccent}
           </span>
         </h1>
 
-        <p className="mt-3 text-[15px] leading-[1.6] text-[#334155] dark:text-slate-200">
+        <p className="mt-3 text-[14.5px] leading-[1.65] text-[#334155] dark:text-slate-200">
           {organNestHeroData.subtitle}
         </p>
 
@@ -40,10 +60,10 @@ export default function OrganNestHeroMobile({
           <button
             type="button"
             onClick={scrollToMarketplace}
-            className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#0F766E] px-5 font-display text-[13.5px] font-bold text-white shadow-md"
+            className="liquid-glass-cta group inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] px-5 text-[14px] font-semibold text-white"
           >
             <span>{organNestHeroData.primaryCta}</span>
-            <HoverArrow size={14} />
+            <HoverArrow size={15} />
           </button>
           <a
             href="/contact"
@@ -52,15 +72,38 @@ export default function OrganNestHeroMobile({
               e.preventDefault();
               onNavigate("contact");
             }}
-            className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-5 font-display text-[13.5px] font-bold text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-[#CBD5E1] bg-white/90 px-5 text-[14px] font-semibold text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"
           >
-            <span>{organNestHeroData.secondaryCta}</span>
-            <HoverArrow size={14} />
+            {organNestHeroData.secondaryCta}
           </a>
         </div>
 
-        <div className="mt-7">
-          <OrganNestHeroVisual />
+        <div className="mt-6 space-y-2 border-t border-[#CBD5E1]/75 pt-4 dark:border-slate-700/75">
+          {organNestHeroData.standards.map((item) => (
+            <div key={item.title} className="flex items-center gap-2">
+              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-[#0F766E] text-white">
+                <VerifiedOutlinedIcon sx={{ fontSize: 12 }} aria-hidden="true" />
+              </span>
+              <span className="text-[12.5px] font-bold text-[#0F172A] dark:text-white">
+                {item.title}
+              </span>
+              <span className="text-[12px] text-[#475569] dark:text-slate-300">
+                · {item.detail}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-6">
+          <PlatformHeroStage
+            variant="organnest"
+            consoleLabel="Marketplace"
+            meshLabel="3D Biosphere"
+            height3DClass="h-[290px]"
+            enableTilt={false}
+          >
+            <OrganNestHeroVisual />
+          </PlatformHeroStage>
         </div>
       </div>
     </section>

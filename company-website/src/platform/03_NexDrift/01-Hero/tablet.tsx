@@ -3,6 +3,7 @@ import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { motion } from "motion/react";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
 import { HoverArrow } from "../../../components/ui/HoverArrow";
+import { PlatformHeroStage } from "../../_shared/PlatformPrimitives";
 import { nexDriftHeroData, type NexDriftSectionProps } from "./data";
 import NexDriftHeroVisual from "./NexDriftHeroVisual";
 
@@ -110,7 +111,15 @@ export default function NexDriftHeroTablet({
         </div>
 
         <div className="mt-9">
-          <NexDriftHeroVisual />
+          <PlatformHeroStage
+            variant="nexdrift"
+            consoleLabel="Live Drift Console"
+            meshLabel="3D Golden Shield"
+            height3DClass="h-[350px]"
+            enableTilt={false}
+          >
+            <NexDriftHeroVisual />
+          </PlatformHeroStage>
         </div>
       </div>
     </section>
