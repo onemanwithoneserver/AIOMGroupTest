@@ -45,9 +45,9 @@ export default function ClinicalWorkflowsDesktop() {
           </div>
 
           <div
-            role="tablist"
+            role="group"
             aria-label="Clinical workflow views"
-            className="inline-flex flex-wrap items-center gap-1 rounded-full border border-[#DCE7F6] bg-[#F7FAFE] p-1 dark:border-slate-800 dark:bg-slate-900"
+            className="medisys-pathway-options"
           >
             {CLINICAL_TABS.map((tab) => {
               const isSelected = activeTab === tab.id;
@@ -55,35 +55,23 @@ export default function ClinicalWorkflowsDesktop() {
                 <button
                   key={tab.id}
                   type="button"
-                  role="tab"
-                  aria-selected={isSelected}
+                  aria-pressed={isSelected}
+                  aria-controls="medisys-clinical-content"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`relative cursor-pointer rounded-full px-4 py-2 text-[12.5px] font-bold transition-colors ${
-                    isSelected
-                      ? "text-white"
-                      : "text-[#475569] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
-                  }`}
+                  className="medisys-pathway-tab"
                 >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="clinicalOpsTabPill"
-                      transition={{ type: "spring", stiffness: 380, damping: 28 }}
-                      className="absolute inset-0 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)] shadow-xs"
-                    />
-                  )}
-                  <span className="relative z-10">{tab.label}</span>
+                  {tab.label}
                 </button>
               );
             })}
           </div>
         </div>
 
-        <div className="mt-9">
+        <div id="medisys-clinical-content" className="mt-9">
           <AnimatePresence mode="wait">
             {activeTab === "specialties" && (
               <motion.div
                 key="specialties"
-                role="tabpanel"
                 initial={reducedMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
@@ -143,7 +131,7 @@ export default function ClinicalWorkflowsDesktop() {
                   )}
                 </div>
 
-                <p className="mt-5 text-[12px] text-[#64748B] dark:text-slate-400">
+                <p className="mt-5 text-[12px] text-[#475569] dark:text-slate-300">
                   Workflow examples — specialty-specific clinical functionality is
                   validated during discovery.
                 </p>
@@ -153,7 +141,6 @@ export default function ClinicalWorkflowsDesktop() {
             {activeTab === "diagnostics" && (
               <motion.div
                 key="diagnostics"
-                role="tabpanel"
                 initial={reducedMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
@@ -247,7 +234,6 @@ export default function ClinicalWorkflowsDesktop() {
             {activeTab === "traceability" && (
               <motion.div
                 key="traceability"
-                role="tabpanel"
                 initial={reducedMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
@@ -277,7 +263,7 @@ export default function ClinicalWorkflowsDesktop() {
                           <div
                             className="pointer-events-none absolute inset-0"
                             style={{
-                              background: `linear-gradient(110deg, ${accent}ee 0%, ${accent}cc 65%, ${accent}88 100%)`,
+                              background: `linear-gradient(110deg, #0B3345 0%, #0B3345 65%, ${accent}ee 100%)`,
                             }}
                           />
                           <div className="relative z-10 flex items-center gap-3">
@@ -319,7 +305,7 @@ export default function ClinicalWorkflowsDesktop() {
                                     </span>
                                   )}
                                 </div>
-                                <div className="text-[11.5px] text-[#64748B] dark:text-slate-400">
+                                <div className="text-[11.5px] text-[#475569] dark:text-slate-300">
                                   {row.detail}
                                 </div>
                               </div>
@@ -349,7 +335,7 @@ export default function ClinicalWorkflowsDesktop() {
                         <div className="truncate font-display text-[12.5px] font-bold text-[#0F172A] dark:text-white">
                           {item.title}
                         </div>
-                        <div className="truncate text-[10.5px] text-[#64748B] dark:text-slate-400">
+                        <div className="truncate text-[10.5px] text-[#475569] dark:text-slate-300">
                           {item.detail}
                         </div>
                       </div>

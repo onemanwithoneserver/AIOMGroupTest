@@ -1,31 +1,21 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { assetUrl } from "../../../components/data/siteData";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
 import { MedisysIcon } from "../shared";
 import { patientJourneyData, type CarePathway } from "./data";
 
-type PathwayFilter = "all" | CarePathway["id"];
-
 export default function PatientJourneyDesktop() {
   const reducedMotion = useReducedMotion();
-  const [pathwayFilter, setPathwayFilter] = useState<PathwayFilter>("all");
+  const [pathwayFilter, setPathwayFilter] = useState<CarePathway["id"]>("opd");
   const [activeStepNum, setActiveStepNum] = useState<number>(1);
 
   const activePathway = patientJourneyData.pathways.find(
     (p) => p.id === pathwayFilter
   );
-  const activeStep =
-    patientJourneyData.steps.find((s) => s.num === activeStepNum) ??
-    patientJourneyData.steps[0];
-
-  const pathwayTabs: { id: PathwayFilter; label: string; accent: string }[] = [
-    { id: "all", label: "All 8 Stages", accent: "#1D4ED8" },
-    { id: "opd", label: "OPD Pathway", accent: "#1D4ED8" },
-    { id: "ipd", label: "IPD Pathway", accent: "#0F766E" },
-    { id: "emergency", label: "Emergency Pathway", accent: "#0B2545" },
-  ];
+  const activeStep = patientJourneyData.steps.find(
+    (s) => s.num === activeStepNum && activePathway?.activeSteps.includes(s.num)
+  ) ?? patientJourneyData.steps.find((s) => activePathway?.activeSteps.includes(s.num));
 
   return (
     <>
@@ -37,50 +27,30 @@ export default function PatientJourneyDesktop() {
           {/* Header + Pathway Filter Tabs */}
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-[660px]">
-              <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
+              <div className="text-[13px] font-semibold text-[#476B70] dark:text-teal-200">
                 {patientJourneyData.eyebrow}
               </div>
               <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-white">
                 Captured Once, Used Everywhere
               </h2>
-              <p className="mt-2.5 text-[15px] leading-[1.65] text-[#475569] dark:text-slate-300">
-                Registration to discharge on a single continuous record — select a
-                pathway to trace its clinical flow.
-              </p>
             </div>
 
             <div
-              role="tablist"
+              role="group"
               aria-label="Care pathways"
-              className="inline-flex flex-wrap items-center gap-1 rounded-full border border-[#DCE7F6] bg-white p-1 shadow-2xs dark:border-slate-800 dark:bg-slate-900"
+              className="medisys-pathway-options"
             >
-              {pathwayTabs.map((tab) => {
-                const isSelected = pathwayFilter === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => setPathwayFilter(tab.id)}
-                    className={`relative cursor-pointer rounded-full px-4 py-2 text-[12.5px] font-bold transition-colors ${
-                      isSelected
-                        ? "text-white"
-                        : "text-[#475569] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
-                    }`}
-                  >
-                    {isSelected && (
-                      <motion.span
-                        layoutId="journeyPathwayTab"
-                        transition={{ type: "spring", stiffness: 380, damping: 28 }}
-                        className="absolute inset-0 rounded-full"
-                        style={{ backgroundColor: tab.accent }}
-                      />
-                    )}
-                    <span className="relative z-10">{tab.label}</span>
-                  </button>
-                );
-              })}
+              {patientJourneyData.pathways.map((pathway) => (
+                <button
+                  key={pathway.id}
+                  type="button"
+                  aria-pressed={pathwayFilter === pathway.id}
+                  onClick={() => setPathwayFilter(pathway.id)}
+                  className="medisys-pathway-tab"
+                >
+                  {pathway.title}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -97,34 +67,34 @@ export default function PatientJourneyDesktop() {
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.9, ease: "easeOut" }}
                 style={{ transformOrigin: "left" }}
-                className="h-full w-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)]"
+                className="h-full w-full bg-[linear-gradient(90deg,#769496_0%,#B3C9C6_100%)]"
               />
             </div>
 
             <div className="relative z-10 grid grid-cols-8 gap-3">
-              {patientJourneyData.steps.map((step, idx) => {
-                const included =
-                  !activePathway || activePathway.activeSteps.includes(step.num);
-                const isFocused = activeStepNum === step.num;
-                const accent = idx < 4 ? "#1D4ED8" : "#0F766E";
+              {patientJourneyData.steps.map((step) => {
+                const included = activePathway?.activeSteps.includes(step.num) ?? false;
+                const isFocused = activeStep?.num === step.num;
 
                 return (
                   <motion.button
                     key={step.num}
                     type="button"
+                    disabled={!included}
+                    aria-pressed={included ? isFocused : undefined}
+                    aria-controls="medisys-stage-detail"
+                    data-included={included}
                     onClick={() => setActiveStepNum(step.num)}
                     onMouseEnter={() => setActiveStepNum(step.num)}
                     animate={{
-                      opacity: included ? 1 : 0.28,
-                      y: isFocused && included ? -4 : 0,
+                      y: !reducedMotion && isFocused ? -4 : 0,
                     }}
                     transition={{ duration: 0.2 }}
-                    className="group flex cursor-pointer flex-col items-center text-center"
+                    className="medisys-stage-button group flex cursor-pointer flex-col items-center text-center disabled:cursor-default"
                   >
                     <div className="relative pt-2.5 pb-3.5">
                       <span
-                        className="absolute top-0 left-1/2 z-20 grid h-6 w-6 -translate-x-1/2 place-items-center rounded-full border-2 border-[#F7FAFE] font-display text-[11px] font-bold text-white dark:border-slate-900"
-                        style={{ backgroundColor: accent }}
+                        className="medisys-stage-badge absolute top-0 left-1/2 z-20 grid h-6 w-6 -translate-x-1/2 place-items-center rounded-full border-2 border-[#F7FAFE] font-display text-[11px] font-bold text-white dark:border-slate-900"
                       >
                         {step.num}
                       </span>
@@ -132,39 +102,42 @@ export default function PatientJourneyDesktop() {
                       <div
                         className={`h-[86px] w-[86px] overflow-hidden rounded-full border-2 bg-white p-1 transition-all dark:bg-slate-900 ${
                           isFocused
-                            ? "border-[#1D4ED8] shadow-[0_14px_28px_-10px_rgba(29,78,216,0.38)]"
+                            ? "border-[#5F8588] shadow-[0_14px_28px_-10px_rgba(48,85,91,0.24)]"
                             : "border-[#DCE7F6] shadow-xs dark:border-slate-700"
                         }`}
                       >
                         <img
                           src={assetUrl(step.image)}
-                          alt={step.title}
+                          alt=""
                           loading="lazy"
                           className="h-full w-full rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
                         />
                       </div>
 
                       <span
-                        className="absolute bottom-0 left-1/2 z-20 grid h-8 w-8 -translate-x-1/2 place-items-center rounded-full border-2 border-white text-white shadow-sm dark:border-slate-900"
-                        style={{ backgroundColor: accent }}
+                        className="medisys-stage-badge absolute bottom-0 left-1/2 z-20 grid h-8 w-8 -translate-x-1/2 place-items-center rounded-full border-2 border-white text-white shadow-sm dark:border-slate-900"
                       >
                         <MedisysIcon name={step.icon} size={15} />
                       </span>
                     </div>
 
                     <div
-                      className={`mt-1 font-display text-[13px] font-bold leading-snug transition-colors ${
+                      className={`medisys-stage-title mt-1 font-display text-[13px] font-bold leading-snug transition-colors ${
                         isFocused
-                          ? "text-[#1D4ED8] dark:text-sky-300"
+                          ? "text-[#315F61] dark:text-teal-200"
                           : "text-[#0F172A] dark:text-white"
                       }`}
                     >
                       {step.title}
                     </div>
+                    {!included && <span className="sr-only">Not included in this pathway</span>}
                   </motion.button>
                 );
               })}
             </div>
+            <p className="mt-4 text-[12px] text-[#526679] dark:text-slate-300">
+              Crossed-out stages are not included in the selected pathway.
+            </p>
           </div>
 
           {/* Live Stage / Pathway Inspector + Shared Data Strip */}
@@ -172,79 +145,53 @@ export default function PatientJourneyDesktop() {
             <div className="col-span-7 flex flex-col justify-between rounded-2xl border border-[#E1E9F5] bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900/90">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={activePathway ? activePathway.id : `step-${activeStep.num}`}
+                  key={activePathway?.id}
                   initial={reducedMotion ? false : { opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
                   transition={{ duration: 0.2 }}
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#0F766E] dark:text-teal-300">
-                      <span className="grid h-6 w-6 place-items-center rounded-md bg-[#0F766E] text-white">
-                        <MedisysIcon
-                          name={activePathway ? activePathway.icon : activeStep.icon}
-                          size={14}
-                        />
+                    <span className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#315F61] dark:text-teal-200">
+                      <span className="medisys-stage-badge grid h-6 w-6 place-items-center rounded-md text-white">
+                        {activePathway && <MedisysIcon name={activePathway.icon} size={14} />}
                       </span>
-                      <span>
-                        {activePathway
-                          ? `${activePathway.title} Flow`
-                          : `Stage ${activeStep.num}: ${activeStep.title}`}
-                      </span>
+                      <span>{activePathway?.title} Flow</span>
                     </span>
-                    <span className="rounded-full bg-[#EEF3FD] px-3 py-0.5 text-[11px] font-bold text-[#1D4ED8] dark:bg-sky-950 dark:text-sky-300">
-                      {activePathway
-                        ? `${activePathway.activeSteps.length} Connected Steps`
-                        : "Zero Duplicate Entry"}
+                    <span className="rounded-full bg-[#E8F0F0] px-3 py-0.5 text-[11px] font-bold text-[#315F61] dark:bg-slate-800 dark:text-teal-200">
+                      {activePathway?.activeSteps.length} Connected Steps
                     </span>
                   </div>
 
                   <p className="mt-3 text-[14.5px] leading-[1.68] text-[#334155] dark:text-slate-200">
-                    {activePathway ? activePathway.flow : activeStep.detail}
+                    {activePathway?.flow}
                   </p>
+                  {activeStep && (
+                    <p id="medisys-stage-detail" aria-live="polite" className="mt-3 border-t border-[#E1E9F5] pt-3 text-[13px] leading-relaxed text-[#475569] dark:border-slate-700 dark:text-slate-300">
+                      <strong className="text-[#0F172A] dark:text-white">
+                        Stage {activeStep.num}: {activeStep.title}.
+                      </strong>{" "}
+                      {activeStep.detail}
+                    </p>
+                  )}
                 </motion.div>
               </AnimatePresence>
-
-              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#E1E9F5] pt-3.5 text-[12px] font-semibold text-[#475569] dark:border-slate-800 dark:text-slate-300">
-                <span className="text-[#0F172A] dark:text-white">Quick pathways:</span>
-                {patientJourneyData.pathways.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() =>
-                      setPathwayFilter(pathwayFilter === p.id ? "all" : p.id)
-                    }
-                    className={`inline-flex cursor-pointer items-center gap-1 rounded-full border px-3 py-1 text-[11.5px] font-semibold transition-colors ${
-                      pathwayFilter === p.id
-                        ? "border-[#1D4ED8] bg-[#EEF3FD] text-[#1D4ED8] dark:border-sky-400 dark:bg-sky-950 dark:text-sky-300"
-                        : "border-[#E1E9F5] bg-[#F7FAFE] text-[#475569] hover:border-[#1D4ED8]/40 hover:text-[#1D4ED8] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                    }`}
-                  >
-                    <span>{p.title}</span>
-                    <ArrowForwardIcon sx={{ fontSize: 12 }} aria-hidden="true" />
-                  </button>
-                ))}
-              </div>
             </div>
 
             <div className="col-span-5 flex flex-col justify-between rounded-2xl border border-[#E1E9F5] bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900/90">
-              <div className="flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#1D4ED8] dark:text-sky-300">
-                <span className="grid h-6 w-6 place-items-center rounded-md bg-[#1D4ED8] text-white">
+              <div className="flex items-center gap-2 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#476B70] dark:text-teal-200">
+                <span className="medisys-stage-badge grid h-6 w-6 place-items-center rounded-md text-white">
                   <MedisysIcon name="storage" size={14} />
                 </span>
                 <span>Shared Across Every Step</span>
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
-                {patientJourneyData.sharedItems.map((item, idx) => (
+                {patientJourneyData.sharedItems.map((item) => (
                   <span
                     key={item.label}
                     className="inline-flex items-center gap-2 rounded-lg border border-[#E1E9F5] bg-[#F7FAFE] py-1.5 pr-3 pl-1.5 text-[12px] font-semibold text-[#0F172A] dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-100"
                   >
-                    <span
-                      className={`grid h-5 w-5 place-items-center rounded-md text-white ${
-                        idx % 2 === 0 ? "bg-[#1D4ED8]" : "bg-[#0F766E]"
-                      }`}
-                    >
+                    <span className="medisys-stage-badge grid h-5 w-5 place-items-center rounded-md text-white">
                       <MedisysIcon name={item.icon} size={13} />
                     </span>
                     <span>{item.label}</span>

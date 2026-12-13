@@ -26,8 +26,11 @@ export default function HospitalEcosystemMobile({
             Hospital Platform
           </span>
         </h2>
+        <p className="mt-3 text-[14px] leading-relaxed text-[#475569] dark:text-slate-300">
+          {hospitalHubData.subtitle}
+        </p>
 
-        <div className="mt-4 flex gap-2">
+        <div className="mt-5 flex flex-wrap gap-2" aria-label="Platform architecture views">
           {([
             { id: "hub", label: "10 Modules" },
             { id: "suite", label: "PulseNeX Suite" },
@@ -35,8 +38,9 @@ export default function HospitalEcosystemMobile({
             <button
               key={tab.id}
               type="button"
+              aria-pressed={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`rounded-full border px-3.5 py-1.5 text-[12px] font-bold ${
+              className={`min-h-[40px] rounded-full border px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
                 activeTab === tab.id
                   ? "border-transparent bg-[#1D4ED8] text-white"
                   : "border-[#E1E9F5] bg-white text-[#475569] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
@@ -47,22 +51,28 @@ export default function HospitalEcosystemMobile({
           ))}
         </div>
 
-        <div className="mt-5 space-y-2.5">
+        <div className={activeTab === "hub" ? "mt-6 grid grid-cols-2 gap-2.5" : "mt-6 space-y-2.5"}>
           {activeTab === "hub"
             ? [...hospitalHubData.leftModules, ...hospitalHubData.rightModules].map(
                 (mod) => (
                   <div
                     key={mod.id}
-                    className="flex items-center gap-3 rounded-xl border border-[#E1E9F5] bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900"
+                    className="flex min-w-0 flex-col items-start rounded-2xl border border-[#E1E9F5] bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
                   >
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#1D4ED8] font-display text-[11px] font-bold text-white">
-                      {mod.num}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="truncate font-display text-[13px] font-bold text-[#0F172A] dark:text-white">
-                        {mod.title}
-                      </div>
+                    <div className="flex w-full items-center justify-between gap-2">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#1D4ED8] text-white">
+                        <MedisysIcon name={mod.icon} size={18} />
+                      </span>
+                      <span className="text-[11px] font-bold tracking-[0.08em] text-[#64748B] dark:text-slate-400">
+                        {mod.num}
+                      </span>
                     </div>
+                    <div className="mt-3 font-display text-[13px] font-bold leading-snug text-[#0F172A] dark:text-white">
+                      {mod.title}
+                    </div>
+                    <p className="mt-1.5 text-[11px] leading-relaxed text-[#475569] dark:text-slate-300">
+                      {mod.detail}
+                    </p>
                   </div>
                 )
               )

@@ -24,8 +24,11 @@ export default function ClinicalWorkflowsMobile() {
           Department Workflows,{" "}
           <span className="text-[#1D4ED8] dark:text-sky-400">Built to Connect</span>
         </h2>
+        <p className="mt-3 text-[14px] leading-relaxed text-[#475569] dark:text-slate-300">
+          Explore how clinical teams, diagnostics and inventory work together.
+        </p>
 
-        <div className="mt-4 flex flex-wrap gap-1.5">
+        <div className="medisys-pathway-options mt-5" role="group" aria-label="Clinical workflow views">
           {([
             { id: "specialties", label: "Specialties" },
             { id: "diagnostics", label: "Diagnostics" },
@@ -34,19 +37,17 @@ export default function ClinicalWorkflowsMobile() {
             <button
               key={tab.id}
               type="button"
+              aria-pressed={activeTab === tab.id}
+              aria-controls="medisys-clinical-content"
               onClick={() => setActiveTab(tab.id)}
-              className={`rounded-full border px-3.5 py-1.5 text-[12px] font-bold ${
-                activeTab === tab.id
-                  ? "border-transparent bg-[#1D4ED8] text-white"
-                  : "border-[#E1E9F5] bg-[#F7FAFE] text-[#475569] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
-              }`}
+              className="medisys-pathway-tab"
             >
               {tab.label}
             </button>
           ))}
         </div>
 
-        <div className="mt-5">
+        <div id="medisys-clinical-content" className="mt-5">
           {activeTab === "specialties" && (
             <div className="space-y-2.5">
               {specialtiesData.cards.map((card) => (
@@ -66,9 +67,9 @@ export default function ClinicalWorkflowsMobile() {
                     >
                       <MedisysIcon name={card.icon} size={16} />
                     </span>
-                    <span className="font-display text-[14px] font-bold">
+                    <h3 className="font-display text-[14px] font-bold">
                       {card.title}
-                    </span>
+                    </h3>
                   </div>
                   <p
                     className={`mt-1.5 text-[12px] leading-[1.55] ${
@@ -115,9 +116,9 @@ export default function ClinicalWorkflowsMobile() {
                   key={col.num}
                   className="rounded-xl border border-[#E1E9F5] bg-[#F7FAFE] p-4 dark:border-slate-800 dark:bg-slate-900"
                 >
-                  <div className="font-display text-[14.5px] font-bold text-[#1D4ED8] dark:text-sky-300">
+                  <h3 className="font-display text-[14.5px] font-bold text-[#1D4ED8] dark:text-sky-300">
                     {col.title} — {col.subtitle}
-                  </div>
+                  </h3>
                   <ul className="mt-2.5 space-y-1.5 text-[12px] text-[#334155] dark:text-slate-300">
                     {col.rows.map((r) => (
                       <li key={r.title}>

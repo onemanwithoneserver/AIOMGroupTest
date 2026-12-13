@@ -7,6 +7,7 @@ import IntelligenceGovernance from "./06-IntelligenceGovernance";
 import MedisysCertifications from "./07-Certifications";
 import MedisysClosing from "./07-ClosingCTA";
 import type { PageView } from "../../components/store/useAppStore";
+import "./medisys-experience.css";
 
 export {
   MedisysHero,
@@ -27,13 +28,15 @@ export function MedisysPage({ onNavigate }: MedisysPageProps) {
   return (
     <>
       <MedisysHero onNavigate={onNavigate} />
-      <PatientJourney onNavigate={onNavigate} />
-      <ClinicalWorkflows />
-      <HospitalEcosystem onNavigate={onNavigate} />
-      <ConnectedExtensions />
-      <IntelligenceGovernance />
-      <MedisysCertifications />
-      <MedisysClosing onNavigate={onNavigate} />
+      <div className="medisys-experience">
+        <PatientJourney onNavigate={onNavigate} />
+        <ClinicalWorkflows />
+        <HospitalEcosystem onNavigate={onNavigate} />
+        <ConnectedExtensions />
+        <IntelligenceGovernance />
+        <MedisysCertifications />
+        <MedisysClosing onNavigate={onNavigate} />
+      </div>
     </>
   );
 }

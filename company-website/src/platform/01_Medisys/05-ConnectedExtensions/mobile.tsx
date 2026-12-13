@@ -1,4 +1,5 @@
 import { assetUrl } from "../../../components/data/siteData";
+import { MedisysIcon } from "../shared";
 import { easyDocData, lataData } from "./data";
 
 export default function ConnectedExtensionsMobile() {
@@ -18,19 +19,27 @@ export default function ConnectedExtensionsMobile() {
               Built into MEDISYS
             </span>
           </h2>
+          <p className="mt-3 text-[14px] leading-relaxed text-[#475569] dark:text-slate-300">
+            {lataData.subtitle}
+          </p>
 
-          <div className="mt-5 space-y-3">
+          <div className="mt-6 grid gap-2.5">
             {lataData.benefits.map((b) => (
               <div
                 key={b.num}
-                className="border-t border-[#E1E9F5] pt-3 dark:border-slate-800"
+                className="flex gap-3 rounded-2xl border border-[#E1E9F5] bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
               >
-                <div className="font-display text-[14px] font-bold text-[#0F172A] dark:text-white">
-                  {b.num} · {b.title}
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#e6f4f3] text-[#0F766E] dark:bg-teal-950 dark:text-teal-300">
+                  <MedisysIcon name={b.icon} size={20} />
+                </span>
+                <div>
+                  <div className="font-display text-[14px] font-bold text-[#0F172A] dark:text-white">
+                    {b.title}
+                  </div>
+                  <p className="mt-1 text-[12px] leading-relaxed text-[#475569] dark:text-slate-300">
+                    {b.detail}
+                  </p>
                 </div>
-                <p className="mt-0.5 text-[12px] text-[#475569] dark:text-slate-300">
-                  {b.detail}
-                </p>
               </div>
             ))}
           </div>

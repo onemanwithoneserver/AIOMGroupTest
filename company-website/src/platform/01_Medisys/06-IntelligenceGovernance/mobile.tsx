@@ -23,8 +23,11 @@ export default function IntelligenceGovernanceMobile() {
           Visibility, Control &{" "}
           <span className="text-[#1D4ED8] dark:text-sky-400">Phased Go-Live</span>
         </h2>
+        <p className="mt-3 text-[14px] leading-relaxed text-[#475569] dark:text-slate-300">
+          Bring operational insights, security and implementation into focus.
+        </p>
 
-        <div className="mt-4 flex flex-wrap gap-1.5">
+        <div className="mt-5 flex flex-wrap gap-1.5" aria-label="Analytics and governance views">
           {([
             { id: "analytics", label: "Analytics" },
             { id: "governance", label: "Security" },
@@ -33,8 +36,9 @@ export default function IntelligenceGovernanceMobile() {
             <button
               key={tab.id}
               type="button"
+              aria-pressed={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`rounded-full border px-3.5 py-1.5 text-[12px] font-bold ${
+              className={`min-h-[40px] rounded-full border px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
                 activeTab === tab.id
                   ? "border-transparent bg-[#1D4ED8] text-white"
                   : "border-[#E1E9F5] bg-white text-[#475569] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"

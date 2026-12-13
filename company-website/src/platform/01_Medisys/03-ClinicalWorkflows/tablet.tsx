@@ -26,7 +26,7 @@ export default function ClinicalWorkflowsTablet() {
           <span className="text-[#1D4ED8] dark:text-sky-400">Built to Connect</span>
         </h2>
 
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="medisys-pathway-options mt-5" role="group" aria-label="Clinical workflow views">
           {([
             { id: "specialties", label: "Hospital Specialties" },
             { id: "diagnostics", label: "Diagnostics Pipeline" },
@@ -35,19 +35,17 @@ export default function ClinicalWorkflowsTablet() {
             <button
               key={tab.id}
               type="button"
+              aria-pressed={activeTab === tab.id}
+              aria-controls="medisys-clinical-content"
               onClick={() => setActiveTab(tab.id)}
-              className={`cursor-pointer rounded-full border px-4 py-1.5 text-[12.5px] font-bold ${
-                activeTab === tab.id
-                  ? "border-transparent bg-[#1D4ED8] text-white"
-                  : "border-[#E1E9F5] bg-[#F7FAFE] text-[#475569] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
-              }`}
+              className="medisys-pathway-tab"
             >
               {tab.label}
             </button>
           ))}
         </div>
 
-        <div className="mt-7">
+        <div id="medisys-clinical-content" className="mt-7">
           {activeTab === "specialties" && (
             <div className="grid grid-cols-2 gap-4">
               {specialtiesData.cards.map((card) => (
@@ -67,13 +65,13 @@ export default function ClinicalWorkflowsTablet() {
                     >
                       <MedisysIcon name={card.icon} size={18} />
                     </span>
-                    <div
+                    <h3
                       className={`font-display text-[15px] font-bold ${
                         card.highlight ? "text-white" : "text-[#0F172A] dark:text-white"
                       }`}
                     >
                       {card.title}
-                    </div>
+                    </h3>
                   </div>
                   <p
                     className={`mt-2.5 text-[12.5px] leading-[1.58] ${
@@ -128,9 +126,9 @@ export default function ClinicalWorkflowsTablet() {
                   key={col.num}
                   className="rounded-2xl border border-[#E1E9F5] bg-[#F7FAFE] p-4 dark:border-slate-800 dark:bg-slate-900"
                 >
-                  <div className="font-display text-[15px] font-bold text-[#1D4ED8] dark:text-sky-300">
+                  <h3 className="font-display text-[15px] font-bold text-[#1D4ED8] dark:text-sky-300">
                     {col.title}
-                  </div>
+                  </h3>
                   <div className="mt-3 space-y-2">
                     {col.rows.map((r) => (
                       <div
@@ -140,7 +138,7 @@ export default function ClinicalWorkflowsTablet() {
                         <div className="font-display text-[12px] font-bold text-[#0F172A] dark:text-white">
                           {r.title}
                         </div>
-                        <div className="text-[11px] text-[#64748B] dark:text-slate-400">
+                        <div className="text-[11px] text-[#475569] dark:text-slate-300">
                           {r.detail}
                         </div>
                       </div>
