@@ -334,6 +334,7 @@ export const enterpriseProducts: EnterpriseProduct[] = [
   {
     name: "ClinicPro",
     tagline: "Smart Clinic Operations. Connected Care.",
+    logo: "/images/products/ClinicPro.png",
     domainBadge: "Clinic OS",
     accent: "#65a30d",
     summary:
@@ -347,6 +348,7 @@ export const enterpriseProducts: EnterpriseProduct[] = [
   {
     name: "OrganNest",
     tagline: "From Our Farms to Your Homes.",
+    logo: "/images/products/Organest.png",
     domainBadge: "Agri-Commerce",
     accent: "#0F766E",
     summary:

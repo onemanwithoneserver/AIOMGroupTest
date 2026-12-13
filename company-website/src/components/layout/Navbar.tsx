@@ -824,13 +824,34 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             transition={{ duration: 0.16, ease: "easeOut" }}
             onMouseEnter={() => openDropdown(openMenu)}
             onMouseLeave={scheduleCloseDropdown}
-            className={`relative mx-auto mt-2.5 hidden max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[18px] border border-[#E1E9F5]/90 bg-white/95 p-5 shadow-[0_26px_64px_-16px_rgba(15,23,42,0.22)] ring-1 ring-black/[0.025] backdrop-blur-xl lg:block dark:border-slate-700/80 dark:bg-slate-900/95 dark:ring-white/[0.04] ${
+            className={`relative mx-auto mt-2.5 hidden max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[18px] border border-[#E1E9F5]/90 bg-white/95 shadow-[0_26px_64px_-16px_rgba(15,23,42,0.22)] ring-1 ring-black/[0.025] backdrop-blur-xl lg:block dark:border-slate-700/80 dark:bg-slate-900/95 dark:ring-white/[0.04] ${
+              openMenu === "services" ? "p-0" : "p-5"
+            } ${
               openMenu === "rd" ? "max-w-[540px]" : "max-w-[1060px]"
             }`}
           >
             {openMenu === "services" ? (
-              <div id="services-mega-menu">
-                <div className="grid grid-cols-4 gap-2">
+              <div id="services-mega-menu" aria-label="Services">
+                <div className="flex items-center justify-between gap-6 border-b border-[#E2EAF5] bg-[linear-gradient(115deg,#F0F6FF_0%,#F7FBFC_65%,#EFFAF7_100%)] px-7 py-5 dark:border-slate-700/80 dark:bg-none dark:bg-slate-800/60">
+                  <div>
+                    <h2 className="font-display text-[20px] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+                      Ideas to impact, together.
+                    </h2>
+                  </div>
+                  <a
+                    href={assetUrl("/services")}
+                    onClick={(e) => {
+                      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                      e.preventDefault();
+                      handleNavClick("services", "/services");
+                    }}
+                    className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-[#BFCFE7] bg-white px-4 py-2.5 text-[12px] font-bold text-[#1D4ED8] shadow-sm transition-colors hover:border-[#1D4ED8] hover:bg-[#EFF6FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] dark:border-slate-600 dark:bg-slate-800 dark:text-sky-300 dark:hover:border-sky-400"
+                  >
+                    Explore all services
+                    <HoverArrow size={14} />
+                  </a>
+                </div>
+                <div className="grid grid-cols-3 gap-2 p-4">
                   {serviceCatalog.map((service) => (
                       <a
                         key={service.id}
@@ -841,25 +862,25 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                           e.stopPropagation();
                           handleServiceSelect(service.id);
                         }}
-                        className="group flex min-w-0 items-start gap-3 rounded-xl border border-transparent p-3 transition-colors hover:border-[#D5E2F8] hover:bg-[#F3F7FD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] dark:hover:border-slate-700 dark:hover:bg-slate-800"
+                        className="group relative flex min-h-[96px] min-w-0 items-start gap-3 rounded-xl border border-transparent p-4 transition-all duration-200 hover:border-[#D8E5F6] hover:bg-[#F5F9FF] hover:shadow-[0_8px_24px_-16px_rgba(37,99,235,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] dark:hover:border-slate-700 dark:hover:bg-slate-800"
                       >
                         <Icon3D
                           name={service.icon}
-                          size={36}
+                          size={40}
                           bgGradient={service.color}
                           flat
                         />
-                        <div className="min-w-0 flex-1">
-                          <div className="font-display text-[13.5px] font-bold leading-snug text-[#0F172A] dark:text-white">
+                        <div className="min-w-0 flex-1 pt-0.5">
+                          <div className="font-display text-[13px] font-bold leading-snug text-[#0F172A] transition-colors group-hover:text-[#1D4ED8] dark:text-white dark:group-hover:text-sky-300">
                             {service.title}
                           </div>
-                          <p className="mt-1 text-[11.5px] leading-snug text-[#64748B] dark:text-slate-400">
+                          <p className="mt-1.5 text-[11.5px] leading-snug text-[#64748B] dark:text-slate-400">
                             {service.bullets[0]}
                           </p>
                         </div>
                         <HoverArrow
                           size={14}
-                          className="mt-1 shrink-0 text-[var(--text-muted)] transition-colors group-hover:text-[#1D4ED8] dark:group-hover:text-sky-300"
+                          className="mt-1 shrink-0 text-[#94A3B8] transition-colors group-hover:text-[#1D4ED8] dark:group-hover:text-sky-300"
                         />
                       </a>
                   ))}
@@ -877,28 +898,30 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                       e.stopPropagation();
                       handleServiceSelect(lab.serviceId);
                     }}
-                    className="group flex min-w-0 items-center gap-4 rounded-xl border border-[#CBD5E1]/70 bg-white/88 p-4 shadow-2xs transition-all hover:border-[#1D4ED8]/35 hover:bg-white hover:shadow-md dark:border-slate-700/75 dark:bg-slate-900/75 dark:hover:border-sky-400/45 dark:hover:bg-slate-800/90"
+                    className="group relative block min-w-0 overflow-hidden rounded-xl border border-[#DBE7F5] bg-[linear-gradient(115deg,#F0F6FF_0%,#F8FBFF_60%,#EFFAF7_100%)] p-5 transition-all duration-200 hover:border-[#93B4EA] hover:shadow-[0_12px_30px_-20px_rgba(37,99,235,0.5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] dark:border-slate-700 dark:bg-none dark:bg-slate-800/70 dark:hover:border-sky-400/50"
                   >
-                    <Icon3D name={lab.icon} size={40} flat />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-display text-[15px] font-bold text-[#0F172A] dark:text-white">
-                          {lab.title}
-                        </span>
-                        <span className="rounded-full bg-[#1D4ED8]/10 px-2.5 py-0.5 text-[10.5px] font-bold text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300">
-                          {lab.badge}
-                        </span>
+                    <div className="flex items-start gap-4">
+                      <Icon3D name={lab.icon} size={44} flat />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-display text-[15px] font-bold leading-snug text-[#0F172A] dark:text-white">
+                            {lab.title}
+                          </span>
+                          <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-[#1D4ED8] ring-1 ring-[#D8E5F8] dark:bg-slate-900 dark:text-sky-300 dark:ring-slate-700">
+                            {lab.badge}
+                          </span>
+                        </div>
+                        <p className="mt-2 text-[12px] leading-relaxed text-[#52647B] dark:text-slate-300">
+                          {lab.desc}
+                        </p>
                       </div>
-                      <p className="mt-1 text-[12.5px] leading-relaxed text-[#475569] dark:text-slate-300">
-                        {lab.desc}
-                      </p>
                     </div>
-                    <span
-                      className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[#CBD5E1]/70 bg-[#F8FBFF] text-[#475569] transition-all duration-200 group-hover:border-transparent group-hover:bg-[#1D4ED8] group-hover:text-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                      aria-hidden="true"
-                    >
+                    <div className="mt-4 flex items-center justify-between border-t border-[#D8E5F5] pt-3 dark:border-slate-700">
+                      <span className="text-[11.5px] font-bold text-[#1D4ED8] dark:text-sky-300">
+                        Explore related service
+                      </span>
                       <HoverArrow size={14} />
-                    </span>
+                    </div>
                   </a>
                 ))}
               </div>
@@ -974,64 +997,19 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   </a>
 
                   
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-2 gap-2">
                     {enterpriseProducts.map((prod) => {
                       const domainBadge = prod.domainBadge ?? "Enterprise";
                       const lowerName = prod.name.toLowerCase();
-                      const isClinicPro = lowerName === "clinicpro";
-                      const isNexDrift = lowerName === "nexdrift";
-                      const isOrganNest = lowerName === "organnest" || lowerName === "organest";
-                      const isBioGate = lowerName === "biogate";
-                      const hasProductPage = isClinicPro || isNexDrift || isOrganNest || isBioGate;
-                      const productHref = isClinicPro
-                        ? assetUrl("/platform/clinicpro")
-                        : isNexDrift
-                          ? assetUrl("/platform/nexdrift")
-                          : isOrganNest
-                            ? assetUrl("/platform/organnest")
-                            : isBioGate
-                              ? assetUrl("/platform/biogate")
-                              : "#products";
-                      return (
-                        <a
-                          key={prod.name}
-                          href={productHref}
-                          onClick={(e) => {
-                            if (
-                              hasProductPage &&
-                              (e.button !== 0 ||
-                                e.metaKey ||
-                                e.ctrlKey ||
-                                e.shiftKey ||
-                                e.altKey)
-                            ) {
-                              return;
-                            }
-                            e.preventDefault();
-                            if (isClinicPro) {
-                              handleNavClick("clinicpro", "/platform/clinicpro");
-                              return;
-                            }
-                            if (isNexDrift) {
-                              handleNavClick("nexdrift", "/platform/nexdrift");
-                              return;
-                            }
-                            if (isOrganNest) {
-                              handleNavClick("organnest", "/platform/organnest");
-                              return;
-                            }
-                            if (isBioGate) {
-                              handleNavClick("biogate", "/platform/biogate");
-                              return;
-                            }
-                            handleNavClick(
-                              "products",
-                              "#products",
-                              "enterprise"
-                            );
-                          }}
-                          className="group flex items-start gap-3 rounded-[8px] border border-[#CBD5E1]/70 bg-white/88 p-3.5 shadow-2xs transition-all hover:border-[#1D4ED8]/35 hover:bg-white hover:shadow-md dark:border-slate-700/75 dark:bg-slate-900/75 dark:hover:border-sky-400/45 dark:hover:bg-slate-800/90"
-                        >
+                      const productPage =
+                        lowerName === "clinicpro" ? "clinicpro"
+                          : lowerName === "nexdrift" ? "nexdrift"
+                            : lowerName === "organnest" || lowerName === "organest" ? "organnest"
+                              : lowerName === "biogate" ? "biogate"
+                                : undefined;
+                      const cardClassName = "flex min-h-[96px] min-w-0 items-start gap-3 rounded-xl border border-transparent p-4";
+                      const cardContent = (
+                        <>
                           <ProductThumb
                             logo={prod.logo}
                             name={prod.name}
@@ -1039,9 +1017,9 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                             accent={prod.accent}
                           />
 
-                          <div className="min-w-0 flex-1">
+                          <div className="min-w-0 flex-1 pt-0.5">
                             <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="font-display text-[14px] font-bold text-[#0F172A] dark:text-white">
+                              <span className="font-display text-[13px] font-bold leading-snug text-[#0F172A] dark:text-white">
                                 {prod.name}
                               </span>
                               <span
@@ -1054,15 +1032,38 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                                 {domainBadge}
                               </span>
                             </div>
-                            <p className="mt-1 text-[11.5px] leading-snug text-[#475569] dark:text-slate-300">
+                            <p className="mt-1.5 text-[11.5px] leading-snug text-[#64748B] dark:text-slate-400">
                               {prod.tagline}
                             </p>
                           </div>
-
-                          <HoverArrow
-                            size={13}
-                            className="mt-1 shrink-0 text-[#64748B] transition-colors group-hover:text-[#1D4ED8] dark:text-slate-400 dark:group-hover:text-sky-300"
-                          />
+                          {productPage && (
+                            <HoverArrow
+                              size={14}
+                              className="mt-1 shrink-0 text-[#94A3B8] transition-colors group-hover:text-[#1D4ED8] dark:group-hover:text-sky-300"
+                            />
+                          )}
+                        </>
+                      );
+                      if (!productPage) {
+                        return (
+                          <div key={prod.name} className={cardClassName}>
+                            {cardContent}
+                          </div>
+                        );
+                      }
+                      const productPath = `/platform/${productPage}`;
+                      return (
+                        <a
+                          key={prod.name}
+                          href={assetUrl(productPath)}
+                          onClick={(e) => {
+                            if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                            e.preventDefault();
+                            handleNavClick(productPage, productPath);
+                          }}
+                          className={`group ${cardClassName} transition-all duration-200 hover:border-[#D8E5F6] hover:bg-[#F5F9FF] hover:shadow-[0_8px_24px_-16px_rgba(37,99,235,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] dark:hover:border-slate-700 dark:hover:bg-slate-800`}
+                        >
+                          {cardContent}
                         </a>
                       );
                     })}

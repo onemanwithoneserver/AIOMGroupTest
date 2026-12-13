@@ -71,18 +71,18 @@ as **Deploy from a branch**, selecting `gh-pages` and `/ (root)`. From this
 directory, build and publish in PowerShell:
 
 ```powershell
-$env:VITE_BASE_PATH='/AIOMGroupTest/'
 npm run build
-Copy-Item dist\index.html dist\404.html
 New-Item -ItemType File -Path dist\.nojekyll -Force
 npm run deploy
 ```
 
+Production builds use `/AIOMGroupTest/` as their base path and generate a
+`services/index.html` entry for direct visits and refreshes, plus a `404.html`
+fallback for other client-side routes.
+Set `VITE_BASE_PATH` to override the production base path for another host.
 Publishing replaces the site on `gh-pages` and requires GitHub push access.
-GitHub Pages may still use its own built-in deployment workflow. The base path
-is needed for this repository's project URL; local development uses the root
-path. GitHub Pages cannot run server-side features; a contact form that sends
-data will need an external backend or a different host.
+GitHub Pages cannot run server-side features; a contact form that sends data
+will need an external backend or a different host.
 
 For a fresh project, the original setup commands are:
 
