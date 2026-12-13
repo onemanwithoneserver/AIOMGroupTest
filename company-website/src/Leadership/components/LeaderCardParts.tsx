@@ -169,7 +169,7 @@ export function ProfileOrbitAvatar({
         style={{ borderColor: member.borderTopColor }}
       />
       <div
-        className="flex h-full w-full items-center justify-center rounded-full border-4 border-white text-[2.2rem] font-extrabold text-white shadow-[0_10px_28px_rgba(16,185,129,0.22)] transition-transform duration-400 group-hover:scale-[1.06] dark:border-[#1f2937]"
+        className="flex h-full w-full items-center justify-center rounded-full border-4 border-white text-[2.2rem] font-bold text-white shadow-[0_10px_28px_rgba(16,185,129,0.22)] transition-transform duration-400 group-hover:scale-[1.06] dark:border-[#1f2937]"
         style={{
           background: member.avatarBg,
         }}

@@ -182,7 +182,7 @@ export default function BioGateHeroVisual({
           <span className="grid h-7 w-7 place-items-center rounded-full bg-[#0284C7] text-white">
             <BioGateIcon name="flight" size={16} />
           </span>
-          <div className="mt-1 font-display text-[11px] font-black text-sky-200">
+          <div className="mt-1 font-display text-[11px] font-bold text-sky-200">
             {activeGate.flow}
           </div>
           <div className="text-[9.5px] font-bold text-teal-300">
@@ -250,11 +250,11 @@ export default function BioGateHeroVisual({
               </span>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-display text-[13.5px] font-extrabold text-[#0F172A] dark:text-white">
+                  <span className="font-display text-[13.5px] font-bold text-[#0F172A] dark:text-white">
                     {activeSensor.label}
                   </span>
                   <span
-                    className="rounded-full px-2 py-0.5 text-[10px] font-extrabold text-white"
+                    className="rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
                     style={{ backgroundColor: activeSensor.color }}
                   >
                     {activeSensor.reading}

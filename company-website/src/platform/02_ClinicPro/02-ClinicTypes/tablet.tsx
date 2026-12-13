@@ -17,7 +17,7 @@ export default function ClinicTypesTablet() {
         <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
           {clinicTypesData.eyebrow}
         </div>
-        <h2 className="mt-2 font-display text-[32px] font-extrabold leading-[1.12] text-[#0F172A] dark:text-white">
+        <h2 className="mt-2 font-display text-[32px] font-bold leading-[1.12] text-[#0F172A] dark:text-white">
           {clinicTypesData.titleLead}{" "}
           <span className="text-[#1D4ED8] dark:text-sky-400">
             {clinicTypesData.titleAccent}
@@ -60,7 +60,7 @@ export default function ClinicTypesTablet() {
                     >
                       <ClinicProIcon name={spec.icon} size={18} />
                     </span>
-                    <div className="font-display text-[15.5px] font-extrabold text-[#0F172A] dark:text-white">
+                    <div className="font-display text-[15.5px] font-bold text-[#0F172A] dark:text-white">
                       {spec.name}
                     </div>
                   </div>

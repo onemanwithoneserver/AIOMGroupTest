@@ -13,7 +13,7 @@ export default function ConnectedExtensionsTablet() {
           <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
             {lataData.eyebrow}
           </div>
-          <h2 className="mt-2 font-display text-[32px] font-extrabold leading-[1.12] text-[#0F172A] dark:text-white">
+          <h2 className="mt-2 font-display text-[32px] font-bold leading-[1.12] text-[#0F172A] dark:text-white">
             LATA Insurance Integration,{" "}
             <span className="text-[#1D4ED8] dark:text-sky-400">
               Built into MEDISYS
@@ -46,7 +46,7 @@ export default function ConnectedExtensionsTablet() {
                 key={st.num}
                 className="rounded-xl border border-[#E1E9F5] bg-[#F7FAFE] p-3.5 dark:border-slate-800 dark:bg-slate-900"
               >
-                <div className="font-display text-[11px] font-extrabold text-[#1D4ED8]">
+                <div className="font-display text-[11px] font-bold text-[#1D4ED8]">
                   {st.num}
                 </div>
                 <div className="mt-0.5 font-display text-[13px] font-bold text-[#0F172A] dark:text-white">
@@ -65,7 +65,7 @@ export default function ConnectedExtensionsTablet() {
           <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
             {easyDocData.eyebrow}
           </div>
-          <h2 className="mt-2 font-display text-[32px] font-extrabold leading-[1.12] text-[#0F172A] dark:text-white">
+          <h2 className="mt-2 font-display text-[32px] font-bold leading-[1.12] text-[#0F172A] dark:text-white">
             EasyDoc Patient App,{" "}
             <span className="text-[#0F766E] dark:text-teal-300">
               Care Beyond the Hospital

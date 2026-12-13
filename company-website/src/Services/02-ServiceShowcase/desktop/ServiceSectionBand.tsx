@@ -67,7 +67,7 @@ function CapabilityTile({
           {cap.title}
         </span>
         <span
-          className="shrink-0 rounded-[4px] px-1.5 py-0.5 font-mono text-[10px] font-extrabold"
+          className="shrink-0 rounded-[4px] px-1.5 py-0.5 font-mono text-[10px] font-bold"
           style={{
             backgroundColor: isActive ? accent : accentSoft,
             color: isActive ? "#FFFFFF" : accent,
@@ -155,7 +155,7 @@ export const ServiceSectionBand = memo(function ServiceSectionBand({
             />
             <h2
               id={`service-heading-${service.id}`}
-              className="font-display text-[clamp(24px,2.7vw,34px)] font-extrabold leading-[1.1] tracking-[-0.025em] text-[#0F172A] dark:text-white"
+              className="font-display text-[clamp(24px,2.7vw,34px)] font-bold leading-[1.1] tracking-[-0.025em] text-[#0F172A] dark:text-white"
             >
               {service.title}
             </h2>
@@ -185,11 +185,7 @@ export const ServiceSectionBand = memo(function ServiceSectionBand({
             isTablet ? "grid-cols-1" : "grid-cols-12"
           }`}
         >
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.18 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
+          <div
             className={`flex flex-col ${
               isTablet
                 ? "order-1"
@@ -201,7 +197,7 @@ export const ServiceSectionBand = memo(function ServiceSectionBand({
               activeCapIdx={activeCapIdx}
               onSelectCap={handleSelectCap}
             />
-          </motion.div>
+          </div>
 
           <div
             onMouseLeave={isTablet ? undefined : () => setScopeMode("capability")}
@@ -218,7 +214,7 @@ export const ServiceSectionBand = memo(function ServiceSectionBand({
                   key={outcome.label}
                   className={oIdx === 0 ? "pr-3" : "px-3.5"}
                 >
-                  <dt className="font-display text-[19px] font-extrabold leading-tight tracking-[-0.02em] text-[#0F172A] dark:text-white">
+                  <dt className="font-display text-[19px] font-bold leading-tight tracking-[-0.02em] text-[#0F172A] dark:text-white">
                     {outcome.value}
                   </dt>
                   <dd className="mt-0.5 text-[11.5px] leading-snug text-[#64748B] dark:text-slate-400">
@@ -273,7 +269,7 @@ export const ServiceSectionBand = memo(function ServiceSectionBand({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span
-                          className="grid h-5 w-5 place-items-center rounded-[4px] font-mono text-[10px] font-extrabold text-white"
+                          className="grid h-5 w-5 place-items-center rounded-[4px] font-mono text-[10px] font-bold text-white"
                           style={{ backgroundColor: service.accent }}
                         >
                           0{activeCapIdx + 1}
@@ -374,7 +370,7 @@ export const ServiceSectionBand = memo(function ServiceSectionBand({
                           >
                             <span className="flex items-center gap-2 font-semibold leading-snug">
                               <span
-                                className="grid h-5 w-5 shrink-0 place-items-center rounded-[4px] font-mono text-[10px] font-extrabold"
+                                className="grid h-5 w-5 shrink-0 place-items-center rounded-[4px] font-mono text-[10px] font-bold"
                                 style={{
                                   backgroundColor: service.accentSoft,
                                   color: service.accent,

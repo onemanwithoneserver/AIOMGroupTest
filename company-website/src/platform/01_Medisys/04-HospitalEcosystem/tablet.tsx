@@ -21,7 +21,7 @@ export default function HospitalEcosystemTablet({
         <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
           MEDISYS™ ARCHITECTURE
         </div>
-        <h2 className="mt-2 font-display text-[32px] font-extrabold leading-[1.12] text-[#0F172A] dark:text-white">
+        <h2 className="mt-2 font-display text-[32px] font-bold leading-[1.12] text-[#0F172A] dark:text-white">
           One Connected{" "}
           <span className="text-[#1D4ED8] dark:text-sky-400">
             Hospital Platform
@@ -57,7 +57,7 @@ export default function HospitalEcosystemTablet({
                     key={mod.id}
                     className="flex items-start gap-3 rounded-xl border border-[#E1E9F5] bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
                   >
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#EEF3FD] font-display text-[11.5px] font-extrabold text-[#1D4ED8] dark:bg-sky-950 dark:text-sky-300">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#EEF3FD] font-display text-[11.5px] font-bold text-[#1D4ED8] dark:bg-sky-950 dark:text-sky-300">
                       {mod.num}
                     </span>
                     <div>
@@ -92,7 +92,7 @@ export default function HospitalEcosystemTablet({
                       <MedisysIcon name={prod.icon} size={18} />
                     </span>
                     <div>
-                      <div className="font-display text-[15px] font-extrabold text-[#0F172A] dark:text-white">
+                      <div className="font-display text-[15px] font-bold text-[#0F172A] dark:text-white">
                         {prod.name}
                       </div>
                       <div className="text-[11.5px] font-semibold text-[#0F766E]">

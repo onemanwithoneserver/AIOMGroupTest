@@ -2,25 +2,12 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
 import { ensureGsapRegistered, Flip } from "../../../components/lib/gsap";
-import type { PageView } from "../../../components/store/useAppStore";
-import PlatformFloatingNav from "../../_shared/PlatformFloatingNav";
 import { OrganNestIcon } from "../shared";
 import { ecosystemData } from "./data";
 
-const ORGANNEST_SECTIONS = [
-  { id: "organnest-ecosystem", label: "Farmers & Consumers", accent: "#0F766E" },
-  { id: "organnest-how", label: "How It Works", accent: "#1D4ED8" },
-  { id: "organnest-why", label: "Why OrganNest", accent: "#0F766E" },
-  { id: "organnest-community", label: "Join OrganNest", accent: "#1D4ED8" },
-] as const;
-
 type RoleFilter = "both" | "farmers" | "consumers";
 
-export default function EcosystemDesktop({
-  onNavigate,
-}: {
-  onNavigate?: (page: PageView, hash?: string) => void;
-}) {
+export default function EcosystemDesktop() {
   const reducedMotion = useReducedMotion();
   const [roleFilter, setRoleFilter] = useState<RoleFilter>("both");
   const gridRef = useRef<HTMLDivElement>(null);
@@ -56,16 +43,6 @@ export default function EcosystemDesktop({
 
   return (
     <>
-      <PlatformFloatingNav
-        productName="OrganNest"
-        productAccent="#0F766E"
-        heroId="organnest-hero"
-        endSectionId="organnest-community"
-        sections={ORGANNEST_SECTIONS}
-        layoutId="organNestQuickNavPill"
-        onNavigate={onNavigate}
-      />
-
       <section
         id="organnest-ecosystem"
         className="scroll-mt-20 border-b border-[#E1E9F5] bg-[#F7FAFE] py-16 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
@@ -76,7 +53,7 @@ export default function EcosystemDesktop({
               <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
                 Dual-sided marketplace
               </div>
-              <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+              <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
                 {ecosystemData.titleStart}
                 {ecosystemData.titleAccent}
               </h2>
@@ -131,7 +108,7 @@ export default function EcosystemDesktop({
                       <OrganNestIcon name="farm" size={22} />
                     </span>
                     <div>
-                      <h3 className="font-display text-[20px] font-extrabold text-[#0F172A] dark:text-[var(--text)]">
+                      <h3 className="font-display text-[20px] font-bold text-[#0F172A] dark:text-[var(--text)]">
                         {ecosystemData.farmersTitle}
                       </h3>
                       <p className="text-[13px] text-[#475569] dark:text-[var(--text-muted)]">
@@ -182,7 +159,7 @@ export default function EcosystemDesktop({
                       <OrganNestIcon name="basket" size={22} />
                     </span>
                     <div>
-                      <h3 className="font-display text-[20px] font-extrabold text-[#0F172A] dark:text-[var(--text)]">
+                      <h3 className="font-display text-[20px] font-bold text-[#0F172A] dark:text-[var(--text)]">
                         {ecosystemData.consumersTitle}
                       </h3>
                       <p className="text-[13px] text-[#475569] dark:text-[var(--text-muted)]">

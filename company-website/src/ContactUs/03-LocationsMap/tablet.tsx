@@ -97,7 +97,7 @@ export default function LocationsMapTablet() {
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex min-w-0 items-center gap-2.5">
                         <span
-                          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg font-display text-[12.5px] font-black text-white"
+                          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg font-display text-[12.5px] font-bold text-white"
                           style={{ backgroundColor: office.accent }}
                         >
                           {office.code}

@@ -29,7 +29,7 @@ export default function GoldenStateInsightsDesktop() {
             <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
               Golden State, inventory, and predictive insights
             </div>
-            <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+            <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
               {goldenStateData.titleStart}
               {goldenStateData.titleAccent}
             </h2>
@@ -250,7 +250,7 @@ export default function GoldenStateInsightsDesktop() {
                       className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2.5"
                     >
                       <div className="text-[10.5px] text-slate-400">{s.label}</div>
-                      <div className="mt-1 font-display text-[22px] leading-none font-extrabold text-white">
+                      <div className="mt-1 font-display text-[22px] leading-none font-bold text-white">
                         {s.value}
                       </div>
                     </div>
@@ -389,7 +389,7 @@ export default function GoldenStateInsightsDesktop() {
                     >
                       <div className="text-[10.5px] text-slate-400">{s.label}</div>
                       <div
-                        className="mt-1 font-display text-[22px] leading-none font-extrabold"
+                        className="mt-1 font-display text-[22px] leading-none font-bold"
                         style={{ color: s.accent }}
                       >
                         {s.value}

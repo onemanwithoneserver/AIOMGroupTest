@@ -17,7 +17,7 @@ export default function ConnectedEcosystemDesktop() {
             <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
               Interoperable ecosystem
             </div>
-            <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+            <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
               {connectedEcosystemData.titleStart}
               {connectedEcosystemData.titleAccent}
             </h2>
@@ -60,7 +60,7 @@ export default function ConnectedEcosystemDesktop() {
             <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
               Screening transformation
             </div>
-            <h2 className="mt-1.5 font-display text-[clamp(26px,3vw,38px)] leading-[1.12] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+            <h2 className="mt-1.5 font-display text-[clamp(26px,3vw,38px)] leading-[1.12] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
               {connectedEcosystemData.transformTitleStart}
               {connectedEcosystemData.transformTitleAccent}
             </h2>
@@ -107,7 +107,7 @@ export default function ConnectedEcosystemDesktop() {
               <BioGateIcon name="verified" size={20} />
             </span>
             <div>
-              <div className="font-display text-[15px] font-extrabold text-[#0B2545] dark:text-white">
+              <div className="font-display text-[15px] font-bold text-[#0B2545] dark:text-white">
                 {connectedEcosystemData.missionTitle}
               </div>
               <p className="mt-0.5 text-[13px] text-[#334155] dark:text-slate-300">

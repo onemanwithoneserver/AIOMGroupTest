@@ -39,7 +39,7 @@ export default function AboutHeroTablet({ onNavigate }: AboutHeroProps) {
           <span>{aboutHeroData.badge}</span>
         </div>
 
-        <h1 className="mt-4 font-display text-[40px] font-extrabold leading-[1.08] tracking-[-0.025em] text-[#0F172A] dark:text-white">
+        <h1 className="mt-4 font-display text-[40px] font-bold leading-[1.08] tracking-[-0.025em] text-[#0F172A] dark:text-white">
           {aboutHeroData.headlineLead}{" "}
           <span className="bg-[linear-gradient(90deg,#1D4ED8,#0D9488)] bg-clip-text text-transparent">
             {aboutHeroData.headlineAccent}

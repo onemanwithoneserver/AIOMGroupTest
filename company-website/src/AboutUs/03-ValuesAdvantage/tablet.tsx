@@ -52,7 +52,7 @@ export default function ValuesAdvantageTablet() {
             >
               <div className="flex items-center justify-between">
                 <span
-                  className="font-display text-[24px] font-black leading-none"
+                  className="font-display text-[24px] font-bold leading-none"
                   style={{ color: adv.accent }}
                 >
                   {adv.number}

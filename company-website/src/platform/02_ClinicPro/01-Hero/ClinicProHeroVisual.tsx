@@ -189,7 +189,7 @@ export default function ClinicProHeroVisual({
                     <ClinicProIcon name={card.icon} size={22} />
                   </span>
                   <div>
-                    <div className="font-display text-[16px] font-extrabold text-[#0F172A] dark:text-white">
+                    <div className="font-display text-[16px] font-bold text-[#0F172A] dark:text-white">
                       {card.title}
                     </div>
                     <div className="text-[12px] font-medium text-[#64748B] dark:text-slate-400">
@@ -198,7 +198,7 @@ export default function ClinicProHeroVisual({
                   </div>
                 </div>
                 <span
-                  className="shrink-0 rounded-full px-2.5 py-1 text-[10.5px] font-extrabold text-white"
+                  className="shrink-0 rounded-full px-2.5 py-1 text-[10.5px] font-bold text-white"
                   style={{ backgroundColor: card.color }}
                 >
                   {card.metric}

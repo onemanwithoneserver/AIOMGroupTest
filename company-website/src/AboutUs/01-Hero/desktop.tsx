@@ -72,7 +72,7 @@ export default function AboutHeroDesktop({ onNavigate }: AboutHeroProps) {
               <span>{aboutHeroData.badge}</span>
             </div>
 
-            <h1 className="about-hero-stagger mt-5 font-display text-[clamp(42px,4.4vw,58px)] font-extrabold leading-[1.05] tracking-[-0.025em] text-[#0F172A] dark:text-white">
+            <h1 className="about-hero-stagger mt-5 font-display text-[clamp(42px,4.4vw,58px)] font-bold leading-[1.05] tracking-[-0.025em] text-[#0F172A] dark:text-white">
               <span className="block">{aboutHeroData.headlineLead}</span>
               <span className="block bg-[linear-gradient(90deg,#1D4ED8,#0D9488)] bg-clip-text text-transparent">
                 {aboutHeroData.headlineAccent}

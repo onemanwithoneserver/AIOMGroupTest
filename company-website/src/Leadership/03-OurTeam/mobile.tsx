@@ -28,7 +28,7 @@ function TeamDirectoryMobileCard({
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full font-display text-[14px] font-extrabold text-white"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full font-display text-[14px] font-bold text-white"
             style={{
               background:
                 member.accent === "#1D4ED8"
@@ -124,7 +124,7 @@ export default function OurTeamMobile({ onNavigate }: OurTeamSectionProps) {
           <div className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
             {ourTeamHeader.badge}
           </div>
-          <h2 className="mt-1.5 font-display text-[28px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#0F172A] dark:text-white">
+          <h2 className="mt-1.5 font-display text-[28px] font-bold leading-[1.15] tracking-[-0.02em] text-[#0F172A] dark:text-white">
             {ourTeamHeader.titlePrefix}{" "}
             <span className="text-[#1D4ED8] dark:text-sky-400">
               {ourTeamHeader.titleHighlight}

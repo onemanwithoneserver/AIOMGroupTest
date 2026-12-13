@@ -33,7 +33,7 @@ export default function ServiceCTADesktop({ onNavigate }: ServiceCTAProps) {
                   />
                 </div>
                 <div className="max-w-[660px]">
-                  <span className="text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-[#5EEAD4]">
+                  <span className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#5EEAD4]">
                     {aboutCtaBanner.eyebrow}
                   </span>
                   <RotatingCtaTitle

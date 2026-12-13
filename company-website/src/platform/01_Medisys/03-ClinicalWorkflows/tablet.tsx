@@ -21,7 +21,7 @@ export default function ClinicalWorkflowsTablet() {
         <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
           CLINICAL OPERATIONS
         </div>
-        <h2 className="mt-2 font-display text-[32px] font-extrabold leading-[1.12] text-[#0F172A] dark:text-white">
+        <h2 className="mt-2 font-display text-[32px] font-bold leading-[1.12] text-[#0F172A] dark:text-white">
           Department Workflows,{" "}
           <span className="text-[#1D4ED8] dark:text-sky-400">Built to Connect</span>
         </h2>
@@ -112,7 +112,7 @@ export default function ClinicalWorkflowsTablet() {
                     >
                       <MedisysIcon name={step.icon} size={16} />
                     </span>
-                    <span className="font-display text-[11.5px] font-extrabold">
+                    <span className="font-display text-[11.5px] font-bold">
                       0{idx + 1} · {step.label}
                     </span>
                   </div>
@@ -128,7 +128,7 @@ export default function ClinicalWorkflowsTablet() {
                   key={col.num}
                   className="rounded-2xl border border-[#E1E9F5] bg-[#F7FAFE] p-4 dark:border-slate-800 dark:bg-slate-900"
                 >
-                  <div className="font-display text-[15px] font-extrabold text-[#1D4ED8] dark:text-sky-300">
+                  <div className="font-display text-[15px] font-bold text-[#1D4ED8] dark:text-sky-300">
                     {col.title}
                   </div>
                   <div className="mt-3 space-y-2">

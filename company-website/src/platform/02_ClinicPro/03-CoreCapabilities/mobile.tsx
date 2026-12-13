@@ -15,7 +15,7 @@ export default function CoreCapabilitiesMobile() {
         <div className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
           {coreCapabilitiesData.eyebrow}
         </div>
-        <h2 className="mt-2 font-display text-[25px] font-extrabold leading-[1.15] text-[#0F172A] dark:text-white">
+        <h2 className="mt-2 font-display text-[25px] font-bold leading-[1.15] text-[#0F172A] dark:text-white">
           {coreCapabilitiesData.titleLead}{" "}
           <span className="text-[#1D4ED8] dark:text-sky-400">
             {coreCapabilitiesData.titleAccent}
@@ -56,7 +56,7 @@ export default function CoreCapabilitiesMobile() {
                 ))}
               </div>
               <div className="rounded-xl border border-[#E1E9F5] bg-[#F7FAFE] p-4 dark:border-slate-800 dark:bg-slate-900">
-                <div className="font-display text-[13.5px] font-extrabold text-[#16A34A]">
+                <div className="font-display text-[13.5px] font-bold text-[#16A34A]">
                   {coreCapabilitiesData.inventoryManagement.title}
                 </div>
                 <div className="mt-2 flex flex-wrap gap-1.5">
@@ -78,7 +78,7 @@ export default function CoreCapabilitiesMobile() {
                   key={p.title}
                   className="rounded-xl border border-[#E1E9F5] bg-[#F7FAFE] p-4 dark:border-slate-800 dark:bg-slate-900"
                 >
-                  <div className="font-display text-[14px] font-extrabold text-[#0F172A] dark:text-white">
+                  <div className="font-display text-[14px] font-bold text-[#0F172A] dark:text-white">
                     {p.title}
                   </div>
                   <div className="mt-1.5 text-[12px] text-[#475569] dark:text-slate-300">

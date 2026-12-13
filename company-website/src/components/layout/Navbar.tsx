@@ -343,7 +343,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 />
               </span>
               <span
-                className="-ml-0.5 font-display text-[21px] font-black tracking-[0.05em]"
+                className="-ml-0.5 font-display text-[21px] font-bold tracking-[0.05em]"
                 aria-hidden="true"
               >
                 <span className="logo-i">I</span>
@@ -512,7 +512,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
               />
             </span>
             <span
-              className="-ml-0.5 font-display text-[19px] font-black tracking-[0.05em]"
+              className="-ml-0.5 font-display text-[19px] font-bold tracking-[0.05em]"
               aria-hidden="true"
             >
               <span className="logo-i">I</span>
@@ -714,7 +714,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 />
               </span>
               <span
-                className="-ml-0.5 font-display text-[21px] font-black tracking-[0.05em]"
+                className="-ml-0.5 font-display text-[21px] font-bold tracking-[0.05em]"
                 aria-hidden="true"
               >
                 <span className="logo-i">I</span>
@@ -834,7 +834,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
               <div id="services-mega-menu" aria-label="Services">
                 <div className="flex items-center justify-between gap-6 border-b border-[#E2EAF5] bg-[linear-gradient(115deg,#F0F6FF_0%,#F7FBFC_65%,#EFFAF7_100%)] px-7 py-5 dark:border-slate-700/80 dark:bg-none dark:bg-slate-800/60">
                   <div>
-                    <h2 className="font-display text-[20px] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+                    <h2 className="font-display text-[20px] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-white">
                       Ideas to impact, together.
                     </h2>
                   </div>
@@ -953,7 +953,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                         </span>
                       </div>
 
-                      <h4 className="mt-3.5 font-display text-[21px] font-extrabold tracking-[-0.02em] text-white">
+                      <h4 className="mt-3.5 font-display text-[21px] font-bold tracking-[-0.02em] text-white">
                        MEDISYS
                       </h4>
                       <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-200">

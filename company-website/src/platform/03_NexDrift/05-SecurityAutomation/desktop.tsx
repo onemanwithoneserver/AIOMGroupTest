@@ -34,7 +34,7 @@ export default function SecurityAutomationDesktop() {
               <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
                 Security, automation, and evidence
               </div>
-              <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+              <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
                 {securityAutomationData.titleStart}
                 {securityAutomationData.titleAccent}
               </h2>
@@ -106,7 +106,7 @@ export default function SecurityAutomationDesktop() {
                       >
                         <div className="text-[10.5px] text-slate-400">{stat.label}</div>
                         <div
-                          className="mt-1 font-display text-[21px] leading-none font-extrabold"
+                          className="mt-1 font-display text-[21px] leading-none font-bold"
                           style={{ color: stat.accent }}
                         >
                           {stat.value}
@@ -167,7 +167,7 @@ export default function SecurityAutomationDesktop() {
                       >
                         <div className="text-[10.5px] text-slate-400">{stat.label}</div>
                         <div
-                          className="mt-1 font-display text-[22px] leading-none font-extrabold"
+                          className="mt-1 font-display text-[22px] leading-none font-bold"
                           style={{ color: stat.accent }}
                         >
                           {stat.value}
@@ -246,7 +246,7 @@ export default function SecurityAutomationDesktop() {
               <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
                 Evidence, audit, and integrations
               </div>
-              <h3 className="mt-1.5 font-display text-[clamp(26px,2.8vw,36px)] leading-[1.12] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+              <h3 className="mt-1.5 font-display text-[clamp(26px,2.8vw,36px)] leading-[1.12] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
                 {securityAutomationData.evidenceTitleStart}
                 {securityAutomationData.evidenceTitleAccent}
               </h3>
@@ -261,7 +261,7 @@ export default function SecurityAutomationDesktop() {
                     <div className="text-[10.5px] font-semibold text-slate-400">
                       {stat.label}
                     </div>
-                    <div className="mt-1 font-display text-[20px] font-extrabold text-[#5EEAD4]">
+                    <div className="mt-1 font-display text-[20px] font-bold text-[#5EEAD4]">
                       {stat.value}
                     </div>
                     <div className="mt-0.5 text-[10.5px] leading-snug text-slate-300">

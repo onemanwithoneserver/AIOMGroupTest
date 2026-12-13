@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotion } from "../../components/hooks/useReducedMotion";
 import { ensureGsapRegistered, gsap } from "../../components/lib/gsap";
@@ -12,7 +12,6 @@ export interface PlatformSectionNavItem {
 
 interface PlatformFloatingNavProps {
   productName: string;
-  productAccent?: string;
   heroId: string;
   endSectionId: string;
   sections: readonly PlatformSectionNavItem[];
@@ -22,7 +21,6 @@ interface PlatformFloatingNavProps {
 
 export default function PlatformFloatingNav({
   productName,
-  productAccent = "#1D4ED8",
   heroId,
   endSectionId,
   sections,
@@ -31,10 +29,11 @@ export default function PlatformFloatingNav({
 }: PlatformFloatingNavProps) {
   const reducedMotion = useReducedMotion();
   const setServicesSubNavActive = useAppStore((s) => s.setServicesSubNavActive);
+  const barRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   const [visible, setVisible] = useState(false);
   const [activeId, setActiveId] = useState<string>(sections[0]?.id ?? "");
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     let rafId = 0;
@@ -51,11 +50,15 @@ export default function PlatformFloatingNav({
       setVisible(isActive);
       setServicesSubNavActive(isActive);
 
-      const startY = window.scrollY + heroRect.bottom;
-      const endY = window.scrollY + endRect.bottom - window.innerHeight * 0.45;
-      const denom = Math.max(1, endY - startY);
-      const pct = Math.min(1, Math.max(0, (window.scrollY - startY) / denom));
-      setProgress(pct);
+      const activationLine = Math.max(96, window.innerHeight * 0.2);
+      let currentId = sections[0]?.id;
+      for (const section of sections) {
+        const el = document.getElementById(section.id);
+        if (el && el.getBoundingClientRect().top <= activationLine) {
+          currentId = section.id;
+        }
+      }
+      if (currentId) setActiveId(currentId);
     };
 
     const schedule = () => {
@@ -72,32 +75,28 @@ export default function PlatformFloatingNav({
       window.removeEventListener("resize", schedule);
       setServicesSubNavActive(false);
     };
-  }, [heroId, endSectionId, setServicesSubNavActive]);
+  }, [heroId, endSectionId, sections, setServicesSubNavActive]);
 
   useEffect(() => {
-    const els = sections
-      .map((s) => document.getElementById(s.id))
-      .filter((el): el is HTMLElement => Boolean(el));
-    if (els.length === 0) return;
+    const nav = navRef.current;
+    const bar = barRef.current;
+    const active = nav?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!visible || !nav || !bar || !active) return;
 
-    const obs = new IntersectionObserver(
-      (entries) => {
-        const intersecting = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (intersecting[0]?.target.id) {
-          setActiveId(intersecting[0].target.id);
-        }
-      },
-      { rootMargin: "-18% 0px -48% 0px", threshold: [0.12, 0.35, 0.6] }
-    );
-
-    els.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
-  }, [sections]);
+    const scroller = getComputedStyle(nav).overflowX === "auto" ? nav : bar;
+    const bounds = scroller.getBoundingClientRect();
+    const item = active.getBoundingClientRect();
+    const offset = item.left < bounds.left
+      ? item.left - bounds.left
+      : item.right > bounds.right
+        ? item.right - bounds.right
+        : 0;
+    if (offset !== 0) {
+      scroller.scrollBy({ left: offset, behavior: reducedMotion ? "auto" : "smooth" });
+    }
+  }, [activeId, reducedMotion, visible]);
 
   function jumpTo(id: string) {
-    setActiveId(id);
     const el = document.getElementById(id);
     if (!el) return;
     if (reducedMotion) {
@@ -120,27 +119,21 @@ export default function PlatformFloatingNav({
           animate={{ y: 0, opacity: 1 }}
           exit={reducedMotion ? { opacity: 0 } : { y: -72, opacity: 0 }}
           transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6"
+          className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-2.5 sm:px-6 sm:pt-3"
         >
-          <div className="liquid-glass-pill pointer-events-auto relative mx-auto flex h-[54px] w-fit max-w-full items-center gap-2 overflow-hidden rounded-full px-3 shadow-lg">
-            {/* Product Identity Chip */}
-            <button
-              type="button"
-              onClick={() => jumpTo(heroId)}
-              className="hidden cursor-pointer items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-white/85 px-3 py-1 text-[12px] font-bold tracking-[-0.01em] text-[#0F172A] transition-colors hover:border-[#1D4ED8]/45 lg:inline-flex dark:border-slate-700 dark:bg-slate-900/80 dark:text-white"
-            >
-              <span
-                className="h-2 w-2 rounded-full"
-                style={{ backgroundColor: productAccent }}
-              />
-              <span>{productName}</span>
-            </button>
-
-            {/* Section Quick-Jump Pills */}
+          <div ref={barRef} className="liquid-glass-pill pointer-events-auto relative mx-auto flex h-[52px] w-full max-w-fit items-center gap-1 overflow-x-auto rounded-full px-2 sm:h-[54px] sm:overflow-visible sm:px-3">
             <nav
+              ref={navRef}
               aria-label={`${productName} sections`}
-              className="service-quick-nav relative z-10 flex items-center gap-0.5 overflow-x-auto p-1"
+              className="service-quick-nav relative z-10 flex min-w-0 shrink-0 items-center gap-0.5 sm:shrink sm:overflow-x-auto"
             >
+              <button
+                type="button"
+                onClick={() => jumpTo(heroId)}
+                className="relative inline-flex min-h-[40px] shrink-0 cursor-pointer items-center rounded-full px-3 py-1.5 text-[12.5px] font-semibold whitespace-nowrap text-[#475569] transition-colors hover:text-[#0F172A] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#1D4ED8] dark:text-slate-400 dark:hover:text-white"
+              >
+                {productName}
+              </button>
               {sections.map((sec) => {
                 const isActive = activeId === sec.id;
                 return (
@@ -148,18 +141,20 @@ export default function PlatformFloatingNav({
                     key={sec.id}
                     type="button"
                     onClick={() => jumpTo(sec.id)}
-                    className={`relative cursor-pointer rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold whitespace-nowrap transition-colors ${
+                    aria-current={isActive ? "location" : undefined}
+                    className={`relative inline-flex min-h-[40px] shrink-0 cursor-pointer items-center rounded-full px-3 py-1.5 text-[12.5px] font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#1D4ED8] ${
                       isActive
-                        ? "text-white"
-                        : "text-[#0F172A]/80 hover:text-[#1D4ED8] dark:text-slate-200 dark:hover:text-white"
+                        ? "font-bold text-[#0F172A] dark:text-white"
+                        : "text-[#475569] hover:text-[#0F172A] dark:text-slate-400 dark:hover:text-white"
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId={layoutId}
-                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 -z-10 rounded-full shadow-sm"
+                        transition={{ duration: 0.2 }}
+                        className="absolute inset-x-3 bottom-0.5 h-[2px] rounded-full"
                         style={{ backgroundColor: sec.accent }}
+                        aria-hidden="true"
                       />
                     )}
                     {sec.label}
@@ -168,7 +163,6 @@ export default function PlatformFloatingNav({
               })}
             </nav>
 
-            {/* Quick Demo Action */}
             <a
               href="/contact"
               onClick={(e) => {
@@ -176,21 +170,10 @@ export default function PlatformFloatingNav({
                 e.preventDefault();
                 onNavigate("contact");
               }}
-              className="hidden shrink-0 items-center rounded-full bg-[#1D4ED8] px-3.5 py-1.5 text-[12px] font-bold text-white shadow-xs transition-colors hover:bg-[#1E40AF] md:inline-flex"
+              className="relative z-10 inline-flex min-h-[40px] shrink-0 items-center rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#7C3AED] px-3.5 text-[12px] font-bold whitespace-nowrap text-white shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
             >
               Book demo
             </a>
-
-            {/* Live Scroll Progress Track */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-5 bottom-0 h-[2px] overflow-hidden rounded-full bg-slate-900/5 dark:bg-white/10"
-            >
-              <div
-                className="h-full rounded-full bg-[#1D4ED8] transition-[width] duration-150 ease-out"
-                style={{ width: `${Math.round(progress * 100)}%` }}
-              />
-            </div>
           </div>
         </motion.div>
       )}

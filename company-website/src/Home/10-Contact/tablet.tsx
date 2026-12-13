@@ -88,7 +88,7 @@ export function ContactTablet(_props: FloatingContactProps) {
               />              <div className="flex items-center justify-between gap-3 border-b border-[#E1E9F5] bg-white px-5 py-3.5 dark:border-slate-800 dark:bg-slate-900">
                 <h2
                   id="contact-dialog-tab-title"
-                  className="font-display text-[19px] font-extrabold text-[#0F172A] dark:text-white"
+                  className="font-display text-[19px] font-bold text-[#0F172A] dark:text-white"
                 >
                   {floatingContactContent.dialogTitle}
                 </h2>

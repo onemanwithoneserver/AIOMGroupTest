@@ -91,7 +91,7 @@ export default function ConnectPersonDialog({
             <div className="p-6 sm:p-7">
               <div className="flex items-start gap-4 pr-8">
                 <div
-                  className="grid h-16 w-16 shrink-0 place-items-center rounded-full font-display text-[20px] font-extrabold text-white shadow-md ring-4 ring-[#F7FAFE] dark:ring-slate-800"
+                  className="grid h-16 w-16 shrink-0 place-items-center rounded-full font-display text-[20px] font-bold text-white shadow-md ring-4 ring-[#F7FAFE] dark:ring-slate-800"
                   style={{
                     background:
                       member.accent === "#1D4ED8"
@@ -112,7 +112,7 @@ export default function ConnectPersonDialog({
                   </div>
                   <h3
                     id="connect-person-title"
-                    className="mt-1.5 font-display text-[22px] font-extrabold leading-tight tracking-[-0.02em] text-[#0F172A] dark:text-white"
+                    className="mt-1.5 font-display text-[22px] font-bold leading-tight tracking-[-0.02em] text-[#0F172A] dark:text-white"
                   >
                     {member.name}
                   </h3>

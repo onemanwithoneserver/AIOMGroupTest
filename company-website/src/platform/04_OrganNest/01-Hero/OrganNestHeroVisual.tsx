@@ -106,7 +106,7 @@ export default function OrganNestHeroVisual({
             <span className="h-2 w-2 rounded-full bg-[#16A34A]" />
             Direct Farm-to-Home Route
           </span>
-          <span className="rounded-full bg-[#0F766E] px-2.5 py-0.5 text-[10px] font-extrabold text-white">
+          <span className="rounded-full bg-[#0F766E] px-2.5 py-0.5 text-[10px] font-bold text-white">
             0 Middlemen
           </span>
         </div>
@@ -122,7 +122,7 @@ export default function OrganNestHeroVisual({
             >
               <OrganNestIcon name="farm" size={24} />
             </motion.div>
-            <span className="mt-1.5 text-[11px] font-extrabold text-[#0F172A] dark:text-white">
+            <span className="mt-1.5 text-[11px] font-bold text-[#0F172A] dark:text-white">
               Registered Farm
             </span>
             <span className="text-[10px] font-medium text-[#64748B] dark:text-slate-400">
@@ -184,7 +184,7 @@ export default function OrganNestHeroVisual({
             >
               <OrganNestIcon name="basket" size={23} />
             </motion.div>
-            <span className="mt-1.5 text-[11px] font-extrabold text-[#0F172A] dark:text-white">
+            <span className="mt-1.5 text-[11px] font-bold text-[#0F172A] dark:text-white">
               Your Kitchen
             </span>
             <span className="text-[10px] font-medium text-[#64748B] dark:text-slate-400">
@@ -215,10 +215,10 @@ export default function OrganNestHeroVisual({
                 </span>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-display text-[14px] font-extrabold text-[#0F172A] dark:text-white">
+                    <span className="font-display text-[14px] font-bold text-[#0F172A] dark:text-white">
                       {active.produce}
                     </span>
-                    <span className="rounded-full bg-[#16A34A] px-2 py-0.5 text-[10px] font-extrabold text-white">
+                    <span className="rounded-full bg-[#16A34A] px-2 py-0.5 text-[10px] font-bold text-white">
                       {active.price}
                     </span>
                   </div>

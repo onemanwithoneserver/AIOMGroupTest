@@ -85,7 +85,7 @@ export default function IndustriesTablet() {
                       transform: "rotateY(180deg)",
                     }}
                   >
-                    <h4 className="mb-1 font-display text-[15px] font-extrabold text-white">
+                    <h4 className="mb-1 font-display text-[15px] font-bold text-white">
                       {item.title}
                     </h4>
                     <p className="text-[12.5px] leading-[1.45] text-white/95">

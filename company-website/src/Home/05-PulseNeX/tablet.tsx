@@ -63,7 +63,7 @@ export default function PulseNeXTablet() {
             <span>{pulsenexData.badge}</span>
           </div>
 
-          <h2 className="mb-4 font-display text-[38px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white">
+          <h2 className="mb-4 font-display text-[38px] font-bold leading-[1.1] tracking-[-0.02em] text-white">
             {pulsenexData.titlePrefix}{" "}
             <span className="bg-[linear-gradient(90deg,#60A5FA,#5EEAD4)] bg-clip-text text-transparent">
               {pulsenexData.titleGradient}
@@ -105,7 +105,7 @@ export default function PulseNeXTablet() {
             <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#5EEAD4]">
               Connected Clinical Suite
             </p>
-            <h3 className="font-display text-[1.45rem] font-extrabold text-white">
+            <h3 className="font-display text-[1.45rem] font-bold text-white">
               {pulsenexData.ecosystemHeading}
             </h3>
           </div>

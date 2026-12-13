@@ -90,7 +90,7 @@ export default function NexDriftHeroVisual({
             <NexDriftIcon name="fingerprint" size={19} />
           </span>
           <div>
-            <div className="font-display text-[13.5px] font-extrabold leading-tight text-white">
+            <div className="font-display text-[13.5px] font-bold leading-tight text-white">
               Golden State Verifier
             </div>
             <div className="font-mono text-[10.5px] text-sky-300/90">
@@ -102,7 +102,7 @@ export default function NexDriftHeroVisual({
         <button
           type="button"
           onClick={() => setRemediated((prev) => !prev)}
-          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-extrabold transition-all ${
+          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition-all ${
             remediated
               ? "bg-[#0F766E] text-white shadow-sm"
               : "bg-[#E11D48] text-white shadow-sm hover:bg-[#BE123C]"
@@ -161,7 +161,7 @@ export default function NexDriftHeroVisual({
               </div>
 
               <span
-                className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold text-white ${
+                className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white ${
                   isClean ? "bg-[#0F766E]" : "bg-[#E11D48]"
                 }`}
               >

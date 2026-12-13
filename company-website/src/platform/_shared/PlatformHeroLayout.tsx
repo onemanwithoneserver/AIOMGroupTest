@@ -235,7 +235,7 @@ export function PlatformHeroDesktop({
             </div>
 
             <h1
-              className={`${staggerClass} mt-5 font-display text-[clamp(42px,4.4vw,58px)] leading-[1.05] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white`}
+              className={`${staggerClass} mt-5 font-display text-[clamp(42px,4.4vw,58px)] leading-[1.05] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-white`}
             >
               <span className="block">{headlineTop}</span>
               <span
@@ -373,7 +373,7 @@ export function PlatformHeroTablet({
           <span>{eyebrow}</span>
         </div>
 
-        <h1 className="mt-4 font-display text-[40px] leading-[1.08] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+        <h1 className="mt-4 font-display text-[40px] leading-[1.08] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-white">
           <span className="block">{headlineTop}</span>
           <span
             className="block bg-clip-text text-transparent"
@@ -503,7 +503,7 @@ export function PlatformHeroMobile({
           <span>{eyebrow}</span>
         </div>
 
-        <h1 className="mt-3.5 font-display text-[32px] leading-[1.1] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white">
+        <h1 className="mt-3.5 font-display text-[32px] leading-[1.1] font-bold tracking-[-0.02em] text-[#0F172A] dark:text-white">
           <span className="block">{headlineTop}</span>
           <span
             className="block bg-clip-text text-transparent"

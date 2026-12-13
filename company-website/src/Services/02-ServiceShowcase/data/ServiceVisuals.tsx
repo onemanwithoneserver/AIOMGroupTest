@@ -1,5 +1,5 @@
-import { memo, useMemo } from "react";
-import { motion } from "motion/react";
+import { memo, useMemo, useRef } from "react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
 import {
   AiStage,
@@ -87,7 +87,7 @@ const SoftwareSpinner = memo(function SoftwareSpinner({ animate }: { animate: bo
   const transObj = useMemo(() => ({ duration: 10, repeat: Infinity, ease: "linear" as const }), []);
 
   return (
-    <motion.g style={styleObj} animate={animObj} transition={transObj}>
+    <motion.g style={styleObj} initial={{ rotate: 0 }} animate={animObj} transition={transObj}>
       <circle
         cx="453"
         cy="240"
@@ -245,7 +245,7 @@ function SoftwareStage({ service, capIdx, onSelectCap, animate }: InnerStageProp
             <rect x="321" y="216" width="34" height="3" rx="1.5" fill="#DCEBFA" />
             <rect x="321" y="222" width="46" height="3" rx="1.5" fill="#DCEBFA" />
             <rect x="348" y="231" width="44" height="30" rx="3" fill="#082B5E" />
-            <text x="370" y="250" textAnchor="middle" fontSize="13" fontWeight="800" fill="#FFFFFF" fontFamily="monospace">
+            <text x="370" y="250" textAnchor="middle" fontSize="13" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">
               &lt; &gt;
             </text>
           </g>
@@ -315,7 +315,7 @@ function SoftwareStage({ service, capIdx, onSelectCap, animate }: InnerStageProp
               strokeWidth={capIdx === 0 ? 2.5 : 0}
             />
             <circle cx="276" cy="204" r="10" fill="#38BDF8" />
-            <text x="276" y="207" textAnchor="middle" fontSize="8" fontWeight="900" fill="#082B5E" fontFamily="monospace">
+            <text x="276" y="207" textAnchor="middle" fontSize="8" fontWeight="700" fill="#082B5E" fontFamily="monospace">
               &lt;/&gt;
             </text>
             <rect x="263" y="216" width="26" height="12" rx="4" fill="#F4D348" />
@@ -368,7 +368,7 @@ function SoftwareStage({ service, capIdx, onSelectCap, animate }: InnerStageProp
               <rect x="466" y="55" width="18" height="22" rx="2" fill="#A78BFA" stroke="#0F172A" strokeWidth="1.4" />
               <rect x="492" y="55" width="18" height="22" rx="2" fill="#FB923C" stroke="#0F172A" strokeWidth="1.4" />
               <circle cx="488" cy="83" r="11" fill="#F4D348" stroke="#0F172A" strokeWidth="1.5" />
-              <text x="488" y="86.5" textAnchor="middle" fontSize="8" fontWeight="900" fill="#0F172A" fontFamily="monospace">
+              <text x="488" y="86.5" textAnchor="middle" fontSize="8" fontWeight="700" fill="#0F172A" fontFamily="monospace">
                 API
               </text>
             </motion.g>
@@ -394,7 +394,7 @@ function SoftwareStage({ service, capIdx, onSelectCap, animate }: InnerStageProp
               strokeWidth={capIdx === 2 ? 2 : 0}
             />
             <SoftwareSpinner animate={animate} />
-            <text x="453" y="243.5" textAnchor="middle" fontSize="9.5" fontWeight="900" fill="#0F172A" fontFamily="monospace">
+            <text x="453" y="243.5" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0F172A" fontFamily="monospace">
               &lt;/&gt;
             </text>
           </motion.g>
@@ -442,7 +442,7 @@ function SoftwareStage({ service, capIdx, onSelectCap, animate }: InnerStageProp
             />
             <rect x="332" y="122" width="36" height="24" rx="3" fill="none" stroke="#0F172A" strokeWidth="1.8" />
             <line x1="344" y1="152" x2="358" y2="152" stroke="#0F172A" strokeWidth="2" strokeLinecap="round" />
-            <text x="348" y="138" textAnchor="middle" fontSize="9.5" fontWeight="900" fill="#0F172A" fontFamily="monospace">
+            <text x="348" y="138" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0F172A" fontFamily="monospace">
               &lt;/&gt;
             </text>
             <path
@@ -461,7 +461,7 @@ function SoftwareStage({ service, capIdx, onSelectCap, animate }: InnerStageProp
               <rect x="37" y="352" width="42" height="27" rx="3" fill="#38BDF8" stroke="#0F172A" strokeWidth="1.5" />
               <rect x="42" y="347" width="32" height="24" rx="2" fill="#F4D348" stroke="#0F172A" strokeWidth="1.5" />
               <rect x="42" y="347" width="32" height="6" fill="#EF4444" stroke="#0F172A" strokeWidth="1.3" />
-              <text x="58" y="365" textAnchor="middle" fontSize="11" fontWeight="900" fill="#0F172A" fontFamily="monospace">
+              <text x="58" y="365" textAnchor="middle" fontSize="11" fontWeight="700" fill="#0F172A" fontFamily="monospace">
                 &lt;/&gt;
               </text>
               <line x1="50" y1="384" x2="66" y2="384" stroke="#0F172A" strokeWidth="2.2" strokeLinecap="round" />
@@ -473,14 +473,14 @@ function SoftwareStage({ service, capIdx, onSelectCap, animate }: InnerStageProp
       {/* Synchronized Context Pill Bar */}
       <div className="mt-2 flex items-center justify-between gap-3 rounded-[8px] bg-[var(--surface-solid)] px-3.5 py-2.5 text-[11.5px] shadow-[0_6px_20px_-6px_rgba(15,23,42,0.10),0_1px_4px_rgba(15,23,42,0.05)] dark:shadow-[0_8px_24px_-6px_rgba(0,0,0,0.45)]">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="grid h-5 w-5 shrink-0 place-items-center rounded-[4px] bg-[#4338CA] font-mono text-[10px] font-extrabold text-white">
+          <span className="grid h-5 w-5 shrink-0 place-items-center rounded-[4px] bg-[#4338CA] font-mono text-[10px] font-bold text-white">
             0{capIdx + 1}
           </span>
           <span className="truncate font-bold text-[#0F172A] dark:text-white">
             {cap.title}
           </span>
         </div>
-        <span className="shrink-0 font-mono text-[10.5px] font-extrabold text-[#0F766E] dark:text-teal-300">
+        <span className="shrink-0 font-mono text-[10.5px] font-bold text-[#0F766E] dark:text-teal-300">
           {cap.signalMetric}
         </span>
       </div>
@@ -494,6 +494,8 @@ export const ServiceVisual = memo(function ServiceVisual({
   onSelectCap,
   compact = false,
 }: ServiceVisualProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: false, amount: 0.18 });
   const reducedMotion = useReducedMotion();
   const animate = !reducedMotion;
 
@@ -505,22 +507,49 @@ export const ServiceVisual = memo(function ServiceVisual({
     compact,
   };
 
+  let stage: React.ReactNode;
   switch (service.id) {
     case "software":
-      return <SoftwareStage {...props} />;
+      stage = <SoftwareStage {...props} />;
+      break;
     case "ai":
-      return <AiStage service={service} capIdx={activeCapIdx} onSelectCap={onSelectCap} animate={animate} />;
+      stage = <AiStage service={service} capIdx={activeCapIdx} onSelectCap={onSelectCap} animate={animate} />;
+      break;
     case "cloud":
-      return <CloudStage service={service} capIdx={activeCapIdx} onSelectCap={onSelectCap} animate={animate} />;
+      stage = <CloudStage service={service} capIdx={activeCapIdx} onSelectCap={onSelectCap} animate={animate} />;
+      break;
     case "mobile":
-      return <MobileStage service={service} capIdx={activeCapIdx} onSelectCap={onSelectCap} animate={animate} />;
+      stage = <MobileStage service={service} capIdx={activeCapIdx} onSelectCap={onSelectCap} animate={animate} />;
+      break;
     case "web":
-      return <WebStage service={service} capIdx={activeCapIdx} onSelectCap={onSelectCap} animate={animate} />;
+      stage = <WebStage service={service} capIdx={activeCapIdx} onSelectCap={onSelectCap} animate={animate} />;
+      break;
     case "uiux":
-      return <UiUxStage service={service} capIdx={activeCapIdx} onSelectCap={onSelectCap} animate={animate} />;
+      stage = <UiUxStage service={service} capIdx={activeCapIdx} onSelectCap={onSelectCap} animate={animate} />;
+      break;
     case "cybersecurity":
-      return <SecurityStage service={service} capIdx={activeCapIdx} onSelectCap={onSelectCap} animate={animate} />;
+      stage = <SecurityStage service={service} capIdx={activeCapIdx} onSelectCap={onSelectCap} animate={animate} />;
+      break;
     case "data":
-      return <DataStage service={service} capIdx={activeCapIdx} onSelectCap={onSelectCap} animate={animate} />;
+      stage = <DataStage service={service} capIdx={activeCapIdx} onSelectCap={onSelectCap} animate={animate} />;
+      break;
   }
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        ref={containerRef}
+        initial={reducedMotion ? false : { opacity: 0, scale: 0.96, y: 12 }}
+        animate={
+          isInView || reducedMotion
+            ? { opacity: 1, scale: 1, y: 0 }
+            : { opacity: 0, scale: 0.96, y: 12 }
+        }
+        transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+        className="h-full w-full"
+      >
+        {stage}
+      </motion.div>
+    </AnimatePresence>
+  );
 });

@@ -85,7 +85,7 @@ export default function IndustriesMobile() {
                       transform: "rotateY(180deg)",
                     }}
                   >
-                    <h4 className="mb-1 font-display text-[13.5px] font-extrabold text-white">
+                    <h4 className="mb-1 font-display text-[13.5px] font-bold text-white">
                       {item.title}
                     </h4>
                     <p className="text-[11.5px] leading-[1.4] text-white/95">

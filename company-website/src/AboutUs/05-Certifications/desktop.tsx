@@ -75,7 +75,7 @@ export default function CertificationsDesktop({
                 <div className="flex items-start justify-between gap-3">
                   <Icon3D name={cert.icon} size={44} bgGradient={cert.accent} />
                   <span
-                    className="rounded-full px-3 py-1 text-[11.5px] font-extrabold uppercase tracking-[0.06em]"
+                    className="rounded-full px-3 py-1 text-[11.5px] font-bold uppercase tracking-[0.06em]"
                     style={{
                       backgroundColor: `${cert.accent}14`,
                       color: cert.accent,
@@ -130,7 +130,7 @@ export default function CertificationsDesktop({
                   />
                 </div>
                 <div className="max-w-[660px]">
-                  <span className="text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-[#5EEAD4]">
+                  <span className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#5EEAD4]">
                     {aboutCtaBanner.eyebrow}
                   </span>
                   <RotatingCtaTitle

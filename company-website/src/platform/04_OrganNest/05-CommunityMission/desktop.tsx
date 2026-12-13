@@ -20,7 +20,7 @@ export default function CommunityMissionDesktop({
           <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
             One platform, two communities, one purpose
           </div>
-          <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+          <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
             {communityMissionData.titleStart}
             {communityMissionData.titleAccent}
           </h2>
@@ -52,7 +52,7 @@ export default function CommunityMissionDesktop({
                   </span>
                 </div>
 
-                <h3 className="mt-4 font-display text-[22px] font-extrabold text-[#0F172A] dark:text-[var(--text)]">
+                <h3 className="mt-4 font-display text-[22px] font-bold text-[#0F172A] dark:text-[var(--text)]">
                   {card.headline}
                 </h3>
                 <p className="mt-2 text-[14.5px] leading-[1.6] text-[#475569] dark:text-[var(--text-muted)]">
@@ -81,7 +81,7 @@ export default function CommunityMissionDesktop({
               <OrganNestIcon name="globe" size={20} />
             </span>
             <div>
-              <div className="font-display text-[15px] font-extrabold text-[#0F172A] dark:text-[var(--text)]">
+              <div className="font-display text-[15px] font-bold text-[#0F172A] dark:text-[var(--text)]">
                 {communityMissionData.initiativeTitle}
               </div>
               <div className="text-[13px] text-[#475569] dark:text-[var(--text-muted)]">

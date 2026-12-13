@@ -11,7 +11,7 @@ export default function MultiBranchArchitectureMobile() {
         <div className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
           {multiBranchData.eyebrow}
         </div>
-        <h2 className="mt-2 font-display text-[25px] font-extrabold leading-[1.15] text-[#0F172A] dark:text-white">
+        <h2 className="mt-2 font-display text-[25px] font-bold leading-[1.15] text-[#0F172A] dark:text-white">
           {multiBranchData.titleLead}{" "}
           <span className="text-[#1D4ED8] dark:text-sky-400">
             {multiBranchData.titleAccent}
@@ -46,7 +46,7 @@ export default function MultiBranchArchitectureMobile() {
                 <ClinicProIcon name={pillar.icon} size={17} />
               </span>
               <div>
-                <div className="font-display text-[14px] font-extrabold text-[#0F172A] dark:text-white">
+                <div className="font-display text-[14px] font-bold text-[#0F172A] dark:text-white">
                   {pillar.title}
                 </div>
                 <p className="mt-0.5 text-[12px] text-[#475569] dark:text-slate-300">

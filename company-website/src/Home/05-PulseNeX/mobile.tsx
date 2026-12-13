@@ -61,7 +61,7 @@ export default function PulseNeXMobile() {
             <span>{pulsenexData.badge}</span>
           </div>
 
-          <h2 className="mb-3 font-display text-[31px] font-extrabold leading-[1.12] tracking-[-0.02em] text-white">
+          <h2 className="mb-3 font-display text-[31px] font-bold leading-[1.12] tracking-[-0.02em] text-white">
             {pulsenexData.titlePrefix}{" "}
             <span className="bg-[linear-gradient(90deg,#60A5FA,#5EEAD4)] bg-clip-text text-transparent">
               {pulsenexData.titleGradient}
@@ -103,7 +103,7 @@ export default function PulseNeXMobile() {
             <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#5EEAD4]">
               Connected Clinical Suite
             </p>
-            <h3 className="font-display text-[21px] font-extrabold text-white">
+            <h3 className="font-display text-[21px] font-bold text-white">
               {pulsenexData.ecosystemHeading}
             </h3>
           </div>

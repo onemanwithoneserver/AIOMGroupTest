@@ -30,7 +30,7 @@ export default function ServiceCTATablet({ onNavigate }: ServiceCTAProps) {
                 />
               </div>
               <div>
-                <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#5EEAD4]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5EEAD4]">
                   {aboutCtaBanner.eyebrow}
                 </span>
                 <RotatingCtaTitle

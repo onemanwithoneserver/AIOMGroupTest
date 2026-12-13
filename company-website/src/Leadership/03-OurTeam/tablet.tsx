@@ -27,7 +27,7 @@ function TeamDirectoryTabletCard({
     >
       <div className="flex items-start justify-between gap-2">
         <div
-          className="grid h-13 w-13 shrink-0 place-items-center rounded-full font-display text-[16px] font-extrabold text-white"
+          className="grid h-13 w-13 shrink-0 place-items-center rounded-full font-display text-[16px] font-bold text-white"
           style={{
             background:
               member.accent === "#1D4ED8"
@@ -124,7 +124,7 @@ export default function OurTeamTablet({ onNavigate }: OurTeamSectionProps) {
             {ourTeamHeader.badge}
           </div>
           <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-display text-[34px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#0F172A] dark:text-white">
+            <h2 className="font-display text-[34px] font-bold leading-[1.12] tracking-[-0.02em] text-[#0F172A] dark:text-white">
               {ourTeamHeader.titlePrefix}{" "}
               <span className="text-[#1D4ED8] dark:text-sky-400">
                 {ourTeamHeader.titleHighlight}

@@ -14,7 +14,7 @@ export default function EstateModulesMobile() {
         <div className="text-[11px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
           {estateModulesData.eyebrow}
         </div>
-        <h2 className="mt-1.5 font-display text-[26px] leading-[1.14] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+        <h2 className="mt-1.5 font-display text-[26px] leading-[1.14] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
           {estateModulesData.titleStart}
           <span className="text-[#1D4ED8]">{estateModulesData.titleAccent}</span>
         </h2>
@@ -53,7 +53,7 @@ export default function EstateModulesMobile() {
                   className="rounded-xl border border-[#E1E9F5] bg-[#F7FAFE] p-3 text-center dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
                 >
                   <div
-                    className="font-display text-[24px] leading-none font-extrabold"
+                    className="font-display text-[24px] leading-none font-bold"
                     style={{ color: stat.accent }}
                   >
                     {stat.value}

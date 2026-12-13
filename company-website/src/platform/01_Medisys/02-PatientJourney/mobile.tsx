@@ -19,7 +19,7 @@ export default function PatientJourneyMobile() {
         <div className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
           {patientJourneyData.eyebrow}
         </div>
-        <h2 className="mt-2 font-display text-[26px] font-extrabold leading-[1.14] text-[#0F172A] dark:text-white">
+        <h2 className="mt-2 font-display text-[26px] font-bold leading-[1.14] text-[#0F172A] dark:text-white">
           Captured Once,{" "}
           <span className="text-[#1D4ED8] dark:text-sky-400">Used Everywhere</span>
         </h2>
@@ -59,7 +59,7 @@ export default function PatientJourneyMobile() {
                 }`}
               >
                 <span
-                  className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[11px] font-extrabold text-white"
+                  className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[11px] font-bold text-white"
                   style={{ backgroundColor: accent }}
                 >
                   {step.num}

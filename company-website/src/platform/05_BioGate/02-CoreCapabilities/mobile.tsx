@@ -11,7 +11,7 @@ export default function CoreCapabilitiesMobile() {
         <div className="text-[11px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
           {coreCapabilitiesData.eyebrow}
         </div>
-        <h2 className="mt-1.5 font-display text-[26px] leading-[1.14] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+        <h2 className="mt-1.5 font-display text-[26px] leading-[1.14] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
           {coreCapabilitiesData.titleStart}
           <span className="text-[#1D4ED8]">{coreCapabilitiesData.titleAccent}</span>
         </h2>

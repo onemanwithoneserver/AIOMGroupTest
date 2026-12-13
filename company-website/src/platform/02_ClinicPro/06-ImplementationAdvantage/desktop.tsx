@@ -19,7 +19,7 @@ export default function ImplementationAdvantageDesktop() {
             <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
               Rollout and competitive advantage
             </div>
-            <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+            <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-white">
               {implementationAdvantageData.titleLead} {implementationAdvantageData.titleAccent}
             </h2>
             <p className="mt-2.5 text-[15px] leading-[1.65] text-[#475569] dark:text-slate-300">
@@ -92,7 +92,7 @@ export default function ImplementationAdvantageDesktop() {
                           <ClinicProIcon name={phase.icon} size={22} />
                         </span>
                         <span
-                          className="font-display text-[22px] font-black"
+                          className="font-display text-[22px] font-bold"
                           style={{ color: phase.accent }}
                         >
                           {phase.num}
@@ -100,7 +100,7 @@ export default function ImplementationAdvantageDesktop() {
                       </div>
 
                       <div className="mt-5">
-                        <h3 className="font-display text-[16.5px] font-extrabold text-[#0F172A] dark:text-white">
+                        <h3 className="font-display text-[16.5px] font-bold text-[#0F172A] dark:text-white">
                           {phase.title}
                         </h3>
                         <p className="mt-1.5 text-[12.5px] leading-[1.58] text-[#475569] dark:text-slate-300">
@@ -150,7 +150,7 @@ export default function ImplementationAdvantageDesktop() {
                       >
                         <ClinicProIcon name={adv.icon} size={22} />
                       </span>
-                      <h3 className="font-display text-[18px] font-extrabold text-[#0F172A] dark:text-white">
+                      <h3 className="font-display text-[18px] font-bold text-[#0F172A] dark:text-white">
                         {adv.title}
                       </h3>
                     </div>

@@ -184,7 +184,7 @@ export default function ContactForm({
             <span>Sent</span>
           </span>
 
-          <h4 className="mt-2.5 font-display text-[22px] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white">
+          <h4 className="mt-2.5 font-display text-[22px] font-bold tracking-[-0.02em] text-[#0F172A] dark:text-white">
             Message Sent!
           </h4>
 
@@ -240,7 +240,7 @@ export default function ContactForm({
                 <span>Full Name</span>
                 <span
                   aria-hidden="true"
-                  className="ml-1 text-[13px] font-black text-rose-600"
+                  className="ml-1 text-[13px] font-bold text-rose-600"
                 >
                   *
                 </span>
@@ -300,7 +300,7 @@ export default function ContactForm({
                 <span>Email Address</span>
                 <span
                   aria-hidden="true"
-                  className="ml-1 text-[13px] font-black text-rose-600"
+                  className="ml-1 text-[13px] font-bold text-rose-600"
                 >
                   *
                 </span>
@@ -359,7 +359,7 @@ export default function ContactForm({
               <span>Service Interest</span>
               <span
                 aria-hidden="true"
-                className="ml-1 text-[13px] font-black text-rose-600"
+                className="ml-1 text-[13px] font-bold text-rose-600"
               >
                 *
               </span>
@@ -450,7 +450,7 @@ export default function ContactForm({
               <span>Project Details</span>
               <span
                 aria-hidden="true"
-                className="ml-1 text-[13px] font-black text-rose-600"
+                className="ml-1 text-[13px] font-bold text-rose-600"
               >
                 *
               </span>

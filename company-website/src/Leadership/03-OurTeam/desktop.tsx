@@ -30,7 +30,7 @@ function TeamDirectoryCard({
     >
       <div className="flex items-start justify-between gap-3">
         <div
-          className="grid h-14 w-14 shrink-0 place-items-center rounded-full font-display text-[17px] font-extrabold text-white shadow-sm ring-4 ring-[#F7FAFE] dark:ring-slate-900"
+          className="grid h-14 w-14 shrink-0 place-items-center rounded-full font-display text-[17px] font-bold text-white shadow-sm ring-4 ring-[#F7FAFE] dark:ring-slate-900"
           style={{
             background:
               member.accent === "#1D4ED8"
@@ -131,7 +131,7 @@ export default function OurTeamDesktop({ onNavigate }: OurTeamSectionProps) {
             <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
               {ourTeamHeader.badge}
             </div>
-            <h2 className="mt-2 font-display text-[clamp(32px,3.4vw,44px)] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#0F172A] dark:text-white">
+            <h2 className="mt-2 font-display text-[clamp(32px,3.4vw,44px)] font-bold leading-[1.1] tracking-[-0.02em] text-[#0F172A] dark:text-white">
               {ourTeamHeader.titlePrefix}{" "}
               <span className="text-[#1D4ED8] dark:text-sky-400">
                 {ourTeamHeader.titleHighlight}

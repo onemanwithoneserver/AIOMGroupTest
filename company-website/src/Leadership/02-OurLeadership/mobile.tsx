@@ -42,7 +42,7 @@ function LeadershipMobileCard({
           badgeSize={30}
         />
 
-        <h3 className="mb-1.5 font-display text-[1.25rem] font-extrabold tracking-[-0.015em] text-[#0F172A] dark:text-white">
+        <h3 className="mb-1.5 font-display text-[1.25rem] font-bold tracking-[-0.015em] text-[#0F172A] dark:text-white">
           {member.name}
         </h3>
 
@@ -89,7 +89,7 @@ export default function OurLeadershipMobile({
             <span>{leadershipHeader.badge}</span>
           </div>
 
-          <h2 className="mb-3 flex flex-wrap items-center justify-center font-display text-[1.95rem] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#111827] dark:text-[var(--text)]">
+          <h2 className="mb-3 flex flex-wrap items-center justify-center font-display text-[1.95rem] font-bold leading-[1.15] tracking-[-0.02em] text-[#111827] dark:text-[var(--text)]">
             <span>
               {leadershipHeader.titlePrefix}{" "}
               <span className="relative inline-block text-[#2563EB] dark:text-blue-400">

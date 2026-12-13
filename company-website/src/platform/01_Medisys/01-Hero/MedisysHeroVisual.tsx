@@ -249,7 +249,7 @@ export default function MedisysHeroVisual({ compact = false }: { compact?: boole
                 transition={{ duration: 2.1, repeat: Infinity, ease: "easeInOut" }}
               />
             </svg>
-            <div className="mt-1 font-display text-[11px] font-black tracking-[0.06em]">
+            <div className="mt-1 font-display text-[11px] font-bold tracking-[0.06em]">
               MEDISYS™
             </div>
             <div className="text-[9px] font-semibold text-sky-200">
@@ -344,11 +344,11 @@ export default function MedisysHeroVisual({ compact = false }: { compact?: boole
                 </span>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-display text-[13.5px] font-extrabold text-[#0F172A] dark:text-white">
+                    <span className="font-display text-[13.5px] font-bold text-[#0F172A] dark:text-white">
                       {active.label}
                     </span>
                     <span
-                      className="rounded-full px-2 py-0.5 text-[10px] font-extrabold text-white"
+                      className="rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
                       style={{ backgroundColor: active.color }}
                     >
                       {active.metric}

@@ -19,7 +19,7 @@ export default function SecurityAutomationMobile() {
           <div className="text-[11px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
             {securityAutomationData.eyebrow}
           </div>
-          <h2 className="mt-1.5 font-display text-[26px] leading-[1.14] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+          <h2 className="mt-1.5 font-display text-[26px] leading-[1.14] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
             {securityAutomationData.titleStart}
             <span className="text-[#1D4ED8]">{securityAutomationData.titleAccent}</span>
           </h2>
@@ -78,7 +78,7 @@ export default function SecurityAutomationMobile() {
           <div className="text-[11px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
             {securityAutomationData.evidenceEyebrow}
           </div>
-          <h3 className="mt-1.5 font-display text-[22px] leading-[1.16] font-extrabold text-[#0F172A] dark:text-[var(--text)]">
+          <h3 className="mt-1.5 font-display text-[22px] leading-[1.16] font-bold text-[#0F172A] dark:text-[var(--text)]">
             {securityAutomationData.evidenceTitleStart}
             <span className="text-[#1D4ED8]">{securityAutomationData.evidenceTitleAccent}</span>
           </h3>

@@ -137,7 +137,7 @@ export default function LocationsMapDesktop() {
                     >
                       <div className="flex min-w-0 items-center gap-3">
                         <span
-                          className={`grid shrink-0 place-items-center rounded-lg font-display font-black text-white shadow-xs transition-all ${
+                          className={`grid shrink-0 place-items-center rounded-lg font-display font-bold text-white shadow-xs transition-all ${
                             isExpanded
                               ? "h-9 w-9 text-[12.5px]"
                               : "h-10 w-10 text-[14px]"
@@ -297,7 +297,7 @@ export default function LocationsMapDesktop() {
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span
-                            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.08em]"
+                            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em]"
                             style={{
                               backgroundColor: `${activeOffice.accent}14`,
                               color: activeOffice.accent,

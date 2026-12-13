@@ -56,7 +56,7 @@ export default function ValuesAdvantageDesktop() {
               >
                 <div className="flex items-center justify-between">
                   <span
-                    className="font-display text-[28px] font-black leading-none"
+                    className="font-display text-[28px] font-bold leading-none"
                     style={{ color: adv.accent }}
                   >
                     {adv.number}

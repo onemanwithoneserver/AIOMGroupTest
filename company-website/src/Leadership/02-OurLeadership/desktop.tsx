@@ -52,7 +52,7 @@ function LeadershipDesktopCard({
 
         <ProfileOrbitAvatar member={member} isHovered={isHovered} />
 
-        <h3 className="mb-1.5 font-display text-[1.35rem] font-extrabold tracking-[-0.015em] text-[#0F172A] dark:text-white">
+        <h3 className="mb-1.5 font-display text-[1.35rem] font-bold tracking-[-0.015em] text-[#0F172A] dark:text-white">
           {member.name}
         </h3>
 
@@ -107,7 +107,7 @@ export default function OurLeadershipDesktop({
             <span>{leadershipHeader.badge}</span>
           </div>
 
-          <h2 className="mb-3 flex items-center justify-center font-display text-[3rem] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#111827] dark:text-[var(--text)]">
+          <h2 className="mb-3 flex items-center justify-center font-display text-[3rem] font-bold leading-[1.15] tracking-[-0.02em] text-[#111827] dark:text-[var(--text)]">
             <span>
               {leadershipHeader.titlePrefix}{" "}
               <span className="relative inline-block text-[#2563EB] dark:text-blue-400">

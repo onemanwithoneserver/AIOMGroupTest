@@ -114,7 +114,7 @@ export default function DeliveryProcessDesktop() {
                       className="grid h-12 w-12 place-items-center rounded-full border-4 border-white bg-white shadow-md transition-transform duration-300 group-hover:scale-110 dark:border-slate-950 dark:bg-slate-900"
                     >
                       <span
-                        className="grid h-8 w-8 place-items-center rounded-full font-display text-[13px] font-extrabold"
+                        className="grid h-8 w-8 place-items-center rounded-full font-display text-[13px] font-bold"
                         style={{
                           color: step.accent,
                           backgroundColor: `${step.accent}18`,

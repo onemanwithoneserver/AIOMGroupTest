@@ -14,7 +14,7 @@ export default function ConnectedEcosystemMobile() {
           <div className="text-[11px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
             {connectedEcosystemData.eyebrow}
           </div>
-          <h2 className="mt-1.5 font-display text-[26px] leading-[1.14] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+          <h2 className="mt-1.5 font-display text-[26px] leading-[1.14] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
             {connectedEcosystemData.titleStart}
             <span className="text-[#1D4ED8]">{connectedEcosystemData.titleAccent}</span>
           </h2>
@@ -45,7 +45,7 @@ export default function ConnectedEcosystemMobile() {
         </div>
 
         <div id="biogate-transform" className="border-t border-[#E1E9F5] pt-8 dark:border-[var(--border)]">
-          <h2 className="font-display text-[22px] font-extrabold text-[#0F172A] dark:text-[var(--text)]">
+          <h2 className="font-display text-[22px] font-bold text-[#0F172A] dark:text-[var(--text)]">
             {connectedEcosystemData.transformTitleStart}
             <span className="text-[#1D4ED8]">{connectedEcosystemData.transformTitleAccent}</span>
           </h2>

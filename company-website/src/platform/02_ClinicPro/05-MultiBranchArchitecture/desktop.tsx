@@ -28,7 +28,7 @@ export default function MultiBranchArchitectureDesktop() {
             <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
               Enterprise clinic hierarchy
             </div>
-            <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+            <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-white">
               {multiBranchData.titleLead} {multiBranchData.titleAccent}
             </h2>
             <p className="mt-2.5 text-[15px] leading-[1.65] text-[#475569] dark:text-slate-300">
@@ -101,7 +101,7 @@ export default function MultiBranchArchitectureDesktop() {
                         <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/18 text-white">
                           <ClinicProIcon name={tier.icon} size={17} />
                         </span>
-                        <span className="font-display text-[12.5px] font-extrabold leading-tight">
+                        <span className="font-display text-[12.5px] font-bold leading-tight">
                           {tier.label}
                         </span>
                       </div>
@@ -134,7 +134,7 @@ export default function MultiBranchArchitectureDesktop() {
                         >
                           <ClinicProIcon name={pillar.icon} size={20} />
                         </span>
-                        <h3 className="font-display text-[17px] font-extrabold text-[#0F172A] dark:text-white">
+                        <h3 className="font-display text-[17px] font-bold text-[#0F172A] dark:text-white">
                           {pillar.title}
                         </h3>
                       </div>
@@ -228,7 +228,7 @@ export default function MultiBranchArchitectureDesktop() {
                         className="pointer-events-none absolute -inset-3 rounded-full border-2 border-dashed border-[#1D4ED8]/35"
                       />
                       <div>
-                        <div className="font-display text-[22px] font-black tracking-tight">
+                        <div className="font-display text-[22px] font-bold tracking-tight">
                           ClinicPro
                         </div>
                         <div className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#5EEAD4]">

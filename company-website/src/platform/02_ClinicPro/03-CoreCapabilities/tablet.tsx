@@ -16,7 +16,7 @@ export default function CoreCapabilitiesTablet() {
         <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
           {coreCapabilitiesData.eyebrow}
         </div>
-        <h2 className="mt-2 font-display text-[32px] font-extrabold leading-[1.12] text-[#0F172A] dark:text-white">
+        <h2 className="mt-2 font-display text-[32px] font-bold leading-[1.12] text-[#0F172A] dark:text-white">
           {coreCapabilitiesData.titleLead}{" "}
           <span className="text-[#1D4ED8] dark:text-sky-400">
             {coreCapabilitiesData.titleAccent}
@@ -51,7 +51,7 @@ export default function CoreCapabilitiesTablet() {
                   <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#1D4ED8] text-white">
                     <ClinicProIcon name="document" size={18} />
                   </span>
-                  <div className="font-display text-[16px] font-extrabold text-[#0F172A] dark:text-white">
+                  <div className="font-display text-[16px] font-bold text-[#0F172A] dark:text-white">
                     {coreCapabilitiesData.clinicalOperations.title}
                   </div>
                 </div>
@@ -72,7 +72,7 @@ export default function CoreCapabilitiesTablet() {
                   <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#16A34A] text-white">
                     <ClinicProIcon name="inventory" size={18} />
                   </span>
-                  <div className="font-display text-[16px] font-extrabold text-[#0F172A] dark:text-white">
+                  <div className="font-display text-[16px] font-bold text-[#0F172A] dark:text-white">
                     {coreCapabilitiesData.inventoryManagement.title}
                   </div>
                 </div>
@@ -101,7 +101,7 @@ export default function CoreCapabilitiesTablet() {
                   >
                     <ClinicProIcon name={p.icon} size={18} />
                   </span>
-                  <div className="mt-3 font-display text-[15px] font-extrabold text-[#0F172A] dark:text-white">
+                  <div className="mt-3 font-display text-[15px] font-bold text-[#0F172A] dark:text-white">
                     {p.title}
                   </div>
                   <ul className="mt-3 space-y-1.5 text-[12px] text-[#475569] dark:text-slate-300">

@@ -19,7 +19,7 @@ export default function IntelligenceGovernanceMobile() {
         <div className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
           INTELLIGENCE · GOVERNANCE
         </div>
-        <h2 className="mt-2 font-display text-[25px] font-extrabold leading-[1.15] text-[#0F172A] dark:text-white">
+        <h2 className="mt-2 font-display text-[25px] font-bold leading-[1.15] text-[#0F172A] dark:text-white">
           Visibility, Control &{" "}
           <span className="text-[#1D4ED8] dark:text-sky-400">Phased Go-Live</span>
         </h2>
@@ -53,7 +53,7 @@ export default function IntelligenceGovernanceMobile() {
                   key={kpi.label}
                   className="rounded-xl border border-[#E1E9F5] bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900"
                 >
-                  <div className="font-display text-[19px] font-extrabold text-[#0F172A] dark:text-white">
+                  <div className="font-display text-[19px] font-bold text-[#0F172A] dark:text-white">
                     {kpi.value}
                   </div>
                   <div className="mt-0.5 text-[11px] text-[#64748B] dark:text-slate-400">
@@ -91,7 +91,7 @@ export default function IntelligenceGovernanceMobile() {
                   key={row.num}
                   className="flex items-center gap-3 rounded-xl border border-[#E1E9F5] bg-white px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-900"
                 >
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#EEF3FD] text-[11px] font-extrabold text-[#1D4ED8]">
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#EEF3FD] text-[11px] font-bold text-[#1D4ED8]">
                     {row.num}
                   </span>
                   <span className="text-[12.5px] font-semibold text-[#0F172A] dark:text-white">

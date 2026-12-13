@@ -78,7 +78,7 @@ const UiUxPointer = memo(function UiUxPointer({ animate }: { animate: boolean })
     <motion.g animate={animObj} transition={transObj}>
       <polygon points="292,232 308,242 299,246 295,256" fill="#F4D348" stroke="#082B5E" strokeWidth="1.6" />
       <rect x="305" y="248" width="44" height="16" rx="8" fill="#D63384" />
-      <text x="327" y="259" textAnchor="middle" fontSize="8" fontWeight="900" fill="#FFFFFF">UX LEAD</text>
+      <text x="327" y="259" textAnchor="middle" fontSize="8" fontWeight="700" fill="#FFFFFF">UX LEAD</text>
     </motion.g>
   );
 });
@@ -105,6 +105,7 @@ const SecurityRadarRing = memo(function SecurityRadarRing({ animate }: { animate
       strokeWidth="2.4"
       strokeDasharray="48 20 12 20"
       style={styleObj}
+      initial={{ rotate: 0 }}
       animate={animObj}
       transition={transObj}
     />
@@ -235,8 +236,8 @@ export function AiStage({ service, capIdx, onSelectCap, animate }: SceneStagePro
         <rect x="63" y="97" width="22" height="3.5" rx="1.5" fill="#93B7DB" />
         <rect x="63" y="104" width="26" height="3.5" rx="1.5" fill="#1262D6" />
         <rect x="106" y="88" width="26" height="20" rx="4" fill="#F4D348" />
-        <text x="119" y="101" textAnchor="middle" fontSize="8" fontWeight="900" fill="#082B5E" fontFamily="monospace">RAG</text>
-        <text x="94" y="128" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#FFFFFF" fontFamily="monospace">99.1% CITED</text>
+        <text x="119" y="101" textAnchor="middle" fontSize="8" fontWeight="700" fill="#082B5E" fontFamily="monospace">RAG</text>
+        <text x="94" y="128" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">99.1% CITED</text>
       </motion.g>
 
       {/* 02 Bottom-Left Mint Predictive Forecast Graph Card */}
@@ -252,7 +253,7 @@ export function AiStage({ service, capIdx, onSelectCap, animate }: SceneStagePro
         <rect x="46" y="268" width="104" height="58" rx="6" fill="#6ED3B1" stroke={capIdx === 1 ? "#082B5E" : "#FFFFFF"} strokeWidth={2} />
         <polyline points="60,308 78,298 94,303 114,284 136,278" fill="none" stroke="#082B5E" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
         <circle cx="136" cy="278" r="4" fill="#D63384" />
-        <text x="98" y="319" textAnchor="middle" fontSize="8" fontWeight="900" fill="#082B5E" fontFamily="monospace">FORECAST +18%</text>
+        <text x="98" y="319" textAnchor="middle" fontSize="8" fontWeight="700" fill="#082B5E" fontFamily="monospace">FORECAST +18%</text>
       </motion.g>
 
       {/* 03 Top-Right Floating White Vision Optical Medallion */}
@@ -281,8 +282,8 @@ export function AiStage({ service, capIdx, onSelectCap, animate }: SceneStagePro
       >
         <circle cx="468" cy="300" r="40" fill="#F4D348" stroke={capIdx === 3 ? "#082B5E" : "#1262D6"} strokeWidth={capIdx === 3 ? 3 : 2} />
         <circle cx="468" cy="296" r="21" fill="none" stroke="#082B5E" strokeWidth="3.2" strokeDasharray="100 32" strokeLinecap="round" />
-        <text x="468" y="300" textAnchor="middle" fontSize="9.5" fontWeight="900" fill="#082B5E" fontFamily="monospace">&lt;120ms</text>
-        <text x="468" y="324" textAnchor="middle" fontSize="7.5" fontWeight="900" fill="#082B5E" fontFamily="monospace">MLOPS</text>
+        <text x="468" y="300" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#082B5E" fontFamily="monospace">&lt;120ms</text>
+        <text x="468" y="324" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#082B5E" fontFamily="monospace">MLOPS</text>
       </motion.g>
     </VectorStageShell>
   );
@@ -327,10 +328,10 @@ export function CloudStage({ service, capIdx, onSelectCap, animate }: SceneStage
           strokeWidth="2.8"
           strokeLinejoin="round"
         />
-        <text x="278" y="136" textAnchor="middle" fontSize="18" fontWeight="900" fill="#FFFFFF" fontFamily="sans-serif">
+        <text x="278" y="136" textAnchor="middle" fontSize="18" fontWeight="700" fill="#FFFFFF" fontFamily="sans-serif">
           MULTI-CLOUD
         </text>
-        <text x="278" y="158" textAnchor="middle" fontSize="11" fontWeight="800" fill="#DCEBFA" fontFamily="monospace">
+        <text x="278" y="158" textAnchor="middle" fontSize="11" fontWeight="700" fill="#DCEBFA" fontFamily="monospace">
           AZURE · AWS · GCP
         </text>
       </AmbientFloat>
@@ -352,7 +353,7 @@ export function CloudStage({ service, capIdx, onSelectCap, animate }: SceneStage
             <rect x="114" y={ry + 9} width="54" height="4" rx="2" fill="#DCEBFA" />
           </g>
         ))}
-        <text x="138" y="354" textAnchor="middle" fontSize="8" fontWeight="900" fill="#F4D348" fontFamily="monospace">SOVEREIGN</text>
+        <text x="138" y="354" textAnchor="middle" fontSize="8" fontWeight="700" fill="#F4D348" fontFamily="monospace">SOVEREIGN</text>
       </motion.g>
 
       {/* 02 Center Kubernetes Container Cluster Tower */}
@@ -374,10 +375,10 @@ export function CloudStage({ service, capIdx, onSelectCap, animate }: SceneStage
         ].map(([px, py, fill], i) => (
           <g key={i}>
             <rect x={px as number} y={py as number} width="38" height="31" rx="4" fill={fill as string} stroke="#082B5E" strokeWidth="1.5" />
-            <text x={(px as number) + 19} y={(py as number) + 19} textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#082B5E" fontFamily="monospace">POD</text>
+            <text x={(px as number) + 19} y={(py as number) + 19} textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#082B5E" fontFamily="monospace">POD</text>
           </g>
         ))}
-        <text x="280" y="354" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#FFFFFF" fontFamily="monospace">K8S MESH</text>
+        <text x="280" y="354" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">K8S MESH</text>
       </motion.g>
 
       {/* 03 Right Database Replication Cylinder Rack */}
@@ -393,7 +394,7 @@ export function CloudStage({ service, capIdx, onSelectCap, animate }: SceneStage
         <ellipse cx="422" cy="272" rx="28" ry="9" fill="#38BDF8" stroke="#082B5E" strokeWidth="1.8" />
         <path d="M394 272 v22 c0 5 12.5 9 28 9 s28 -4 28 -9 v-22" fill="#1262D6" stroke="#082B5E" strokeWidth="1.8" />
         <path d="M394 294 v22 c0 5 12.5 9 28 9 s28 -4 28 -9 v-22" fill="#082B5E" stroke="#082B5E" strokeWidth="1.8" />
-        <text x="422" y="354" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#082B5E" fontFamily="monospace">0s CUTOVER</text>
+        <text x="422" y="354" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#082B5E" fontFamily="monospace">0s CUTOVER</text>
       </motion.g>
 
       {/* 04 Top-Right Floating White FinOps & 24/7 SRE Medallion */}
@@ -408,7 +409,7 @@ export function CloudStage({ service, capIdx, onSelectCap, animate }: SceneStage
           <rect x="462" y="96" width="10" height="16" rx="2" fill="#8B77C8" />
           <rect x="478" y="84" width="10" height="28" rx="2" fill="#1262D6" />
           <rect x="494" y="74" width="10" height="38" rx="2" fill="#6ED3B1" />
-          <text x="484" y="69" textAnchor="middle" fontSize="7.5" fontWeight="900" fill="#082B5E" fontFamily="monospace">24/7 SRE</text>
+          <text x="484" y="69" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#082B5E" fontFamily="monospace">24/7 SRE</text>
         </motion.g>
       </AmbientFloat>
 
@@ -467,7 +468,7 @@ export function MobileStage({ service, capIdx, onSelectCap, animate }: SceneStag
         <rect x="18" y="88" width="92" height="26" rx="4" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1" />
         <rect x="18" y="122" width="92" height="26" rx="4" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1" />
         <rect x="18" y="160" width="92" height="36" rx="6" fill="#D63384" />
-        <text x="64" y="182" textAnchor="middle" fontSize="10" fontWeight="900" fill="#FFFFFF" fontFamily="monospace">iOS · ANDROID</text>
+        <text x="64" y="182" textAnchor="middle" fontSize="10" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">iOS · ANDROID</text>
       </g>
 
       {/* Primary Flagship Dark-Navy Smartphone Center-Left */}
@@ -480,7 +481,7 @@ export function MobileStage({ service, capIdx, onSelectCap, animate }: SceneStag
 
         {/* Screen Header */}
         <rect x="176" y="102" width="126" height="26" rx="6" fill="#1262D6" />
-        <text x="239" y="119" textAnchor="middle" fontSize="10" fontWeight="900" fill="#FFFFFF" fontFamily="monospace">
+        <text x="239" y="119" textAnchor="middle" fontSize="10" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">
           60FPS NATIVE APP
         </text>
 
@@ -493,8 +494,8 @@ export function MobileStage({ service, capIdx, onSelectCap, animate }: SceneStag
           style={{ originX: "205px", originY: "168px" }}
         >
           <rect x="176" y="138" width="58" height="60" rx="8" fill="#D63384" stroke={capIdx === 0 ? "#082B5E" : "none"} strokeWidth={2.5} />
-          <text x="205" y="170" textAnchor="middle" fontSize="14" fontWeight="900" fill="#FFFFFF" fontFamily="monospace">&lt;/&gt;</text>
-          <text x="205" y="188" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="#FCE7F3" fontFamily="monospace">NATIVE</text>
+          <text x="205" y="170" textAnchor="middle" fontSize="14" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">&lt;/&gt;</text>
+          <text x="205" y="188" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#FCE7F3" fontFamily="monospace">NATIVE</text>
         </motion.g>
 
         {/* 02 Screen Grid Module: Yellow Offline Sync Cache */}
@@ -507,7 +508,7 @@ export function MobileStage({ service, capIdx, onSelectCap, animate }: SceneStag
         >
           <rect x="244" y="138" width="58" height="60" rx="8" fill="#F4D348" stroke={capIdx === 1 ? "#082B5E" : "none"} strokeWidth={2.5} />
           <path d="M 263 164 a 11 11 0 0 1 20 -3 M 283 172 a 11 11 0 0 1 -20 3" fill="none" stroke="#082B5E" strokeWidth="2.4" strokeLinecap="round" />
-          <text x="273" y="190" textAnchor="middle" fontSize="7.5" fontWeight="900" fill="#082B5E" fontFamily="monospace">OFFLINE</text>
+          <text x="273" y="190" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#082B5E" fontFamily="monospace">OFFLINE</text>
         </motion.g>
 
         {/* 03 Screen Grid Module: Mint BLE / Sensor Waveform */}
@@ -520,7 +521,7 @@ export function MobileStage({ service, capIdx, onSelectCap, animate }: SceneStag
         >
           <rect x="176" y="208" width="126" height="54" rx="8" fill="#6ED3B1" stroke={capIdx === 2 ? "#082B5E" : "none"} strokeWidth={2.5} />
           <polyline points="190,236 212,236 220,222 228,248 236,230 244,236 288,236" fill="none" stroke="#082B5E" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-          <text x="239" y="254" textAnchor="middle" fontSize="7.5" fontWeight="900" fill="#082B5E" fontFamily="monospace">BLE · WEARABLE SYNC</text>
+          <text x="239" y="254" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#082B5E" fontFamily="monospace">BLE · WEARABLE SYNC</text>
         </motion.g>
 
         {/* 04 Screen Bottom Row: Biometric & Store Release */}
@@ -608,7 +609,7 @@ export function WebStage({ service, capIdx, onSelectCap, animate }: SceneStagePr
         <rect x="124" y="290" width="56" height="6" rx="2" fill="#38BDF8" />
         <rect x="124" y="302" width="44" height="6" rx="2" fill="#DCEBFA" />
         <rect x="124" y="316" width="56" height="16" rx="4" fill="#6ED3B1" />
-        <text x="152" y="327" textAnchor="middle" fontSize="8" fontWeight="900" fill="#082B5E" fontFamily="monospace">SSO · RBAC</text>
+        <text x="152" y="327" textAnchor="middle" fontSize="8" fontWeight="700" fill="#082B5E" fontFamily="monospace">SSO · RBAC</text>
       </motion.g>
 
       {/* 02 Mint WebSocket Stream */}
@@ -621,7 +622,7 @@ export function WebStage({ service, capIdx, onSelectCap, animate }: SceneStagePr
       >
         <rect x="406" y="224" width="106" height="44" rx="4" fill="#1262D6" />
         <rect x="400" y="218" width="106" height="44" rx="4" fill="#6ED3B1" stroke={capIdx === 1 ? "#0F172A" : "none"} strokeWidth={2} />
-        <text x="453" y="236" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#082B5E" fontFamily="monospace">WS STREAM</text>
+        <text x="453" y="236" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#082B5E" fontFamily="monospace">WS STREAM</text>
         <polyline points="418,252 436,246 452,250 470,242 488,244" fill="none" stroke="#082B5E" strokeWidth="2" strokeLinecap="round" />
       </motion.g>
 
@@ -636,7 +637,7 @@ export function WebStage({ service, capIdx, onSelectCap, animate }: SceneStagePr
       >
         <circle cx="354" cy="138" r="38" fill="#F4D348" stroke={capIdx === 2 ? "#082B5E" : "#1262D6"} strokeWidth={capIdx === 2 ? 3 : 2} />
         <circle cx="354" cy="136" r="22" fill="none" stroke="#082B5E" strokeWidth="3.5" strokeDasharray="110 28" strokeLinecap="round" />
-        <text x="354" y="140" textAnchor="middle" fontSize="11" fontWeight="900" fill="#082B5E" fontFamily="monospace">&lt;1.2s</text>
+        <text x="354" y="140" textAnchor="middle" fontSize="11" fontWeight="700" fill="#082B5E" fontFamily="monospace">&lt;1.2s</text>
       </motion.g>
 
       {/* 04 Purple Payment Gateway Card */}
@@ -658,7 +659,7 @@ export function WebStage({ service, capIdx, onSelectCap, animate }: SceneStagePr
           <circle cx="488" cy="78" r="36" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1" />
           <rect x="467" y="60" width="42" height="34" rx="4" fill="#38BDF8" stroke="#082B5E" strokeWidth="1.6" />
           <rect x="467" y="60" width="42" height="9" fill="#082B5E" />
-          <text x="488" y="84" textAnchor="middle" fontSize="10" fontWeight="900" fill="#082B5E" fontFamily="monospace">WWW</text>
+          <text x="488" y="84" textAnchor="middle" fontSize="10" fontWeight="700" fill="#082B5E" fontFamily="monospace">WWW</text>
         </g>
       </AmbientFloat>
 
@@ -666,7 +667,7 @@ export function WebStage({ service, capIdx, onSelectCap, animate }: SceneStagePr
         <g className="cursor-pointer" onClick={() => onSelectCap?.(2)}>
           <circle cx="58" cy="368" r="36" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1" />
           <circle cx="58" cy="368" r="18" fill="#6ED3B1" stroke="#082B5E" strokeWidth="1.6" />
-          <text x="58" y="372" textAnchor="middle" fontSize="10" fontWeight="900" fill="#082B5E" fontFamily="monospace">AA</text>
+          <text x="58" y="372" textAnchor="middle" fontSize="10" fontWeight="700" fill="#082B5E" fontFamily="monospace">AA</text>
         </g>
       </AmbientFloat>
     </VectorStageShell>
@@ -705,7 +706,7 @@ export function UiUxStage({ service, capIdx, onSelectCap, animate }: SceneStageP
 
       {/* Large Typography Grid Card Inside Artboard */}
       <rect x="156" y="140" width="132" height="96" rx="6" fill="#082B5E" />
-      <text x="200" y="202" textAnchor="middle" fontSize="42" fontWeight="900" fill="#F4D348" fontFamily="sans-serif">Aa</text>
+      <text x="200" y="202" textAnchor="middle" fontSize="42" fontWeight="700" fill="#F4D348" fontFamily="sans-serif">Aa</text>
       <rect x="236" y="164" width="38" height="6" rx="2" fill="#D63384" />
       <rect x="236" y="176" width="32" height="5" rx="2" fill="#38BDF8" />
       <rect x="236" y="190" width="38" height="16" rx="8" fill="#6ED3B1" />
@@ -735,7 +736,7 @@ export function UiUxStage({ service, capIdx, onSelectCap, animate }: SceneStageP
         <rect x="76" y="290" width="24" height="16" rx="3" fill="#FFFFFF" />
         <rect x="118" y="290" width="24" height="16" rx="3" fill="#F4D348" />
         <line x1="100" y1="298" x2="118" y2="298" stroke="#FFFFFF" strokeWidth="2" />
-        <text x="110" y="334" textAnchor="middle" fontSize="8" fontWeight="900" fill="#FFFFFF" fontFamily="monospace">UX AUDIT</text>
+        <text x="110" y="334" textAnchor="middle" fontSize="8" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">UX AUDIT</text>
       </motion.g>
 
       {/* 02 Right Mint Clickable Prototype Wireframes */}
@@ -777,7 +778,7 @@ export function UiUxStage({ service, capIdx, onSelectCap, animate }: SceneStageP
         style={{ originX: "320px", originY: "338px" }}
       >
         <rect x="274" y="318" width="96" height="40" rx="6" fill="#8B77C8" stroke={capIdx === 3 ? "#082B5E" : "#FFFFFF"} strokeWidth={2.5} />
-        <text x="322" y="342" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#FFFFFF" fontFamily="monospace">DEV SPECS</text>
+        <text x="322" y="342" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">DEV SPECS</text>
       </motion.g>
 
       {/* Top-Left White Vector Pen Nib Medallion */}
@@ -851,7 +852,7 @@ export function SecurityStage({ service, capIdx, onSelectCap, animate }: SceneSt
         <rect x="242" y="204" width="76" height="62" rx="8" fill="#F4D348" stroke="#082B5E" strokeWidth="2.4" />
         <circle cx="280" cy="230" r="8" fill="#082B5E" />
         <path d="M 277 234 L 275 250 H 285 L 283 234 Z" fill="#082B5E" />
-        <text x="280" y="290" textAnchor="middle" fontSize="10" fontWeight="900" fill="#FFFFFF" fontFamily="monospace">
+        <text x="280" y="290" textAnchor="middle" fontSize="10" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">
           ZERO-TRUST VAULT
         </text>
       </g>
@@ -869,7 +870,7 @@ export function SecurityStage({ service, capIdx, onSelectCap, animate }: SceneSt
         <circle cx="87" cy="99" r="15" fill="#082B5E" stroke="#FFFFFF" strokeWidth="1.6" />
         <circle cx="87" cy="99" r="7" fill="none" stroke="#6ED3B1" strokeWidth="1.4" />
         <circle cx="87" cy="99" r="2.5" fill="#F4D348" />
-        <text x="87" y="131" textAnchor="middle" fontSize="8" fontWeight="900" fill="#FFFFFF" fontFamily="monospace">OWASP SCAN</text>
+        <text x="87" y="131" textAnchor="middle" fontSize="8" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">OWASP SCAN</text>
       </motion.g>
 
       {/* 02 Bottom-Left Gold Encryption Key Circle */}
@@ -884,7 +885,7 @@ export function SecurityStage({ service, capIdx, onSelectCap, animate }: SceneSt
           <circle cx="74" cy="327" r="8" fill="#F4D348" stroke="#082B5E" strokeWidth="1.8" />
           <line x1="82" y1="327" x2="107" y2="327" stroke="#082B5E" strokeWidth="2.8" strokeLinecap="round" />
           <line x1="97" y1="327" x2="97" y2="334" stroke="#082B5E" strokeWidth="2.4" />
-          <text x="87" y="355" textAnchor="middle" fontSize="8" fontWeight="900" fill="#082B5E" fontFamily="monospace">AES-256</text>
+          <text x="87" y="355" textAnchor="middle" fontSize="8" fontWeight="700" fill="#082B5E" fontFamily="monospace">AES-256</text>
         </motion.g>
       </AmbientFloat>
 
@@ -899,7 +900,7 @@ export function SecurityStage({ service, capIdx, onSelectCap, animate }: SceneSt
           <rect x="424" y="74" width="98" height="68" rx="8" fill="#6ED3B1" stroke={capIdx === 2 ? "#082B5E" : "#FFFFFF"} strokeWidth={2.5} />
           <circle cx="473" cy="99" r="13" fill="#082B5E" />
           <polyline points="467,99 471,103 479,94" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-          <text x="473" y="131" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#082B5E" fontFamily="monospace">ISO · HIPAA</text>
+          <text x="473" y="131" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#082B5E" fontFamily="monospace">ISO · HIPAA</text>
         </motion.g>
       </AmbientFloat>
 
@@ -914,7 +915,7 @@ export function SecurityStage({ service, capIdx, onSelectCap, animate }: SceneSt
       >
         <rect x="424" y="298" width="98" height="68" rx="8" fill="#8B77C8" stroke={capIdx === 3 ? "#082B5E" : "#FFFFFF"} strokeWidth={2.5} />
         <polyline points="436,326 452,326 460,310 468,338 476,320 486,326 510,326" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        <text x="473" y="354" textAnchor="middle" fontSize="8" fontWeight="900" fill="#FFFFFF" fontFamily="monospace">SIEM WATCH</text>
+        <text x="473" y="354" textAnchor="middle" fontSize="8" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">SIEM WATCH</text>
       </motion.g>
     </VectorStageShell>
   );
@@ -1001,7 +1002,7 @@ export function DataStage({ service, capIdx, onSelectCap, animate }: SceneStageP
               y={tier.y + 34}
               textAnchor="middle"
               fontSize="9.5"
-              fontWeight="900"
+              fontWeight="700"
               fill={tier.labelColor}
               fontFamily="monospace"
             >
@@ -1023,7 +1024,7 @@ export function DataStage({ service, capIdx, onSelectCap, animate }: SceneStageP
         <rect x="40" y="76" width="108" height="64" rx="8" fill="#8B77C8" stroke={capIdx === 0 ? "#082B5E" : "#FFFFFF"} strokeWidth={2.5} />
         <line x1="54" y1="94" x2="134" y2="94" stroke="#FFFFFF" strokeWidth="3" strokeDasharray="7 4" strokeLinecap="round" />
         <line x1="54" y1="108" x2="134" y2="108" stroke="#F4D348" strokeWidth="3" strokeDasharray="7 4" strokeLinecap="round" />
-        <text x="94" y="129" textAnchor="middle" fontSize="8" fontWeight="900" fill="#FFFFFF" fontFamily="monospace">ELT STREAMS</text>
+        <text x="94" y="129" textAnchor="middle" fontSize="8" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">ELT STREAMS</text>
       </motion.g>
 
       {/* 02 Bottom-Left Mint Medallion Lineage Card (Center: 94, 328) */}
@@ -1040,7 +1041,7 @@ export function DataStage({ service, capIdx, onSelectCap, animate }: SceneStageP
         <circle cx="64" cy="320" r="9" fill="#F4D348" stroke="#082B5E" strokeWidth="1.8" />
         <circle cx="94" cy="320" r="9" fill="#38BDF8" stroke="#082B5E" strokeWidth="1.8" />
         <circle cx="124" cy="320" r="9" fill="#082B5E" stroke="#FFFFFF" strokeWidth="1.5" />
-        <text x="94" y="347" textAnchor="middle" fontSize="8" fontWeight="900" fill="#082B5E" fontFamily="monospace">MEDALLION</text>
+        <text x="94" y="347" textAnchor="middle" fontSize="8" fontWeight="700" fill="#082B5E" fontFamily="monospace">MEDALLION</text>
       </motion.g>
 
       {/* 03 Bottom-Right Pink PII Masking Governance Card (Center: 466, 328 — Mirror of 94) */}
@@ -1054,8 +1055,8 @@ export function DataStage({ service, capIdx, onSelectCap, animate }: SceneStageP
       >
         <rect x="412" y="296" width="108" height="64" rx="8" fill="#D63384" stroke={capIdx === 2 ? "#082B5E" : "#FFFFFF"} strokeWidth={2.5} />
         <rect x="424" y="308" width="84" height="22" rx="4" fill="#082B5E" />
-        <text x="466" y="322" textAnchor="middle" fontSize="9.5" fontWeight="900" fill="#F4D348" fontFamily="monospace">••••-5821</text>
-        <text x="466" y="347" textAnchor="middle" fontSize="8" fontWeight="900" fill="#FFFFFF" fontFamily="monospace">PII MASKED</text>
+        <text x="466" y="322" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#F4D348" fontFamily="monospace">••••-5821</text>
+        <text x="466" y="347" textAnchor="middle" fontSize="8" fontWeight="700" fill="#FFFFFF" fontFamily="monospace">PII MASKED</text>
       </motion.g>
 
       {/* 04 Top-Right White Executive BI Pie Analytics Medallion (Center: 466, 108 — Mirror of 94) */}
@@ -1070,7 +1071,7 @@ export function DataStage({ service, capIdx, onSelectCap, animate }: SceneStageP
           <circle cx="466" cy="102" r="20" fill="#38BDF8" stroke="#082B5E" strokeWidth="1.8" />
           <path d="M 466 102 L 466 82 A 20 20 0 0 1 486 102 Z" fill="#F4D348" stroke="#082B5E" strokeWidth="1.8" />
           <path d="M 466 102 L 486 102 A 20 20 0 0 1 454 118 Z" fill="#6ED3B1" stroke="#082B5E" strokeWidth="1.8" />
-          <text x="466" y="135" textAnchor="middle" fontSize="7.5" fontWeight="900" fill="#082B5E" fontFamily="monospace">EXEC BI</text>
+          <text x="466" y="135" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#082B5E" fontFamily="monospace">EXEC BI</text>
         </motion.g>
       </AmbientFloat>
     </VectorStageShell>

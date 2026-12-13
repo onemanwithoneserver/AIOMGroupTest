@@ -31,7 +31,7 @@ export default function AiDifferentiatorDesktop() {
                     <ClinicProIcon name={active.icon} size={19} />
                   </span>
                   <div>
-                    <div className="font-display text-[15px] font-extrabold text-white">
+                    <div className="font-display text-[15px] font-bold text-white">
                       {active.title}
                     </div>
                     <div className="text-[10.5px] font-semibold text-[#5EEAD4]">
@@ -107,7 +107,7 @@ export default function AiDifferentiatorDesktop() {
             <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
               AI-powered administration
             </div>
-            <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+            <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-white">
               {aiDifferentiatorData.titleLead} {aiDifferentiatorData.titleAccent}
             </h2>
             <p className="mt-2.5 text-[15px] leading-[1.68] text-[#475569] dark:text-slate-300">
@@ -136,7 +136,7 @@ export default function AiDifferentiatorDesktop() {
                       <ClinicProIcon name={cap.icon} size={20} />
                     </span>
                     <div>
-                      <h3 className="font-display text-[15.5px] font-extrabold text-[#0F172A] dark:text-white">
+                      <h3 className="font-display text-[15.5px] font-bold text-[#0F172A] dark:text-white">
                         {cap.title}
                       </h3>
                       <p className="mt-1 text-[13px] leading-[1.58] text-[#475569] dark:text-slate-300">

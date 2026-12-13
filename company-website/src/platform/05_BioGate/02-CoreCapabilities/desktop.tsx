@@ -2,25 +2,12 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
-import type { PageView } from "../../../components/store/useAppStore";
-import PlatformFloatingNav from "../../_shared/PlatformFloatingNav";
 import { BioGateIcon } from "../shared";
 import { coreCapabilitiesData } from "./data";
 
-const BIOGATE_SECTIONS = [
-  { id: "biogate-capabilities", label: "Core Capabilities", accent: "#1D4ED8" },
-  { id: "biogate-modules", label: "8 Command Modules", accent: "#0F766E" },
-  { id: "biogate-ecosystem", label: "Connected Airports", accent: "#1D4ED8" },
-  { id: "biogate-transform", label: "Transformation", accent: "#0F766E" },
-] as const;
-
 type CapTab = "capabilities" | "sensors";
 
-export default function CoreCapabilitiesDesktop({
-  onNavigate,
-}: {
-  onNavigate?: (page: PageView, hash?: string) => void;
-}) {
+export default function CoreCapabilitiesDesktop() {
   const reducedMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState<CapTab>("capabilities");
 
@@ -31,16 +18,6 @@ export default function CoreCapabilitiesDesktop({
 
   return (
     <>
-      <PlatformFloatingNav
-        productName="BIOGATE 2035"
-        productAccent="#1D4ED8"
-        heroId="biogate-hero"
-        endSectionId="biogate-transform"
-        sections={BIOGATE_SECTIONS}
-        layoutId="bioGateQuickNavPill"
-        onNavigate={onNavigate}
-      />
-
       <section
         id="biogate-capabilities"
         className="scroll-mt-20 border-b border-[#E1E9F5] bg-[#F7FAFE] py-16 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
@@ -51,7 +28,7 @@ export default function CoreCapabilitiesDesktop({
               <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
                 Core capabilities
               </div>
-              <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+              <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
                 {coreCapabilitiesData.titleStart}
                 {coreCapabilitiesData.titleAccent}
               </h2>

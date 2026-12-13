@@ -14,7 +14,7 @@ export default function ImplementationAdvantageTablet() {
         <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
           {implementationAdvantageData.eyebrow}
         </div>
-        <h2 className="mt-2 font-display text-[32px] font-extrabold leading-[1.12] text-[#0F172A] dark:text-white">
+        <h2 className="mt-2 font-display text-[32px] font-bold leading-[1.12] text-[#0F172A] dark:text-white">
           {implementationAdvantageData.titleLead}{" "}
           <span className="text-[#1D4ED8] dark:text-sky-400">
             {implementationAdvantageData.titleAccent}
@@ -57,13 +57,13 @@ export default function ImplementationAdvantageTablet() {
                       <ClinicProIcon name={p.icon} size={18} />
                     </span>
                     <span
-                      className="font-display text-[18px] font-black"
+                      className="font-display text-[18px] font-bold"
                       style={{ color: p.accent }}
                     >
                       {p.num}
                     </span>
                   </div>
-                  <div className="mt-3 font-display text-[15px] font-extrabold text-[#0F172A] dark:text-white">
+                  <div className="mt-3 font-display text-[15px] font-bold text-[#0F172A] dark:text-white">
                     {p.title}
                   </div>
                   <p className="mt-1 text-[12px] text-[#475569] dark:text-slate-300">
@@ -86,7 +86,7 @@ export default function ImplementationAdvantageTablet() {
                     >
                       <ClinicProIcon name={adv.icon} size={18} />
                     </span>
-                    <div className="font-display text-[15.5px] font-extrabold text-[#0F172A] dark:text-white">
+                    <div className="font-display text-[15.5px] font-bold text-[#0F172A] dark:text-white">
                       {adv.title}
                     </div>
                   </div>

@@ -56,7 +56,7 @@ export default function ServicesHeroMobile({ onNavigate }: ServicesHeroProps) {
           <span>{servicesHeroData.eyebrow}</span>
         </div>
 
-        <h1 className="mt-3.5 font-display text-[32px] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#0F172A] dark:text-white">
+        <h1 className="mt-3.5 font-display text-[32px] font-bold leading-[1.1] tracking-[-0.02em] text-[#0F172A] dark:text-white">
           <span className="block">{servicesHeroData.headlineTop}</span>
           <span className="block bg-[linear-gradient(90deg,#1D4ED8,#0D9488)] bg-clip-text text-transparent">
             {servicesHeroData.headlineAccent}

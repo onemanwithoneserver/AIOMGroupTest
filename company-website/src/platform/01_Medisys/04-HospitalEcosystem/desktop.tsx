@@ -39,7 +39,7 @@ export default function HospitalEcosystemDesktop({
             <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
               MEDISYS™ architecture
             </div>
-            <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+            <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-white">
               One Connected Hospital Platform
             </h2>
             <p className="mt-2 text-[15px] leading-[1.65] text-[#475569] dark:text-slate-300">
@@ -219,7 +219,7 @@ export default function HospitalEcosystemDesktop({
                         />
                         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,37,69,0.12)_0%,rgba(11,37,69,0.9)_70%,#0B2545_100%)]" />
                         <div className="absolute inset-x-0 bottom-6 px-4 text-center text-white">
-                          <div className="font-display text-[21px] font-black tracking-tight">
+                          <div className="font-display text-[21px] font-bold tracking-tight">
                             MEDISYS™
                           </div>
                         </div>
@@ -287,7 +287,7 @@ export default function HospitalEcosystemDesktop({
                       key={st.num}
                       className="relative flex items-center gap-2 rounded-xl border border-[#E1E9F5] bg-white px-3 py-2.5 dark:border-slate-800 dark:bg-slate-900/75"
                     >
-                      <span className="font-display text-[11px] font-extrabold text-[#1D4ED8] dark:text-sky-400">
+                      <span className="font-display text-[11px] font-bold text-[#1D4ED8] dark:text-sky-400">
                         {st.num}
                       </span>
                       <span className="truncate font-display text-[12px] font-bold text-[#0F172A] dark:text-white">
@@ -342,7 +342,7 @@ export default function HospitalEcosystemDesktop({
                             <MedisysIcon name={prod.icon} size={20} />
                           </span>
                           <div>
-                            <h3 className="font-display text-[15.5px] font-extrabold text-[#0F172A] dark:text-white">
+                            <h3 className="font-display text-[15.5px] font-bold text-[#0F172A] dark:text-white">
                               {prod.name}
                             </h3>
                             <div className="text-[11.5px] font-semibold text-[#0F766E] dark:text-teal-300">
@@ -384,7 +384,7 @@ export default function HospitalEcosystemDesktop({
                     <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#0F766E] text-white">
                       <MedisysIcon name="hub" size={18} />
                     </span>
-                    <span className="font-display text-[15.5px] font-extrabold">
+                    <span className="font-display text-[15.5px] font-bold">
                       PulseNeX Healthcare Platform
                     </span>
                   </div>

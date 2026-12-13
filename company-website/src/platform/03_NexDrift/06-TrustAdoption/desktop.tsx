@@ -31,7 +31,7 @@ export default function TrustAdoptionDesktop() {
             <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
               Trust, adoption, and availability
             </div>
-            <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+            <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
               {trustAdoptionData.titleStart}
               {trustAdoptionData.titleAccent}
             </h2>

@@ -4,26 +4,12 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CheckIcon from "@mui/icons-material/Check";
 import CloseIcon from "@mui/icons-material/Close";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
-import type { PageView } from "../../../components/store/useAppStore";
-import PlatformFloatingNav from "../../_shared/PlatformFloatingNav";
 import { NexDriftIcon } from "../shared";
 import { howItWorksData } from "./data";
 
-const NEXDRIFT_SECTIONS = [
-  { id: "nexdrift-how", label: "How It Works", accent: "#1D4ED8" },
-  { id: "nexdrift-estate", label: "Estate & Modules", accent: "#0F766E" },
-  { id: "nexdrift-goldenstate", label: "Golden State & AI", accent: "#1D4ED8" },
-  { id: "nexdrift-security", label: "Security & Automation", accent: "#0F766E" },
-  { id: "nexdrift-trust", label: "Trust & Rollout", accent: "#1D4ED8" },
-] as const;
-
 type HowTab = "flow" | "compare";
 
-export default function HowItWorksDesktop({
-  onNavigate,
-}: {
-  onNavigate?: (page: PageView, hash?: string) => void;
-}) {
+export default function HowItWorksDesktop() {
   const reducedMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState<HowTab>("flow");
   const [activeStepIdx, setActiveStepIdx] = useState(0);
@@ -37,16 +23,6 @@ export default function HowItWorksDesktop({
 
   return (
     <>
-      <PlatformFloatingNav
-        productName="NexDrift"
-        productAccent="#1D4ED8"
-        heroId="nexdrift-hero"
-        endSectionId="nexdrift-trust"
-        sections={NEXDRIFT_SECTIONS}
-        layoutId="nexdriftQuickNavPill"
-        onNavigate={onNavigate}
-      />
-
       <section
         id="nexdrift-how"
         className="scroll-mt-20 border-b border-[#E1E9F5] bg-[#F7FAFE] py-16 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
@@ -58,7 +34,7 @@ export default function HowItWorksDesktop({
               <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
                 How it works
               </div>
-              <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+              <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
                 {howItWorksData.titleStart}
                 {howItWorksData.titleAccent}
               </h2>

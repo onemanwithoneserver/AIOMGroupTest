@@ -28,7 +28,7 @@ export default function ConnectedExtensionsDesktop() {
                   <div className="text-[11.5px] font-semibold text-[#5EEAD4]">
                     LATA Inbuilt Insurance Engine
                   </div>
-                  <div className="mt-0.5 font-display text-[17px] font-extrabold">
+                  <div className="mt-0.5 font-display text-[17px] font-bold">
                     Encounter to Claim Flow
                   </div>
                 </div>
@@ -57,7 +57,7 @@ export default function ConnectedExtensionsDesktop() {
                     >
                       <MedisysIcon name={node.icon} size={19} />
                     </span>
-                    <span className="font-display text-[10px] font-extrabold tracking-[0.1em] text-slate-200">
+                    <span className="font-display text-[10px] font-bold tracking-[0.1em] text-slate-200">
                       {node.label}
                     </span>
                   </div>
@@ -81,7 +81,7 @@ export default function ConnectedExtensionsDesktop() {
                       }`}
                     >
                       <span
-                        className={`grid h-6 w-6 shrink-0 place-items-center rounded-md font-display text-[10.5px] font-extrabold ${
+                        className={`grid h-6 w-6 shrink-0 place-items-center rounded-md font-display text-[10.5px] font-bold ${
                           isActive
                             ? "bg-[#5EEAD4] text-[#0B2545]"
                             : "bg-white/10 text-slate-200"
@@ -122,7 +122,7 @@ export default function ConnectedExtensionsDesktop() {
             <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
               {lataData.eyebrow}
             </div>
-            <h2 className="mt-1.5 font-display text-[clamp(28px,3vw,40px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+            <h2 className="mt-1.5 font-display text-[clamp(28px,3vw,40px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-white">
               LATA Insurance Integration, Built into MEDISYS
             </h2>
             <p className="mt-3 text-[15px] leading-[1.68] text-[#475569] dark:text-slate-300">
@@ -180,7 +180,7 @@ export default function ConnectedExtensionsDesktop() {
             <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
               {easyDocData.eyebrow}
             </div>
-            <h2 className="mt-1.5 font-display text-[clamp(28px,3vw,40px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+            <h2 className="mt-1.5 font-display text-[clamp(28px,3vw,40px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-white">
               EasyDoc Patient App, Care Beyond the Hospital
             </h2>
             <p className="mt-3 text-[15px] leading-[1.68] text-[#475569] dark:text-slate-300">
@@ -224,7 +224,7 @@ export default function ConnectedExtensionsDesktop() {
             <div className="mt-5 grid grid-cols-4 gap-2.5 rounded-xl border border-[#E1E9F5] bg-[#F7FAFE] p-3.5 dark:border-slate-800 dark:bg-slate-900/75">
               {easyDocData.patientFlow.map((step, idx) => (
                 <div key={step.num} className="flex items-center gap-2">
-                  <span className="font-display text-[11px] font-extrabold text-[#1D4ED8] dark:text-sky-400">
+                  <span className="font-display text-[11px] font-bold text-[#1D4ED8] dark:text-sky-400">
                     {step.num}
                   </span>
                   <span className="truncate font-display text-[12px] font-bold text-[#0F172A] dark:text-white">
@@ -254,7 +254,7 @@ export default function ConnectedExtensionsDesktop() {
                 <div className="rounded-2xl bg-[linear-gradient(180deg,#EEF6FF_0%,#FFFFFF_55%)] p-3.5">
                   <div className="flex items-center justify-between">
                     <div>
-                      <div className="font-display text-[14.5px] font-extrabold text-[#0F172A]">
+                      <div className="font-display text-[14.5px] font-bold text-[#0F172A]">
                         EasyDoc Patient
                       </div>
                       <div className="text-[10px] text-[#64748B]">
@@ -296,7 +296,7 @@ export default function ConnectedExtensionsDesktop() {
                     </div>
                     <div className="mt-1 flex items-center justify-between">
                       <div>
-                        <div className="font-display text-[11.5px] font-extrabold text-[#0F172A]">
+                        <div className="font-display text-[11.5px] font-bold text-[#0F172A]">
                           Dr. James Tan
                         </div>
                         <div className="text-[9.5px] text-[#64748B]">

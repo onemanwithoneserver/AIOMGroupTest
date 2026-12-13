@@ -50,7 +50,7 @@ export default function ValuesAdvantageMobile() {
               <div className="flex items-center justify-between gap-2.5">
                 <div className="flex items-center gap-2.5">
                   <span
-                    className="font-display text-[22px] font-black leading-none"
+                    className="font-display text-[22px] font-bold leading-none"
                     style={{ color: adv.accent }}
                   >
                     {adv.number}

@@ -67,7 +67,7 @@ export default function PulseNeXDesktop() {
                 <span>{pulsenexData.badge}</span>
               </div>
 
-              <h2 className="mb-4 font-display text-[clamp(2.1rem,3.3vw,2.95rem)] font-extrabold leading-[1.1] tracking-[-0.02em] text-white">
+              <h2 className="mb-4 font-display text-[clamp(2.1rem,3.3vw,2.95rem)] font-bold leading-[1.1] tracking-[-0.02em] text-white">
                 {pulsenexData.titlePrefix}{" "}
                 <span className="bg-[linear-gradient(90deg,#60A5FA,#5EEAD4)] bg-clip-text text-transparent">
                   {pulsenexData.titleGradient}
@@ -114,7 +114,7 @@ export default function PulseNeXDesktop() {
                 <p className="mb-1.5 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#5EEAD4]">
                   Connected Clinical Suite
                 </p>
-                <h3 className="font-display text-[1.65rem] font-extrabold leading-[1.2] tracking-[-0.015em] text-white">
+                <h3 className="font-display text-[1.65rem] font-bold leading-[1.2] tracking-[-0.015em] text-white">
                   {pulsenexData.ecosystemHeading}
                 </h3>
               </div>

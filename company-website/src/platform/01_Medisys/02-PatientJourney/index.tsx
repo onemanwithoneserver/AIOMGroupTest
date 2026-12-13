@@ -1,8 +1,17 @@
 import { useBreakpoint } from "../../../components/hooks/useBreakpoint";
 import type { PageView } from "../../../components/store/useAppStore";
+import PlatformFloatingNav from "../../_shared/PlatformFloatingNav";
 import PatientJourneyDesktop from "./desktop";
 import PatientJourneyTablet from "./tablet";
 import PatientJourneyMobile from "./mobile";
+
+const sections = [
+  { id: "medisys-journey", label: "Patient Journey", accent: "#1D4ED8" },
+  { id: "medisys-workflows", label: "Clinical Ops", accent: "#0F766E" },
+  { id: "medisys-ecosystem", label: "Platform Hub", accent: "#0284C7" },
+  { id: "medisys-extensions", label: "LATA & EasyDoc", accent: "#7C3AED" },
+  { id: "medisys-governance", label: "Analytics & Go-Live", accent: "#0F766E" },
+] as const;
 
 export default function PatientJourney({
   onNavigate,
@@ -10,7 +19,18 @@ export default function PatientJourney({
   onNavigate?: (page: PageView, hash?: string) => void;
 }) {
   const bp = useBreakpoint();
-  if (bp === "mobile") return <PatientJourneyMobile />;
-  if (bp === "tablet") return <PatientJourneyTablet />;
-  return <PatientJourneyDesktop onNavigate={onNavigate} />;
+  return (
+    <>
+      <PlatformFloatingNav
+        key={bp}
+        productName="MEDISYS™"
+        heroId="medisys-hero"
+        endSectionId="medisys-governance"
+        sections={sections}
+        layoutId="medisysQuickNavPill"
+        onNavigate={onNavigate}
+      />
+      {bp === "mobile" ? <PatientJourneyMobile /> : bp === "tablet" ? <PatientJourneyTablet /> : <PatientJourneyDesktop />}
+    </>
+  );
 }

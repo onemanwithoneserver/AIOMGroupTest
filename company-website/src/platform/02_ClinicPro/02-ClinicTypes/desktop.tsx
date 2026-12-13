@@ -2,41 +2,17 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import CheckIcon from "@mui/icons-material/Check";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
-import type { PageView } from "../../../components/store/useAppStore";
-import PlatformFloatingNav from "../../_shared/PlatformFloatingNav";
 import { ClinicProIcon } from "../shared";
 import { clinicTypesData } from "./data";
 
-const CLINICPRO_SECTIONS = [
-  { id: "clinicpro-types", label: "Clinic Types", accent: "#1D4ED8" },
-  { id: "clinicpro-capabilities", label: "Capabilities", accent: "#0F766E" },
-  { id: "clinicpro-ai", label: "AI Administration", accent: "#0F766E" },
-  { id: "clinicpro-multibranch", label: "Multi-Branch", accent: "#1D4ED8" },
-  { id: "clinicpro-rollout", label: "Rollout & Advantage", accent: "#0F766E" },
-] as const;
-
 type ViewMode = "specialties" | "challenges";
 
-export default function ClinicTypesDesktop({
-  onNavigate,
-}: {
-  onNavigate?: (page: PageView, hash?: string) => void;
-}) {
+export default function ClinicTypesDesktop() {
   const reducedMotion = useReducedMotion();
   const [viewMode, setViewMode] = useState<ViewMode>("specialties");
 
   return (
     <>
-      <PlatformFloatingNav
-        productName="ClinicPro"
-        productAccent="#0F766E"
-        heroId="clinicpro-hero"
-        endSectionId="clinicpro-rollout"
-        sections={CLINICPRO_SECTIONS}
-        layoutId="clinicProQuickNavPill"
-        onNavigate={onNavigate}
-      />
-
       <section
         id="clinicpro-types"
         className="relative scroll-mt-[68px] border-y border-[#E1E9F5] bg-[#F7FAFE] py-20 dark:border-slate-800 dark:bg-[var(--bg-subtle)]"
@@ -47,7 +23,7 @@ export default function ClinicTypesDesktop({
               <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
                 Built for every outpatient model
               </div>
-              <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+              <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-white">
                 {clinicTypesData.titleLead} {clinicTypesData.titleAccent}
               </h2>
               <p className="mt-2.5 text-[15px] leading-[1.65] text-[#475569] dark:text-slate-300">
@@ -121,7 +97,7 @@ export default function ClinicTypesDesktop({
                           <ClinicProIcon name={spec.icon} size={22} />
                         </span>
                         <div>
-                          <h3 className="font-display text-[18px] font-extrabold text-[#0F172A] dark:text-white">
+                          <h3 className="font-display text-[18px] font-bold text-[#0F172A] dark:text-white">
                             {spec.name}
                           </h3>
                           <div

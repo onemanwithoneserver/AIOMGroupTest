@@ -64,7 +64,7 @@ export default function DeliveryProcessTablet() {
                       },
                     },
                   }}
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full font-display text-[13px] font-extrabold"
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full font-display text-[13px] font-bold"
                   style={{
                     color: step.accent,
                     backgroundColor: `${step.accent}18`,

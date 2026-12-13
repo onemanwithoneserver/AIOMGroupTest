@@ -321,7 +321,7 @@ export function PlatformClosingSuite({
               <div className="text-[12.5px] font-semibold text-[#5EEAD4]">
                 {eyebrow}
               </div>
-              <h2 className="mt-1 font-display text-[clamp(24px,2.7vw,34px)] leading-[1.15] font-extrabold tracking-[-0.025em] text-white">
+              <h2 className="mt-1 font-display text-[clamp(24px,2.7vw,34px)] leading-[1.15] font-bold tracking-[-0.025em] text-white">
                 {title}
               </h2>
             </div>

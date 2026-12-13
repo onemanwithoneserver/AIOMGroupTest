@@ -12,7 +12,7 @@ export default function ConnectedExtensionsMobile() {
           <div className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
             {lataData.eyebrow}
           </div>
-          <h2 className="mt-2 font-display text-[25px] font-extrabold leading-[1.15] text-[#0F172A] dark:text-white">
+          <h2 className="mt-2 font-display text-[25px] font-bold leading-[1.15] text-[#0F172A] dark:text-white">
             LATA Insurance Integration,{" "}
             <span className="text-[#1D4ED8] dark:text-sky-400">
               Built into MEDISYS
@@ -40,7 +40,7 @@ export default function ConnectedExtensionsMobile() {
           <div className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
             {easyDocData.eyebrow}
           </div>
-          <h2 className="mt-2 font-display text-[25px] font-extrabold leading-[1.15] text-[#0F172A] dark:text-white">
+          <h2 className="mt-2 font-display text-[25px] font-bold leading-[1.15] text-[#0F172A] dark:text-white">
             EasyDoc Patient App,{" "}
             <span className="text-[#0F766E] dark:text-teal-300">
               Care Beyond the Hospital

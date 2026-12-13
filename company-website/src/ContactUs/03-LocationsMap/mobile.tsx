@@ -55,7 +55,7 @@ export default function LocationsMapMobile() {
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className="grid h-9 w-9 place-items-center rounded-lg font-display text-[13px] font-black text-white"
+                    className="grid h-9 w-9 place-items-center rounded-lg font-display text-[13px] font-bold text-white"
                     style={{ backgroundColor: office.accent }}
                   >
                     {office.code}
@@ -114,7 +114,7 @@ export default function LocationsMapMobile() {
                   >
                     <span className="flex items-center gap-2.5">
                       <span
-                        className="grid h-7 w-7 place-items-center rounded-md font-display text-[11px] font-black text-white"
+                        className="grid h-7 w-7 place-items-center rounded-md font-display text-[11px] font-bold text-white"
                         style={{ backgroundColor: office.accent }}
                       >
                         {office.code}

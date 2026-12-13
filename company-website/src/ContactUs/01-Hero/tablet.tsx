@@ -45,7 +45,7 @@ export default function ContactHeroTablet({ onNavigate }: ContactHeroProps) {
           <span>{contactHeroData.badge}</span>
         </div>
 
-        <h1 className="mt-4 font-display text-[40px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#0F172A] dark:text-white">
+        <h1 className="mt-4 font-display text-[40px] font-bold leading-[1.15] tracking-[-0.025em] text-[#0F172A] dark:text-white">
           <span className="block">{contactHeroData.headlineLead}</span>
           <span className="block bg-[linear-gradient(90deg,#1D4ED8,#0D9488)] bg-clip-text text-transparent">
             {contactHeroData.headlineAccent}

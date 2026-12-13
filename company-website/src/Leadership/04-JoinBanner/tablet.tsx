@@ -11,10 +11,10 @@ export default function JoinBannerTablet({ onNavigate }: JoinBannerProps) {
       <div className="relative z-10 mx-auto w-full max-w-[960px] px-7">
         <ScrollReveal>
           <div className="overflow-hidden rounded-[8px] bg-[linear-gradient(135deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] p-8 text-white shadow-xl">
-            <div className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#5EEAD4]">
+            <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5EEAD4]">
               {leadershipCtaBanner.eyebrow}
             </div>
-            <h2 className="mt-1.5 font-display text-[25px] font-extrabold tracking-[-0.02em] text-white">
+            <h2 className="mt-1.5 font-display text-[25px] font-bold tracking-[-0.02em] text-white">
               {leadershipCtaBanner.title}
             </h2>
             <div className="mt-6 flex flex-wrap items-center gap-3">

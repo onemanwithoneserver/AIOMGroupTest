@@ -11,7 +11,7 @@ export default function AiDifferentiatorMobile() {
         <div className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
           {aiDifferentiatorData.eyebrow}
         </div>
-        <h2 className="mt-2 font-display text-[25px] font-extrabold leading-[1.15] text-[#0F172A] dark:text-white">
+        <h2 className="mt-2 font-display text-[25px] font-bold leading-[1.15] text-[#0F172A] dark:text-white">
           {aiDifferentiatorData.titleLead}{" "}
           <span className="text-[#1D4ED8] dark:text-sky-400">
             {aiDifferentiatorData.titleAccent}
@@ -31,7 +31,7 @@ export default function AiDifferentiatorMobile() {
                 <ClinicProIcon name={cap.icon} size={18} />
               </span>
               <div>
-                <div className="font-display text-[14.5px] font-extrabold text-[#0F172A] dark:text-white">
+                <div className="font-display text-[14.5px] font-bold text-[#0F172A] dark:text-white">
                   {cap.title}
                 </div>
                 <p className="mt-1 text-[12px] leading-[1.55] text-[#475569] dark:text-slate-300">

@@ -35,7 +35,7 @@ export default function ClinicalWorkflowsDesktop() {
             <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
               Clinical operations
             </div>
-            <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+            <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-white">
               Department Workflows, Built to Connect
             </h2>
             <p className="mt-2 text-[15px] leading-[1.65] text-[#475569] dark:text-slate-300">
@@ -100,7 +100,7 @@ export default function ClinicalWorkflowsDesktop() {
                           <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#0F766E] text-white shadow-sm">
                             <MedisysIcon name={card.icon} size={21} />
                           </span>
-                          <h3 className="mt-4 font-display text-[17.5px] font-extrabold text-white">
+                          <h3 className="mt-4 font-display text-[17.5px] font-bold text-white">
                             {card.title}
                           </h3>
                           <p className="mt-2 text-[13px] leading-[1.6] text-slate-200">
@@ -176,7 +176,7 @@ export default function ClinicalWorkflowsDesktop() {
                     <div className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
                       {diagnosticsData.eyebrow}
                     </div>
-                    <h3 className="mt-2 font-display text-[28px] font-extrabold leading-tight text-[#0F172A] dark:text-white">
+                    <h3 className="mt-2 font-display text-[28px] font-bold leading-tight text-[#0F172A] dark:text-white">
                       {diagnosticsData.titleLead}{" "}
                       <span className="text-[#0F766E] dark:text-teal-300">
                         {diagnosticsData.titleAccent}
@@ -220,7 +220,7 @@ export default function ClinicalWorkflowsDesktop() {
                               >
                                 0{idx + 1}
                               </div>
-                              <div className="truncate font-display text-[12px] font-extrabold">
+                              <div className="truncate font-display text-[12px] font-bold">
                                 {step.label}
                               </div>
                             </div>
@@ -285,7 +285,7 @@ export default function ClinicalWorkflowsDesktop() {
                               <MedisysIcon name={col.icon} size={20} />
                             </span>
                             <div>
-                              <div className="font-display text-[17px] font-extrabold leading-tight">
+                              <div className="font-display text-[17px] font-bold leading-tight">
                                 {col.title}
                               </div>
                               <div className="text-[11.5px] text-white/85">
@@ -342,7 +342,7 @@ export default function ClinicalWorkflowsDesktop() {
                           aria-hidden="true"
                         />
                       )}
-                      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#1D4ED8] text-[10.5px] font-extrabold text-white">
+                      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#1D4ED8] text-[10.5px] font-bold text-white">
                         {item.num}
                       </span>
                       <div className="min-w-0">

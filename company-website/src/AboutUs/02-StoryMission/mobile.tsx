@@ -48,12 +48,12 @@ export default function StoryMissionMobile() {
               style={{ borderTopWidth: "3px", borderTopColor: item.accent }}
             >
               <span
-                className="text-[11px] font-extrabold uppercase tracking-[0.14em]"
+                className="text-[11px] font-bold uppercase tracking-[0.14em]"
                 style={{ color: item.accent }}
               >
                 {item.tag}
               </span>
-              <h3 className="mt-2 font-display text-[19px] font-extrabold leading-[1.28] text-[#0F172A] dark:text-white">
+              <h3 className="mt-2 font-display text-[19px] font-bold leading-[1.28] text-[#0F172A] dark:text-white">
                 “{item.quote}”
               </h3>
               <p className="mt-2 text-[14px] leading-[1.6] text-[#334155] dark:text-slate-200">

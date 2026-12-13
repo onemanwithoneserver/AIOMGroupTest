@@ -20,7 +20,7 @@ export default function HospitalEcosystemMobile({
         <div className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
           MEDISYS™ ARCHITECTURE
         </div>
-        <h2 className="mt-2 font-display text-[26px] font-extrabold leading-[1.15] text-[#0F172A] dark:text-white">
+        <h2 className="mt-2 font-display text-[26px] font-bold leading-[1.15] text-[#0F172A] dark:text-white">
           One Connected{" "}
           <span className="text-[#1D4ED8] dark:text-sky-400">
             Hospital Platform
@@ -55,7 +55,7 @@ export default function HospitalEcosystemMobile({
                     key={mod.id}
                     className="flex items-center gap-3 rounded-xl border border-[#E1E9F5] bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900"
                   >
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#1D4ED8] font-display text-[11px] font-extrabold text-white">
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#1D4ED8] font-display text-[11px] font-bold text-white">
                       {mod.num}
                     </span>
                     <div className="min-w-0">
@@ -83,7 +83,7 @@ export default function HospitalEcosystemMobile({
                     <MedisysIcon name={prod.icon} size={18} />
                   </span>
                   <div>
-                    <div className="font-display text-[14px] font-extrabold text-[#0F172A] dark:text-white">
+                    <div className="font-display text-[14px] font-bold text-[#0F172A] dark:text-white">
                       {prod.name} ·{" "}
                       <span className="font-semibold text-[#0F766E]">
                         {prod.role}

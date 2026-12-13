@@ -20,7 +20,7 @@ export default function PatientJourneyTablet() {
         <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
           {patientJourneyData.eyebrow}
         </div>
-        <h2 className="mt-2 font-display text-[32px] font-extrabold leading-[1.12] tracking-[-0.025em] text-[#0F172A] dark:text-white">
+        <h2 className="mt-2 font-display text-[32px] font-bold leading-[1.12] tracking-[-0.025em] text-[#0F172A] dark:text-white">
           Captured Once,{" "}
           <span className="text-[#1D4ED8] dark:text-sky-400">Used Everywhere</span>
         </h2>
@@ -64,7 +64,7 @@ export default function PatientJourneyTablet() {
               >
                 <div className="relative pt-2 pb-3">
                   <span
-                    className="absolute top-0 left-1/2 z-20 grid h-5 w-5 -translate-x-1/2 place-items-center rounded-full text-[10px] font-extrabold text-white"
+                    className="absolute top-0 left-1/2 z-20 grid h-5 w-5 -translate-x-1/2 place-items-center rounded-full text-[10px] font-bold text-white"
                     style={{ backgroundColor: accent }}
                   >
                     {step.num}

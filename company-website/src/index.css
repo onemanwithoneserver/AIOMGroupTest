@@ -183,11 +183,12 @@ section {
   -webkit-backdrop-filter: blur(30px) saturate(200%) brightness(1.04);
 }
 
-.service-quick-nav {
+* {
   scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-.service-quick-nav::-webkit-scrollbar {
+*::-webkit-scrollbar {
   display: none;
 }
 

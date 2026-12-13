@@ -102,8 +102,8 @@ export default function Footer({ onNavigate }: FooterProps) {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1312px] px-[clamp(20px,4.5vw,64px)]">
-        <div className="grid grid-cols-1 gap-8 text-center sm:grid-cols-2 sm:text-left lg:grid-cols-[2.5fr_1fr_1.2fr_1.2fr]">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 text-left sm:gap-8 lg:grid-cols-[2.5fr_1fr_1.2fr_1.2fr]">
+          <div className="col-span-2 sm:col-span-1">
             <a
               href="#home"
               aria-label="AIOM Home"
@@ -119,7 +119,7 @@ export default function Footer({ onNavigate }: FooterProps) {
                 alt="AIOM Logo"
                 className="brand-logo h-9 w-9 object-contain"
               />
-              <span className="inline-flex items-center gap-[1.5px] font-display text-[1.65rem] font-black leading-none tracking-[-0.02em]">
+              <span className="inline-flex items-center gap-[1.5px] font-display text-[1.65rem] font-bold leading-none tracking-[-0.02em]">
                 <span className="text-[#c4b5fd]">A</span>
                 <span className="text-[#93c5fd]">I</span>
                 <span
@@ -135,7 +135,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               </span>
             </a>
 
-            <div className="mx-auto max-w-[340px] text-[0.95rem] leading-[1.7] text-[#94a3b8] sm:mx-0">
+            <div className="max-w-[340px] text-[0.95rem] leading-[1.7] text-[#94a3b8]">
               Artificial Intelligence Operating Models Sdn Bhd - Engineering
               highly secure, intelligent technology solutions for the modern
               enterprise and beyond.
@@ -143,7 +143,7 @@ export default function Footer({ onNavigate }: FooterProps) {
           </div>
 
           <div>
-            <div className="mb-5 text-[0.85rem] font-extrabold uppercase tracking-[0.1em] text-[#f8fafc]">
+            <div className="mb-5 text-[0.85rem] font-bold uppercase tracking-[0.1em] text-[#f8fafc]">
               Navigation
             </div>
             <ul className="space-y-3">
@@ -162,7 +162,7 @@ export default function Footer({ onNavigate }: FooterProps) {
           </div>
 
           <div>
-            <div className="mb-5 text-[0.85rem] font-extrabold uppercase tracking-[0.1em] text-[#f8fafc]">
+            <div className="mb-5 text-[0.85rem] font-bold uppercase tracking-[0.1em] text-[#f8fafc]">
               Platforms
             </div>
             <ul className="space-y-3">
@@ -181,7 +181,7 @@ export default function Footer({ onNavigate }: FooterProps) {
           </div>
 
           <div>
-            <div className="mb-5 text-[0.85rem] font-extrabold uppercase tracking-[0.1em] text-[#f8fafc]">
+            <div className="mb-5 text-[0.85rem] font-bold uppercase tracking-[0.1em] text-[#f8fafc]">
               Contact
             </div>
             <ul className="space-y-3">
@@ -200,13 +200,13 @@ export default function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-center sm:flex-row sm:text-left">
+        <div className="mt-12 flex flex-col flex-wrap items-start justify-between gap-4 border-t border-white/10 pt-6 text-left sm:flex-row sm:items-center">
           <div className="text-[0.85rem] font-medium text-[#94a3b8]">
             © 2026 Artificial Intelligence Operating Models Sdn Bhd. All rights
             reserved. Registered in Malaysia.
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-5">
+          <div className="flex flex-wrap items-center justify-start gap-5 sm:justify-center">
             <a
               href={`mailto:${contactChannels.email}`}
               className="whitespace-nowrap text-[0.85rem] font-semibold text-[#94a3b8] underline-offset-4 transition-colors hover:text-white hover:underline"

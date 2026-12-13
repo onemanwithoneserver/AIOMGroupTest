@@ -17,7 +17,7 @@ export default function ClinicTypesMobile() {
         <div className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
           {clinicTypesData.eyebrow}
         </div>
-        <h2 className="mt-2 font-display text-[26px] font-extrabold leading-[1.14] text-[#0F172A] dark:text-white">
+        <h2 className="mt-2 font-display text-[26px] font-bold leading-[1.14] text-[#0F172A] dark:text-white">
           {clinicTypesData.titleLead}{" "}
           <span className="text-[#1D4ED8] dark:text-sky-400">
             {clinicTypesData.titleAccent}
@@ -50,7 +50,7 @@ export default function ClinicTypesMobile() {
               <ClinicProIcon name={active.icon} size={18} />
             </span>
             <div>
-              <div className="font-display text-[15px] font-extrabold text-[#0F172A] dark:text-white">
+              <div className="font-display text-[15px] font-bold text-[#0F172A] dark:text-white">
                 {active.name}
               </div>
               <div className="text-[11.5px] font-semibold text-[#0F766E]">

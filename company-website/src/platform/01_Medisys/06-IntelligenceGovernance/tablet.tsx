@@ -20,7 +20,7 @@ export default function IntelligenceGovernanceTablet() {
         <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
           INTELLIGENCE · GOVERNANCE · DELIVERY
         </div>
-        <h2 className="mt-2 font-display text-[32px] font-extrabold leading-[1.12] text-[#0F172A] dark:text-white">
+        <h2 className="mt-2 font-display text-[32px] font-bold leading-[1.12] text-[#0F172A] dark:text-white">
           Visibility, Control &{" "}
           <span className="text-[#1D4ED8] dark:text-sky-400">Phased Go-Live</span>
         </h2>
@@ -55,7 +55,7 @@ export default function IntelligenceGovernanceTablet() {
                     key={kpi.label}
                     className="rounded-xl border border-[#E1E9F5] bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
                   >
-                    <div className="font-display text-[20px] font-extrabold text-[#0F172A] dark:text-white">
+                    <div className="font-display text-[20px] font-bold text-[#0F172A] dark:text-white">
                       {kpi.value}
                     </div>
                     <div className="mt-0.5 text-[11.5px] text-[#64748B] dark:text-slate-400">
@@ -96,7 +96,7 @@ export default function IntelligenceGovernanceTablet() {
           {activeTab === "governance" && (
             <div className="grid grid-cols-2 gap-5">
               <div className="rounded-2xl border border-[#E1E9F5] border-t-4 border-t-[#1D4ED8] bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-                <div className="font-display text-[17px] font-extrabold text-[#0F172A] dark:text-white">
+                <div className="font-display text-[17px] font-bold text-[#0F172A] dark:text-white">
                   {governanceData.coreControlsTitle}
                 </div>
                 <div className="mt-4 space-y-3">
@@ -113,7 +113,7 @@ export default function IntelligenceGovernanceTablet() {
                 </div>
               </div>
               <div className="rounded-2xl border border-[#E1E9F5] border-t-4 border-t-[#0F766E] bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-                <div className="font-display text-[17px] font-extrabold text-[#0F172A] dark:text-white">
+                <div className="font-display text-[17px] font-bold text-[#0F172A] dark:text-white">
                   {governanceData.integrationsTitle}
                 </div>
                 <div className="mt-4 space-y-3">
@@ -140,7 +140,7 @@ export default function IntelligenceGovernanceTablet() {
                   className="flex items-center justify-between gap-3 rounded-xl border border-[#E1E9F5] bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="grid h-6 w-6 place-items-center rounded-full bg-[#EEF3FD] text-[11px] font-extrabold text-[#1D4ED8]">
+                    <span className="grid h-6 w-6 place-items-center rounded-full bg-[#EEF3FD] text-[11px] font-bold text-[#1D4ED8]">
                       {row.num}
                     </span>
                     <span className="text-[13px] font-semibold text-[#0F172A] dark:text-white">

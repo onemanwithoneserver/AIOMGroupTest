@@ -3,26 +3,12 @@ import { AnimatePresence, motion } from "motion/react";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { assetUrl } from "../../../components/data/siteData";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
-import type { PageView } from "../../../components/store/useAppStore";
-import PlatformFloatingNav from "../../_shared/PlatformFloatingNav";
 import { MedisysIcon } from "../shared";
 import { patientJourneyData, type CarePathway } from "./data";
 
-const MEDISYS_SECTIONS = [
-  { id: "medisys-journey", label: "Patient Journey", accent: "#1D4ED8" },
-  { id: "medisys-workflows", label: "Clinical Ops", accent: "#0F766E" },
-  { id: "medisys-ecosystem", label: "Platform Hub", accent: "#0284C7" },
-  { id: "medisys-extensions", label: "LATA & EasyDoc", accent: "#7C3AED" },
-  { id: "medisys-governance", label: "Analytics & Go-Live", accent: "#0F766E" },
-] as const;
-
 type PathwayFilter = "all" | CarePathway["id"];
 
-export default function PatientJourneyDesktop({
-  onNavigate,
-}: {
-  onNavigate?: (page: PageView, hash?: string) => void;
-}) {
+export default function PatientJourneyDesktop() {
   const reducedMotion = useReducedMotion();
   const [pathwayFilter, setPathwayFilter] = useState<PathwayFilter>("all");
   const [activeStepNum, setActiveStepNum] = useState<number>(1);
@@ -43,16 +29,6 @@ export default function PatientJourneyDesktop({
 
   return (
     <>
-      <PlatformFloatingNav
-        productName="MEDISYS™"
-        productAccent="#1D4ED8"
-        heroId="medisys-hero"
-        endSectionId="medisys-governance"
-        sections={MEDISYS_SECTIONS}
-        layoutId="medisysQuickNavPill"
-        onNavigate={onNavigate}
-      />
-
       <section
         id="medisys-journey"
         className="relative scroll-mt-[68px] border-y border-[#E1E9F5] bg-[#F7FAFE] py-20 dark:border-slate-800 dark:bg-[var(--bg-subtle)]"
@@ -64,7 +40,7 @@ export default function PatientJourneyDesktop({
               <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
                 {patientJourneyData.eyebrow}
               </div>
-              <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+              <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-white">
                 Captured Once, Used Everywhere
               </h2>
               <p className="mt-2.5 text-[15px] leading-[1.65] text-[#475569] dark:text-slate-300">
@@ -147,7 +123,7 @@ export default function PatientJourneyDesktop({
                   >
                     <div className="relative pt-2.5 pb-3.5">
                       <span
-                        className="absolute top-0 left-1/2 z-20 grid h-6 w-6 -translate-x-1/2 place-items-center rounded-full border-2 border-[#F7FAFE] font-display text-[11px] font-extrabold text-white dark:border-slate-900"
+                        className="absolute top-0 left-1/2 z-20 grid h-6 w-6 -translate-x-1/2 place-items-center rounded-full border-2 border-[#F7FAFE] font-display text-[11px] font-bold text-white dark:border-slate-900"
                         style={{ backgroundColor: accent }}
                       >
                         {step.num}

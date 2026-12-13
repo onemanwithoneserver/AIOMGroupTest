@@ -16,7 +16,7 @@ export default function ServiceCTAMobile({ onNavigate }: ServiceCTAProps) {
     >
       <div className="mx-auto w-full px-5">
         <div className="rounded-[8px] bg-[linear-gradient(135deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] p-6 text-white">
-          <span className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#5EEAD4]">
+          <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#5EEAD4]">
             {aboutCtaBanner.eyebrow}
           </span>
           <RotatingCtaTitle

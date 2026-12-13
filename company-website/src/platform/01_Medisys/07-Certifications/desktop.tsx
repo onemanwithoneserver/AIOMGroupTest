@@ -28,7 +28,7 @@ export default function MedisysCertificationsDesktop() {
               <span>{medisysCertificationsHeader.badge}</span>
             </div>
 
-            <h2 className="mt-4 font-display text-[clamp(30px,3vw,42px)] font-extrabold leading-[1.1] tracking-[-0.025em] text-[#0F172A] dark:text-white">
+            <h2 className="mt-4 font-display text-[clamp(30px,3vw,42px)] font-bold leading-[1.1] tracking-[-0.025em] text-[#0F172A] dark:text-white">
               {medisysCertificationsHeader.headlineLead}{" "}
               <span className="bg-[linear-gradient(90deg,#1D4ED8,#0D9488)] bg-clip-text text-transparent">
                 {medisysCertificationsHeader.headlineAccent}

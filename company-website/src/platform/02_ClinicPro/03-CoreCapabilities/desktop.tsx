@@ -22,7 +22,7 @@ export default function CoreCapabilitiesDesktop() {
             <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
               Comprehensive clinic capabilities
             </div>
-            <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+            <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-white">
               {coreCapabilitiesData.titleLead} {coreCapabilitiesData.titleAccent}
             </h2>
             <p className="mt-2.5 text-[15px] leading-[1.65] text-[#475569] dark:text-slate-300">
@@ -89,7 +89,7 @@ export default function CoreCapabilitiesDesktop() {
                       />
                     </span>
                     <div>
-                      <h3 className="font-display text-[18px] font-extrabold text-[#0F172A] dark:text-white">
+                      <h3 className="font-display text-[18px] font-bold text-[#0F172A] dark:text-white">
                         {coreCapabilitiesData.clinicalOperations.title}
                       </h3>
                       <div className="text-[12px] font-medium text-[#64748B] dark:text-slate-400">
@@ -126,7 +126,7 @@ export default function CoreCapabilitiesDesktop() {
                       />
                     </span>
                     <div>
-                      <h3 className="font-display text-[18px] font-extrabold text-[#0F172A] dark:text-white">
+                      <h3 className="font-display text-[18px] font-bold text-[#0F172A] dark:text-white">
                         {coreCapabilitiesData.inventoryManagement.title}
                       </h3>
                       <div className="text-[12px] font-medium text-[#64748B] dark:text-slate-400">
@@ -179,7 +179,7 @@ export default function CoreCapabilitiesDesktop() {
                         >
                           <ClinicProIcon name={pillar.icon} size={22} />
                         </span>
-                        <h3 className="font-display text-[17.5px] font-extrabold text-[#0F172A] dark:text-white">
+                        <h3 className="font-display text-[17.5px] font-bold text-[#0F172A] dark:text-white">
                           {pillar.title}
                         </h3>
                       </div>

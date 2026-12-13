@@ -57,7 +57,7 @@ export default function IntelligenceGovernanceDesktop() {
             <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
               Intelligence, governance, and delivery
             </div>
-            <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+            <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-white">
               Visibility, Control, and Phased Go-Live
             </h2>
             <p className="mt-2 text-[15px] leading-[1.65] text-[#475569] dark:text-slate-300">
@@ -133,7 +133,7 @@ export default function IntelligenceGovernanceDesktop() {
                           }`}
                         />
                       </div>
-                      <div className="mt-3 font-display text-[22px] font-extrabold leading-none text-[#0F172A] dark:text-white">
+                      <div className="mt-3 font-display text-[22px] font-bold leading-none text-[#0F172A] dark:text-white">
                         {kpi.value}
                       </div>
                       <div className="mt-1 text-[11.5px] font-medium text-[#64748B] dark:text-slate-400">
@@ -279,7 +279,7 @@ export default function IntelligenceGovernanceDesktop() {
                                 className="h-full rounded-r bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)]"
                               />
                             </div>
-                            <span className="font-display text-[11.5px] font-extrabold text-[#0F766E] dark:text-teal-300">
+                            <span className="font-display text-[11.5px] font-bold text-[#0F766E] dark:text-teal-300">
                               {item.value.toFixed(1)}
                             </span>
                           </div>
@@ -318,7 +318,7 @@ export default function IntelligenceGovernanceDesktop() {
               >
                 <div className="grid grid-cols-2 gap-6">
                   <div className="rounded-2xl border border-[#E1E9F5] border-t-4 border-t-[#1D4ED8] bg-white p-7 dark:border-slate-800 dark:border-t-sky-400 dark:bg-slate-900">
-                    <h3 className="font-display text-[19px] font-extrabold text-[#0F172A] dark:text-white">
+                    <h3 className="font-display text-[19px] font-bold text-[#0F172A] dark:text-white">
                       {governanceData.coreControlsTitle}
                     </h3>
                     <p className="mt-1 text-[12.5px] font-semibold text-[#1D4ED8] dark:text-sky-300">
@@ -347,7 +347,7 @@ export default function IntelligenceGovernanceDesktop() {
                   </div>
 
                   <div className="rounded-2xl border border-[#E1E9F5] border-t-4 border-t-[#0F766E] bg-white p-7 dark:border-slate-800 dark:border-t-teal-400 dark:bg-slate-900">
-                    <h3 className="font-display text-[19px] font-extrabold text-[#0F172A] dark:text-white">
+                    <h3 className="font-display text-[19px] font-bold text-[#0F172A] dark:text-white">
                       {governanceData.integrationsTitle}
                     </h3>
                     <p className="mt-1 text-[12.5px] font-semibold text-[#0F766E] dark:text-teal-300">
@@ -423,7 +423,7 @@ export default function IntelligenceGovernanceDesktop() {
                           className="grid grid-cols-[300px_1fr] items-center"
                         >
                           <div className="flex items-center gap-3 px-5 py-3">
-                            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#EEF3FD] font-display text-[11px] font-extrabold text-[#1D4ED8] dark:bg-sky-950 dark:text-sky-300">
+                            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#EEF3FD] font-display text-[11px] font-bold text-[#1D4ED8] dark:bg-sky-950 dark:text-sky-300">
                               {row.num}
                             </span>
                             <span className="text-[12.5px] font-semibold text-[#0F172A] dark:text-slate-100">

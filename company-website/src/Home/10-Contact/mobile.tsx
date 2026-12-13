@@ -88,7 +88,7 @@ export function ContactMobile(_props: FloatingContactProps) {
               <div className="flex items-center justify-between gap-2 border-b border-[#E1E9F5] bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
                 <h2
                   id="contact-dialog-mob-title"
-                  className="truncate font-display text-[17px] font-extrabold text-[#0F172A] dark:text-white"
+                  className="truncate font-display text-[17px] font-bold text-[#0F172A] dark:text-white"
                 >
                   {floatingContactContent.dialogTitle}
                 </h2>

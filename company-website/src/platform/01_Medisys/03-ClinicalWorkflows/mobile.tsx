@@ -20,7 +20,7 @@ export default function ClinicalWorkflowsMobile() {
         <div className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
           CLINICAL OPERATIONS
         </div>
-        <h2 className="mt-2 font-display text-[26px] font-extrabold leading-[1.15] text-[#0F172A] dark:text-white">
+        <h2 className="mt-2 font-display text-[26px] font-bold leading-[1.15] text-[#0F172A] dark:text-white">
           Department Workflows,{" "}
           <span className="text-[#1D4ED8] dark:text-sky-400">Built to Connect</span>
         </h2>
@@ -100,7 +100,7 @@ export default function ClinicalWorkflowsMobile() {
                   >
                     <MedisysIcon name={step.icon} size={14} />
                   </span>
-                  <span className="font-display text-[11px] font-extrabold">
+                  <span className="font-display text-[11px] font-bold">
                     0{idx + 1} · {step.label}
                   </span>
                 </div>
@@ -115,7 +115,7 @@ export default function ClinicalWorkflowsMobile() {
                   key={col.num}
                   className="rounded-xl border border-[#E1E9F5] bg-[#F7FAFE] p-4 dark:border-slate-800 dark:bg-slate-900"
                 >
-                  <div className="font-display text-[14.5px] font-extrabold text-[#1D4ED8] dark:text-sky-300">
+                  <div className="font-display text-[14.5px] font-bold text-[#1D4ED8] dark:text-sky-300">
                     {col.title} — {col.subtitle}
                   </div>
                   <ul className="mt-2.5 space-y-1.5 text-[12px] text-[#334155] dark:text-slate-300">

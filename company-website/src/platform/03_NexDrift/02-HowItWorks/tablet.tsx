@@ -21,7 +21,7 @@ export default function HowItWorksTablet() {
             <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
               {howItWorksData.eyebrow}
             </div>
-            <h2 className="mt-2 font-display text-[32px] leading-[1.12] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+            <h2 className="mt-2 font-display text-[32px] leading-[1.12] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
               {howItWorksData.titleStart}
               <span className="text-[#1D4ED8]">{howItWorksData.titleAccent}</span>
             </h2>

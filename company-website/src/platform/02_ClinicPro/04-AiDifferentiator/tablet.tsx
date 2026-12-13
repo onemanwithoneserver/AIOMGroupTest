@@ -11,7 +11,7 @@ export default function AiDifferentiatorTablet() {
         <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
           {aiDifferentiatorData.eyebrow}
         </div>
-        <h2 className="mt-2 font-display text-[32px] font-extrabold leading-[1.12] text-[#0F172A] dark:text-white">
+        <h2 className="mt-2 font-display text-[32px] font-bold leading-[1.12] text-[#0F172A] dark:text-white">
           {aiDifferentiatorData.titleLead}{" "}
           <span className="text-[#1D4ED8] dark:text-sky-400">
             {aiDifferentiatorData.titleAccent}
@@ -33,7 +33,7 @@ export default function AiDifferentiatorTablet() {
               >
                 <ClinicProIcon name={cap.icon} size={20} />
               </span>
-              <h3 className="mt-3 font-display text-[15.5px] font-extrabold text-[#0F172A] dark:text-white">
+              <h3 className="mt-3 font-display text-[15.5px] font-bold text-[#0F172A] dark:text-white">
                 {cap.title}
               </h3>
               <p className="mt-1.5 text-[12.5px] leading-[1.58] text-[#475569] dark:text-slate-300">

@@ -136,7 +136,7 @@ export const VectorGear = memo(function VectorGear({
   );
 
   return (
-    <motion.g style={styleObj} animate={animObj} transition={transObj}>
+    <motion.g style={styleObj} initial={{ rotate: 0 }} animate={animObj} transition={transObj}>
       <polygon
         points={pointsStr}
         fill={fill}
@@ -189,7 +189,7 @@ const RotatingBackdrop = memo(function RotatingBackdrop({
   );
 
   return (
-    <motion.g style={styleObj} animate={animObj} transition={transObj}>
+    <motion.g style={styleObj} initial={{ rotate: 0 }} animate={animObj} transition={transObj}>
       {children}
     </motion.g>
   );
@@ -531,7 +531,7 @@ export function VectorStageShell({
       <div className="mt-2 flex items-center justify-between gap-3 rounded-[8px] bg-[var(--surface-solid)] px-3.5 py-2.5 text-[11.5px] shadow-[0_6px_20px_-6px_rgba(15,23,42,0.10),0_1px_4px_rgba(15,23,42,0.05)] dark:shadow-[0_8px_24px_-6px_rgba(0,0,0,0.45)]">
         <div className="flex min-w-0 items-center gap-2">
           <span
-            className="grid h-5 w-5 shrink-0 place-items-center rounded-[4px] font-mono text-[10px] font-extrabold text-white"
+            className="grid h-5 w-5 shrink-0 place-items-center rounded-[4px] font-mono text-[10px] font-bold text-white"
             style={{ backgroundColor: service.accent }}
           >
             0{capIdx + 1}
@@ -542,7 +542,7 @@ export function VectorStageShell({
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <span
-            className="font-mono text-[10.5px] font-extrabold"
+            className="font-mono text-[10.5px] font-bold"
             style={{ color: service.accent }}
           >
             {cap.signalMetric}

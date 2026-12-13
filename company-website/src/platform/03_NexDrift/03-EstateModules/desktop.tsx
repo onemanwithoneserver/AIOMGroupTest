@@ -27,7 +27,7 @@ export default function EstateModulesDesktop() {
             <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
               Coverage and workspaces
             </div>
-            <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+            <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
               {estateModulesData.titleStart}
               {estateModulesData.titleAccent}
             </h2>
@@ -83,7 +83,7 @@ export default function EstateModulesDesktop() {
                     className="rounded-xl border border-[#E1E9F5] bg-[#F7FAFE] p-5 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
                   >
                     <div
-                      className="font-display text-[42px] leading-none font-extrabold tracking-[-0.03em]"
+                      className="font-display text-[42px] leading-none font-bold tracking-[-0.03em]"
                       style={{ color: stat.accent }}
                     >
                       {stat.value}

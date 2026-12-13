@@ -98,7 +98,7 @@ function FlipSectorCard({
               glowColor="rgba(0,0,0,0.22)"
             />
           </div>
-          <h4 className="mb-1 font-display text-[15.5px] font-extrabold leading-tight tracking-[-0.015em] text-white">
+          <h4 className="mb-1 font-display text-[15.5px] font-bold leading-tight tracking-[-0.015em] text-white">
             {item.title}
           </h4>
           <p className="text-[12.5px] leading-[1.45] text-white/95">

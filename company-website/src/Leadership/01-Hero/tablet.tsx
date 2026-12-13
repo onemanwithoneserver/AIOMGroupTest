@@ -45,7 +45,7 @@ export default function LeadershipHeroTablet({
           <span>{leadershipHeroData.badge}</span>
         </div>
 
-        <h1 className="mt-4 font-display text-[40px] font-extrabold leading-[1.08] tracking-[-0.025em] text-[#0F172A] dark:text-white">
+        <h1 className="mt-4 font-display text-[40px] font-bold leading-[1.08] tracking-[-0.025em] text-[#0F172A] dark:text-white">
           {leadershipHeroData.headlineLead}{" "}
           <span className="bg-[linear-gradient(90deg,#1D4ED8,#0D9488)] bg-clip-text text-transparent">
             {leadershipHeroData.headlineAccent}
@@ -87,7 +87,7 @@ export default function LeadershipHeroTablet({
         <div className="mt-7 grid grid-cols-3 gap-4">
           {leadershipHeroData.highlights.map((item) => (
             <div key={item.label}>
-              <div className="font-display text-[20px] font-extrabold leading-none text-[#1D4ED8] dark:text-sky-400">
+              <div className="font-display text-[20px] font-bold leading-none text-[#1D4ED8] dark:text-sky-400">
                 {item.value}
               </div>
               <div className="mt-1 text-[12px] text-[#475569] dark:text-slate-400">

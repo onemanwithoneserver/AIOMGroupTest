@@ -25,10 +25,10 @@ export default function JoinBannerDesktop({ onNavigate }: JoinBannerProps) {
                   />
                 </div>
                 <div>
-                  <div className="text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-[#5EEAD4]">
+                  <div className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#5EEAD4]">
                     {leadershipCtaBanner.eyebrow}
                   </div>
-                  <h2 className="mt-1.5 font-display text-[28px] font-extrabold tracking-[-0.02em] text-white">
+                  <h2 className="mt-1.5 font-display text-[28px] font-bold tracking-[-0.02em] text-white">
                     {leadershipCtaBanner.title}
                   </h2>
                 </div>

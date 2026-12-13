@@ -76,7 +76,7 @@ export default function DeliveryProcessMobile() {
                     },
                   },
                 }}
-                className="absolute top-4 left-[-8px] grid h-8 w-8 place-items-center rounded-full border-[3px] border-white font-display text-[11px] font-extrabold shadow-sm dark:border-slate-950"
+                className="absolute top-4 left-[-8px] grid h-8 w-8 place-items-center rounded-full border-[3px] border-white font-display text-[11px] font-bold shadow-sm dark:border-slate-950"
                 style={{
                   color: step.accent,
                   backgroundColor: `${step.accent}18`,

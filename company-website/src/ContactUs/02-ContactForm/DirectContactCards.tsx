@@ -84,7 +84,7 @@ function InteractiveContactCard({
       <div className="relative z-10 min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <span
-            className="text-[10.5px] font-extrabold uppercase tracking-[0.09em]"
+            className="text-[10.5px] font-bold uppercase tracking-[0.09em]"
             style={{ color: card.accentBar }}
           >
             {card.label}

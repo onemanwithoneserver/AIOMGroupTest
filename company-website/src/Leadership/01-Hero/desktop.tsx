@@ -80,7 +80,7 @@ export default function LeadershipHeroDesktop({
               <span>{leadershipHeroData.badge}</span>
             </div>
 
-            <h1 className="lead-hero-stagger mt-5 font-display text-[clamp(42px,4.4vw,58px)] font-extrabold leading-[1.05] tracking-[-0.025em] text-[#0F172A] dark:text-white">
+            <h1 className="lead-hero-stagger mt-5 font-display text-[clamp(42px,4.4vw,58px)] font-bold leading-[1.05] tracking-[-0.025em] text-[#0F172A] dark:text-white">
               <span className="block">{leadershipHeroData.headlineLead}</span>
               <span className="block bg-[linear-gradient(90deg,#1D4ED8,#0D9488)] bg-clip-text text-transparent">
                 {leadershipHeroData.headlineAccent}
@@ -125,7 +125,7 @@ export default function LeadershipHeroDesktop({
             <div className="lead-hero-stagger mt-9 grid max-w-[540px] grid-cols-3 gap-6">
               {leadershipHeroData.highlights.map((item) => (
                 <div key={item.label}>
-                  <div className="font-display text-[22px] font-extrabold leading-none text-[#1D4ED8] dark:text-sky-400">
+                  <div className="font-display text-[22px] font-bold leading-none text-[#1D4ED8] dark:text-sky-400">
                     {item.value}
                   </div>
                   <div className="mt-1.5 text-[12.5px] font-medium text-[#475569] dark:text-slate-400">

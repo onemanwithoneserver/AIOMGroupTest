@@ -65,7 +65,7 @@ export default function CertificationsMobile({
               <div className="flex items-center justify-between gap-3">
                 <Icon3D name={cert.icon} size={36} bgGradient={cert.accent} />
                 <span
-                  className="rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.06em]"
+                  className="rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.06em]"
                   style={{
                     backgroundColor: `${cert.accent}14`,
                     color: cert.accent,
@@ -102,7 +102,7 @@ export default function CertificationsMobile({
         </div>
 
         <div className="mt-6 rounded-[8px] bg-[linear-gradient(135deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] p-6 text-white">
-          <span className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#5EEAD4]">
+          <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#5EEAD4]">
             {aboutCtaBanner.eyebrow}
           </span>
           <RotatingCtaTitle

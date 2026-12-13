@@ -408,10 +408,10 @@ export function MedisysDesktopMonitor({ compact = false }: { compact?: boolean }
             {!compact && (
               <div className="bg-[#0B1E47] p-2.5 text-white">
                 <div className="mb-2.5 flex items-center gap-1.5 border-b border-white/10 px-1.5 pb-2">
-                  <span className="grid h-5 w-5 place-items-center rounded-md bg-[#0070D2] text-[10px] font-black">
+                  <span className="grid h-5 w-5 place-items-center rounded-md bg-[#0070D2] text-[10px] font-bold">
                     M
                   </span>
-                  <span className="font-display text-[11px] font-extrabold tracking-wide text-white">
+                  <span className="font-display text-[11px] font-bold tracking-wide text-white">
                     MEDISYS™
                   </span>
                 </div>
@@ -442,7 +442,7 @@ export function MedisysDesktopMonitor({ compact = false }: { compact?: boolean }
             <div className="p-3 sm:p-3.5">
               {/* Top Bar */}
               <div className="flex items-center justify-between gap-2 pb-2.5">
-                <div className="font-display text-[13px] font-extrabold text-[#0B1E47]">
+                <div className="font-display text-[13px] font-bold text-[#0B1E47]">
                   Hospital Command Dashboard
                 </div>
                 <div className="hidden items-center gap-2 sm:flex">
@@ -478,7 +478,7 @@ export function MedisysDesktopMonitor({ compact = false }: { compact?: boolean }
                           <MedisysIcon name={kpi.icon} size={13} />
                         </span>
                         <div>
-                          <div className="font-display text-[13.5px] font-extrabold leading-none text-[#0B1E47]">
+                          <div className="font-display text-[13.5px] font-bold leading-none text-[#0B1E47]">
                             {kpi.value}
                           </div>
                           <div className="mt-0.5 text-[8.5px] font-bold text-emerald-600">
@@ -608,7 +608,7 @@ export function MedisysDesktopMonitor({ compact = false }: { compact?: boolean }
                           strokeDashoffset="-54"
                         />
                       </svg>
-                      <span className="absolute inset-0 grid place-items-center font-display text-[11px] font-extrabold text-[#0B1E47]">
+                      <span className="absolute inset-0 grid place-items-center font-display text-[11px] font-bold text-[#0B1E47]">
                         78%
                       </span>
                     </div>
@@ -712,7 +712,7 @@ export function MedisysCertificationCard({
       <div className="flex items-start justify-between gap-3">
         <Icon3D name={cert.icon} size={compact ? 36 : 42} bgGradient={cert.accent} flat />
         <span
-          className="rounded-full px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.06em]"
+          className="rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.06em]"
           style={{
             backgroundColor: `${cert.accent}16`,
             color: cert.accent,

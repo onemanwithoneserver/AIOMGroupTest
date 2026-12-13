@@ -93,7 +93,7 @@ export function ContactDesktop(_props: FloatingContactProps) {
                 <div className="flex items-center gap-3">
                   <h2
                     id="contact-dialog-title"
-                    className="font-display text-[20px] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white"
+                    className="font-display text-[20px] font-bold tracking-[-0.02em] text-[#0F172A] dark:text-white"
                   >
                     {floatingContactContent.dialogTitle}
                   </h2>
