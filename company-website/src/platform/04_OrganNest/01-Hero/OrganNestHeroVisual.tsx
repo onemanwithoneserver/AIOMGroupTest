@@ -1,317 +1,283 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
+import { HoverArrow } from "../../../components/ui/HoverArrow";
 import { OrganNestIcon, type OrganNestIconKey } from "../shared";
 
-type PreviewTabId = "market" | "farmer" | "delivery" | "trace";
-
-interface PreviewTab {
-  id: PreviewTabId;
-  label: string;
-  badge: string;
+interface HarvestLot {
+  id: string;
+  produce: string;
+  farm: string;
+  distance: string;
+  price: string;
+  stock: string;
+  freshness: string;
+  color: string;
   icon: OrganNestIconKey;
+  targetSection: string;
 }
 
-const PREVIEW_TABS: PreviewTab[] = [
-  { id: "market", label: "Fresh Market", badge: "Live Produce", icon: "basket" },
-  { id: "farmer", label: "Farm Profile", badge: "Seller Hub", icon: "farm" },
-  { id: "delivery", label: "Direct Order", badge: "Farm-to-Home", icon: "shipping" },
-  { id: "trace", label: "Fair Pricing", badge: "0 Middlemen", icon: "verified" },
-];
-
-const PRODUCE_ITEMS = [
+const HARVEST_LOTS: HarvestLot[] = [
   {
-    name: "Heirloom Vine Tomatoes",
-    farm: "Green Valley Organics · 6 km",
+    id: "tomatoes",
+    produce: "Heirloom Vine Tomatoes",
+    farm: "Green Valley Organics",
+    distance: "6 km away",
     price: "RM 8.50 / kg",
-    stock: "42 kg available",
-    tag: "Harvested today",
+    stock: "42 kg fresh stock",
+    freshness: "Picked 06:00 AM",
+    color: "#E11D48",
+    icon: "eco",
+    targetSection: "organnest-ecosystem",
   },
   {
-    name: "Cameron Highland Greens",
-    farm: "Highland Roots Farm · 12 km",
+    id: "greens",
+    produce: "Cameron Highland Greens",
+    farm: "Highland Roots Farm",
+    distance: "12 km away",
     price: "RM 6.20 / pack",
     stock: "28 packs ready",
-    tag: "Organic",
+    freshness: "Pesticide-free",
+    color: "#16A34A",
+    icon: "farm",
+    targetSection: "organnest-ecosystem",
   },
   {
-    name: "Raw Rainforest Honey",
-    farm: "Perak Apiary Co-op · 19 km",
+    id: "honey",
+    produce: "Raw Rainforest Honey",
+    farm: "Perak Apiary Co-op",
+    distance: "19 km away",
     price: "RM 34.00 / jar",
     stock: "15 jars left",
-    tag: "Farm direct",
+    freshness: "Unfiltered Batch",
+    color: "#D97706",
+    icon: "verified",
+    targetSection: "organnest-why",
+  },
+  {
+    id: "basket",
+    produce: "Weekly Farm Box",
+    farm: "Sunlit Soil Collective",
+    distance: "9 km away",
+    price: "RM 45.00 / box",
+    stock: "Morning dispatch",
+    freshness: "0 Middlemen",
+    color: "#0F766E",
+    icon: "basket",
+    targetSection: "organnest-how",
   },
 ];
 
-const FARMER_ORDERS = [
-  { id: "ORD-408", buyer: "Aisha R.", items: "Tomatoes (3 kg), Spinach (2)", status: "Confirmed", tone: "teal" },
-  { id: "ORD-409", buyer: "Daniel K.", items: "Raw Honey (2 jars)", status: "Awaiting Confirm", tone: "blue" },
-  { id: "ORD-410", buyer: "Priya M.", items: "Fresh Greens Box", status: "Out for Delivery", tone: "teal" },
-];
-
-const DELIVERY_STAGES = [
-  { step: "01", label: "Order placed directly with Green Valley Organics", time: "07:15 AM", done: true },
-  { step: "02", label: "Farmer confirmed stock & freshly harvested batch", time: "07:42 AM", done: true },
-  { step: "03", label: "Packed at farm gate with traceable origin badge", time: "08:30 AM", done: true },
-  { step: "04", label: "Direct farm-to-home delivery in progress", time: "ETA 10:15 AM", done: false },
-];
-
-export default function OrganNestHeroVisual() {
+export default function OrganNestHeroVisual({
+  compact = false,
+}: {
+  compact?: boolean;
+}) {
   const reducedMotion = useReducedMotion();
   const [activeIdx, setActiveIdx] = useState(0);
   const [paused, setPaused] = useState(false);
 
+  const active = HARVEST_LOTS[activeIdx];
+
   useEffect(() => {
     if (reducedMotion || paused) return;
-    const timer = window.setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % PREVIEW_TABS.length);
-    }, 4400);
-    return () => window.clearInterval(timer);
-  }, [reducedMotion, paused]);
+    const id = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % HARVEST_LOTS.length);
+    }, 3800);
+    return () => window.clearInterval(id);
+  }, [paused, reducedMotion]);
 
-  const activeTab = PREVIEW_TABS[activeIdx];
+  function scrollToSection(id: string) {
+    document
+      .getElementById(id)
+      ?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+  }
 
   return (
     <div
+      className="relative mx-auto flex w-full max-w-[540px] flex-col gap-4 select-none"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="platform-dark-console relative overflow-hidden rounded-2xl border border-[#1E293B] bg-[#0B172A] p-4 text-white shadow-[0_24px_64px_-20px_rgba(11,37,69,0.55)]"
     >
-      {/* Auto-cycle progress accent */}
-      {!reducedMotion && (
-        <motion.div
-          key={`${activeIdx}-${paused ? "p" : "r"}`}
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: paused ? 0.35 : 1 }}
-          transition={{ duration: paused ? 0.2 : 4.4, ease: "linear" }}
-          className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left bg-[linear-gradient(90deg,#38BDF8,#2DD4BF)]"
-        />
-      )}
-      {/* Window Chrome */}
-      <div className="flex items-center justify-between border-b border-white/10 pb-3">
-        <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-          <span className="ml-2 text-[12px] font-semibold text-slate-200">
-            OrganNest Direct Marketplace
+      {/* Curved Farm-to-Home Supply Route Canvas */}
+      <div className="liquid-glass-card relative overflow-hidden rounded-[26px] p-5 shadow-[0_24px_60px_-22px_rgba(15,118,110,0.28)]">
+        <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.08em] text-[#0F766E] dark:text-teal-300">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-[#16A34A]" />
+            Direct Farm-to-Home Route
+          </span>
+          <span className="rounded-full bg-[#0F766E] px-2.5 py-0.5 text-[10px] font-extrabold text-white">
+            0 Middlemen
           </span>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#5EEAD4]/30 bg-[#0F766E]/25 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#5EEAD4]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#5EEAD4]" />
-          {activeTab.badge}
-        </span>
-      </div>
 
-      {/* Tab Bar */}
-      <div className="mt-3 grid grid-cols-4 gap-1.5 rounded-xl bg-white/[0.04] p-1">
-        {PREVIEW_TABS.map((tab, idx) => {
-          const isActive = idx === activeIdx;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveIdx(idx)}
-              className={`relative flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-[11px] font-semibold transition-colors ${
-                isActive ? "text-white" : "text-slate-400 hover:text-slate-200"
-              }`}
+        {/* Visual Bezier Route Arc */}
+        <div className="relative mt-4 flex items-center justify-between px-2 pt-3 pb-2">
+          {/* Farm Endpoint */}
+          <div className="relative z-10 flex flex-col items-center text-center">
+            <motion.div
+              animate={reducedMotion ? undefined : { scale: [1, 1.08, 1] }}
+              transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+              className="grid h-12 w-12 place-items-center rounded-2xl bg-[#0F766E] text-white shadow-md"
             >
-              {isActive && (
-                <motion.span
-                  layoutId="organNestHeroVisualTab"
-                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-lg bg-[#0F766E]"
+              <OrganNestIcon name="farm" size={24} />
+            </motion.div>
+            <span className="mt-1.5 text-[11px] font-extrabold text-[#0F172A] dark:text-white">
+              Registered Farm
+            </span>
+            <span className="text-[10px] font-medium text-[#64748B] dark:text-slate-400">
+              Farmer-Set Price
+            </span>
+          </div>
+
+          {/* Animated SVG Bezier Connection Path */}
+          <div className="relative mx-2 flex-1">
+            <svg
+              viewBox="0 0 220 64"
+              className="h-16 w-full overflow-visible"
+              aria-hidden="true"
+            >
+              <path
+                d="M 8 44 Q 110 -12 212 44"
+                fill="none"
+                stroke="#0F766E"
+                strokeOpacity={0.22}
+                strokeWidth="2.5"
+                strokeDasharray="6 6"
+              />
+              {!reducedMotion && (
+                <motion.path
+                  d="M 8 44 Q 110 -12 212 44"
+                  fill="none"
+                  stroke={active.color}
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0.15, pathOffset: 0 }}
+                  animate={{ pathLength: [0.15, 0.55, 0.15], pathOffset: [0, 0.45, 0.85] }}
+                  transition={{
+                    duration: 2.2,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
                 />
               )}
-              <span className="relative z-10 flex items-center gap-1">
-                <OrganNestIcon name={tab.icon} size={13} />
-                <span className="truncate">{tab.label}</span>
+            </svg>
+            <div className=" -mt-3 text-center">
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#CBD5E1]/80 bg-white/95 px-2.5 py-0.5 text-[10px] font-bold text-[#0F172A] shadow-2xs dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                <OrganNestIcon name="shipping" size={12} />
+                <span>{active.distance} · Direct Dispatch</span>
               </span>
-            </button>
+            </div>
+          </div>
+
+          {/* Home Endpoint */}
+          <div className="relative z-10 flex flex-col items-center text-center">
+            <motion.div
+              animate={reducedMotion ? undefined : { scale: [1, 1.08, 1] }}
+              transition={{
+                duration: 2.8,
+                delay: 1.4,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="grid h-12 w-12 place-items-center rounded-2xl bg-[#16A34A] text-white shadow-md"
+            >
+              <OrganNestIcon name="basket" size={23} />
+            </motion.div>
+            <span className="mt-1.5 text-[11px] font-extrabold text-[#0F172A] dark:text-white">
+              Your Kitchen
+            </span>
+            <span className="text-[10px] font-medium text-[#64748B] dark:text-slate-400">
+              Peak Freshness
+            </span>
+          </div>
+        </div>
+
+        {/* Active Harvest Spot Card */}
+        <div className="mt-3 border-t border-[#E2E8F0]/80 pt-3 dark:border-slate-700/70">
+          <AnimatePresence mode="wait">
+            <motion.button
+              key={active.id}
+              type="button"
+              onClick={() => scrollToSection(active.targetSection)}
+              initial={reducedMotion ? false : { opacity: 0, x: 10 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={reducedMotion ? undefined : { opacity: 0, x: -10 }}
+              transition={{ duration: 0.25 }}
+              className="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl bg-[#F8FAFC] p-3 text-left transition-colors hover:bg-[#ECFDF5] dark:bg-slate-800/75 dark:hover:bg-slate-800"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <span
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white shadow-sm"
+                  style={{ backgroundColor: active.color }}
+                >
+                  <OrganNestIcon name={active.icon} size={20} />
+                </span>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-display text-[14px] font-extrabold text-[#0F172A] dark:text-white">
+                      {active.produce}
+                    </span>
+                    <span className="rounded-full bg-[#16A34A] px-2 py-0.5 text-[10px] font-extrabold text-white">
+                      {active.price}
+                    </span>
+                  </div>
+                  <div className="mt-0.5 truncate text-[11.5px] font-medium text-[#475569] dark:text-slate-300">
+                    {active.farm} · {active.freshness} · {active.stock}
+                  </div>
+                </div>
+              </div>
+              <span style={{ color: active.color }} className="shrink-0">
+                <HoverArrow size={15} />
+              </span>
+            </motion.button>
+          </AnimatePresence>
+        </div>
+      </div>
+
+      {/* Floating Organic Harvest Picker Chips */}
+      <div
+        className={`grid gap-2 ${compact ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-4"}`}
+      >
+        {HARVEST_LOTS.map((lot, idx) => {
+          const isSelected = idx === activeIdx;
+          return (
+            <motion.button
+              key={lot.id}
+              type="button"
+              onMouseEnter={() => setActiveIdx(idx)}
+              onClick={() => setActiveIdx(idx)}
+              whileHover={reducedMotion ? undefined : { y: -3 }}
+              className={`flex cursor-pointer flex-col items-start gap-1.5 rounded-2xl border p-2.5 text-left transition-all ${
+                isSelected
+                  ? "border-transparent text-white shadow-md"
+                  : "border-[#DCE7F6] bg-white/95 text-[#0F172A] hover:border-[#16A34A]/50 dark:border-slate-700 dark:bg-slate-900/95 dark:text-white"
+              }`}
+              style={isSelected ? { backgroundColor: lot.color } : undefined}
+            >
+              <span
+                className="grid h-7 w-7 place-items-center rounded-lg text-white"
+                style={{
+                  backgroundColor: isSelected ? "rgba(255,255,255,0.22)" : lot.color,
+                }}
+              >
+                <OrganNestIcon name={lot.icon} size={15} />
+              </span>
+              <div className="w-full truncate font-display text-[11.5px] font-bold">
+                {lot.produce}
+              </div>
+              <div
+                className={`text-[10px] font-semibold ${
+                  isSelected
+                    ? "text-white/90"
+                    : "text-[#0F766E] dark:text-teal-300"
+                }`}
+              >
+                {lot.price}
+              </div>
+            </motion.button>
           );
         })}
-      </div>
-
-      {/* Interactive Panel Stage */}
-      <div className="mt-3.5 min-h-[290px] rounded-xl border border-white/10 bg-[#0F1F38] p-4">
-        <AnimatePresence mode="wait">
-          {activeTab.id === "market" && (
-            <motion.div
-              key="market"
-              initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.22 }}
-              className="space-y-2.5"
-            >
-              <div className="flex items-center justify-between text-[11.5px]">
-                <span className="font-semibold text-[#5EEAD4]">
-                  Nearby registered farms · fresh harvest
-                </span>
-                <span className="text-slate-400">Direct farm prices</span>
-              </div>
-              {PRODUCE_ITEMS.map((item) => (
-                <div
-                  key={item.name}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#0B172A] px-3.5 py-3"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0F766E] text-white">
-                      <OrganNestIcon name="eco" size={18} />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="truncate text-[13px] font-bold text-white">
-                        {item.name}
-                      </div>
-                      <div className="truncate text-[11px] text-slate-400">
-                        {item.farm}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="shrink-0 text-right">
-                    <div className="text-[12.5px] font-bold text-[#5EEAD4] tabular-nums">
-                      {item.price}
-                    </div>
-                    <div className="text-[10.5px] text-slate-400">{item.stock}</div>
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          )}
-
-          {activeTab.id === "farmer" && (
-            <motion.div
-              key="farmer"
-              initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.22 }}
-              className="space-y-3"
-            >
-              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0B172A] px-3.5 py-2.5">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1D4ED8] text-white">
-                    <OrganNestIcon name="farm" size={17} />
-                  </span>
-                  <div>
-                    <div className="text-[13px] font-bold text-white">
-                      Green Valley Organics
-                    </div>
-                    <div className="text-[10.5px] text-slate-400">
-                      Verified Farm Profile · Direct Seller
-                    </div>
-                  </div>
-                </div>
-                <span className="rounded-full bg-[#0F766E] px-2.5 py-0.5 text-[10px] font-bold text-white">
-                  18 Active Listings
-                </span>
-              </div>
-
-              <div className="space-y-2">
-                {FARMER_ORDERS.map((order) => (
-                  <div
-                    key={order.id}
-                    className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2.5 text-[11.5px]"
-                  >
-                    <div className="min-w-0">
-                      <div className="font-mono font-bold text-white">
-                        {order.id} · <span className="font-sans font-semibold">{order.buyer}</span>
-                      </div>
-                      <div className="truncate text-[10.5px] text-slate-400">{order.items}</div>
-                    </div>
-                    <span
-                      className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white ${
-                        order.tone === "teal" ? "bg-[#0F766E]" : "bg-[#1D4ED8]"
-                      }`}
-                    >
-                      {order.status}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-
-          {activeTab.id === "delivery" && (
-            <motion.div
-              key="delivery"
-              initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.22 }}
-              className="space-y-2.5"
-            >
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-semibold text-[#5EEAD4]">
-                  FARM-TO-HOME DIRECT DISPATCH
-                </span>
-                <span className="font-mono text-slate-400">Order #ORD-408</span>
-              </div>
-              <div className="space-y-2">
-                {DELIVERY_STAGES.map((st) => (
-                  <div
-                    key={st.step}
-                    className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-[#0B172A] px-3 py-2.5"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span
-                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[10px] font-bold text-white ${
-                          st.done ? "bg-[#0F766E]" : "bg-[#1D4ED8]"
-                        }`}
-                      >
-                        {st.step}
-                      </span>
-                      <span className="truncate text-[12px] text-slate-200">{st.label}</span>
-                    </div>
-                    <span className="shrink-0 font-mono text-[10.5px] text-[#5EEAD4]">
-                      {st.time}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-
-          {activeTab.id === "trace" && (
-            <motion.div
-              key="trace"
-              initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.22 }}
-              className="space-y-3"
-            >
-              <div className="text-[11px] font-semibold text-[#5EEAD4]">
-                TRANSPARENT AGRICULTURAL ECOSYSTEM
-              </div>
-              <div className="grid grid-cols-2 gap-2.5">
-                {[
-                  { label: "Intermediaries", val: "Zero", sub: "100% direct farmer connection" },
-                  { label: "Price Control", val: "Farmer-Set", sub: "Fair, transparent farm pricing" },
-                  { label: "Origin Clarity", val: "Verified Farm", sub: "Know who grows your food" },
-                  { label: "Fulfillment", val: "Farm-to-Home", sub: "Fresh direct delivery" },
-                ].map((m) => (
-                  <div
-                    key={m.label}
-                    className="rounded-xl border border-white/10 bg-[#0B172A] p-3"
-                  >
-                    <div className="text-[10.5px] text-slate-400">{m.label}</div>
-                    <div className="mt-1 font-display text-[17px] font-extrabold text-white">
-                      {m.val}
-                    </div>
-                    <div className="mt-0.5 text-[10.5px] text-slate-400">{m.sub}</div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-
-      {/* Footer Telemetry Strip */}
-      <div className="mt-3 flex items-center justify-between text-[11px] text-slate-400">
-        <span>Direct Farm-to-Consumer Marketplace</span>
-        <span className="font-medium text-[#5EEAD4]">An AIOM Group Initiative</span>
       </div>
     </div>
   );

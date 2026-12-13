@@ -486,8 +486,15 @@ export default function ServiceHeroCapabilities() {
 
   const orbBg =
     theme === "dark"
-      ? "radial-gradient(circle at 30% 24%, rgba(56,76,120,0.96) 0%, rgba(19,31,58,0.96) 66%, rgba(9,16,34,0.98) 100%)"
+      ? "radial-gradient(circle at 34% 26%, rgba(30,45,84,0.98) 0%, rgba(15,24,48,0.98) 58%, rgba(6,10,24,0.99) 100%)"
       : "radial-gradient(circle at 30% 22%, #ffffff 0%, #f4f8ff 60%, #dae6fb 100%)";
+
+  const orbBoxShadow = (brandColor: string, isFloor: boolean) => {
+    if (theme === "dark") {
+      return `${isFloor ? "0 12px 22px -6px" : "0 8px 16px -5px"} rgba(2,6,23,0.78), 0 0 0 1px ${brandColor}44, inset 0 1px 2px rgba(148,163,184,0.16), inset 0 -4px 8px rgba(2,6,23,0.72), inset 0 -2px 5px ${brandColor}24`;
+    }
+    return `${isFloor ? "0 12px 22px -6px" : "0 7px 14px -4px"} rgba(15,23,42,${isFloor ? 0.22 : 0.2}), 0 0 0 1.5px ${brandColor}${isFloor ? "58" : "50"}, inset 0 2px 4px rgba(255,255,255,${isFloor ? 0.95 : 0.92}), inset 0 -${isFloor ? 4 : 3}px ${isFloor ? 8 : 6}px ${brandColor}${isFloor ? "28" : "24"}`;
+  };
 
   return (
     <div
@@ -570,14 +577,14 @@ export default function ServiceHeroCapabilities() {
                   top: `${slot.y}%`,
                   zIndex: scatter ? 40 : slot.z,
                   background: orbBg,
-                  boxShadow: `0 7px 14px -4px rgba(15,23,42,${theme === "dark" ? 0.55 : 0.2}), 0 0 0 1.5px ${tech.brandColor}50, inset 0 2px 4px rgba(255,255,255,${theme === "dark" ? 0.22 : 0.92}), inset 0 -3px 6px ${tech.brandColor}24`,
+                  boxShadow: orbBoxShadow(tech.brandColor, false),
                 }}
                 aria-label={`${tech.label} inside dispenser globe`}
                 className="absolute -ml-[20px] -mt-[20px] flex h-10 w-10 cursor-pointer items-center justify-center rounded-full sm:-ml-[22px] sm:-mt-[22px] sm:h-11 sm:w-11"
               >
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-[10%] left-[20%] h-[26%] w-[48%] rounded-full bg-white/70 blur-[0.8px] dark:bg-white/18"
+                  className="pointer-events-none absolute top-[10%] left-[22%] h-[24%] w-[46%] rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.72)_0%,rgba(255,255,255,0)_100%)] blur-[0.8px] dark:bg-[linear-gradient(180deg,rgba(191,219,254,0.13)_0%,rgba(191,219,254,0)_100%)]"
                 />
                 <TechBrandLogo
                   id={tech.id}
@@ -717,13 +724,13 @@ export default function ServiceHeroCapabilities() {
                 width: BALL_SIZE,
                 height: BALL_SIZE,
                 background: orbBg,
-                boxShadow: `0 12px 22px -6px rgba(15,23,42,${theme === "dark" ? 0.6 : 0.22}), 0 0 0 1.5px ${tech.brandColor}58, inset 0 2px 4px rgba(255,255,255,${theme === "dark" ? 0.24 : 0.95}), inset 0 -4px 8px ${tech.brandColor}28`,
+                boxShadow: orbBoxShadow(tech.brandColor, true),
               }}
               className="absolute top-0 left-0 z-20 flex cursor-pointer items-center justify-center rounded-full will-change-transform"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-[10%] left-[18%] h-[28%] w-[52%] rounded-full bg-white/80 blur-[1px] dark:bg-white/22"
+                className="pointer-events-none absolute top-[10%] left-[20%] h-[25%] w-[50%] rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.8)_0%,rgba(255,255,255,0)_100%)] blur-[1px] dark:bg-[linear-gradient(180deg,rgba(191,219,254,0.14)_0%,rgba(191,219,254,0)_100%)]"
               />
               <TechBrandLogo
                 id={tech.id}

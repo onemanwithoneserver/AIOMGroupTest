@@ -1,130 +1,78 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
+import { HoverArrow } from "../../../components/ui/HoverArrow";
 import { ClinicProIcon, type ClinicProIconKey } from "../shared";
 
-interface LiveClinicView {
+interface StackCardDef {
   id: string;
-  label: string;
-  shortLabel: string;
+  branchTag: string;
+  title: string;
+  specialty: string;
   icon: ClinicProIconKey;
-  accent: string;
-  metricValue: string;
-  metricLabel: string;
-  delta: string;
-  statusTag: string;
+  color: string;
+  metric: string;
+  voiceTranscript: string;
+  highlights: string[];
   targetSection: string;
-  bars: { name: string; pct: number; value: string }[];
-  feed: { item: string; state: string; tone: string }[];
 }
 
-const LIVE_VIEWS: LiveClinicView[] = [
+const CLINIC_STACK: StackCardDef[] = [
   {
     id: "gp",
-    label: "GP Clinics",
-    shortLabel: "GP",
+    branchTag: "KL Central Hub",
+    title: "GP Consultation & Queue",
+    specialty: "General Practice · Walk-in & Appt",
     icon: "doctor",
-    accent: "#1D4ED8",
-    metricValue: "142",
-    metricLabel: "Today's Consultations",
-    delta: "+14%",
-    statusTag: "Queue Live",
+    color: "#0F766E",
+    metric: "142 Visits Today",
+    voiceTranscript:
+      "Voice draft: “Mild URI, vitals afebrile · 5-day Rx drafted for doctor sign-off.”",
+    highlights: ["1-click MC & referrals", "Integrated dispensary sync", "Auto billing"],
     targetSection: "clinicpro-types",
-    bars: [
-      { name: "Appointments & Walk-ins", pct: 88, value: "96" },
-      { name: "e-Prescriptions Issued", pct: 76, value: "84" },
-      { name: "Medical Certs & Referrals", pct: 58, value: "38" },
-    ],
-    feed: [
-      { item: "Token #C-18 · GP Consultation", state: "In Room", tone: "#0F766E" },
-      { item: "Lab Request #LR-412 · Linked", state: "Synced", tone: "#1D4ED8" },
-    ],
   },
   {
     id: "dental",
-    label: "Dental",
-    shortLabel: "Dental",
+    branchTag: "Bangsar Dental",
+    title: "Visual Tooth Odontogram",
+    specialty: "Dental · Procedures & Lab",
     icon: "dental",
-    accent: "#0F766E",
-    metricValue: "48",
-    metricLabel: "Active Treatment Plans",
-    delta: "Odontogram",
-    statusTag: "Dental Lab Synced",
+    color: "#1D4ED8",
+    metric: "48 Plans Active",
+    voiceTranscript:
+      "Voice draft: “Tooth #14 ceramic crown stage 2 · Lab dispatch confirmed.”",
+    highlights: ["Interactive odontogram", "Multi-visit payment split", "Lab order tracking"],
     targetSection: "clinicpro-types",
-    bars: [
-      { name: "Tooth Charting & Scaling", pct: 84, value: "26" },
-      { name: "Crown & Bridge Orders", pct: 68, value: "14" },
-      { name: "Aligners & Appliances", pct: 54, value: "8" },
-    ],
-    feed: [
-      { item: "Odontogram #14 · Updated", state: "Saved", tone: "#0F766E" },
-      { item: "Lab Quote #DL-208 · Crown", state: "Dispatched", tone: "#1D4ED8" },
-    ],
-  },
-  {
-    id: "wellness",
-    label: "Wellness",
-    shortLabel: "Wellness",
-    icon: "wellness",
-    accent: "#16A34A",
-    metricValue: "92%",
-    metricLabel: "Programme Adherence",
-    delta: "Members",
-    statusTag: "Packages Active",
-    targetSection: "clinicpro-types",
-    bars: [
-      { name: "Preventive Care Packages", pct: 90, value: "54" },
-      { name: "Therapy Sessions Tracked", pct: 74, value: "41" },
-      { name: "Supplements & Retail", pct: 66, value: "33" },
-    ],
-    feed: [
-      { item: "Wellness Plan #W-79 · Session 4/6", state: "Completed", tone: "#16A34A" },
-      { item: "Recall Reminder · 12 Patients", state: "Scheduled", tone: "#0F766E" },
-    ],
   },
   {
     id: "ai-voice",
-    label: "AI & Voice",
-    shortLabel: "AI Voice",
+    branchTag: "AI Copilot Active",
+    title: "AI Voice-to-EMR Notes",
+    specialty: "3.2x Faster Documentation",
     icon: "mic",
-    accent: "#1D4ED8",
-    metricValue: "3.2x",
-    metricLabel: "Faster Draft Notes",
-    delta: "Doctor Review",
-    statusTag: "Voice-to-Text Ready",
+    color: "#7C3AED",
+    metric: "Doctor-Approved",
+    voiceTranscript:
+      "Speaking live: “Patient follow-up BP 118/76, continue maintenance plan.”",
+    highlights: ["Real-time clinical dictation", "Multilingual structuring", "Zero auto-commit risk"],
     targetSection: "clinicpro-ai",
-    bars: [
-      { name: "Dictated Consult Drafts", pct: 92, value: "78" },
-      { name: "AI Operations Queries", pct: 81, value: "52" },
-      { name: "Follow-up Risk Alerts", pct: 64, value: "19" },
-    ],
-    feed: [
-      { item: "Voice Draft #VN-304 · Awaiting Sign-off", state: "Review", tone: "#1D4ED8" },
-      { item: "Attention List · 5 Overdue Recalls", state: "Flagged", tone: "#0F766E" },
-    ],
   },
   {
-    id: "branches",
-    label: "Multi-Branch",
-    shortLabel: "Branches",
+    id: "wellness",
+    branchTag: "Subang Wellness",
+    title: "Multi-Branch Package Hub",
+    specialty: "Wellness & Group Oversight",
     icon: "branch",
-    accent: "#0F766E",
-    metricValue: "12",
-    metricLabel: "Connected Branches",
-    delta: "Central View",
-    statusTag: "Group Synced",
+    color: "#16A34A",
+    metric: "12 Branches Synced",
+    voiceTranscript:
+      "Ops query: “Subang branch package adherence at 92% · 14 renewals due.”",
+    highlights: ["Session credit tracking", "HQ consolidated P&L", "PDPA role gating"],
     targetSection: "clinicpro-multibranch",
-    bars: [
-      { name: "KL Central Hub", pct: 94, value: "RM 48K" },
-      { name: "Bangsar Dental Suite", pct: 79, value: "RM 36K" },
-      { name: "Subang Wellness", pct: 71, value: "RM 29K" },
-    ],
-    feed: [
-      { item: "Stock Transfer · GRN Verified", state: "Synced", tone: "#0F766E" },
-      { item: "PDPA Audit Trail · All Branches", state: "Active", tone: "#1D4ED8" },
-    ],
   },
 ];
+
+const WAVE_HEIGHTS = [10, 22, 16, 28, 12, 24, 30, 18, 26, 14, 22, 11, 19, 13];
 
 export default function ClinicProHeroVisual({
   compact = false,
@@ -135,284 +83,196 @@ export default function ClinicProHeroVisual({
   const [activeIdx, setActiveIdx] = useState(0);
   const [paused, setPaused] = useState(false);
 
-  const active = LIVE_VIEWS[activeIdx];
-
   useEffect(() => {
     if (reducedMotion || paused) return;
     const id = window.setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % LIVE_VIEWS.length);
-    }, 3800);
+      setActiveIdx((prev) => (prev + 1) % CLINIC_STACK.length);
+    }, 3900);
     return () => window.clearInterval(id);
   }, [paused, reducedMotion]);
 
-  function scrollToModule(sectionId: string) {
+  function scrollToSection(id: string) {
     document
-      .getElementById(sectionId)
-      ?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      .getElementById(id)
+      ?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
   }
 
   return (
     <div
-      className="relative mx-auto w-full max-w-[590px] select-none"
+      className="relative mx-auto flex w-full max-w-[540px] flex-col items-center select-none"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {!compact && (
-        <motion.div
-          animate={reducedMotion ? undefined : { y: [0, -6, 0] }}
-          transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-5 right-3 z-30 flex items-center gap-2 rounded-full border border-[#DCE7F6] bg-white/95 px-3.5 py-1.5 shadow-[0_12px_28px_-10px_rgba(15,23,42,0.22)] backdrop-blur-md dark:border-slate-700 dark:bg-slate-900/95"
-        >
-          <span className="relative flex h-2.5 w-2.5">
-            {!reducedMotion && (
+      {/* Branch / Specialty Selector Fan Controls */}
+      <div className="mb-5 flex flex-wrap justify-center gap-1.5">
+        {CLINIC_STACK.map((card, idx) => {
+          const isFront = idx === activeIdx;
+          return (
+            <button
+              key={card.id}
+              type="button"
+              onClick={() => setActiveIdx(idx)}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11.5px] font-bold transition-all ${
+                isFront
+                  ? "border-transparent text-white shadow-md"
+                  : "border-[#CBD5E1]/80 bg-white/90 text-[#334155] hover:border-[#0F766E]/50 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200"
+              }`}
+              style={isFront ? { backgroundColor: card.color } : undefined}
+            >
               <span
-                className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75"
-                style={{ backgroundColor: active.accent }}
-              />
-            )}
-            <span
-              className="relative inline-flex h-2.5 w-2.5 rounded-full"
-              style={{ backgroundColor: active.accent }}
-            />
-          </span>
-          <span className="font-display text-[11px] font-bold text-[#0F172A] dark:text-white">
-            {active.statusTag}
-          </span>
-        </motion.div>
-      )}
-
-      <div className="relative overflow-hidden rounded-[24px] border border-[#D4E2F4] bg-white/95 p-4 shadow-[0_30px_70px_-24px_rgba(15,23,42,0.28)] backdrop-blur-xl sm:p-5 dark:border-slate-700/80 dark:bg-slate-900/92">
-        <div className="flex items-center justify-between gap-3 border-b border-[#E6EEF8] pb-3.5 dark:border-slate-800">
-          <div className="flex items-center gap-2.5">
-            <span
-              className="grid h-8 w-8 place-items-center rounded-xl text-white shadow-sm transition-colors duration-300"
-              style={{ backgroundColor: active.accent }}
-            >
-              <ClinicProIcon name="hospital" size={18} />
-            </span>
-            <div>
-              <div className="font-display text-[14px] font-extrabold leading-none text-[#0F172A] dark:text-white">
-                ClinicPro Live Core
-              </div>
-              <div className="mt-0.5 text-[10.5px] font-medium text-[#64748B] dark:text-slate-400">
-                Smarter Clinics · Healthier Tomorrow
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-1" aria-hidden="true">
-            {[10, 18, 13, 22, 15, 20, 12].map((h, i) => (
-              <motion.span
-                key={i}
-                animate={
-                  reducedMotion
-                    ? undefined
-                    : { scaleY: [0.65, 1.15, 0.75] }
-                }
-                transition={{
-                  duration: 1.4,
-                  delay: i * 0.12,
-                  repeat: Infinity,
-                  ease: "easeInOut",
+                className="grid h-4 w-4 place-items-center rounded-full text-white"
+                style={{
+                  backgroundColor: isFront ? "rgba(255,255,255,0.22)" : card.color,
                 }}
-                style={{ height: h, backgroundColor: active.accent }}
-                className="w-1 rounded-full opacity-80"
-              />
-            ))}
-          </div>
-        </div>
-
-        <div
-          role="tablist"
-          aria-label="Live ClinicPro views"
-          className="mt-3.5 flex flex-wrap gap-1.5"
-        >
-          {LIVE_VIEWS.map((view, idx) => {
-            const isSelected = idx === activeIdx;
-            return (
-              <button
-                key={view.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActiveIdx(idx)}
-                className={`relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-bold transition-colors ${
-                  isSelected
-                    ? "text-white"
-                    : "border border-[#DCE7F6] bg-[#F6FAFF] text-[#334155] hover:border-[#94A3B8] hover:text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300"
-                }`}
               >
-                {isSelected && (
-                  <motion.span
-                    layoutId="clinicProHeroActiveTab"
-                    transition={{ type: "spring", stiffness: 380, damping: 28 }}
-                    className="absolute inset-0 rounded-full shadow-sm"
-                    style={{ backgroundColor: view.accent }}
-                  />
-                )}
-                <span className="relative z-10 flex items-center gap-1.5">
-                  <ClinicProIcon name={view.icon} size={14} />
-                  <span>{compact ? view.shortLabel : view.label}</span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                <ClinicProIcon name={card.icon} size={11} />
+              </span>
+              <span>{card.branchTag}</span>
+            </button>
+          );
+        })}
+      </div>
 
-        <div className="mt-4 min-h-[246px]">
-          <AnimatePresence mode="wait">
+      {/* 3D Layered Fanned Card Stack */}
+      <div
+        className={`relative w-full max-w-[460px] ${compact ? "h-[310px]" : "h-[335px]"}`}
+        style={{ perspective: 1100 }}
+      >
+        {CLINIC_STACK.map((card, idx) => {
+          const offset = (idx - activeIdx + CLINIC_STACK.length) % CLINIC_STACK.length;
+          const isFront = offset === 0;
+          const translateY = offset * 14;
+          const translateX = offset === 0 ? 0 : offset % 2 === 1 ? 14 : -12;
+          const rotateZ = offset === 0 ? 0 : offset % 2 === 1 ? 2.4 : -2.2;
+          const scale = 1 - offset * 0.048;
+          const zIndex = CLINIC_STACK.length - offset;
+          const opacity = offset > 2 ? 0.45 : 1 - offset * 0.14;
+
+          return (
             <motion.div
-              key={active.id}
-              initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
-              transition={{ duration: 0.28, ease: "easeOut" }}
-              className="space-y-3.5"
+              key={card.id}
+              animate={{
+                y: translateY,
+                x: translateX,
+                rotate: rotateZ,
+                scale,
+                opacity,
+                zIndex,
+              }}
+              transition={{ type: "spring", stiffness: 260, damping: 24 }}
+              onClick={() => {
+                if (!isFront) {
+                  setActiveIdx(idx);
+                } else {
+                  scrollToSection(card.targetSection);
+                }
+              }}
+              style={{
+                transformOrigin: "center bottom",
+                boxShadow: isFront
+                  ? "0 28px 60px -20px rgba(15,23,42,0.28)"
+                  : "0 14px 32px -18px rgba(15,23,42,0.18)",
+              }}
+              className={`absolute inset-x-0 top-0 cursor-pointer rounded-[24px] border bg-white/95 p-5 backdrop-blur-xl transition-colors dark:bg-slate-900/95 ${
+                isFront
+                  ? "border-[#CBD5E1] dark:border-slate-700"
+                  : "border-[#E2E8F0]/90 dark:border-slate-800"
+              }`}
             >
-              <div className="grid grid-cols-12 gap-3">
-                <div
-                  className="col-span-5 flex flex-col justify-between rounded-2xl p-4 text-white shadow-md"
-                  style={{
-                    background: `linear-gradient(135deg, #0B1E47 0%, ${active.accent} 100%)`,
-                  }}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/15 text-white">
-                      <ClinicProIcon name={active.icon} size={18} />
-                    </span>
-                    <span className="rounded-full bg-white/18 px-2 py-0.5 text-[10px] font-extrabold text-white">
-                      {active.delta}
-                    </span>
-                  </div>
-                  <div className="mt-3">
-                    <div className="font-display text-[30px] font-black leading-none tracking-tight">
-                      {active.metricValue}
+              {/* Card Top Identity Row */}
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-white shadow-sm"
+                    style={{ backgroundColor: card.color }}
+                  >
+                    <ClinicProIcon name={card.icon} size={22} />
+                  </span>
+                  <div>
+                    <div className="font-display text-[16px] font-extrabold text-[#0F172A] dark:text-white">
+                      {card.title}
                     </div>
-                    <div className="mt-1 text-[11px] font-medium text-white/85">
-                      {active.metricLabel}
+                    <div className="text-[12px] font-medium text-[#64748B] dark:text-slate-400">
+                      {card.specialty}
                     </div>
                   </div>
                 </div>
+                <span
+                  className="shrink-0 rounded-full px-2.5 py-1 text-[10.5px] font-extrabold text-white"
+                  style={{ backgroundColor: card.color }}
+                >
+                  {card.metric}
+                </span>
+              </div>
 
-                <div className="col-span-7 flex flex-col justify-between rounded-2xl border border-[#E2ECF8] bg-[#F8FBFF] p-4 dark:border-slate-800 dark:bg-slate-800/60">
-                  <div className="flex items-center justify-between text-[11px] font-bold text-[#0F172A] dark:text-white">
-                    <span>{active.label} Metrics</span>
-                    <button
-                      type="button"
-                      onClick={() => scrollToModule(active.targetSection)}
-                      className="cursor-pointer text-[10.5px] font-bold hover:underline"
-                      style={{ color: active.accent }}
-                    >
-                      Inspect →
-                    </button>
+              {/* Live Animated Voice-to-Text Equalizer Strip */}
+              <div className="mt-4 rounded-2xl border border-[#E2ECF8] bg-[#F8FBFF] p-3.5 dark:border-slate-800 dark:bg-slate-800/70">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{ backgroundColor: card.color }}
+                    />
+                    <span className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#475569] dark:text-slate-300">
+                      AI Voice Stream
+                    </span>
                   </div>
 
-                  <div className="mt-2.5 space-y-2.5">
-                    {active.bars.map((bar, barIdx) => (
-                      <div key={bar.name}>
-                        <div className="mb-1 flex items-center justify-between text-[10.5px]">
-                          <span className="font-semibold text-[#334155] dark:text-slate-300">
-                            {bar.name}
-                          </span>
-                          <span className="font-display font-extrabold text-[#0F172A] dark:text-white">
-                            {bar.value}
-                          </span>
-                        </div>
-                        <div className="h-2 overflow-hidden rounded-full bg-[#E2ECF8] dark:bg-slate-700">
-                          <motion.div
-                            initial={reducedMotion ? false : { width: 0 }}
-                            animate={{ width: `${bar.pct}%` }}
-                            transition={{
-                              duration: 0.65,
-                              delay: barIdx * 0.08,
-                              ease: "easeOut",
-                            }}
-                            className="h-full rounded-full"
-                            style={{ backgroundColor: active.accent }}
-                          />
-                        </div>
-                      </div>
+                  {/* Dancing Audio Wave Bars */}
+                  <div
+                    className="flex h-6 items-center gap-1"
+                    aria-hidden="true"
+                  >
+                    {WAVE_HEIGHTS.map((h, wIdx) => (
+                      <motion.span
+                        key={wIdx}
+                        animate={
+                          reducedMotion || !isFront
+                            ? { height: 6 }
+                            : { height: [5, h, 8, h * 0.65, 5] }
+                        }
+                        transition={{
+                          duration: 1.15 + (wIdx % 4) * 0.18,
+                          repeat: Infinity,
+                          delay: wIdx * 0.07,
+                          ease: "easeInOut",
+                        }}
+                        className="w-1 rounded-full"
+                        style={{ backgroundColor: card.color }}
+                      />
                     ))}
                   </div>
                 </div>
+
+                <p className="mt-2 text-[12.5px] font-medium leading-snug text-[#0F172A] dark:text-slate-100">
+                  {card.voiceTranscript}
+                </p>
               </div>
 
-              <div className="space-y-2">
-                {active.feed.map((f, fIdx) => (
-                  <motion.div
-                    key={f.item}
-                    initial={reducedMotion ? false : { opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.3, delay: 0.12 + fIdx * 0.08 }}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-[#E5EEF9] bg-white px-3.5 py-2.5 shadow-2xs dark:border-slate-800 dark:bg-slate-900/90"
-                  >
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <span
-                        className="h-2 w-2 shrink-0 rounded-full"
-                        style={{ backgroundColor: f.tone }}
-                      />
-                      <span className="truncate text-[12px] font-semibold text-[#0F172A] dark:text-slate-100">
-                        {f.item}
-                      </span>
-                    </div>
+              {/* Capability Pills + Inspect Cue */}
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-1.5">
+                  {card.highlights.map((hl) => (
                     <span
-                      className="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold text-white"
-                      style={{ backgroundColor: f.tone }}
+                      key={hl}
+                      className="rounded-full bg-[#F1F5F9] px-2.5 py-1 text-[11px] font-semibold text-[#334155] dark:bg-slate-800 dark:text-slate-300"
                     >
-                      {f.state}
+                      {hl}
                     </span>
-                  </motion.div>
-                ))}
+                  ))}
+                </div>
+                <span
+                  className="inline-flex items-center gap-1 text-[11.5px] font-bold"
+                  style={{ color: card.color }}
+                >
+                  <span>Inspect</span>
+                  <HoverArrow size={14} />
+                </span>
               </div>
             </motion.div>
-          </AnimatePresence>
-        </div>
-
-        <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#E6EEF8] pt-3 dark:border-slate-800">
-          <div className="flex items-center gap-2 text-[11px] font-semibold text-[#475569] dark:text-slate-300">
-            <span className="grid h-5 w-5 place-items-center rounded-md bg-[#0F766E] text-white">
-              <ClinicProIcon name="ai" size={13} />
-            </span>
-            <span>AI-First · Doctors Always in Control</span>
-          </div>
-          <div className="flex items-center gap-1">
-            {LIVE_VIEWS.map((m, idx) => (
-              <button
-                key={m.id}
-                type="button"
-                aria-label={`View ${m.label}`}
-                onClick={() => setActiveIdx(idx)}
-                className="h-1.5 cursor-pointer rounded-full transition-all"
-                style={{
-                  width: idx === activeIdx ? 20 : 6,
-                  backgroundColor:
-                    idx === activeIdx ? active.accent : "#CBD5E1",
-                }}
-              />
-            ))}
-          </div>
-        </div>
+          );
+        })}
       </div>
-
-      {!compact && (
-        <motion.div
-          animate={reducedMotion ? undefined : { y: [0, 5, 0] }}
-          transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -bottom-4 -left-3 z-30 flex items-center gap-2.5 rounded-2xl border border-[#DCE7F6] bg-white/95 px-3.5 py-2 shadow-[0_14px_30px_-10px_rgba(15,23,42,0.22)] backdrop-blur-md dark:border-slate-700 dark:bg-slate-900/95"
-        >
-          <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#16A34A] text-white">
-            <ClinicProIcon name="branch" size={16} />
-          </span>
-          <div className="text-left">
-            <div className="font-display text-[11px] font-extrabold leading-tight text-[#0F172A] dark:text-white">
-              Single Clinic to Group
-            </div>
-            <div className="text-[10px] font-medium text-[#64748B] dark:text-slate-400">
-              GP · Dental · Wellness · Multi-Branch
-            </div>
-          </div>
-        </motion.div>
-      )}
     </div>
   );
 }

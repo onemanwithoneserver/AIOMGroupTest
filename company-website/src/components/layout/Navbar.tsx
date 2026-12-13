@@ -365,7 +365,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   page === "services" ||
                   (page === "home" && activeSection === "services")
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
                 }`}
               >
                 <a
@@ -409,7 +409,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   page === "biogate" ||
                   (page === "home" && activeSection === "products")
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
                 }`}
               >
                 <a
@@ -457,7 +457,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
                     openMenu === "rd"
                       ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                      : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                      : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
                   }`}
                 >
                   <span>R&amp;D Labs</span>
@@ -481,7 +481,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 className={`rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
                   page === "leadership"
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
                 }`}
               >
                 Leadership
@@ -533,7 +533,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   page === "services" ||
                   (page === "home" && activeSection === "services")
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
                 }`}
               >
                 <a
@@ -577,7 +577,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   page === "biogate" ||
                   (page === "home" && activeSection === "products")
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
                 }`}
               >
                 <a
@@ -625,7 +625,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
                     openMenu === "rd"
                       ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                      : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                      : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
                   }`}
                 >
                   <span>R&amp;D Labs</span>
@@ -649,7 +649,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 className={`rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
                   page === "leadership"
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
                 }`}
               >
                 Leadership
@@ -665,7 +665,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 className={`relative rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
                   page === "about"
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
                 }`}
               >
                 About Us
@@ -681,7 +681,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 className={`relative rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
                   page === "contact"
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
                 }`}
               >
                 Contact
@@ -739,7 +739,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 className={`rounded-full px-3 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
                   page === "about"
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
                 }`}
               >
                 About Us
@@ -754,7 +754,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 className={`rounded-full px-3 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
                   page === "contact"
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                    : "text-[#0F172A] hover:bg-[#F7FAFE] hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                    : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
                 }`}
               >
                 Contact

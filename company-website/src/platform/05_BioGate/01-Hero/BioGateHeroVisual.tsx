@@ -1,313 +1,275 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
+import { HoverArrow } from "../../../components/ui/HoverArrow";
 import { BioGateIcon, type BioGateIconKey } from "../shared";
 
-type ConsoleTabId = "live" | "gates" | "global" | "twin";
-
-interface ConsoleTab {
-  id: ConsoleTabId;
+interface SensorModality {
+  id: string;
   label: string;
-  badge: string;
+  short: string;
+  reading: string;
+  detail: string;
+  color: string;
   icon: BioGateIconKey;
+  angleDeg: number;
+  targetSection: string;
 }
 
-const CONSOLE_TABS: ConsoleTab[] = [
-  { id: "live", label: "BioGate Live", badge: "6 Sensors Active", icon: "sensors" },
-  { id: "gates", label: "Multi-Gate", badge: "Terminal 1–3", icon: "dashboard" },
-  { id: "global", label: "Global Intel", badge: "WHO · CDC/ECDC", icon: "globe" },
-  { id: "twin", label: "Digital Twin", badge: "Copilot Ready", icon: "layers" },
+const SENSOR_MODALITIES: SensorModality[] = [
+  {
+    id: "thermal",
+    label: "Thermal Imaging Array",
+    short: "Thermal",
+    reading: "36.7°C Nominal",
+    detail: "Sub-second non-contact fever & core skin gradient capture.",
+    color: "#0284C7",
+    icon: "thermal",
+    angleDeg: -90,
+    targetSection: "biogate-capabilities",
+  },
+  {
+    id: "rgb",
+    label: "RGB Optical Stream",
+    short: "RGB 60fps",
+    reading: "60 fps Locked",
+    detail: "Anonymous flow tracking & multi-lane passenger separation.",
+    color: "#2563EB",
+    icon: "camera",
+    angleDeg: -30,
+    targetSection: "biogate-capabilities",
+  },
+  {
+    id: "nir",
+    label: "NIR / Hyperspectral",
+    short: "NIR Spec",
+    reading: "Perfusion OK",
+    detail: "Multi-spectral tissue oximetry & stress-marker screening.",
+    color: "#0D9488",
+    icon: "sensors",
+    angleDeg: 30,
+    targetSection: "biogate-capabilities",
+  },
+  {
+    id: "mmwave",
+    label: "mmWave Vital Radar",
+    short: "mmWave",
+    reading: "16 bpm Resp.",
+    detail: "Respiration & cardiopulmonary waveform captured at walk speed.",
+    color: "#7C3AED",
+    icon: "radar",
+    angleDeg: 90,
+    targetSection: "biogate-capabilities",
+  },
+  {
+    id: "acoustic",
+    label: "Acoustic Cough Array",
+    short: "Acoustic",
+    reading: "0 Anomaly Flags",
+    detail: "Directional respiratory sound classification without PII recording.",
+    color: "#059669",
+    icon: "acoustic",
+    angleDeg: 150,
+    targetSection: "biogate-modules",
+  },
+  {
+    id: "global",
+    label: "WHO · CDC/ECDC Intel",
+    short: "Global AI",
+    reading: "HL7 · FHIR Sync",
+    detail: "Cross-correlates flight manifests with live pathogen advisories.",
+    color: "#0EA5E9",
+    icon: "globe",
+    angleDeg: 210,
+    targetSection: "biogate-ecosystem",
+  },
 ];
 
-const SENSOR_FEEDS = [
-  { name: "Thermal Imaging", reading: "36.7°C avg", state: "Nominal" },
-  { name: "RGB Optical", reading: "60 fps", state: "Active" },
-  { name: "NIR / Hyperspectral", reading: "Perfusion OK", state: "Nominal" },
-  { name: "mmWave Radar", reading: "16 bpm resp.", state: "Active" },
-  { name: "Acoustic Array", reading: "0 cough flags", state: "Nominal" },
-  { name: "Environmental", reading: "AQI 24 · Safe", state: "Optimal" },
+const AIRPORT_GATES = [
+  { id: "a04", label: "Gate A04 · Intl", flow: "42 pax/min", score: "0.08 Low" },
+  { id: "b12", label: "Gate B12 · Transit", flow: "58 pax/min", score: "0.64 Review" },
+  { id: "c08", label: "Gate C08 · Long-Haul", flow: "37 pax/min", score: "0.11 Low" },
 ];
 
-const GATE_STATUS = [
-  { gate: "Gate A04 · Intl Arrivals", flow: "42 pax/min", risk: "Low", score: "0.08" },
-  { gate: "Gate B12 · Transit Hub", flow: "58 pax/min", risk: "Review (1)", score: "0.64" },
-  { gate: "Gate C08 · Long-Haul", flow: "37 pax/min", risk: "Low", score: "0.11" },
-];
-
-const GLOBAL_ALERTS = [
-  { source: "WHO Watch", corridor: "Inbound Corridor SE-14", level: "Advisory", action: "Enhanced NIR screening" },
-  { source: "CDC / ECDC", corridor: "Seasonal Respiratory Alert", level: "Monitoring", action: "Acoustic threshold tuned" },
-  { source: "Health Ministry", corridor: "HL7 / FHIR Sync Active", level: "Synced", action: "Real-time case relay" },
-];
-
-export default function BioGateHeroVisual() {
+export default function BioGateHeroVisual({
+  compact = false,
+}: {
+  compact?: boolean;
+}) {
   const reducedMotion = useReducedMotion();
-  const [activeIdx, setActiveIdx] = useState(0);
+  const [activeSensorIdx, setActiveSensorIdx] = useState(0);
+  const [gateIdx, setGateIdx] = useState(0);
   const [paused, setPaused] = useState(false);
+
+  const activeSensor = SENSOR_MODALITIES[activeSensorIdx];
+  const activeGate = AIRPORT_GATES[gateIdx];
 
   useEffect(() => {
     if (reducedMotion || paused) return;
-    const timer = window.setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % CONSOLE_TABS.length);
-    }, 4500);
-    return () => window.clearInterval(timer);
-  }, [reducedMotion, paused]);
+    const id = window.setInterval(() => {
+      setActiveSensorIdx((prev) => (prev + 1) % SENSOR_MODALITIES.length);
+    }, 3200);
+    return () => window.clearInterval(id);
+  }, [paused, reducedMotion]);
 
-  const activeTab = CONSOLE_TABS[activeIdx];
+  function scrollToSection(id: string) {
+    document
+      .getElementById(id)
+      ?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+  }
+
+  const hudSize = compact ? 270 : 316;
+  const radiusPct = 39;
 
   return (
     <div
+      className="relative mx-auto flex w-full max-w-[540px] flex-col items-center gap-4 select-none"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="platform-dark-console relative overflow-hidden rounded-2xl border border-[#1E293B] bg-[#0B172A] p-4 text-white shadow-[0_24px_64px_-20px_rgba(11,37,69,0.58)]"
     >
-      {/* Auto-cycle progress accent */}
-      {!reducedMotion && (
-        <motion.div
-          key={`${activeIdx}-${paused ? "p" : "r"}`}
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: paused ? 0.35 : 1 }}
-          transition={{ duration: paused ? 0.2 : 4.5, ease: "linear" }}
-          className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left bg-[linear-gradient(90deg,#38BDF8,#2DD4BF)]"
-        />
-      )}
-      {/* Window Chrome */}
-      <div className="flex items-center justify-between border-b border-white/10 pb-3">
-        <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-          <span className="ml-2 text-[12px] font-semibold text-slate-200">
-            BIOGATE 2035 AI Command Console
-          </span>
-        </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#5EEAD4]/30 bg-[#0F766E]/25 px-2.5 py-0.5 text-[10.5px] font-semibold text-[#5EEAD4]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#5EEAD4]" />
-          {activeTab.badge}
-        </span>
-      </div>
-
-      {/* Tab Bar */}
-      <div className="mt-3 grid grid-cols-4 gap-1.5 rounded-xl bg-white/[0.04] p-1">
-        {CONSOLE_TABS.map((tab, idx) => {
-          const isActive = idx === activeIdx;
+      {/* Top Gate Switcher Pills */}
+      <div className="flex flex-wrap justify-center gap-1.5">
+        {AIRPORT_GATES.map((gate, idx) => {
+          const isSelected = idx === gateIdx;
           return (
             <button
-              key={tab.id}
+              key={gate.id}
               type="button"
-              onClick={() => setActiveIdx(idx)}
-              className={`relative flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-[11px] font-semibold transition-colors ${
-                isActive ? "text-white" : "text-slate-400 hover:text-slate-200"
+              onClick={() => setGateIdx(idx)}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold transition-all ${
+                isSelected
+                  ? "border-transparent bg-[#0284C7] text-white shadow-sm"
+                  : "border-[#CBD5E1]/80 bg-white/90 text-[#334155] hover:border-[#0284C7]/50 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200"
               }`}
             >
-              {isActive && (
-                <motion.span
-                  layoutId="bioGateHeroVisualTab"
-                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-lg bg-[#1D4ED8]"
-                />
-              )}
-              <span className="relative z-10 flex items-center gap-1">
-                <BioGateIcon name={tab.icon} size={13} />
-                <span className="truncate">{tab.label}</span>
-              </span>
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  isSelected ? "bg-[#5EEAD4]" : "bg-[#0284C7]"
+                }`}
+              />
+              <span>{gate.label}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Interactive Panel Stage */}
-      <div className="mt-3.5 min-h-[296px] rounded-xl border border-white/10 bg-[#0F1F38] p-4">
-        <AnimatePresence mode="wait">
-          {activeTab.id === "live" && (
-            <motion.div
-              key="live"
-              initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.22 }}
-              className="space-y-3"
-            >
-              <div className="flex items-center justify-between text-[11.5px]">
-                <span className="font-semibold text-[#5EEAD4]">
-                  Contactless multi-modal sensor fusion
-                </span>
-                <span className="text-slate-400">Zero physical contact</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2.5">
-                {SENSOR_FEEDS.map((sensor) => (
-                  <div
-                    key={sensor.name}
-                    className="rounded-xl border border-white/10 bg-[#0B172A] px-3 py-2.5"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[12px] font-bold text-white">
-                        {sensor.name}
-                      </span>
-                      <span className="rounded-full bg-[#0F766E] px-2 py-0.5 text-[9.5px] font-bold text-white">
-                        {sensor.state}
-                      </span>
-                    </div>
-                    <div className="mt-1 text-[11.5px] text-[#5EEAD4] tabular-nums">
-                      {sensor.reading}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          )}
+      {/* Circular Conic Radar HUD */}
+      <div
+        className="platform-dark-console relative flex items-center justify-center rounded-full border border-sky-400/30 bg-[#061326] shadow-[0_28px_68px_-18px_rgba(2,132,199,0.52)]"
+        style={{ width: hudSize, height: hudSize }}
+      >
+        {/* Concentric Sonar Rings */}
+        <div className="pointer-events-none absolute inset-4 rounded-full border border-sky-400/20" />
+        <div className="pointer-events-none absolute inset-12 rounded-full border border-dashed border-teal-400/25" />
+        <div className="pointer-events-none absolute inset-20 rounded-full border border-sky-400/20" />
 
-          {activeTab.id === "gates" && (
-            <motion.div
-              key="gates"
-              initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.22 }}
-              className="space-y-2.5"
-            >
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-semibold text-[#5EEAD4]">
-                  CENTRALIZED MULTI-GATE MONITOR
-                </span>
-                <span className="font-mono text-slate-400">Live Risk Scoring</span>
-              </div>
-              {GATE_STATUS.map((g) => (
-                <div
-                  key={g.gate}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#0B172A] px-3.5 py-3"
-                >
-                  <div className="min-w-0">
-                    <div className="truncate text-[13px] font-bold text-white">
-                      {g.gate}
-                    </div>
-                    <div className="mt-0.5 font-mono text-[11px] text-slate-400">
-                      Throughput: {g.flow} · AI Risk: {g.score}
-                    </div>
-                  </div>
-                  <span
-                    className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10.5px] font-bold text-white ${
-                      g.risk === "Low" ? "bg-[#0F766E]" : "bg-[#D97706]"
-                    }`}
-                  >
-                    {g.risk}
-                  </span>
-                </div>
-              ))}
-            </motion.div>
-          )}
+        {/* Sweeping Conic Radar Beam */}
+        {!reducedMotion && (
+          <motion.div
+            aria-hidden="true"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 5.2, repeat: Infinity, ease: "linear" }}
+            className="pointer-events-none absolute inset-2 rounded-full"
+            style={{
+              background:
+                "conic-gradient(from 0deg, rgba(45,212,191,0.34) 0deg, rgba(56,189,248,0.08) 42deg, transparent 75deg, transparent 360deg)",
+            }}
+          />
+        )}
 
-          {activeTab.id === "global" && (
-            <motion.div
-              key="global"
-              initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.22 }}
-              className="space-y-2.5"
-            >
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-semibold text-[#5EEAD4]">
-                  GLOBAL HEALTH INTELLIGENCE FEEDS
-                </span>
-                <span className="font-mono text-slate-400">Live Corridors</span>
-              </div>
-              {GLOBAL_ALERTS.map((alert) => (
-                <div
-                  key={alert.source}
-                  className="rounded-xl border border-white/10 bg-[#0B172A] px-3.5 py-2.5"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[12.5px] font-bold text-white">
-                      {alert.source} · {alert.corridor}
-                    </span>
-                    <span className="rounded-full bg-[#1D4ED8] px-2 py-0.5 text-[10px] font-bold text-white">
-                      {alert.level}
-                    </span>
-                  </div>
-                  <div className="mt-1 text-[11px] text-slate-300">
-                    Recommended protocol: <span className="text-[#5EEAD4]">{alert.action}</span>
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          )}
+        {/* Center Terminal Gate Core */}
+        <div className="relative z-10 flex h-24 w-24 flex-col items-center justify-center rounded-full border border-sky-300/35 bg-[#0B1F3A]/95 text-center text-white shadow-inner">
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-[#0284C7] text-white">
+            <BioGateIcon name="flight" size={16} />
+          </span>
+          <div className="mt-1 font-display text-[11px] font-black text-sky-200">
+            {activeGate.flow}
+          </div>
+          <div className="text-[9.5px] font-bold text-teal-300">
+            Risk {activeGate.score}
+          </div>
+        </div>
 
-          {activeTab.id === "twin" && (
-            <motion.div
-              key="twin"
-              initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.22 }}
-              className="space-y-3"
-            >
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-semibold text-[#5EEAD4]">
-                  TERMINAL DIGITAL TWIN & SCENARIO SIMULATION
-                </span>
-                <span className="font-mono text-slate-400">Live Flow Overlay</span>
-              </div>
+        {/* 6 Radial Contactless Sensor Nodes */}
+        {SENSOR_MODALITIES.map((sensor, idx) => {
+          const rad = (sensor.angleDeg * Math.PI) / 180;
+          const leftPct = 50 + Math.cos(rad) * radiusPct;
+          const topPct = 50 + Math.sin(rad) * radiusPct;
+          const isSelected = idx === activeSensorIdx;
 
-              <svg
-                viewBox="0 0 460 120"
-                className="h-[118px] w-full rounded-xl border border-white/10 bg-[#0B172A]"
-                role="img"
-                aria-label="Airport terminal digital twin passenger flow simulation"
+          return (
+            <motion.button
+              key={sensor.id}
+              type="button"
+              onMouseEnter={() => setActiveSensorIdx(idx)}
+              onClick={() => {
+                setActiveSensorIdx(idx);
+                scrollToSection(sensor.targetSection);
+              }}
+              animate={{ scale: isSelected ? 1.15 : 1 }}
+              transition={{ type: "spring", stiffness: 320, damping: 20 }}
+              style={{ left: `${leftPct}%`, top: `${topPct}%` }}
+              className={`absolute -translate-x-1/2 -translate-y-1/2 z-20 flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10.5px] font-bold text-white shadow-md transition-colors ${
+                isSelected
+                  ? "border-white bg-slate-900 shadow-[0_0_18px_rgba(56,189,248,0.55)]"
+                  : "border-white/25 bg-[#0F2442]/95 hover:border-sky-300/60"
+              }`}
+              aria-label={`${sensor.label}: ${sensor.reading}`}
+            >
+              <span
+                className="grid h-6 w-6 place-items-center rounded-full text-white"
+                style={{ backgroundColor: sensor.color }}
               >
-                <defs>
-                  <linearGradient id="bgTwinPath" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#3B82F6" />
-                    <stop offset="100%" stopColor="#2DD4BF" />
-                  </linearGradient>
-                </defs>
-                {[30, 60, 90].map((y) => (
-                  <line
-                    key={y}
-                    x1="12"
-                    y1={y}
-                    x2="448"
-                    y2={y}
-                    stroke="rgba(255,255,255,0.06)"
-                    strokeDasharray="3 4"
-                  />
-                ))}
-                <rect x="24" y="24" width="90" height="72" rx="8" fill="#1D4ED8" fillOpacity="0.18" stroke="#60A5FA" strokeOpacity="0.45" />
-                <text x="69" y="57" textAnchor="middle" fill="#E2E8F0" fontSize="10" fontWeight="700">ARRIVALS</text>
-                <text x="69" y="72" textAnchor="middle" fill="#5EEAD4" fontSize="9" fontFamily="monospace">4 Gates</text>
-
-                <path d="M 114 60 L 185 60" stroke="url(#bgTwinPath)" strokeWidth="2.5" strokeDasharray="5 4" />
-
-                <rect x="185" y="20" width="110" height="80" rx="8" fill="#0F766E" fillOpacity="0.25" stroke="#5EEAD4" strokeOpacity="0.6" />
-                <text x="240" y="54" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="700">BIOGATE ARRAY</text>
-                <text x="240" y="70" textAnchor="middle" fill="#5EEAD4" fontSize="9" fontFamily="monospace">AI Risk Engine</text>
-
-                <path d="M 295 45 L 350 45" stroke="#5EEAD4" strokeWidth="2" />
-                <path d="M 295 78 L 350 78" stroke="#FBBF24" strokeWidth="2" strokeDasharray="4 3" />
-
-                <rect x="350" y="22" width="90" height="36" rx="6" fill="#0F766E" fillOpacity="0.3" stroke="#5EEAD4" strokeOpacity="0.5" />
-                <text x="395" y="44" textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontWeight="700">GREEN LANE</text>
-
-                <rect x="350" y="64" width="90" height="36" rx="6" fill="#D97706" fillOpacity="0.25" stroke="#FBBF24" strokeOpacity="0.55" />
-                <text x="395" y="86" textAnchor="middle" fill="#FDE68A" fontSize="9.5" fontWeight="700">CLINICAL CHECK</text>
-              </svg>
-
-              <div className="flex items-center gap-2.5 rounded-xl border border-[#5EEAD4]/25 bg-[#0B172A] px-3.5 py-2.5 text-[11.5px]">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0F766E] text-white">
-                  <BioGateIcon name="copilot" size={15} />
-                </span>
-                <span className="text-slate-200">
-                  <strong className="text-white">BioGate Copilot:</strong> Peak arrival wave in 22 min — open Lane B2 to maintain &lt;45s throughput.
-                </span>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+                <BioGateIcon name={sensor.icon} size={13} />
+              </span>
+              <span className="hidden sm:inline">{sensor.short}</span>
+            </motion.button>
+          );
+        })}
       </div>
 
-      <div className="mt-3 flex items-center justify-between text-[11px] text-slate-400">
-        <span>Building Safer Airports. Enabling Smarter Health Security.</span>
-        <span className="font-medium text-[#5EEAD4]">Edge-to-Cloud Encrypted</span>
+      {/* Live Multi-Modal Sensor Fusion Feed Strip */}
+      <div className="w-full max-w-[460px]">
+        <AnimatePresence mode="wait">
+          <motion.button
+            key={activeSensor.id}
+            type="button"
+            onClick={() => scrollToSection(activeSensor.targetSection)}
+            initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.22 }}
+            className="liquid-glass-card group flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left"
+          >
+            <div className="flex min-w-0 items-center gap-3">
+              <span
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-white shadow-sm"
+                style={{ backgroundColor: activeSensor.color }}
+              >
+                <BioGateIcon name={activeSensor.icon} size={18} />
+              </span>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="font-display text-[13.5px] font-extrabold text-[#0F172A] dark:text-white">
+                    {activeSensor.label}
+                  </span>
+                  <span
+                    className="rounded-full px-2 py-0.5 text-[10px] font-extrabold text-white"
+                    style={{ backgroundColor: activeSensor.color }}
+                  >
+                    {activeSensor.reading}
+                  </span>
+                </div>
+                <p className="mt-0.5 truncate text-[11.5px] text-[#475569] dark:text-slate-300">
+                  {activeSensor.detail}
+                </p>
+              </div>
+            </div>
+            <span style={{ color: activeSensor.color }} className="shrink-0">
+              <HoverArrow size={15} />
+            </span>
+          </motion.button>
+        </AnimatePresence>
       </div>
     </div>
   );

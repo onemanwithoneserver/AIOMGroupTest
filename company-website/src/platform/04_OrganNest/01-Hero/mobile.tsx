@@ -1,102 +1,40 @@
-import { HoverArrow } from "../../../components/ui/HoverArrow";
-import { PlatformHeroStage } from "../../_shared/PlatformPrimitives";
+import AgricultureOutlinedIcon from "@mui/icons-material/AgricultureOutlined";
+import { PlatformHeroMobile } from "../../_shared/PlatformHeroLayout";
 import { organNestHeroData, type OrganNestSectionProps } from "./data";
 import OrganNestHeroVisual from "./OrganNestHeroVisual";
 
 export default function OrganNestHeroMobile({
   onNavigate,
 }: OrganNestSectionProps) {
-  function scrollToMarketplace() {
-    document
-      .getElementById("organnest-ecosystem")
-      ?.scrollIntoView({ behavior: "smooth" });
-  }
-
   return (
-    <section
-      id="organnest-hero"
-      className="hero-surface relative overflow-hidden pt-24 pb-10"
-    >
-      <div className="mx-auto w-full px-5">
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-4 flex items-center gap-2 text-[12.5px] font-semibold text-[var(--text-muted)]"
-        >
-          <a
-            href="/"
-            onClick={(e) => {
-              if (!onNavigate) return;
-              e.preventDefault();
-              onNavigate("home");
-            }}
-          >
-            Home
-          </a>
-          <span aria-hidden="true">/</span>
-          <span className="text-[#1D4ED8] dark:text-sky-300">OrganNest</span>
-        </nav>
-
-        <div className="text-[12px] font-semibold text-[#0F766E] dark:text-teal-300">
-          {organNestHeroData.eyebrow}
-        </div>
-
-        <h1 className="mt-2 font-display text-[32px] leading-[1.08] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white">
-          <span className="block">{organNestHeroData.headlineTop}</span>
-          <span className="block">{organNestHeroData.headlineAccent}</span>
-        </h1>
-
-        <p className="mt-3 text-[14.5px] leading-[1.65] text-[#334155] dark:text-slate-200">
-          {organNestHeroData.subtitle}
-        </p>
-
-        <div className="mt-5 flex flex-col gap-2.5">
-          <button
-            type="button"
-            onClick={scrollToMarketplace}
-            className="group inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-[#0F766E] px-5 font-display text-[14px] font-semibold text-white"
-          >
-            <span>{organNestHeroData.primaryCta}</span>
-            <HoverArrow size={14} />
-          </button>
-          <a
-            href="/contact"
-            onClick={(e) => {
-              if (!onNavigate) return;
-              e.preventDefault();
-              onNavigate("contact");
-            }}
-            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-[#CBD5E1] bg-white px-5 text-[14px] font-semibold text-[#0F172A] dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"
-          >
-            {organNestHeroData.secondaryCta}
-          </a>
-        </div>
-
-        <div className="mt-6 space-y-2 border-t border-[#CBD5E1]/75 pt-4 dark:border-slate-700/75">
-          {organNestHeroData.standards.map((item) => (
-            <div key={item.title} className="text-[12.5px]">
-              <span className="font-bold text-[#0F172A] dark:text-white">
-                {item.title}
-              </span>
-              <span className="text-[#475569] dark:text-slate-300">
-                {" — "}
-                {item.detail}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-6">
-          <PlatformHeroStage
-            variant="organnest"
-            consoleLabel="Marketplace"
-            meshLabel="3D Network"
-            height3DClass="h-[290px]"
-            enableTilt={false}
-          >
-            <OrganNestHeroVisual />
-          </PlatformHeroStage>
-        </div>
-      </div>
-    </section>
+    <PlatformHeroMobile
+      sectionId="organnest-hero"
+      staggerClass="organnest-hero-stagger"
+      productLabel="OrganNest"
+      platformsHash="#products"
+      eyebrow={organNestHeroData.eyebrow}
+      eyebrowIcon={<AgricultureOutlinedIcon sx={{ fontSize: 12 }} />}
+      eyebrowIconBg="#0F766E"
+      headlineTop={organNestHeroData.headlineTop}
+      headlineAccent={organNestHeroData.headlineAccent}
+      accentGradient="linear-gradient(90deg,#0F766E,#16A34A)"
+      ctaGradient="linear-gradient(90deg,#059669 0%,#15803D 100%)"
+      backdrop="organnest-organic"
+      glowTopClass="bg-[#34D399]/16"
+      subtitle={organNestHeroData.subtitle}
+      primaryAction={{
+        label: organNestHeroData.primaryCta,
+        href: "#organnest-ecosystem",
+        scrollToId: "organnest-ecosystem",
+      }}
+      secondaryAction={{
+        label: organNestHeroData.secondaryCta,
+        href: "/contact",
+        navigatePage: "contact",
+      }}
+      standards={organNestHeroData.standards}
+      visual={<OrganNestHeroVisual compact />}
+      onNavigate={onNavigate}
+    />
   );
 }
