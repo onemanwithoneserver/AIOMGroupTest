@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "motion/react";
+import { Icon3D, type Icon3DName } from "../../components/ui/Icon3D";
 import AccountBalanceOutlinedIcon from "@mui/icons-material/AccountBalanceOutlined";
 import AdminPanelSettingsOutlinedIcon from "@mui/icons-material/AdminPanelSettingsOutlined";
 import AssignmentTurnedInOutlinedIcon from "@mui/icons-material/AssignmentTurnedInOutlined";
@@ -671,5 +672,86 @@ export function MedisysDesktopMonitor({ compact = false }: { compact?: boolean }
         <div className="h-2 w-40 rounded-full bg-gradient-to-r from-[#CBD5E1] via-[#E2E8F0] to-[#CBD5E1] shadow-md dark:from-slate-700 dark:via-slate-600 dark:to-slate-700" />
       </div>
     </div>
+  );
+}
+
+export interface MedisysCertificationCardItem {
+  id: string;
+  code: string;
+  title: string;
+  category: string;
+  status: string;
+  desc: string;
+  icon: Icon3DName;
+  accent: string;
+  tags: string[];
+}
+
+export function MedisysCertificationCard({
+  cert,
+  compact = false,
+}: {
+  cert: MedisysCertificationCardItem;
+  compact?: boolean;
+}) {
+  return (
+    <article
+      className={`group flex h-full flex-col rounded-[8px] bg-[var(--surface-solid)] shadow-[0_8px_28px_-10px_rgba(15,23,42,0.10),0_2px_8px_-2px_rgba(15,23,42,0.04)] transition-shadow hover:shadow-[0_14px_34px_-10px_rgba(15,23,42,0.15)] dark:shadow-[0_10px_28px_-8px_rgba(0,0,0,0.45)] ${
+        compact ? "p-5" : "p-6"
+      }`}
+      style={{
+        borderWidth: "1px",
+        borderStyle: "solid",
+        borderTopWidth: "2px",
+        borderTopColor: cert.accent,
+        borderRightColor: `${cert.accent}38`,
+        borderBottomColor: `${cert.accent}38`,
+        borderLeftColor: `${cert.accent}38`,
+      }}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <Icon3D name={cert.icon} size={compact ? 36 : 42} bgGradient={cert.accent} flat />
+        <span
+          className="rounded-full px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.06em]"
+          style={{
+            backgroundColor: `${cert.accent}16`,
+            color: cert.accent,
+          }}
+        >
+          {cert.code}
+        </span>
+      </div>
+
+      <div className="mt-3.5 flex items-center justify-between gap-2">
+        <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--text-muted)]">
+          {cert.category}
+        </span>
+        <span className="rounded-full bg-[var(--bg-subtle)] px-2 py-0.5 text-[10px] font-bold text-[#0F766E] dark:text-[#5EEAD4]">
+          {cert.status}
+        </span>
+      </div>
+
+      <h3
+        className={`mt-1 font-display font-bold text-[#0F172A] dark:text-white ${
+          compact ? "text-[17px]" : "text-[18px]"
+        }`}
+      >
+        {cert.title}
+      </h3>
+      <p className="mt-2 text-[13.5px] leading-[1.6] text-[#475569] dark:text-slate-300">
+        {cert.desc}
+      </p>
+
+      <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
+        {cert.tags.map((tag) => (
+          <span
+            key={tag}
+            className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] font-semibold text-[#334155] dark:text-slate-200"
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
+    </article>
   );
 }

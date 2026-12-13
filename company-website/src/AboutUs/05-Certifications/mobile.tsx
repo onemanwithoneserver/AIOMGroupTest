@@ -52,10 +52,18 @@ export default function CertificationsMobile({
             <article
               key={cert.id}
               className="liquid-glass rounded-[8px] p-5"
-              style={{ borderTopWidth: "2px", borderTopColor: cert.accent }}
+              style={{
+                borderWidth: "1px",
+                borderStyle: "solid",
+                borderTopWidth: "2px",
+                borderTopColor: cert.accent,
+                borderRightColor: `${cert.accent}55`,
+                borderBottomColor: `${cert.accent}55`,
+                borderLeftColor: `${cert.accent}55`,
+              }}
             >
               <div className="flex items-center justify-between gap-3">
-                <Icon3D name={cert.icon} size={36} />
+                <Icon3D name={cert.icon} size={36} bgGradient={cert.accent} />
                 <span
                   className="rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.06em]"
                   style={{

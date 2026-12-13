@@ -55,7 +55,7 @@ export const homeAboutHighlights: HomeAboutHighlight[] = [
   {
     id: "trust",
     title: "Trusted Governance",
-    detail: "ISO 27001, SOC 2, HIPAA & HL7/FHIR-ready delivery",
+    detail: "ISO 27001, ISO 9001, SOC 2 & ITIL CoE governance",
     iconImg: "/images/about/icon-human-trust.png",
     page: "about",
     hash: "#certifications",

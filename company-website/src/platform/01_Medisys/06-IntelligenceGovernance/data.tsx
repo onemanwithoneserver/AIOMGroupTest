@@ -131,7 +131,7 @@ export const governanceData = {
     },
     {
       title: "Data protection",
-      detail: "Alignment with the DPDP Act, 2023 and applicable healthcare guidelines.",
+      detail: "Alignment with GDPR, PDPA, DPDP Act 2023 and applicable clinical privacy rules.",
       icon: "shield" as MedisysIconKey,
     },
     {
@@ -141,7 +141,7 @@ export const governanceData = {
     },
   ],
   disclaimer:
-    "No certifications, encryption standards, uptime SLAs or completed integrations are claimed here; these will be specified and evidenced in the technical proposal.",
+    "Deployment-specific interfaces (LIS/RIS analyzers, TPA/insurance gateways, and ABDM milestone validation) are scoped and verified during hospital discovery.",
 };
 
 export const goLiveData = {

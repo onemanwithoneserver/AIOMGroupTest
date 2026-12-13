@@ -56,10 +56,18 @@ export default function CertificationsTablet({
             <article
               key={cert.id}
               className="liquid-glass flex flex-col rounded-[8px] p-6"
-              style={{ borderTopWidth: "2px", borderTopColor: cert.accent }}
+              style={{
+                borderWidth: "1px",
+                borderStyle: "solid",
+                borderTopWidth: "2px",
+                borderTopColor: cert.accent,
+                borderRightColor: `${cert.accent}55`,
+                borderBottomColor: `${cert.accent}55`,
+                borderLeftColor: `${cert.accent}55`,
+              }}
             >
               <div className="flex items-start justify-between gap-3">
-                <Icon3D name={cert.icon} size={40} />
+                <Icon3D name={cert.icon} size={40} bgGradient={cert.accent} />
                 <span
                   className="rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.06em]"
                   style={{

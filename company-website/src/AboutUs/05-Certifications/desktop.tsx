@@ -57,15 +57,23 @@ export default function CertificationsDesktop({
           </div>
         </ScrollReveal>
 
-        <div className="mt-10 grid grid-cols-3 gap-6">
+        <div className="mt-10 grid grid-cols-2 gap-6">
           {certificationsList.map((cert, idx) => (
             <ScrollReveal key={cert.id} delay={idx * 0.06}>
               <GlassSpotlightCard
                 className="group flex h-full flex-col p-7"
-                style={{ borderTopWidth: "2px", borderTopColor: cert.accent }}
+                style={{
+                  borderWidth: "1px",
+                  borderStyle: "solid",
+                  borderTopWidth: "2px",
+                  borderTopColor: cert.accent,
+                  borderRightColor: `${cert.accent}55`,
+                  borderBottomColor: `${cert.accent}55`,
+                  borderLeftColor: `${cert.accent}55`,
+                }}
               >
                 <div className="flex items-start justify-between gap-3">
-                  <Icon3D name={cert.icon} size={44} />
+                  <Icon3D name={cert.icon} size={44} bgGradient={cert.accent} />
                   <span
                     className="rounded-full px-3 py-1 text-[11.5px] font-extrabold uppercase tracking-[0.06em]"
                     style={{
