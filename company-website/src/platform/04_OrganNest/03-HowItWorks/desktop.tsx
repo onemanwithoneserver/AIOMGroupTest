@@ -18,7 +18,6 @@ export default function HowItWorksDesktop() {
 
   const activeStep = howOrganNestData.steps[activeIdx];
   const activeAccent = STEP_ACCENTS[activeIdx % STEP_ACCENTS.length];
-  const progressPct = ((activeIdx + 1) / howOrganNestData.steps.length) * 100;
 
   return (
     <section
@@ -44,19 +43,8 @@ export default function HowItWorksDesktop() {
           </h2>
         </div>
 
-        {/* 5-Step Connected Progress Rail */}
+        {/* 5-Step Stepper */}
         <div className="mt-8">
-          <div className="mb-3 h-[3px] w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-            <motion.div
-              animate={{ width: `${progressPct}%` }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full rounded-full"
-              style={{
-                background: `linear-gradient(90deg, #0F766E 0%, ${activeAccent} 100%)`,
-              }}
-            />
-          </div>
-
           <div className="grid grid-cols-5 gap-3.5">
             {howOrganNestData.steps.map((step, idx) => {
               const accent = STEP_ACCENTS[idx % STEP_ACCENTS.length];

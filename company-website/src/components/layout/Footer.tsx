@@ -49,6 +49,20 @@ const PLATFORM_LINKS: FooterLinkItem[] = [
         page: "biogate" as PageView,
       };
     }
+    if (lowerName === "campus-x" || lowerName === "campusx") {
+      return {
+        label: product.name,
+        href: "/platform/campus-x",
+        page: "campusx" as PageView,
+      };
+    }
+    if (lowerName === "emplos" || lowerName === "emplos™") {
+      return {
+        label: product.name,
+        href: "/platform/emplos",
+        page: "emplos" as PageView,
+      };
+    }
     return {
       label: product.name,
       href: "#products",

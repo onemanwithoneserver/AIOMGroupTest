@@ -237,6 +237,22 @@ const PLATFORM_SUITE_ITEMS: PlatformProductEntry[] = [
     tagline: "Contactless multi-modal airport biosecurity and Digital Twin",
     accent: "#1D4ED8",
   },
+  {
+    page: "campusx",
+    href: "/platform/campus-x",
+    name: "Campus-X",
+    badge: "Smart Campus",
+    tagline: "Complete student lifecycle, academics, placements & alumni OS",
+    accent: "#6D28D9",
+  },
+  {
+    page: "emplos",
+    href: "/platform/emplos",
+    name: "EmplOS™",
+    badge: "AI Workforce",
+    tagline: "AI-powered HR, attendance, multi-country payroll & finance BI",
+    accent: "#0F766E",
+  },
 ];
 
 /**

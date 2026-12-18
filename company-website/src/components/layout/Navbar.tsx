@@ -211,6 +211,14 @@ export default function Navbar({ onNavigate }: NavbarProps) {
     setMobileServicesOpen(false);
     setMobilePlatformsOpen(false);
     setMobileRdOpen(false);
+    if (id === "campusx" || href === "/platform/campus-x" || href === "/platform/campusx") {
+      onNavigate("campusx");
+      return;
+    }
+    if (id === "emplos" || href === "/platform/emplos") {
+      onNavigate("emplos");
+      return;
+    }
     if (id === "biogate" || href === "/platform/biogate") {
       onNavigate("biogate");
       return;
@@ -407,6 +415,8 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   page === "nexdrift" ||
                   page === "organnest" ||
                   page === "biogate" ||
+                  page === "campusx" ||
+                  page === "emplos" ||
                   (page === "home" && activeSection === "products")
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
                     : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
@@ -575,6 +585,8 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   page === "nexdrift" ||
                   page === "organnest" ||
                   page === "biogate" ||
+                  page === "campusx" ||
+                  page === "emplos" ||
                   (page === "home" && activeSection === "products")
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
                     : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
@@ -1006,7 +1018,9 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                           : lowerName === "nexdrift" ? "nexdrift"
                             : lowerName === "organnest" || lowerName === "organest" ? "organnest"
                               : lowerName === "biogate" ? "biogate"
-                                : undefined;
+                                : lowerName === "campus-x" || lowerName === "campusx" ? "campusx"
+                                  : lowerName === "emplos" || lowerName === "emplos™" ? "emplos"
+                                    : undefined;
                       const cardClassName = "flex min-h-[96px] min-w-0 items-start gap-3 rounded-xl border border-transparent p-4";
                       const cardContent = (
                         <>
@@ -1242,6 +1256,8 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                               const isOrganNest =
                                 lowerName === "organnest" || lowerName === "organest";
                               const isBioGate = lowerName === "biogate";
+                              const isCampusX = lowerName === "campus-x" || lowerName === "campusx";
+                              const isEmplOS = lowerName === "emplos" || lowerName === "emplos™";
                               return (
                                 <button
                                   key={product.name}
@@ -1267,11 +1283,21 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                                                 "biogate",
                                                 "/platform/biogate"
                                               )
-                                            : handleNavClick(
-                                                "products",
-                                                "#products",
-                                                "enterprise"
-                                              )
+                                            : isCampusX
+                                              ? handleNavClick(
+                                                  "campusx",
+                                                  "/platform/campus-x"
+                                                )
+                                              : isEmplOS
+                                                ? handleNavClick(
+                                                    "emplos",
+                                                    "/platform/emplos"
+                                                  )
+                                                : handleNavClick(
+                                                    "products",
+                                                    "#products",
+                                                    "enterprise"
+                                                  )
                                   }
                                   className="rounded-[4px] px-3 py-2.5 text-left text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-white/70 hover:text-[var(--text)] dark:hover:bg-slate-800"
                                 >

@@ -28,8 +28,6 @@ export default function PatientJourneyDesktop() {
     ) ??
     patientJourneyData.steps[0];
 
-  const progressPct = ((activeStep.num - 1) / (patientJourneyData.steps.length - 1)) * 100;
-
   return (
     <section
       id="medisys-journey"
@@ -73,23 +71,8 @@ export default function PatientJourneyDesktop() {
           />
         </div>
 
-        {/* Animated 8-Stage Connected Timeline Rail */}
+        {/* 8-Stage Connected Timeline */}
         <div className="relative mt-12">
-          {/* Dynamic Background Track + Animated Active Fill */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-[54px] right-[6%] left-[6%] h-[3px] overflow-hidden rounded-full bg-[#DCE7F6] dark:bg-slate-800"
-          >
-            <motion.div
-              animate={{ width: `${progressPct}%` }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full rounded-full"
-              style={{
-                background: `linear-gradient(90deg, #1D4ED8 0%, ${activePathway.accent} 100%)`,
-              }}
-            />
-          </div>
-
           <div className="relative z-10 grid grid-cols-8 gap-3">
             {patientJourneyData.steps.map((step, idx) => {
               const included = activePathway.activeSteps.includes(step.num);

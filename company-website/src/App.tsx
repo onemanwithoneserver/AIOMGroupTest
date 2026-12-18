@@ -13,6 +13,8 @@ import ClinicProPage from "./platform/02_ClinicPro";
 import NexDriftPage from "./platform/03_NexDrift";
 import OrganNestPage from "./platform/04_OrganNest";
 import BioGatePage from "./platform/05_BioGate";
+import CampusXPage from "./platform/06_CampusX";
+import EmplOSPage from "./platform/07_EmplOS";
 import { useAppStore, type PageView } from "./components/store/useAppStore";
 import { useGlobalScrollReveal } from "./components/hooks/useGlobalScrollReveal";
 import { ScrollTrigger } from "./components/lib/gsap";
@@ -33,6 +35,8 @@ function getBasePath(): string {
 
 function pageFromPathname(pathname: string): PageView {
   const lower = pathname.toLowerCase();
+  if (lower.includes("/campus-x") || lower.includes("/campusx")) return "campusx";
+  if (lower.includes("/emplos")) return "emplos";
   if (lower.includes("/biogate")) return "biogate";
   if (lower.includes("/organnest") || lower.includes("/organest")) return "organnest";
   if (lower.includes("/nexdrift")) return "nexdrift";
@@ -163,6 +167,40 @@ export default function App() {
       if (nextPage === "organnest") {
         setActiveSection("products");
         const nextUrl = hash ? `${base}/platform/organnest${hash}` : `${base}/platform/organnest`;
+        window.history.pushState({}, "", nextUrl);
+        if (hash) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              scrollToHash(hash);
+              ScrollTrigger.refresh();
+            });
+          });
+        } else {
+          scrollToTop();
+        }
+        return;
+      }
+
+      if (nextPage === "campusx") {
+        setActiveSection("products");
+        const nextUrl = hash ? `${base}/platform/campus-x${hash}` : `${base}/platform/campus-x`;
+        window.history.pushState({}, "", nextUrl);
+        if (hash) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              scrollToHash(hash);
+              ScrollTrigger.refresh();
+            });
+          });
+        } else {
+          scrollToTop();
+        }
+        return;
+      }
+
+      if (nextPage === "emplos") {
+        setActiveSection("products");
+        const nextUrl = hash ? `${base}/platform/emplos${hash}` : `${base}/platform/emplos`;
         window.history.pushState({}, "", nextUrl);
         if (hash) {
           requestAnimationFrame(() => {
@@ -378,6 +416,10 @@ export default function App() {
               <OrganNestPage onNavigate={handleNavigate} />
             ) : page === "biogate" ? (
               <BioGatePage onNavigate={handleNavigate} />
+            ) : page === "campusx" ? (
+              <CampusXPage onNavigate={handleNavigate} />
+            ) : page === "emplos" ? (
+              <EmplOSPage onNavigate={handleNavigate} />
             ) : page === "about" ? (
               <AboutUs onNavigate={handleNavigate} />
             ) : page === "leadership" ? (

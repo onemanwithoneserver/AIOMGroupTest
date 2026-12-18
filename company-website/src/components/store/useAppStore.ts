@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
 export type ThemeMode = "light" | "dark";
-export type PageView = "home" | "services" | "about" | "leadership" | "contact" | "medisys" | "clinicpro" | "nexdrift" | "organnest" | "biogate";
+export type PageView = "home" | "services" | "about" | "leadership" | "contact" | "medisys" | "clinicpro" | "nexdrift" | "organnest" | "biogate" | "campusx" | "emplos";
 export type ProductFilter = "all" | "healthcare" | "enterprise";
 export type ServiceId =
   | "software"
@@ -61,6 +61,8 @@ function getInitialTheme(): ThemeMode {
 function getInitialPage(): PageView {
   if (typeof window === "undefined") return "home";
   const path = window.location.pathname.toLowerCase();
+  if (path.includes("/campus-x") || path.includes("/campusx")) return "campusx";
+  if (path.includes("/emplos")) return "emplos";
   if (path.includes("/biogate")) return "biogate";
   if (path.includes("/organnest") || path.includes("/organest")) return "organnest";
   if (path.includes("/nexdrift")) return "nexdrift";

@@ -354,25 +354,6 @@ export default function ConnectedExtensionsDesktop() {
                         {item.detail}
                       </p>
                     </div>
-
-                    {/* Active card bottom auto-cycle progress hairline */}
-                    {isActive && (
-                      <motion.span
-                        key={`card-progress-${idx}-${isEasyDocPaused}`}
-                        initial={reducedMotion || isEasyDocPaused ? false : { scaleX: 0 }}
-                        animate={{ scaleX: 1 }}
-                        transition={
-                          reducedMotion || isEasyDocPaused
-                            ? { duration: 0 }
-                            : { duration: 4.5, ease: "linear" }
-                        }
-                        style={{
-                          backgroundColor: item.color,
-                          transformOrigin: "left",
-                        }}
-                        className="pointer-events-none absolute right-0 bottom-0 left-0 h-[3px]"
-                      />
-                    )}
                   </motion.button>
                 );
               })}
@@ -583,23 +564,6 @@ export default function ConnectedExtensionsDesktop() {
                         </div>
                       </motion.div>
                     </AnimatePresence>
-
-                    {/* Live Progress Bar at bottom of phone hero photo */}
-                    <motion.div
-                      key={`phone-bar-${activePathwayIdx}-${isEasyDocPaused}`}
-                      initial={reducedMotion || isEasyDocPaused ? false : { scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
-                      transition={
-                        reducedMotion || isEasyDocPaused
-                          ? { duration: 0 }
-                          : { duration: 4.5, ease: "linear" }
-                      }
-                      style={{
-                        backgroundColor: activePathway.color,
-                        transformOrigin: "left",
-                      }}
-                      className="pointer-events-none absolute right-0 bottom-0 left-0 z-10 h-[3px]"
-                    />
                   </div>
 
                   {/* Interactive 6-Tile App Grid with Spring Active Ring */}
