@@ -54,7 +54,7 @@ const DEPARTMENTS: OrbitalDepartment[] = [
     label: "Lab & PACS Imaging",
     short: "Lab",
     icon: "lab",
-    color: "#0284C7",
+    color: "#0369A1",
     metric: "320 Samples · 98% TAT",
     detail: "Bidirectional analyzer links & instant EMR sign-off.",
     targetSection: "medisys-workflows",
@@ -68,8 +68,8 @@ const DEPARTMENTS: OrbitalDepartment[] = [
     id: "pharmacy",
     label: "Pharmacy & Dispensary",
     short: "Rx",
-    icon: "pharmacy",
-    color: "#EA580C",
+    icon: "pill",
+    color: "#C2410C",
     metric: "156 e-Rx · Zero Error",
     detail: "Batch-tracked stock deduction & interaction alerts.",
     targetSection: "medisys-workflows",
@@ -84,7 +84,7 @@ const DEPARTMENTS: OrbitalDepartment[] = [
     label: "LATA Claims & Billing",
     short: "LATA",
     icon: "shield",
-    color: "#7C3AED",
+    color: "#6D28D9",
     metric: "96.4% Clean Claims",
     detail: "Embedded cashless pre-authorization & order-to-bill ledger.",
     targetSection: "medisys-extensions",
@@ -99,7 +99,7 @@ const DEPARTMENTS: OrbitalDepartment[] = [
     label: "OT & Emergency Care",
     short: "OT/ER",
     icon: "ot",
-    color: "#E11D48",
+    color: "#BE123C",
     metric: "Live Theatre Sync",
     detail: "Pre-op checklists, anesthesia capture & ICU handover.",
     targetSection: "medisys-workflows",
@@ -185,28 +185,44 @@ export default function MedisysHeroVisual({ compact = false }: { compact?: boole
 
             return (
               <g key={dept.id}>
-                <line
+                <motion.line
                   x1={centerX}
                   y1={centerY}
                   x2={nx}
                   y2={ny}
-                  stroke={isSelected ? dept.color : "#94A3B8"}
-                  strokeOpacity={isSelected ? 0.68 : 0.25}
-                  strokeWidth={isSelected ? 2.4 : 1.2}
+                  animate={{
+                    stroke: isSelected ? dept.color : "#94A3B8",
+                    strokeOpacity: isSelected ? 0.78 : 0.28,
+                    strokeWidth: isSelected ? 2.4 : 1.2,
+                  }}
+                  transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
                   strokeDasharray={isSelected ? undefined : "4 4"}
                 />
                 {isSelected && !reducedMotion && (
-                  <motion.circle
-                    r={4.5}
-                    fill={dept.color}
-                    initial={{ cx: nx, cy: ny, opacity: 1 }}
-                    animate={{ cx: centerX, cy: centerY, opacity: [0.2, 1, 0.2] }}
-                    transition={{
-                      duration: 1.4,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                  />
+                  <>
+                    <motion.circle
+                      r={7.5}
+                      fill={dept.color}
+                      initial={{ cx: nx, cy: ny, opacity: 0 }}
+                      animate={{ cx: centerX, cy: centerY, opacity: [0, 0.26, 0] }}
+                      transition={{
+                        duration: 1.5,
+                        repeat: Infinity,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    />
+                    <motion.circle
+                      r={4}
+                      fill={dept.color}
+                      initial={{ cx: nx, cy: ny, opacity: 0.4 }}
+                      animate={{ cx: centerX, cy: centerY, opacity: [0.35, 1, 0.35] }}
+                      transition={{
+                        duration: 1.5,
+                        repeat: Infinity,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    />
+                  </>
                 )}
               </g>
             );
@@ -220,14 +236,14 @@ export default function MedisysHeroVisual({ compact = false }: { compact?: boole
         >
           {!reducedMotion && (
             <motion.div
-              animate={{ scale: [1, 1.42], opacity: [0.42, 0] }}
-              transition={{ duration: 2.4, repeat: Infinity, ease: "easeOut" }}
+              animate={{ scale: [1, 1.48], opacity: [0.38, 0] }}
+              transition={{ duration: 2.6, repeat: Infinity, ease: [0.16, 1, 0.3, 1] }}
               className="pointer-events-none absolute -inset-4 rounded-full border-2"
               style={{ borderColor: active.color }}
             />
           )}
           <div
-            className="relative flex h-[106px] w-[106px] flex-col items-center justify-center rounded-full border-2 border-white/80 bg-[linear-gradient(145deg,#0B1E47_0%,#1D4ED8_100%)] text-white shadow-[0_20px_44px_-12px_rgba(29,78,216,0.55)] dark:border-slate-700"
+            className="relative flex h-[106px] w-[106px] flex-col items-center justify-center rounded-full border-2 border-white/90 bg-[linear-gradient(145deg,#0B1E47_0%,#1D4ED8_100%)] text-white shadow-[0_20px_44px_-12px_rgba(29,78,216,0.55)] dark:border-slate-700"
           >
             <svg
               viewBox="0 0 88 22"
@@ -252,7 +268,7 @@ export default function MedisysHeroVisual({ compact = false }: { compact?: boole
             <div className="mt-1 font-display text-[11px] font-bold tracking-[0.06em]">
               MEDISYS™
             </div>
-            <div className="text-[9px] font-semibold text-sky-200">
+            <div className="text-[9px] font-semibold text-sky-100">
               Single EMR Core
             </div>
           </div>
@@ -278,42 +294,57 @@ export default function MedisysHeroVisual({ compact = false }: { compact?: boole
                 reducedMotion
                   ? undefined
                   : {
-                      y: [0, idx % 2 === 0 ? -5 : 5, 0],
-                      scale: isSelected ? 1.12 : 1,
+                      y: [0, idx % 2 === 0 ? -4.5 : 4.5, 0],
+                      scale: isSelected ? 1.1 : 1,
                     }
               }
               transition={{
                 y: {
-                  duration: 3 + idx * 0.35,
+                  duration: 3.4 + idx * 0.35,
                   repeat: Infinity,
                   ease: "easeInOut",
                 },
-                scale: { type: "spring", stiffness: 320, damping: 20 },
+                scale: { type: "spring", stiffness: 280, damping: 24 },
               }}
+              whileHover={reducedMotion ? undefined : { scale: isSelected ? 1.12 : 1.05 }}
               style={{ left: `${leftPct}%`, top: `${topPct}%` }}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer flex items-center gap-2 rounded-full border px-3 py-1.5 shadow-md transition-colors ${
+              className={`absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-3.5 transition-colors duration-300 ${
                 isSelected
-                  ? "z-20 border-white/90 text-white shadow-lg"
-                  : "z-10 border-[#DCE7F6] bg-white/95 text-[#0F172A] hover:border-[#1D4ED8]/50 dark:border-slate-700 dark:bg-slate-900/95 dark:text-white"
+                  ? "z-20 border-white/90 text-white shadow-[0_14px_28px_-8px_rgba(15,23,42,0.35)]"
+                  : "z-10 border-[#CBD5E1]/90 bg-white/98 text-[#0F172A] shadow-[0_6px_18px_-6px_rgba(15,23,42,0.14)] hover:border-[#1D4ED8]/50 dark:border-slate-700/90 dark:bg-slate-900/95 dark:text-white dark:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.5)]"
               }`}
               aria-label={`${dept.label} — ${dept.metric}`}
             >
-              {isSelected && (
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 rounded-full"
-                  style={{ backgroundColor: dept.color }}
-                />
-              )}
-              <span
-                className="relative z-10 grid h-7 w-7 place-items-center rounded-full text-white shadow-2xs"
+              <motion.span
+                aria-hidden="true"
+                initial={false}
+                animate={{ opacity: isSelected ? 1 : 0 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute inset-0 rounded-full"
                 style={{
-                  backgroundColor: isSelected ? "rgba(255,255,255,0.2)" : dept.color,
+                  background: `linear-gradient(135deg, ${dept.color} 0%, ${dept.color}E0 100%)`,
+                  boxShadow: `0 10px 24px -6px ${dept.color}70, inset 0 1px 1px rgba(255,255,255,0.35)`,
                 }}
+              />
+              <span
+                className="relative z-10 grid h-7 w-7 place-items-center rounded-full transition-all duration-300"
+                style={
+                  isSelected
+                    ? {
+                        backgroundColor: "#FFFFFF",
+                        color: dept.color,
+                        boxShadow: "0 2px 6px rgba(15,23,42,0.18), inset 0 -1px 2px rgba(15,23,42,0.08)",
+                      }
+                    : {
+                        background: `linear-gradient(145deg, ${dept.color} 0%, ${dept.color}E0 100%)`,
+                        color: "#FFFFFF",
+                        boxShadow: `0 3px 8px -2px ${dept.color}55, inset 0 1.5px 1px rgba(255,255,255,0.42), inset 0 -1.5px 3px rgba(0,0,0,0.18)`,
+                      }
+                }
               >
                 <MedisysIcon name={dept.icon} size={15} />
               </span>
-              <span className="relative z-10 font-display text-[11.5px] font-bold">
+              <span className="relative z-10 font-display text-[11.5px] font-bold tracking-[0.01em]">
                 {dept.short}
               </span>
             </motion.button>
@@ -328,33 +359,39 @@ export default function MedisysHeroVisual({ compact = false }: { compact?: boole
             key={active.id}
             type="button"
             onClick={() => scrollToSection(active.targetSection)}
-            initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.24, ease: "easeOut" }}
-            className="liquid-glass-card group flex w-full cursor-pointer flex-col gap-2.5 rounded-2xl px-4 py-3.5 text-left"
+            initial={reducedMotion ? false : { opacity: 0, y: 10, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reducedMotion ? undefined : { opacity: 0, y: -8, scale: 0.985 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="group flex w-full cursor-pointer flex-col gap-3 rounded-[14px] border bg-white/95 px-4.5 py-4 text-left shadow-[0_14px_34px_-12px_rgba(15,23,42,0.13),0_2px_8px_-2px_rgba(15,23,42,0.05)] backdrop-blur-md transition-shadow hover:shadow-[0_18px_40px_-12px_rgba(15,23,42,0.18)] dark:bg-slate-900/95 dark:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.52)]"
+            style={{
+              borderColor: `${active.color}38`,
+            }}
           >
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-3">
                 <span
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-xl text-white shadow-sm"
-                  style={{ backgroundColor: active.color }}
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] text-white"
+                  style={{
+                    background: `linear-gradient(145deg, ${active.color} 0%, ${active.color}E0 100%)`,
+                    boxShadow: `0 6px 14px -4px ${active.color}58, inset 0 1.5px 1px rgba(255,255,255,0.45), inset 0 -2px 4px rgba(0,0,0,0.2)`,
+                  }}
                 >
-                  <MedisysIcon name={active.icon} size={17} />
+                  <MedisysIcon name={active.icon} size={18} />
                 </span>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-display text-[13.5px] font-bold text-[#0F172A] dark:text-white">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-display text-[13.5px] font-bold tracking-[-0.01em] text-[#0F172A] dark:text-white">
                       {active.label}
                     </span>
                     <span
-                      className="rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
+                      className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold leading-tight tracking-[0.02em] text-white shadow-2xs"
                       style={{ backgroundColor: active.color }}
                     >
                       {active.metric}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-[11.5px] text-[#475569] dark:text-slate-300">
+                  <p className="mt-1 truncate text-[11.5px] font-medium leading-snug text-[#334155] dark:text-slate-200">
                     {active.detail}
                   </p>
                 </div>
@@ -364,20 +401,31 @@ export default function MedisysHeroVisual({ compact = false }: { compact?: boole
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 pt-1">
+            <div className="grid grid-cols-2 gap-4 border-t border-[#E2E8F0] pt-2.5 dark:border-slate-800">
               {active.bars.map((b, bIdx) => (
                 <div key={b.name}>
-                  <div className="mb-1 flex justify-between text-[10px] font-semibold text-[#475569] dark:text-slate-300">
-                    <span>{b.name}</span>
-                    <span>{b.pct}%</span>
+                  <div className="mb-1.5 flex items-center justify-between text-[10.5px]">
+                    <span className="font-semibold text-[#334155] dark:text-slate-200">
+                      {b.name}
+                    </span>
+                    <span className="font-mono font-bold tabular-nums text-[#0F172A] dark:text-white">
+                      {b.pct}%
+                    </span>
                   </div>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-[#E2ECF8] dark:bg-slate-800">
+                  <div className="h-[7px] overflow-hidden rounded-full bg-[#E2E8F0] dark:bg-slate-800">
                     <motion.div
                       initial={reducedMotion ? false : { width: 0 }}
                       animate={{ width: `${b.pct}%` }}
-                      transition={{ duration: 0.5, delay: bIdx * 0.08 }}
+                      transition={{
+                        duration: 0.65,
+                        delay: bIdx * 0.1,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
                       className="h-full rounded-full"
-                      style={{ backgroundColor: active.color }}
+                      style={{
+                        background: `linear-gradient(90deg, ${active.color} 0%, ${active.color}D4 100%)`,
+                        boxShadow: `0 0 8px ${active.color}38`,
+                      }}
                     />
                   </div>
                 </div>
