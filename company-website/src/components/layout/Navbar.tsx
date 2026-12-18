@@ -67,11 +67,10 @@ function ProductThumb({
 
   return (
     <div
-      className={`grid h-11 w-14 shrink-0 place-items-center overflow-hidden rounded-[8px] px-1.5 py-1 transition-transform duration-200 group-hover:scale-[1.03] ${
-        logoOnDark
+      className={`grid h-11 w-14 shrink-0 place-items-center overflow-hidden rounded-[8px] px-1.5 py-1 transition-transform duration-200 group-hover:scale-[1.03] ${logoOnDark
           ? "border border-slate-800 bg-[#050810] shadow-xs"
           : "border border-[#CBD5E1]/75 bg-white shadow-2xs"
-      }`}
+        }`}
     >
       <img
         src={assetUrl(logo)}
@@ -287,22 +286,20 @@ export default function Navbar({ onNavigate }: NavbarProps) {
         if (!e.currentTarget.contains(e.relatedTarget)) setOpenMenu(null);
       }}
       aria-hidden={hideForPageSubNav}
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        hideForPageSubNav
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${hideForPageSubNav
           ? "pointer-events-none -translate-y-full opacity-0"
           : scrolled
             ? "px-3 pt-2.5 sm:px-6 sm:pt-3"
             : "px-0 pt-0"
-      }`}
+        }`}
     >
       <div
-        className={`relative mx-auto grid grid-cols-[1fr_auto_1fr] items-center transition-all duration-300 ${
-          scrolled
+        className={`relative mx-auto grid grid-cols-[1fr_auto_1fr] items-center transition-all duration-300 ${scrolled
             ? "h-[60px] max-w-fit rounded-full border border-[#E1E9F5]/90 bg-white/95 px-4 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.42)] ring-1 ring-black/[0.025] backdrop-blur-xl sm:px-6 dark:border-slate-700/80 dark:bg-slate-900/95 dark:ring-white/[0.04]"
             : "liquid-glass-bar h-[72px] w-full px-5 sm:px-8 lg:px-12"
-        }`}
+          }`}
       >
-        
+
         <div className="flex items-center justify-start gap-1">
           <button
             type="button"
@@ -368,13 +365,12 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             >
               <div
                 onMouseEnter={hoverServices}
-                className={`relative inline-flex items-center rounded-full transition-colors ${
-                  openMenu === "services" ||
-                  page === "services" ||
-                  (page === "home" && activeSection === "services")
+                className={`relative inline-flex items-center rounded-full transition-colors ${openMenu === "services" ||
+                    page === "services" ||
+                    (page === "home" && activeSection === "services")
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
                     : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
-                }`}
+                  }`}
               >
                 <a
                   href={assetUrl("/services")}
@@ -398,9 +394,8 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 >
                   <KeyboardArrowDownIcon
                     sx={{ fontSize: 16 }}
-                    className={`transition-transform duration-200 ${
-                      openMenu === "services" ? "rotate-180" : ""
-                    }`}
+                    className={`transition-transform duration-200 ${openMenu === "services" ? "rotate-180" : ""
+                      }`}
                     aria-hidden="true"
                   />
                 </button>
@@ -408,31 +403,8 @@ export default function Navbar({ onNavigate }: NavbarProps) {
 
               <div
                 onMouseEnter={() => openDropdown("products")}
-                className={`relative inline-flex items-center rounded-full transition-colors ${
-                  openMenu === "products" ||
-                  page === "medisys" ||
-                  page === "clinicpro" ||
-                  page === "nexdrift" ||
-                  page === "organnest" ||
-                  page === "biogate" ||
-                  page === "campusx" ||
-                  page === "emplos" ||
-                  (page === "home" && activeSection === "products")
-                    ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                    : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
-                }`}
+                className="relative"
               >
-                <a
-                  href="#products"
-                  onClick={(e) => {
-                    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                    e.preventDefault();
-                    handleNavClick("products", "#products", "all");
-                  }}
-                  className="cursor-pointer rounded-l-full py-2 pl-3.5 pr-1 text-[13.5px] font-semibold whitespace-nowrap transition-colors"
-                >
-                  Platforms
-                </a>
                 <button
                   type="button"
                   aria-label="Toggle Platforms menu"
@@ -442,13 +414,24 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                       prev === "products" ? null : "products"
                     )
                   }
-                  className="inline-flex cursor-pointer items-center justify-center rounded-r-full py-2 pl-0.5 pr-2.5 transition-colors hover:bg-[#1D4ED8]/10 dark:hover:bg-sky-400/15"
+                  className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${openMenu === "products" ||
+                      page === "medisys" ||
+                      page === "clinicpro" ||
+                      page === "nexdrift" ||
+                      page === "organnest" ||
+                      page === "biogate" ||
+                      page === "campusx" ||
+                      page === "emplos" ||
+                      (page === "home" && activeSection === "products")
+                      ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
+                      : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                    }`}
                 >
+                  Platforms
                   <KeyboardArrowDownIcon
                     sx={{ fontSize: 16 }}
-                    className={`transition-transform duration-200 ${
-                      openMenu === "products" ? "rotate-180" : ""
-                    }`}
+                    className={`transition-transform duration-200 ${openMenu === "products" ? "rotate-180" : ""
+                      }`}
                     aria-hidden="true"
                   />
                 </button>
@@ -464,18 +447,16 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   onClick={() =>
                     setOpenMenu((prev) => (prev === "rd" ? null : "rd"))
                   }
-                  className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
-                    openMenu === "rd"
+                  className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${openMenu === "rd"
                       ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
                       : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
-                  }`}
+                    }`}
                 >
                   <span>R&amp;D Labs</span>
                   <KeyboardArrowDownIcon
                     sx={{ fontSize: 16 }}
-                    className={`transition-transform duration-200 ${
-                      openMenu === "rd" ? "rotate-180" : ""
-                    }`}
+                    className={`transition-transform duration-200 ${openMenu === "rd" ? "rotate-180" : ""
+                      }`}
                     aria-hidden="true"
                   />
                 </button>
@@ -488,11 +469,10 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick("leadership", "/leadership");
                 }}
-                className={`rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
-                  page === "leadership"
+                className={`rounded-full px-3.5 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${page === "leadership"
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
                     : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
-                }`}
+                  }`}
               >
                 Leadership
               </a>
@@ -500,7 +480,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
           )}
         </div>
 
-        
+
         <div className="flex items-center justify-center justify-self-center">
           <a
             href="#home"
@@ -538,13 +518,12 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             >
               <div
                 onMouseEnter={hoverServices}
-                className={`relative inline-flex items-center rounded-full transition-colors ${
-                  openMenu === "services" ||
-                  page === "services" ||
-                  (page === "home" && activeSection === "services")
+                className={`relative inline-flex items-center rounded-full transition-colors ${openMenu === "services" ||
+                    page === "services" ||
+                    (page === "home" && activeSection === "services")
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
                     : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
-                }`}
+                  }`}
               >
                 <a
                   href={assetUrl("/services")}
@@ -568,9 +547,8 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 >
                   <KeyboardArrowDownIcon
                     sx={{ fontSize: 16 }}
-                    className={`transition-transform duration-200 ${
-                      openMenu === "services" ? "rotate-180" : ""
-                    }`}
+                    className={`transition-transform duration-200 ${openMenu === "services" ? "rotate-180" : ""
+                      }`}
                     aria-hidden="true"
                   />
                 </button>
@@ -578,31 +556,8 @@ export default function Navbar({ onNavigate }: NavbarProps) {
 
               <div
                 onMouseEnter={() => openDropdown("products")}
-                className={`relative inline-flex items-center rounded-full transition-colors ${
-                  openMenu === "products" ||
-                  page === "medisys" ||
-                  page === "clinicpro" ||
-                  page === "nexdrift" ||
-                  page === "organnest" ||
-                  page === "biogate" ||
-                  page === "campusx" ||
-                  page === "emplos" ||
-                  (page === "home" && activeSection === "products")
-                    ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
-                    : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
-                }`}
+                className="relative"
               >
-                <a
-                  href="#products"
-                  onClick={(e) => {
-                    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                    e.preventDefault();
-                    handleNavClick("products", "#products", "all");
-                  }}
-                  className="cursor-pointer rounded-l-full py-2 pl-4 pr-1 text-[14px] font-semibold whitespace-nowrap transition-colors"
-                >
-                  Platforms
-                </a>
                 <button
                   type="button"
                   aria-label="Toggle Platforms menu"
@@ -612,13 +567,24 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                       prev === "products" ? null : "products"
                     )
                   }
-                  className="inline-flex cursor-pointer items-center justify-center rounded-r-full py-2 pl-0.5 pr-3 transition-colors hover:bg-[#1D4ED8]/10 dark:hover:bg-sky-400/15"
+                  className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${openMenu === "products" ||
+                      page === "medisys" ||
+                      page === "clinicpro" ||
+                      page === "nexdrift" ||
+                      page === "organnest" ||
+                      page === "biogate" ||
+                      page === "campusx" ||
+                      page === "emplos" ||
+                      (page === "home" && activeSection === "products")
+                      ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
+                      : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
+                    }`}
                 >
+                  Platforms
                   <KeyboardArrowDownIcon
                     sx={{ fontSize: 16 }}
-                    className={`transition-transform duration-200 ${
-                      openMenu === "products" ? "rotate-180" : ""
-                    }`}
+                    className={`transition-transform duration-200 ${openMenu === "products" ? "rotate-180" : ""
+                      }`}
                     aria-hidden="true"
                   />
                 </button>
@@ -634,18 +600,16 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   onClick={() =>
                     setOpenMenu((prev) => (prev === "rd" ? null : "rd"))
                   }
-                  className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
-                    openMenu === "rd"
+                  className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${openMenu === "rd"
                       ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
                       : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
-                  }`}
+                    }`}
                 >
                   <span>R&amp;D Labs</span>
                   <KeyboardArrowDownIcon
                     sx={{ fontSize: 16 }}
-                    className={`transition-transform duration-200 ${
-                      openMenu === "rd" ? "rotate-180" : ""
-                    }`}
+                    className={`transition-transform duration-200 ${openMenu === "rd" ? "rotate-180" : ""
+                      }`}
                     aria-hidden="true"
                   />
                 </button>
@@ -658,11 +622,10 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick("leadership", "/leadership");
                 }}
-                className={`rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
-                  page === "leadership"
+                className={`rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${page === "leadership"
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
                     : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
-                }`}
+                  }`}
               >
                 Leadership
               </a>
@@ -674,11 +637,10 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick("about", "/about");
                 }}
-                className={`relative rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
-                  page === "about"
+                className={`relative rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${page === "about"
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
                     : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
-                }`}
+                  }`}
               >
                 About Us
               </a>
@@ -690,11 +652,10 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick("contact", "/contact");
                 }}
-                className={`relative rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${
-                  page === "contact"
+                className={`relative rounded-full px-4 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors ${page === "contact"
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
                     : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
-                }`}
+                  }`}
               >
                 Contact
               </a>
@@ -737,7 +698,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
           )}
         </div>
 
-        
+
         <div className="flex items-center justify-end gap-2 sm:gap-2.5">
           {scrolled && (
             <div className="hidden items-center gap-0.5 lg:flex">
@@ -748,11 +709,10 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick("about", "/about");
                 }}
-                className={`rounded-full px-3 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
-                  page === "about"
+                className={`rounded-full px-3 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${page === "about"
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
                     : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
-                }`}
+                  }`}
               >
                 About Us
               </a>
@@ -763,11 +723,10 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick("contact", "/contact");
                 }}
-                className={`rounded-full px-3 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${
-                  page === "contact"
+                className={`rounded-full px-3 py-2 text-[13.5px] font-semibold whitespace-nowrap transition-colors ${page === "contact"
                     ? "bg-[#1D4ED8]/8 text-[#1D4ED8] dark:bg-sky-400/12 dark:text-sky-300"
                     : "text-[#0F172A] hover:bg-[#1D4ED8]/6 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:bg-slate-800/70 dark:hover:text-sky-300"
-                }`}
+                  }`}
               >
                 Contact
               </a>
@@ -825,7 +784,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
         </div>
       </div>
 
-      
+
       <AnimatePresence mode="wait" initial={false}>
         {openMenu && (
           <motion.div
@@ -836,11 +795,9 @@ export default function Navbar({ onNavigate }: NavbarProps) {
             transition={{ duration: 0.16, ease: "easeOut" }}
             onMouseEnter={() => openDropdown(openMenu)}
             onMouseLeave={scheduleCloseDropdown}
-            className={`relative mx-auto mt-2.5 hidden max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[18px] border border-[#E1E9F5]/90 bg-white/95 shadow-[0_26px_64px_-16px_rgba(15,23,42,0.22)] ring-1 ring-black/[0.025] backdrop-blur-xl lg:block dark:border-slate-700/80 dark:bg-slate-900/95 dark:ring-white/[0.04] ${
-              openMenu === "services" ? "p-0" : "p-5"
-            } ${
-              openMenu === "rd" ? "max-w-[540px]" : "max-w-[1060px]"
-            }`}
+            className={`relative mx-auto mt-2.5 hidden max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[18px] border border-[#E1E9F5]/90 bg-white/95 shadow-[0_26px_64px_-16px_rgba(15,23,42,0.22)] ring-1 ring-black/[0.025] backdrop-blur-xl lg:block dark:border-slate-700/80 dark:bg-slate-900/95 dark:ring-white/[0.04] ${openMenu === "services" ? "p-0" : "p-5"
+              } ${openMenu === "rd" ? "max-w-[540px]" : "max-w-[1060px]"
+              }`}
           >
             {openMenu === "services" ? (
               <div id="services-mega-menu" aria-label="Services">
@@ -865,36 +822,36 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 </div>
                 <div className="grid grid-cols-3 gap-2 p-4">
                   {serviceCatalog.map((service) => (
-                      <a
-                        key={service.id}
-                        href={assetUrl(`/services#service-${service.id}`)}
-                        onClick={(e) => {
-                          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                          e.preventDefault();
-                          e.stopPropagation();
-                          handleServiceSelect(service.id);
-                        }}
-                        className="group relative flex min-h-[96px] min-w-0 items-start gap-3 rounded-xl border border-transparent p-4 transition-all duration-200 hover:border-[#D8E5F6] hover:bg-[#F5F9FF] hover:shadow-[0_8px_24px_-16px_rgba(37,99,235,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] dark:hover:border-slate-700 dark:hover:bg-slate-800"
-                      >
-                        <Icon3D
-                          name={service.icon}
-                          size={40}
-                          bgGradient={service.color}
-                          flat
-                        />
-                        <div className="min-w-0 flex-1 pt-0.5">
-                          <div className="font-display text-[13px] font-bold leading-snug text-[#0F172A] transition-colors group-hover:text-[#1D4ED8] dark:text-white dark:group-hover:text-sky-300">
-                            {service.title}
-                          </div>
-                          <p className="mt-1.5 text-[11.5px] leading-snug text-[#64748B] dark:text-slate-400">
-                            {service.bullets[0]}
-                          </p>
+                    <a
+                      key={service.id}
+                      href={assetUrl(`/services#service-${service.id}`)}
+                      onClick={(e) => {
+                        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                        e.preventDefault();
+                        e.stopPropagation();
+                        handleServiceSelect(service.id);
+                      }}
+                      className="group relative flex min-h-[96px] min-w-0 items-start gap-3 rounded-xl border border-transparent p-4 transition-all duration-200 hover:border-[#D8E5F6] hover:bg-[#F5F9FF] hover:shadow-[0_8px_24px_-16px_rgba(37,99,235,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] dark:hover:border-slate-700 dark:hover:bg-slate-800"
+                    >
+                      <Icon3D
+                        name={service.icon}
+                        size={40}
+                        bgGradient={service.color}
+                        flat
+                      />
+                      <div className="min-w-0 flex-1 pt-0.5">
+                        <div className="font-display text-[13px] font-bold leading-snug text-[#0F172A] transition-colors group-hover:text-[#1D4ED8] dark:text-white dark:group-hover:text-sky-300">
+                          {service.title}
                         </div>
-                        <HoverArrow
-                          size={14}
-                          className="mt-1 shrink-0 text-[#94A3B8] transition-colors group-hover:text-[#1D4ED8] dark:group-hover:text-sky-300"
-                        />
-                      </a>
+                        <p className="mt-1.5 text-[11.5px] leading-snug text-[#64748B] dark:text-slate-400">
+                          {service.bullets[0]}
+                        </p>
+                      </div>
+                      <HoverArrow
+                        size={14}
+                        className="mt-1 shrink-0 text-[#94A3B8] transition-colors group-hover:text-[#1D4ED8] dark:group-hover:text-sky-300"
+                      />
+                    </a>
                   ))}
                 </div>
               </div>
@@ -939,156 +896,156 @@ export default function Navbar({ onNavigate }: NavbarProps) {
               </div>
             ) : (
               <div className="grid grid-cols-[0.82fr_1.35fr] items-stretch gap-4">
-                  
-                  <a
-                    href={assetUrl("/platform/medisys")}
-                    onClick={(e) => {
-                      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                      e.preventDefault();
-                      handleNavClick("medisys", "/platform/medisys");
-                    }}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-[8px] border border-emerald-500/25 bg-[linear-gradient(145deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] p-5 text-white shadow-lg transition-all hover:-translate-y-0.5 hover:border-teal-300/50 hover:shadow-xl"
-                  >
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -top-12 -right-12 h-36 w-36 rounded-full bg-[#5EEAD4]/20 blur-2xl"
-                    />
 
-                    <div className="relative z-10">
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/12 px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#5EEAD4] uppercase backdrop-blur-sm">
-                          <LocalHospitalIcon sx={{ fontSize: 13 }} />
-                          <span>Healthcare AI Ecosystem</span>
-                        </div>
-                        <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] font-bold text-slate-100">
-                          HL7 · FHIR · HIPAA
-                        </span>
+                <a
+                  href={assetUrl("/platform/medisys")}
+                  onClick={(e) => {
+                    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    e.preventDefault();
+                    handleNavClick("medisys", "/platform/medisys");
+                  }}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-[8px] border border-emerald-500/25 bg-[linear-gradient(145deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] p-5 text-white shadow-lg transition-all hover:-translate-y-0.5 hover:border-teal-300/50 hover:shadow-xl"
+                >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-12 -right-12 h-36 w-36 rounded-full bg-[#5EEAD4]/20 blur-2xl"
+                  />
+
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/12 px-2.5 py-1 text-[10px] font-bold tracking-wider text-[#5EEAD4] uppercase backdrop-blur-sm">
+                        <LocalHospitalIcon sx={{ fontSize: 13 }} />
+                        <span>Healthcare AI Ecosystem</span>
                       </div>
-
-                      <h4 className="mt-3.5 font-display text-[21px] font-bold tracking-[-0.02em] text-white">
-                       MEDISYS
-                      </h4>
-                      <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-200">
-                        AI-powered connected hospital OS uniting clinical workflows,
-                        automated insurance claims, patient apps, and analytics.
-                      </p>
-
-                      
-                      <div className="mt-4 grid grid-cols-3 gap-1.5">
-                        {[
-                          "MEDISYS HMS",
-                          "EasyDoc EMR",
-                          "LATA Connect",
-                          "MediVault",
-                          "InsightHealth",
-                          "ClinicPro",
-                        ].map((app) => (
-                          <div
-                            key={app}
-                            className="flex items-center gap-1.5 rounded-[4px] border border-white/12 bg-white/8 px-2.5 py-1.5 text-[11px] font-semibold text-white/95 backdrop-blur-xs"
-                          >
-                            <span
-                              className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#5EEAD4]"
-                              aria-hidden="true"
-                            />
-                            <span className="truncate">{app}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="relative z-10 mt-5 flex items-center justify-between border-t border-white/15 pt-3.5">
-                      <span className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#5EEAD4]">
-                        <span>Explore PulseNeX Ecosystem</span>
-                        <HoverArrow size={15} />
-                      </span>
-                      <span className="text-[11px] font-semibold text-slate-300">
-                        ABHA Ready
+                      <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] font-bold text-slate-100">
+                        HL7 · FHIR · HIPAA
                       </span>
                     </div>
-                  </a>
 
-                  
-                  <div className="grid grid-cols-2 gap-2">
-                    {enterpriseProducts.map((prod) => {
-                      const domainBadge = prod.domainBadge ?? "Enterprise";
-                      const lowerName = prod.name.toLowerCase();
-                      const productPage =
-                        lowerName === "clinicpro" ? "clinicpro"
-                          : lowerName === "nexdrift" ? "nexdrift"
-                            : lowerName === "organnest" || lowerName === "organest" ? "organnest"
-                              : lowerName === "biogate" ? "biogate"
-                                : lowerName === "campus-x" || lowerName === "campusx" ? "campusx"
-                                  : lowerName === "emplos" || lowerName === "emplos™" ? "emplos"
-                                    : undefined;
-                      const cardClassName = "flex min-h-[96px] min-w-0 items-start gap-3 rounded-xl border border-transparent p-4";
-                      const cardContent = (
-                        <>
-                          <ProductThumb
-                            logo={prod.logo}
-                            name={prod.name}
-                            logoOnDark={prod.logoOnDark}
-                            accent={prod.accent}
-                          />
+                    <h4 className="mt-3.5 font-display text-[21px] font-bold tracking-[-0.02em] text-white">
+                      MEDISYS
+                    </h4>
+                    <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-200">
+                      AI-powered connected hospital OS uniting clinical workflows,
+                      automated insurance claims, patient apps, and analytics.
+                    </p>
 
-                          <div className="min-w-0 flex-1 pt-0.5">
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="font-display text-[13px] font-bold leading-snug text-[#0F172A] dark:text-white">
-                                {prod.name}
-                              </span>
-                              <span
-                                className="rounded-full px-2 py-0.5 text-[9.5px] font-bold"
-                                style={{
-                                  backgroundColor: `${prod.accent}15`,
-                                  color: prod.accent,
-                                }}
-                              >
-                                {domainBadge}
-                              </span>
-                            </div>
-                            <p className="mt-1.5 text-[11.5px] leading-snug text-[#64748B] dark:text-slate-400">
-                              {prod.tagline}
-                            </p>
-                          </div>
-                          {productPage && (
-                            <HoverArrow
-                              size={14}
-                              className="mt-1 shrink-0 text-[#94A3B8] transition-colors group-hover:text-[#1D4ED8] dark:group-hover:text-sky-300"
-                            />
-                          )}
-                        </>
-                      );
-                      if (!productPage) {
-                        return (
-                          <div key={prod.name} className={cardClassName}>
-                            {cardContent}
-                          </div>
-                        );
-                      }
-                      const productPath = `/platform/${productPage}`;
-                      return (
-                        <a
-                          key={prod.name}
-                          href={assetUrl(productPath)}
-                          onClick={(e) => {
-                            if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                            e.preventDefault();
-                            handleNavClick(productPage, productPath);
-                          }}
-                          className={`group ${cardClassName} transition-all duration-200 hover:border-[#D8E5F6] hover:bg-[#F5F9FF] hover:shadow-[0_8px_24px_-16px_rgba(37,99,235,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] dark:hover:border-slate-700 dark:hover:bg-slate-800`}
+
+                    <div className="mt-4 grid grid-cols-3 gap-1.5">
+                      {[
+                        "MEDISYS HMS",
+                        "EasyDoc EMR",
+                        "LATA Connect",
+                        "MediVault",
+                        "InsightHealth",
+                        "ClinicPro",
+                      ].map((app) => (
+                        <div
+                          key={app}
+                          className="flex items-center gap-1.5 rounded-[4px] border border-white/12 bg-white/8 px-2.5 py-1.5 text-[11px] font-semibold text-white/95 backdrop-blur-xs"
                         >
-                          {cardContent}
-                        </a>
-                      );
-                    })}
+                          <span
+                            className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#5EEAD4]"
+                            aria-hidden="true"
+                          />
+                          <span className="truncate">{app}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
+
+                  <div className="relative z-10 mt-5 flex items-center justify-between border-t border-white/15 pt-3.5">
+                    <span className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#5EEAD4]">
+                      <span>Explore PulseNeX Ecosystem</span>
+                      <HoverArrow size={15} />
+                    </span>
+                    <span className="text-[11px] font-semibold text-slate-300">
+                      ABHA Ready
+                    </span>
+                  </div>
+                </a>
+
+
+                <div className="grid grid-cols-2 gap-2">
+                  {enterpriseProducts.map((prod) => {
+                    const domainBadge = prod.domainBadge ?? "Enterprise";
+                    const lowerName = prod.name.toLowerCase();
+                    const productPage =
+                      lowerName === "clinicpro" ? "clinicpro"
+                        : lowerName === "nexdrift" ? "nexdrift"
+                          : lowerName === "organnest" || lowerName === "organest" ? "organnest"
+                            : lowerName === "biogate" ? "biogate"
+                              : lowerName === "campus-x" || lowerName === "campusx" ? "campusx"
+                                : lowerName === "emplos" || lowerName === "emplos™" ? "emplos"
+                                  : undefined;
+                    const cardClassName = "flex min-h-[96px] min-w-0 items-start gap-3 rounded-xl border border-transparent p-4";
+                    const cardContent = (
+                      <>
+                        <ProductThumb
+                          logo={prod.logo}
+                          name={prod.name}
+                          logoOnDark={prod.logoOnDark}
+                          accent={prod.accent}
+                        />
+
+                        <div className="min-w-0 flex-1 pt-0.5">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="font-display text-[13px] font-bold leading-snug text-[#0F172A] dark:text-white">
+                              {prod.name}
+                            </span>
+                            <span
+                              className="rounded-full px-2 py-0.5 text-[9.5px] font-bold"
+                              style={{
+                                backgroundColor: `${prod.accent}15`,
+                                color: prod.accent,
+                              }}
+                            >
+                              {domainBadge}
+                            </span>
+                          </div>
+                          <p className="mt-1.5 text-[11.5px] leading-snug text-[#64748B] dark:text-slate-400">
+                            {prod.tagline}
+                          </p>
+                        </div>
+                        {productPage && (
+                          <HoverArrow
+                            size={14}
+                            className="mt-1 shrink-0 text-[#94A3B8] transition-colors group-hover:text-[#1D4ED8] dark:group-hover:text-sky-300"
+                          />
+                        )}
+                      </>
+                    );
+                    if (!productPage) {
+                      return (
+                        <div key={prod.name} className={cardClassName}>
+                          {cardContent}
+                        </div>
+                      );
+                    }
+                    const productPath = `/platform/${productPage}`;
+                    return (
+                      <a
+                        key={prod.name}
+                        href={assetUrl(productPath)}
+                        onClick={(e) => {
+                          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                          e.preventDefault();
+                          handleNavClick(productPage, productPath);
+                        }}
+                        className={`group ${cardClassName} transition-all duration-200 hover:border-[#D8E5F6] hover:bg-[#F5F9FF] hover:shadow-[0_8px_24px_-16px_rgba(37,99,235,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] dark:hover:border-slate-700 dark:hover:bg-slate-800`}
+                      >
+                        {cardContent}
+                      </a>
+                    );
+                  })}
                 </div>
+              </div>
             )}
           </motion.div>
         )}
       </AnimatePresence>
 
-      
+
       <AnimatePresence>
         {mobileOpen && (
           <>
@@ -1123,11 +1080,10 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                   return (
                     <div key={item.id} className="flex flex-col">
                       <div
-                        className={`flex w-full items-center justify-between rounded-[8px] transition-colors ${
-                          isActive
+                        className={`flex w-full items-center justify-between rounded-[8px] transition-colors ${isActive
                             ? "bg-[var(--primary-soft)] text-[#1D4ED8] dark:text-sky-300"
                             : "text-[var(--text-secondary)] hover:bg-[var(--bg-muted)]"
-                        }`}
+                          }`}
                       >
                         <a
                           href={assetUrl("/services")}
@@ -1152,9 +1108,8 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                         >
                           <KeyboardArrowDownIcon
                             sx={{ fontSize: 18 }}
-                            className={`transition-transform duration-200 ${
-                              mobileServicesOpen ? "rotate-180" : ""
-                            }`}
+                            className={`transition-transform duration-200 ${mobileServicesOpen ? "rotate-180" : ""
+                              }`}
                             aria-hidden="true"
                           />
                         </button>
@@ -1195,121 +1150,105 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 }
 
                 if (item.id === "products") {
-                    return (
-                      <div key={item.id} className="flex flex-col">
-                        <div
-                          className={`flex w-full items-center justify-between rounded-[8px] transition-colors ${
-                            isActive
-                              ? "bg-[var(--primary-soft)] text-[#1D4ED8] dark:text-sky-300"
-                              : "text-[var(--text-secondary)] hover:bg-[var(--bg-muted)]"
+                  return (
+                    <div key={item.id} className="flex flex-col">
+                      <button
+                        type="button"
+                        aria-label="Toggle Platforms menu"
+                        aria-expanded={mobilePlatformsOpen}
+                        onClick={() =>
+                          setMobilePlatformsOpen((open) => !open)
+                        }
+                        className={`flex w-full cursor-pointer items-center justify-between rounded-[8px] px-4 py-3 text-left text-sm font-semibold transition-colors ${isActive
+                            ? "bg-[var(--primary-soft)] text-[#1D4ED8] dark:text-sky-300"
+                            : "text-[var(--text-secondary)] hover:bg-[var(--bg-muted)]"
                           }`}
+                      >
+                        <span>Platforms</span>
+                        <KeyboardArrowDownIcon
+                          sx={{ fontSize: 18 }}
+                          className={`transition-transform duration-200 ${mobilePlatformsOpen ? "rotate-180" : ""
+                            }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                      {mobilePlatformsOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          className="mx-2 mb-1 flex flex-col overflow-hidden rounded-[8px] border border-[var(--border)] bg-[var(--bg-muted)]/60 p-1"
                         >
-                          <a
-                            href="#products"
-                            onClick={(e) => {
-                              if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                              e.preventDefault();
-                              handleNavClick("products", "#products", "all");
-                            }}
-                            className="flex-1 rounded-l-[8px] px-4 py-3 text-left text-sm font-semibold"
-                          >
-                            Platforms
-                          </a>
                           <button
                             type="button"
-                            aria-label="Toggle Platforms menu"
-                            aria-expanded={mobilePlatformsOpen}
                             onClick={() =>
-                              setMobilePlatformsOpen((open) => !open)
+                              handleNavClick("medisys", "/platform/medisys")
                             }
-                            className="inline-flex cursor-pointer items-center justify-center rounded-r-[8px] px-3.5 py-3 transition-colors hover:bg-black/5 dark:hover:bg-white/5"
+                            className="rounded-[4px] px-3 py-2.5 text-left text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-white/70 hover:text-[var(--text)] dark:hover:bg-slate-800"
                           >
-                            <KeyboardArrowDownIcon
-                              sx={{ fontSize: 18 }}
-                              className={`transition-transform duration-200 ${
-                                mobilePlatformsOpen ? "rotate-180" : ""
-                              }`}
-                              aria-hidden="true"
-                            />
+                            PulseNeX &amp; MEDISYS
                           </button>
-                        </div>
-                        {mobilePlatformsOpen && (
-                          <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            className="mx-2 mb-1 flex flex-col overflow-hidden rounded-[8px] border border-[var(--border)] bg-[var(--bg-muted)]/60 p-1"
-                          >
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handleNavClick("medisys", "/platform/medisys")
-                              }
-                              className="rounded-[4px] px-3 py-2.5 text-left text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-white/70 hover:text-[var(--text)] dark:hover:bg-slate-800"
-                            >
-                              PulseNeX &amp; MEDISYS
-                            </button>
-                            {enterpriseProducts.map((product) => {
-                              const lowerName = product.name.toLowerCase();
-                              const isClinicPro = lowerName === "clinicpro";
-                              const isNexDrift = lowerName === "nexdrift";
-                              const isOrganNest =
-                                lowerName === "organnest" || lowerName === "organest";
-                              const isBioGate = lowerName === "biogate";
-                              const isCampusX = lowerName === "campus-x" || lowerName === "campusx";
-                              const isEmplOS = lowerName === "emplos" || lowerName === "emplos™";
-                              return (
-                                <button
-                                  key={product.name}
-                                  type="button"
-                                  onClick={() =>
-                                    isClinicPro
+                          {enterpriseProducts.map((product) => {
+                            const lowerName = product.name.toLowerCase();
+                            const isClinicPro = lowerName === "clinicpro";
+                            const isNexDrift = lowerName === "nexdrift";
+                            const isOrganNest =
+                              lowerName === "organnest" || lowerName === "organest";
+                            const isBioGate = lowerName === "biogate";
+                            const isCampusX = lowerName === "campus-x" || lowerName === "campusx";
+                            const isEmplOS = lowerName === "emplos" || lowerName === "emplos™";
+                            return (
+                              <button
+                                key={product.name}
+                                type="button"
+                                onClick={() =>
+                                  isClinicPro
+                                    ? handleNavClick(
+                                      "clinicpro",
+                                      "/platform/clinicpro"
+                                    )
+                                    : isNexDrift
                                       ? handleNavClick(
-                                          "clinicpro",
-                                          "/platform/clinicpro"
-                                        )
-                                      : isNexDrift
+                                        "nexdrift",
+                                        "/platform/nexdrift"
+                                      )
+                                      : isOrganNest
                                         ? handleNavClick(
-                                            "nexdrift",
-                                            "/platform/nexdrift"
-                                          )
-                                        : isOrganNest
+                                          "organnest",
+                                          "/platform/organnest"
+                                        )
+                                        : isBioGate
                                           ? handleNavClick(
-                                              "organnest",
-                                              "/platform/organnest"
-                                            )
-                                          : isBioGate
+                                            "biogate",
+                                            "/platform/biogate"
+                                          )
+                                          : isCampusX
                                             ? handleNavClick(
-                                                "biogate",
-                                                "/platform/biogate"
-                                              )
-                                            : isCampusX
+                                              "campusx",
+                                              "/platform/campus-x"
+                                            )
+                                            : isEmplOS
                                               ? handleNavClick(
-                                                  "campusx",
-                                                  "/platform/campus-x"
-                                                )
-                                              : isEmplOS
-                                                ? handleNavClick(
-                                                    "emplos",
-                                                    "/platform/emplos"
-                                                  )
-                                                : handleNavClick(
-                                                    "products",
-                                                    "#products",
-                                                    "enterprise"
-                                                  )
-                                  }
-                                  className="rounded-[4px] px-3 py-2.5 text-left text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-white/70 hover:text-[var(--text)] dark:hover:bg-slate-800"
-                                >
-                                  {product.name}
-                                </button>
-                              );
-                            })}
-                          </motion.div>
-                        )}
-                      </div>
-                    );
-                  }
+                                                "emplos",
+                                                "company-website/dist/images/products/Emplos.png"  
+                                              )
+                                              : handleNavClick(
+                                                "products",
+                                                "#products",
+                                                "enterprise"
+                                              )
+                                }
+                                className="rounded-[4px] px-3 py-2.5 text-left text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:bg-white/70 hover:text-[var(--text)] dark:hover:bg-slate-800"
+                              >
+                                {product.name}
+                              </button>
+                            );
+                          })}
+                        </motion.div>
+                      )}
+                    </div>
+                  );
+                }
 
                 if (item.id === "rd") {
                   return (
@@ -1323,9 +1262,8 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                         <span>R&amp;D Labs</span>
                         <KeyboardArrowDownIcon
                           sx={{ fontSize: 18 }}
-                          className={`transition-transform duration-200 ${
-                            mobileRdOpen ? "rotate-180" : ""
-                          }`}
+                          className={`transition-transform duration-200 ${mobileRdOpen ? "rotate-180" : ""
+                            }`}
                           aria-hidden="true"
                         />
                       </button>
@@ -1356,21 +1294,20 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 return (
                   <a
                     key={item.id}
-                      href={item.href}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleNavClick(item.id, item.href);
-                      }}
-                      className={`rounded-[8px] px-4 py-3 text-sm font-semibold transition-colors ${
-                        isActive
-                          ? "bg-[var(--primary-soft)] text-[#1D4ED8] dark:text-sky-300"
-                          : "text-[var(--text-secondary)] hover:bg-[var(--bg-muted)]"
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item.id, item.href);
+                    }}
+                    className={`rounded-[8px] px-4 py-3 text-sm font-semibold transition-colors ${isActive
+                        ? "bg-[var(--primary-soft)] text-[#1D4ED8] dark:text-sky-300"
+                        : "text-[var(--text-secondary)] hover:bg-[var(--bg-muted)]"
                       }`}
-                    >
-                      {item.label}
-                    </a>
-                  );
-                })}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
 
               <a
                 href="/contact"
