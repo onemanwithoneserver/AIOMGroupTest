@@ -1,149 +1,201 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import AutoAwesomeOutlinedIcon from "@mui/icons-material/AutoAwesomeOutlined";
+import { assetUrl } from "../../../components/data/siteData";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
+import {
+  PlatformEyebrowPill,
+  PlatformIconTile,
+} from "../../_shared/PlatformPrimitives";
 import { ClinicProIcon } from "../shared";
 import { aiDifferentiatorData } from "./data";
 
 export default function AiDifferentiatorDesktop() {
   const reducedMotion = useReducedMotion();
-  const [activeId, setActiveId] = useState(aiDifferentiatorData.capabilities[0].id);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
-  const active =
-    aiDifferentiatorData.capabilities.find((c) => c.id === activeId) ??
-    aiDifferentiatorData.capabilities[0];
+  useEffect(() => {
+    if (reducedMotion || isPaused) return;
+    const id = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % aiDifferentiatorData.capabilities.length);
+    }, 4500);
+    return () => window.clearInterval(id);
+  }, [reducedMotion, isPaused]);
+
+  const active = aiDifferentiatorData.capabilities[activeIdx];
+  const activeAccent = activeIdx === 0 ? "#1D4ED8" : activeIdx === 1 ? "#0F766E" : "#6D28D9";
 
   return (
     <section
       id="clinicpro-ai"
-      className="relative scroll-mt-[68px] border-b border-[#E1E9F5] bg-[#F7FAFE] py-20 dark:border-slate-800 dark:bg-[var(--bg-subtle)]"
+      className="relative scroll-mt-[68px] border-t border-[#CBD5E1]/65 bg-[var(--bg-subtle)] py-20 dark:border-slate-800/80"
     >
-      <div className="mx-auto w-full max-w-[1280px] px-[clamp(24px,3.5vw,48px)]">
+      <div
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        className="mx-auto w-full max-w-[1280px] px-[clamp(24px,3.5vw,48px)]"
+      >
         <div className="grid grid-cols-12 items-center gap-12 xl:gap-14">
-          {/* Left: Interactive Dark AI Command Preview */}
+          {/* Left: Photo-Integrated Dark AI Command Preview */}
           <div className="col-span-5">
-            <div className="platform-dark-console overflow-hidden rounded-2xl border border-[#1E3A6D] bg-[#0B1E47] p-6 text-white shadow-[0_26px_58px_-20px_rgba(11,30,71,0.52)]">
-              <div className="flex items-center justify-between border-b border-white/12 pb-4">
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className="grid h-9 w-9 place-items-center rounded-xl text-white shadow-sm"
-                    style={{ backgroundColor: active.accent }}
-                  >
-                    <ClinicProIcon name={active.icon} size={19} />
-                  </span>
-                  <div>
-                    <div className="font-display text-[15px] font-bold text-white">
-                      {active.title}
-                    </div>
-                    <div className="text-[10.5px] font-semibold text-[#5EEAD4]">
-                      {active.previewBadge}
+            <div className="overflow-hidden rounded-[14px] border border-white/15 bg-[linear-gradient(155deg,#0B2545_0%,#123C69_100%)] text-white shadow-[0_26px_60px_-20px_rgba(11,30,71,0.55)]">
+              {/* Editorial AI Copilot Photo Strip */}
+              <div className="relative aspect-[16/8] w-full overflow-hidden">
+                <img
+                  src={assetUrl("/images/clinicpro/ai-scribe.jpg")}
+                  alt="ClinicPro AI clinical documentation copilot"
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0B2545] via-[#0B2545]/45 to-transparent"
+                />
+                <div className="absolute right-5 bottom-3 left-5 flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <PlatformIconTile color={activeAccent} size="sm">
+                      <ClinicProIcon name={active.icon} size={15} />
+                    </PlatformIconTile>
+                    <div>
+                      <div className="font-display text-[14.5px] font-bold text-white">
+                        {active.title}
+                      </div>
+                      <div className="text-[10.5px] font-semibold text-[#5EEAD4]">
+                        {active.previewBadge}
+                      </div>
                     </div>
                   </div>
-                </div>
-
-                {/* Subtle animated voice / processing bars */}
-                <div className="flex items-center gap-1" aria-hidden="true">
-                  {[8, 16, 11, 20, 12].map((h, i) => (
-                    <motion.span
-                      key={i}
-                      animate={
-                        reducedMotion
-                          ? undefined
-                          : { scaleY: [0.55, 1.15, 0.65] }
-                      }
-                      transition={{
-                        duration: 1.2,
-                        delay: i * 0.14,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }}
-                      style={{ height: h }}
-                      className="w-1 rounded-full bg-[#4ADE80]"
-                    />
-                  ))}
+                  <div className="flex items-center gap-1" aria-hidden="true">
+                    {[9, 16, 11, 19, 12].map((h, i) => (
+                      <motion.span
+                        key={i}
+                        animate={
+                          reducedMotion ? undefined : { scaleY: [0.5, 1.15, 0.6] }
+                        }
+                        transition={{
+                          duration: 1.2,
+                          delay: i * 0.14,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        }}
+                        style={{ height: h }}
+                        className="w-1 rounded-full bg-[#5EEAD4]"
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              <div className="mt-5 min-h-[190px]">
+              {/* Animated Live Prompt / Output Body */}
+              <div className="p-5">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={active.id}
                     initial={reducedMotion ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-                    transition={{ duration: 0.22 }}
-                    className="space-y-3.5"
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    className="space-y-3"
                   >
-                    <div className="rounded-xl border border-white/12 bg-white/[0.06] p-4">
-                      <div className="text-[11.5px] font-semibold text-slate-300">
-                        Input
+                    <div className="rounded-[10px] border border-white/12 bg-white/[0.06] p-3.5">
+                      <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-sky-300">
+                        Input Prompt
                       </div>
-                      <p className="mt-1.5 text-[13px] leading-[1.58] text-white">
+                      <p className="mt-1 text-[12.5px] leading-relaxed text-white/95">
                         {active.previewPrompt}
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-[#4ADE80]/30 bg-[#0F766E]/25 p-4">
-                      <div className="flex items-center gap-1.5 text-[11.5px] font-semibold text-[#4ADE80]">
-                        <ClinicProIcon name="check" size={13} />
-                        <span>ClinicPro Output</span>
+                    <div className="rounded-[10px] border border-[#5EEAD4]/25 bg-[#0F766E]/20 p-3.5">
+                      <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#5EEAD4]">
+                        ClinicPro AI Output
                       </div>
-                      <p className="mt-1.5 text-[13px] leading-[1.58] text-slate-100">
+                      <p className="mt-1 text-[12.5px] leading-relaxed text-white">
                         {active.previewOutput}
                       </p>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-1 text-[11px] font-semibold text-slate-300">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#5EEAD4]" />
+                        {active.previewFooter}
+                      </span>
+                      <span className="font-mono text-[10px] text-[#5EEAD4]">
+                        0{activeIdx + 1} / 03
+                      </span>
                     </div>
                   </motion.div>
                 </AnimatePresence>
               </div>
-
-              <div className="mt-4 flex items-center justify-between border-t border-white/12 pt-3.5 text-[11px] text-slate-300">
-                <span>{active.previewFooter}</span>
-                <span className="font-bold text-[#4ADE80]">Human-in-the-Loop</span>
-              </div>
             </div>
           </div>
 
-          {/* Right: Editorial Split with Interactive Capability Rows */}
+          {/* Right: Editorial Column + Interactive 3-Card Selector */}
           <div className="col-span-7">
-            <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
-              AI-powered administration
-            </div>
-            <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-white">
-              {aiDifferentiatorData.titleLead} {aiDifferentiatorData.titleAccent}
+            <PlatformEyebrowPill
+              icon={
+                <AutoAwesomeOutlinedIcon
+                  sx={{ fontSize: 15, color: "#6D28D9" }}
+                  aria-hidden="true"
+                />
+              }
+              label={aiDifferentiatorData.eyebrow}
+            />
+            <h2 className="mt-3 font-display text-[clamp(30px,3.1vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+              {aiDifferentiatorData.titleLead}{" "}
+              <span className="bg-[linear-gradient(90deg,#1D4ED8,#0F766E)] bg-clip-text text-transparent">
+                {aiDifferentiatorData.titleAccent}
+              </span>
             </h2>
-            <p className="mt-2.5 text-[15px] leading-[1.68] text-[#475569] dark:text-slate-300">
-              {aiDifferentiatorData.subtitle}
-            </p>
 
-            <div className="mt-6 space-y-3">
-              {aiDifferentiatorData.capabilities.map((cap) => {
-                const isSelected = cap.id === active.id;
+            <div className="mt-6 space-y-3.5">
+              {aiDifferentiatorData.capabilities.map((cap, idx) => {
+                const isSelected = idx === activeIdx;
+                const accent = idx === 0 ? "#1D4ED8" : idx === 1 ? "#0F766E" : "#6D28D9";
                 return (
-                  <button
+                  <motion.button
                     key={cap.id}
                     type="button"
-                    onClick={() => setActiveId(cap.id)}
-                    onMouseEnter={() => setActiveId(cap.id)}
-                    className={`flex w-full cursor-pointer items-start gap-4 rounded-2xl border p-4 text-left transition-all ${
+                    onClick={() => setActiveIdx(idx)}
+                    onMouseEnter={() => setActiveIdx(idx)}
+                    whileHover={reducedMotion ? undefined : { x: 4 }}
+                    transition={{ type: "spring", stiffness: 360, damping: 24 }}
+                    className={`relative flex w-full cursor-pointer items-start gap-4 overflow-hidden rounded-[14px] border bg-[var(--surface-solid)] p-5 text-left transition-shadow ${
                       isSelected
-                        ? "border-[#1D4ED8] bg-white shadow-sm dark:border-sky-400 dark:bg-slate-900"
-                        : "border-[#E1E9F5] bg-white/75 hover:bg-white dark:border-slate-800 dark:bg-slate-900/60"
+                        ? "shadow-[0_18px_38px_-14px_rgba(15,23,42,0.2)]"
+                        : "shadow-[0_8px_22px_-12px_rgba(15,23,42,0.1)] hover:shadow-[0_14px_30px_-12px_rgba(15,23,42,0.16)]"
                     }`}
+                    style={{
+                      borderColor: isSelected ? accent : `${accent}35`,
+                      boxShadow: isSelected
+                        ? `0 0 0 1px ${accent}, 0 18px 36px -14px ${accent}38`
+                        : undefined,
+                    }}
                   >
-                    <span
-                      className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white shadow-xs"
-                      style={{ backgroundColor: cap.accent }}
-                    >
-                      <ClinicProIcon name={cap.icon} size={20} />
-                    </span>
-                    <div>
-                      <h3 className="font-display text-[15.5px] font-bold text-[#0F172A] dark:text-white">
-                        {cap.title}
-                      </h3>
-                      <p className="mt-1 text-[13px] leading-[1.58] text-[#475569] dark:text-slate-300">
+                    <PlatformIconTile color={accent} size="md">
+                      <ClinicProIcon name={cap.icon} size={18} />
+                    </PlatformIconTile>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="font-display text-[15.5px] font-bold text-[#0F172A] dark:text-white">
+                          {cap.title}
+                        </h3>
+                        <span
+                          className="rounded-full px-2.5 py-0.5 text-[10.5px] font-bold"
+                          style={{
+                            backgroundColor: `${accent}16`,
+                            color: accent,
+                          }}
+                        >
+                          {cap.previewBadge}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-[13px] leading-[1.6] text-[#475569] dark:text-slate-300">
                         {cap.description}
                       </p>
                     </div>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>

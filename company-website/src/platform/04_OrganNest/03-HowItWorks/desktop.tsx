@@ -1,133 +1,152 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
+import { assetUrl } from "../../../components/data/siteData";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
+import {
+  PlatformEyebrowPill,
+  PlatformIconTile,
+} from "../../_shared/PlatformPrimitives";
 import { OrganNestIcon } from "../shared";
 import { howOrganNestData } from "./data";
 
-export default function HowOrganNestDesktop() {
+const STEP_ACCENTS = ["#0F766E", "#1D4ED8", "#0369A1", "#6D28D9", "#C2410C"];
+
+export default function HowItWorksDesktop() {
   const reducedMotion = useReducedMotion();
   const [activeIdx, setActiveIdx] = useState(0);
-  const activeStep = howOrganNestData.steps[activeIdx] ?? howOrganNestData.steps[0];
+
+  const activeStep = howOrganNestData.steps[activeIdx];
+  const activeAccent = STEP_ACCENTS[activeIdx % STEP_ACCENTS.length];
+  const progressPct = ((activeIdx + 1) / howOrganNestData.steps.length) * 100;
 
   return (
     <section
       id="organnest-how"
-      className="scroll-mt-20 border-b border-[#E1E9F5] bg-white py-16 dark:border-[var(--border)] dark:bg-[var(--bg)]"
+      className="relative scroll-mt-[68px] border-t border-[#CBD5E1]/65 bg-[var(--bg)] py-20 dark:border-slate-800/80"
     >
-      <div className="mx-auto w-full max-w-[1320px] px-[clamp(24px,3.5vw,48px)]">
+      <div className="mx-auto w-full max-w-[1280px] px-[clamp(24px,3.5vw,48px)]">
         <div className="max-w-[680px]">
-          <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
-            How OrganNest works
-          </div>
-          <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+          <PlatformEyebrowPill
+            icon={
+              <LocalShippingOutlinedIcon
+                sx={{ fontSize: 15, color: "#1D4ED8" }}
+                aria-hidden="true"
+              />
+            }
+            label={howOrganNestData.eyebrow}
+          />
+          <h2 className="mt-3 font-display text-[clamp(30px,3.1vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
             {howOrganNestData.titleStart}
-            {howOrganNestData.titleAccent}
+            <span className="bg-[linear-gradient(90deg,#0F766E,#1D4ED8)] bg-clip-text text-transparent">
+              {howOrganNestData.titleAccent}
+            </span>
           </h2>
-          <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569] dark:text-[var(--text-muted)]">
-            {howOrganNestData.subtitle}
-          </p>
         </div>
 
-        {/* 5 Interactive Pipeline Cards */}
-        <div className="mt-8 grid grid-cols-5 gap-3.5">
-          {howOrganNestData.steps.map((step, idx) => {
-            const isActive = idx === activeIdx;
-            return (
-              <button
-                key={step.num}
-                type="button"
-                onClick={() => setActiveIdx(idx)}
-                className={`group relative flex cursor-pointer flex-col rounded-xl border p-4 text-left transition-all ${
-                  isActive
-                    ? "border-[#0F766E] bg-[#F7FAFE] shadow-md dark:bg-[var(--bg-soft)]"
-                    : "border-[#E1E9F5] bg-white hover:border-[#0F766E]/45 hover:bg-[#F7FAFE]/60 dark:border-[var(--border)] dark:bg-[var(--bg)]"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className="flex h-10 w-10 items-center justify-center rounded-lg text-white shadow-xs transition-transform group-hover:scale-105"
-                    style={{ backgroundColor: step.accent }}
-                  >
-                    <OrganNestIcon name={step.icon} size={19} />
-                  </span>
-                  <span
-                    className="font-mono text-[12px] font-bold"
-                    style={{ color: step.accent }}
-                  >
-                    {step.num}
-                  </span>
-                </div>
-
-                <div className="mt-3.5 font-display text-[15.5px] leading-snug font-bold text-[#0F172A] dark:text-[var(--text)]">
-                  {step.title}
-                </div>
-                <p className="mt-1.5 text-[12.5px] leading-[1.5] text-[#475569] dark:text-[var(--text-muted)]">
-                  {step.desc}
-                </p>
-
-                <div className="mt-auto pt-3">
-                  <span
-                    className="inline-block rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold"
-                    style={{
-                      backgroundColor: `${step.accent}16`,
-                      color: step.accent,
-                    }}
-                  >
-                    {step.tag}
-                  </span>
-                </div>
-
-                {idx < howOrganNestData.steps.length - 1 && (
-                  <span
-                    className="pointer-events-none absolute top-1/2 -right-3 z-10 hidden -translate-y-1/2 items-center justify-center rounded-full border border-[#E1E9F5] bg-white p-0.5 text-[#0F766E] shadow-xs xl:flex dark:border-[var(--border)] dark:bg-[var(--bg)]"
-                    aria-hidden="true"
-                  >
-                    <ArrowForwardIcon sx={{ fontSize: 13 }} />
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Active Step Inspector + Direct Connection Callout */}
-        <div className="mt-5 grid grid-cols-[1.2fr_1fr] items-stretch gap-4">
-          <AnimatePresence mode="wait">
+        {/* 5-Step Connected Progress Rail */}
+        <div className="mt-8">
+          <div className="mb-3 h-[3px] w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
             <motion.div
-              key={activeStep.num}
-              initial={reducedMotion ? false : { opacity: 0, x: -6 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, x: 6 }}
-              transition={{ duration: 0.2 }}
-              className="flex items-center gap-4 rounded-xl border border-[#E1E9F5] bg-[#F7FAFE] px-5 py-4 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
-            >
-              <span
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-sm"
-                style={{ backgroundColor: activeStep.accent }}
+              animate={{ width: `${progressPct}%` }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="h-full rounded-full"
+              style={{
+                background: `linear-gradient(90deg, #0F766E 0%, ${activeAccent} 100%)`,
+              }}
+            />
+          </div>
+
+          <div className="grid grid-cols-5 gap-3.5">
+            {howOrganNestData.steps.map((step, idx) => {
+              const accent = STEP_ACCENTS[idx % STEP_ACCENTS.length];
+              const isSelected = idx === activeIdx;
+              return (
+                <motion.button
+                  key={step.num}
+                  type="button"
+                  onClick={() => setActiveIdx(idx)}
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  whileHover={reducedMotion ? undefined : { y: -3 }}
+                  className="cursor-pointer rounded-[14px] border bg-[var(--surface-solid)] p-4 text-left transition-all"
+                  style={{
+                    borderColor: isSelected ? accent : `${accent}35`,
+                    boxShadow: isSelected
+                      ? `0 16px 34px -12px ${accent}40, 0 0 0 1px ${accent}`
+                      : "0 8px 22px -12px rgba(15,23,42,0.1)",
+                  }}
+                >
+                  <div className="flex items-center justify-between">
+                    <PlatformIconTile color={accent} size="sm">
+                      <OrganNestIcon name={step.icon} size={15} />
+                    </PlatformIconTile>
+                    <span
+                      className="rounded-full px-2 py-0.5 font-mono text-[10.5px] font-extrabold"
+                      style={{ backgroundColor: `${accent}16`, color: accent }}
+                    >
+                      {step.num}
+                    </span>
+                  </div>
+                  <div className="mt-3 font-display text-[14.5px] font-bold leading-snug text-[#0F172A] dark:text-white">
+                    {step.title}
+                  </div>
+                  <p className="mt-1 text-[12px] leading-snug text-[#475569] dark:text-slate-300">
+                    {step.desc}
+                  </p>
+                </motion.button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Synchronized Farm-to-Home Inspector */}
+        <div className="mt-6 grid grid-cols-12 items-stretch gap-6">
+          <div className="col-span-5 overflow-hidden rounded-[14px] border border-[#CBD5E1]/75 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.15)] dark:border-slate-700/80">
+            <img
+              src={assetUrl("/images/organnest/farm-delivery.jpg")}
+              alt="Direct farm-to-home fresh produce delivery"
+              loading="lazy"
+              className="h-full min-h-[210px] w-full object-cover"
+            />
+          </div>
+
+          <div
+            className="col-span-7 flex flex-col justify-between rounded-[14px] border bg-[var(--surface-solid)] p-6 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.13)]"
+            style={{ borderColor: `${activeAccent}38` }}
+          >
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeStep.num}
+                initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reducedMotion ? undefined : { opacity: 0, y: -5 }}
+                transition={{ duration: 0.2 }}
               >
-                <OrganNestIcon name={activeStep.icon} size={22} />
-              </span>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-[12px] font-bold text-[#0F766E] tabular-nums">
-                    Step {activeStep.num}:
-                  </span>
-                  <span className="font-display text-[15px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                    {activeStep.title}
-                  </span>
+                <div className="flex items-center gap-3">
+                  <PlatformIconTile color={activeAccent} size="md">
+                    <OrganNestIcon name={activeStep.icon} size={18} />
+                  </PlatformIconTile>
+                  <div>
+                    <div
+                      className="text-[11px] font-bold uppercase tracking-wider"
+                      style={{ color: activeAccent }}
+                    >
+                      {activeStep.tag}
+                    </div>
+                    <h3 className="font-display text-[18px] font-extrabold text-[#0F172A] dark:text-white">
+                      {activeStep.num} · {activeStep.title}
+                    </h3>
+                  </div>
                 </div>
-                <p className="mt-1 text-[13.5px] leading-[1.55] text-[#475569] dark:text-[var(--text-muted)]">
+                <p className="mt-3 text-[14px] leading-[1.68] text-[#334155] dark:text-slate-200">
                   {activeStep.detail}
                 </p>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+              </motion.div>
+            </AnimatePresence>
 
-          <div className="flex items-center rounded-xl border border-[#0F766E]/25 bg-[#F0FDF9] px-5 py-4 dark:border-teal-500/30 dark:bg-teal-500/10">
-            <p className="font-display text-[14px] leading-[1.5] font-bold text-[#0B2545] dark:text-white">
-              “{howOrganNestData.callout}”
-            </p>
+            <div className="mt-4 rounded-[10px] border border-[#CBD5E1]/65 bg-[var(--bg-subtle)] px-4 py-3 text-[12.5px] font-semibold text-[#0F766E] dark:border-slate-700/80 dark:text-teal-300">
+              {howOrganNestData.callout}
+            </div>
           </div>
         </div>
       </div>

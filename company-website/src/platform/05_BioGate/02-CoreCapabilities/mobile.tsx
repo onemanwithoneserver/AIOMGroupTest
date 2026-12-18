@@ -1,43 +1,63 @@
+import SensorsOutlinedIcon from "@mui/icons-material/SensorsOutlined";
+import { assetUrl } from "../../../components/data/siteData";
+import {
+  PlatformEyebrowPill,
+  PlatformIconTile,
+} from "../../_shared/PlatformPrimitives";
 import { BioGateIcon } from "../shared";
 import { coreCapabilitiesData } from "./data";
+
+const ACCENTS = ["#1D4ED8", "#0F766E", "#0369A1", "#6D28D9", "#C2410C", "#BE123C"];
 
 export default function CoreCapabilitiesMobile() {
   return (
     <section
       id="biogate-capabilities"
-      className="scroll-mt-20 border-b border-[#E1E9F5] bg-[#F7FAFE] py-12 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
+      className="relative scroll-mt-[68px] border-t border-[#CBD5E1]/65 bg-[var(--bg-subtle)] py-12 dark:border-slate-800/80"
     >
       <div className="mx-auto w-full px-5">
-        <div className="text-[11px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-          {coreCapabilitiesData.eyebrow}
-        </div>
-        <h2 className="mt-1.5 font-display text-[26px] leading-[1.14] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+        <PlatformEyebrowPill
+          compact
+          icon={<SensorsOutlinedIcon sx={{ fontSize: 14, color: "#1D4ED8" }} aria-hidden="true" />}
+          label={coreCapabilitiesData.eyebrow}
+        />
+        <h2 className="mt-2.5 font-display text-[25px] leading-[1.14] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white">
           {coreCapabilitiesData.titleStart}
-          <span className="text-[#1D4ED8]">{coreCapabilitiesData.titleAccent}</span>
+          <span className="bg-[linear-gradient(90deg,#1D4ED8,#0F766E)] bg-clip-text text-transparent">
+            {coreCapabilitiesData.titleAccent}
+          </span>
         </h2>
 
-        <div className="mt-5 space-y-3">
-          {coreCapabilitiesData.capabilities.map((cap) => (
-            <div
-              key={cap.num}
-              className="flex items-start gap-3 rounded-xl border border-[#E1E9F5] bg-white p-3.5 dark:border-[var(--border)] dark:bg-[var(--bg)]"
-            >
-              <span
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white"
-                style={{ backgroundColor: cap.accent }}
+        <img
+          src={assetUrl("/images/biogate/airport-screening.jpg")}
+          alt="BIOGATE contactless screening corridor"
+          loading="lazy"
+          className="mt-4 aspect-[16/9] w-full rounded-[14px] border border-[#CBD5E1]/75 object-cover dark:border-slate-700/80"
+        />
+
+        <div className="mt-4 space-y-2.5">
+          {coreCapabilitiesData.capabilities.map((cap, idx) => {
+            const accent = ACCENTS[idx % ACCENTS.length];
+            return (
+              <div
+                key={cap.num}
+                className="flex items-start gap-3 rounded-[14px] border bg-[var(--surface-solid)] p-3.5 shadow-xs"
+                style={{ borderColor: `${accent}38` }}
               >
-                <BioGateIcon name={cap.icon} size={16} />
-              </span>
-              <div className="min-w-0">
-                <div className="font-display text-[14.5px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                  {cap.title}
+                <PlatformIconTile color={accent} size="sm">
+                  <BioGateIcon name={cap.icon} size={14} />
+                </PlatformIconTile>
+                <div>
+                  <h3 className="font-display text-[13.5px] font-bold text-[#0F172A] dark:text-white">
+                    {cap.title}
+                  </h3>
+                  <p className="mt-0.5 text-[12px] text-[#475569] dark:text-slate-300">
+                    {cap.desc}
+                  </p>
                 </div>
-                <p className="mt-1 text-[12px] leading-snug text-[#475569] dark:text-[var(--text-muted)]">
-                  {cap.desc}
-                </p>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

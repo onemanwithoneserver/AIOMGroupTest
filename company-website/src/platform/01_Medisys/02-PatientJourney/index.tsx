@@ -8,9 +8,9 @@ import PatientJourneyMobile from "./mobile";
 const sections = [
   { id: "medisys-journey", label: "Patient Journey", accent: "#1D4ED8" },
   { id: "medisys-workflows", label: "Clinical Ops", accent: "#0F766E" },
-  { id: "medisys-ecosystem", label: "Platform Hub", accent: "#0284C7" },
-  { id: "medisys-extensions", label: "LATA & EasyDoc", accent: "#7C3AED" },
-  { id: "medisys-governance", label: "Analytics & Go-Live", accent: "#0F766E" },
+  { id: "medisys-ecosystem", label: "Platform Hub", accent: "#0369A1" },
+  { id: "medisys-extensions", label: "LATA & EasyDoc", accent: "#6D28D9" },
+  { id: "medisys-certifications", label: "Certifications", accent: "#6D28D9" },
 ] as const;
 
 export default function PatientJourney({
@@ -25,12 +25,18 @@ export default function PatientJourney({
         key={bp}
         productName="MEDISYS™"
         heroId="medisys-hero"
-        endSectionId="medisys-governance"
+        endSectionId="medisys-certifications"
         sections={sections}
         layoutId="medisysQuickNavPill"
         onNavigate={onNavigate}
       />
-      {bp === "mobile" ? <PatientJourneyMobile /> : bp === "tablet" ? <PatientJourneyTablet /> : <PatientJourneyDesktop />}
+      {bp === "mobile" ? (
+        <PatientJourneyMobile />
+      ) : bp === "tablet" ? (
+        <PatientJourneyTablet />
+      ) : (
+        <PatientJourneyDesktop />
+      )}
     </>
   );
 }

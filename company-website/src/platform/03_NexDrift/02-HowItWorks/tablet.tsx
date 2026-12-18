@@ -1,155 +1,87 @@
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import CheckIcon from "@mui/icons-material/Check";
-import CloseIcon from "@mui/icons-material/Close";
-import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
+import TimelineOutlinedIcon from "@mui/icons-material/TimelineOutlined";
+import { assetUrl } from "../../../components/data/siteData";
+import {
+  PlatformEyebrowPill,
+  PlatformIconTile,
+} from "../../_shared/PlatformPrimitives";
 import { NexDriftIcon } from "../shared";
 import { howItWorksData } from "./data";
 
+const STEP_ACCENTS = ["#1D4ED8", "#0F766E", "#0369A1", "#6D28D9", "#C2410C"];
+
 export default function HowItWorksTablet() {
-  const reducedMotion = useReducedMotion();
-  const [activeTab, setActiveTab] = useState<"flow" | "compare">("flow");
+  const [activeIdx, setActiveIdx] = useState(0);
+  const activeStep = howItWorksData.steps[activeIdx];
+  const activeAccent = STEP_ACCENTS[activeIdx % STEP_ACCENTS.length];
 
   return (
     <section
       id="nexdrift-how"
-      className="scroll-mt-20 border-b border-[#E1E9F5] bg-[#F7FAFE] py-14 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
+      className="relative scroll-mt-[72px] border-t border-[#CBD5E1]/65 bg-[var(--bg-subtle)] py-16 dark:border-slate-800/80"
     >
-      <div className="mx-auto w-full max-w-[960px] px-7">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-[540px]">
-            <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-              {howItWorksData.eyebrow}
-            </div>
-            <h2 className="mt-2 font-display text-[32px] leading-[1.12] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
-              {howItWorksData.titleStart}
-              <span className="text-[#1D4ED8]">{howItWorksData.titleAccent}</span>
-            </h2>
-          </div>
+      <div className="mx-auto max-w-[960px] px-7">
+        <PlatformEyebrowPill
+          icon={
+            <TimelineOutlinedIcon
+              sx={{ fontSize: 15, color: "#1D4ED8" }}
+              aria-hidden="true"
+            />
+          }
+          label={howItWorksData.eyebrow}
+        />
+        <h2 className="mt-3 font-display text-[32px] leading-[1.12] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white">
+          {howItWorksData.titleStart}
+          <span className="bg-[linear-gradient(90deg,#1D4ED8,#0F766E)] bg-clip-text text-transparent">
+            {howItWorksData.titleAccent}
+          </span>
+        </h2>
 
-          <div className="inline-flex rounded-full border border-[#E1E9F5] bg-white p-1 dark:border-[var(--border)] dark:bg-[var(--bg)]">
-            {[
-              { id: "flow" as const, label: "5-Step Flow", accent: "#1D4ED8" },
-              { id: "compare" as const, label: "Before & After", accent: "#0F766E" },
-            ].map((tab) => (
+        <div className="mt-6 grid grid-cols-5 gap-2.5">
+          {howItWorksData.steps.map((step, idx) => {
+            const accent = STEP_ACCENTS[idx % STEP_ACCENTS.length];
+            const isSelected = idx === activeIdx;
+            return (
               <button
-                key={tab.id}
+                key={step.num}
                 type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors ${
-                  activeTab === tab.id
-                    ? "text-white"
-                    : "text-[#475569] dark:text-[var(--text-muted)]"
-                }`}
-                style={activeTab === tab.id ? { backgroundColor: tab.accent } : undefined}
+                onClick={() => setActiveIdx(idx)}
+                className="cursor-pointer rounded-[14px] border bg-[var(--surface-solid)] p-3.5 text-left shadow-xs"
+                style={{ borderColor: isSelected ? accent : `${accent}35` }}
               >
-                {tab.label}
+                <PlatformIconTile color={accent} size="sm">
+                  <NexDriftIcon name={step.icon} size={14} />
+                </PlatformIconTile>
+                <div className="mt-2 font-display text-[13px] font-bold text-[#0F172A] dark:text-white">
+                  {step.num} · {step.title}
+                </div>
               </button>
-            ))}
+            );
+          })}
+        </div>
+
+        <div
+          className="mt-5 grid grid-cols-12 items-center gap-4 rounded-[14px] border bg-[var(--surface-solid)] p-4 shadow-xs"
+          style={{ borderColor: `${activeAccent}38` }}
+        >
+          <img
+            src={assetUrl("/images/nexdrift/datacenter-ops.jpg")}
+            alt="NexDrift sovereign infrastructure"
+            loading="lazy"
+            className="col-span-5 aspect-[16/10] w-full rounded-[10px] object-cover"
+          />
+          <div className="col-span-7">
+            <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: activeAccent }}>
+              {activeStep.tag}
+            </div>
+            <h3 className="mt-1 font-display text-[16px] font-bold text-[#0F172A] dark:text-white">
+              {activeStep.num} · {activeStep.title}
+            </h3>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#475569] dark:text-slate-300">
+              {activeStep.detail}
+            </p>
           </div>
         </div>
-
-        <div className="mt-6 grid grid-cols-3 gap-3">
-          {howItWorksData.pillars.map((pillar) => (
-            <div
-              key={pillar.title}
-              className="flex items-center gap-3 rounded-xl border border-[#E1E9F5] bg-white p-3.5 dark:border-[var(--border)] dark:bg-[var(--bg)]"
-            >
-              <span
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white"
-                style={{ backgroundColor: pillar.accent }}
-              >
-                <NexDriftIcon name={pillar.icon} size={17} />
-              </span>
-              <div className="min-w-0">
-                <div className="font-display text-[14px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                  {pillar.title}
-                </div>
-                <div className="text-[11.5px] text-[#475569] dark:text-[var(--text-muted)]">
-                  {pillar.desc}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <AnimatePresence mode="wait">
-          {activeTab === "flow" ? (
-            <motion.div
-              key="flow"
-              initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="mt-6 space-y-4"
-            >
-              <div className="grid grid-cols-2 gap-3.5">
-                {howItWorksData.steps.map((step) => (
-                  <div
-                    key={step.num}
-                    className="rounded-xl border border-[#E1E9F5] bg-white p-4 dark:border-[var(--border)] dark:bg-[var(--bg)]"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span
-                        className="flex h-9 w-9 items-center justify-center rounded-lg text-white"
-                        style={{ backgroundColor: step.accent }}
-                      >
-                        <NexDriftIcon name={step.icon} size={18} />
-                      </span>
-                      <span
-                        className="font-mono text-[12px] font-bold"
-                        style={{ color: step.accent }}
-                      >
-                        {step.num}
-                      </span>
-                    </div>
-                    <div className="mt-3 font-display text-[15px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                      {step.title}
-                    </div>
-                    <p className="mt-1 text-[12.5px] leading-relaxed text-[#475569] dark:text-[var(--text-muted)]">
-                      {step.shortDesc}
-                    </p>
-                  </div>
-                ))}
-              </div>
-              <div className="rounded-xl border border-[#1D4ED8]/25 bg-[#EEF3FD] px-5 py-3.5 text-center font-display text-[14px] font-bold text-[#0B2545] dark:bg-[#1D4ED8]/15 dark:text-white">
-                “{howItWorksData.callout}”
-              </div>
-            </motion.div>
-          ) : (
-            <motion.div
-              key="compare"
-              initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="mt-6 grid grid-cols-2 gap-3.5"
-            >
-              {howItWorksData.comparisons.map((row) => (
-                <div
-                  key={row.challenge}
-                  className="rounded-xl border border-[#E1E9F5] bg-white p-4 dark:border-[var(--border)] dark:bg-[var(--bg)]"
-                >
-                  <div className="text-[13px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                    {row.challenge}
-                  </div>
-                  <div className="mt-2 flex items-start gap-2 text-[12px] text-[#475569] dark:text-[var(--text-muted)]">
-                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#DC2626] text-white">
-                      <CloseIcon sx={{ fontSize: 11 }} />
-                    </span>
-                    <span>{row.withoutText}</span>
-                  </div>
-                  <div className="mt-2 flex items-start gap-2 text-[12.5px] font-semibold text-[#0F172A] dark:text-white">
-                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#0F766E] text-white">
-                      <CheckIcon sx={{ fontSize: 11 }} />
-                    </span>
-                    <span>{row.withText}</span>
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
     </section>
   );

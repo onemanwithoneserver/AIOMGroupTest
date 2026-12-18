@@ -1,13 +1,27 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import AccountTreeOutlinedIcon from "@mui/icons-material/AccountTreeOutlined";
+import { assetUrl } from "../../../components/data/siteData";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
+import {
+  PlatformEyebrowPill,
+  PlatformIconTile,
+  PlatformSegmentedTabs,
+} from "../../_shared/PlatformPrimitives";
 import { ClinicProIcon } from "../shared";
 import { multiBranchData } from "./data";
 
+type BranchTab = "hierarchy" | "centre";
+
+const BRANCH_TABS: readonly { id: BranchTab; label: string }[] = [
+  { id: "hierarchy", label: "Enterprise Hierarchy" },
+  { id: "centre", label: "ClinicPro at the Centre" },
+];
+
 export default function MultiBranchArchitectureDesktop() {
   const reducedMotion = useReducedMotion();
-  const [activeTab, setActiveTab] = useState<"hierarchy" | "centre">("hierarchy");
+  const [activeTab, setActiveTab] = useState<BranchTab>("hierarchy");
   const [activeNodeId, setActiveNodeId] = useState(multiBranchData.hubNodes[0].id);
 
   const activeNode =
@@ -20,60 +34,38 @@ export default function MultiBranchArchitectureDesktop() {
   return (
     <section
       id="clinicpro-multibranch"
-      className="relative scroll-mt-[68px] border-b border-[#E1E9F5] bg-white py-20 dark:border-slate-800 dark:bg-[var(--bg)]"
+      className="relative scroll-mt-[68px] border-t border-[#CBD5E1]/65 bg-[var(--bg)] py-20 dark:border-slate-800/80"
     >
       <div className="mx-auto w-full max-w-[1280px] px-[clamp(24px,3.5vw,48px)]">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-[650px]">
-            <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
-              Enterprise clinic hierarchy
-            </div>
-            <h2 className="mt-1.5 font-display text-[clamp(30px,3vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-white">
-              {multiBranchData.titleLead} {multiBranchData.titleAccent}
+            <PlatformEyebrowPill
+              icon={
+                <AccountTreeOutlinedIcon
+                  sx={{ fontSize: 15, color: "#0369A1" }}
+                  aria-hidden="true"
+                />
+              }
+              label={multiBranchData.eyebrow}
+            />
+            <h2 className="mt-3 font-display text-[clamp(30px,3.1vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+              {multiBranchData.titleLead}{" "}
+              <span className="bg-[linear-gradient(90deg,#1D4ED8,#0F766E)] bg-clip-text text-transparent">
+                {multiBranchData.titleAccent}
+              </span>
             </h2>
-            <p className="mt-2.5 text-[15px] leading-[1.65] text-[#475569] dark:text-slate-300">
-              {multiBranchData.subtitle}
-            </p>
           </div>
 
-          <div
-            role="tablist"
-            aria-label="Multi-branch architecture views"
-            className="inline-flex items-center gap-1 rounded-full border border-[#DCE7F6] bg-[#F7FAFE] p-1 dark:border-slate-800 dark:bg-slate-900"
-          >
-            {([
-              { id: "hierarchy", label: "Enterprise Hierarchy" },
-              { id: "centre", label: "ClinicPro at the Centre" },
-            ] as const).map((tab) => {
-              const isSelected = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`relative cursor-pointer rounded-full px-4 py-2 text-[12.5px] font-bold transition-colors ${
-                    isSelected
-                      ? "text-white"
-                      : "text-[#475569] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
-                  }`}
-                >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="multiBranchTabPill"
-                      transition={{ type: "spring", stiffness: 380, damping: 28 }}
-                      className="absolute inset-0 rounded-full bg-[linear-gradient(90deg,#1D4ED8_0%,#0F766E_100%)]"
-                    />
-                  )}
-                  <span className="relative z-10">{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
+          <PlatformSegmentedTabs
+            tabs={BRANCH_TABS}
+            activeId={activeTab}
+            onChange={setActiveTab}
+            layoutId="clinicProMultiTabPill"
+            ariaLabel="Multi-branch architecture views"
+          />
         </div>
 
-        <div className="mt-10">
+        <div className="mt-9">
           <AnimatePresence mode="wait">
             {activeTab === "hierarchy" ? (
               <motion.div
@@ -82,72 +74,88 @@ export default function MultiBranchArchitectureDesktop() {
                 initial={reducedMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.25 }}
+                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-6"
               >
-                {/* 6-Tier Connected Hierarchy Flow */}
-                <div className="grid grid-cols-6 items-center gap-3">
+                {/* 6-Level Connected Hierarchy Strip */}
+                <div className="flex items-center justify-between gap-2 rounded-[14px] border border-[#CBD5E1]/75 bg-[var(--bg-subtle)] p-4 dark:border-slate-700/80">
                   {multiBranchData.hierarchy.map((tier, idx) => (
-                    <motion.div
-                      key={tier.label}
-                      initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.25, delay: idx * 0.05 }}
-                      className="relative flex items-center"
-                    >
-                      <div
-                        className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-3.5 text-white shadow-sm"
-                        style={{ backgroundColor: tier.color }}
+                    <div key={tier.label} className="flex flex-1 items-center gap-2">
+                      <motion.div
+                        whileHover={reducedMotion ? undefined : { y: -2 }}
+                        className="flex flex-1 items-center gap-2.5 rounded-[10px] border bg-[var(--surface-solid)] px-3 py-2.5 shadow-xs"
+                        style={{ borderColor: `${tier.color}38` }}
                       >
-                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/18 text-white">
-                          <ClinicProIcon name={tier.icon} size={17} />
-                        </span>
-                        <span className="font-display text-[12.5px] font-bold leading-tight">
+                        <PlatformIconTile color={tier.color} size="sm">
+                          <ClinicProIcon name={tier.icon} size={14} />
+                        </PlatformIconTile>
+                        <span className="truncate font-display text-[12px] font-bold text-[#0F172A] dark:text-white">
                           {tier.label}
                         </span>
-                      </div>
+                      </motion.div>
                       {idx < multiBranchData.hierarchy.length - 1 && (
                         <ChevronRightIcon
-                          sx={{ fontSize: 18 }}
-                          className="pointer-events-none absolute top-1/2 -right-[14px] z-20 -translate-y-1/2 text-[#64748B]"
+                          sx={{ fontSize: 16 }}
+                          className="shrink-0 text-[#94A3B8]"
                           aria-hidden="true"
                         />
                       )}
-                    </motion.div>
-                  ))}
-                </div>
-
-                {/* 3 Governance Pillars */}
-                <div className="mt-7 grid grid-cols-3 gap-6">
-                  {multiBranchData.pillars.map((pillar) => (
-                    <div
-                      key={pillar.title}
-                      className="rounded-2xl border border-[#E1E9F5] bg-[#F7FAFE] p-6 dark:border-slate-800 dark:bg-slate-900/75"
-                      style={{
-                        borderTopWidth: "4px",
-                        borderTopColor: pillar.accent,
-                      }}
-                    >
-                      <div className="flex items-center gap-3">
-                        <span
-                          className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white"
-                          style={{ backgroundColor: pillar.accent }}
-                        >
-                          <ClinicProIcon name={pillar.icon} size={20} />
-                        </span>
-                        <h3 className="font-display text-[17px] font-bold text-[#0F172A] dark:text-white">
-                          {pillar.title}
-                        </h3>
-                      </div>
-                      <p className="mt-3 text-[13.5px] leading-[1.6] text-[#475569] dark:text-slate-300">
-                        {pillar.detail}
-                      </p>
                     </div>
                   ))}
                 </div>
 
-                <p className="mt-4 text-[12px] text-[#64748B] dark:text-slate-400">
-                  {multiBranchData.note}
-                </p>
+                {/* Editorial Reception Visual + 3 Governance Pillars */}
+                <div className="grid grid-cols-12 items-stretch gap-6">
+                  <div className="col-span-5 overflow-hidden rounded-[14px] border border-[#CBD5E1]/75 bg-[var(--surface-solid)] shadow-[0_14px_34px_-12px_rgba(15,23,42,0.13)] dark:border-slate-700/80">
+                    <div className="relative h-full min-h-[250px] w-full overflow-hidden">
+                      <img
+                        src={assetUrl("/images/clinicpro/multi-branch-clinic.jpg")}
+                        alt="Modern multi-branch outpatient clinic reception"
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-[#0B2545]/82 via-[#0B2545]/15 to-transparent"
+                      />
+                      <div className="absolute right-4 bottom-4 left-4 text-white">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/18 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#5EEAD4] backdrop-blur-md">
+                          Multi-Branch Sync
+                        </span>
+                        <div className="mt-1.5 font-display text-[16px] font-bold">
+                          Single Clinic to Healthcare Group
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="col-span-7 grid grid-cols-1 gap-4">
+                    {multiBranchData.pillars.map((p, idx) => {
+                      const accent = idx === 0 ? "#0F766E" : idx === 1 ? "#0369A1" : "#1D4ED8";
+                      return (
+                        <motion.div
+                          key={p.title}
+                          whileHover={reducedMotion ? undefined : { x: 4 }}
+                          transition={{ type: "spring", stiffness: 340, damping: 24 }}
+                          className="flex items-center gap-4 rounded-[14px] border bg-[var(--surface-solid)] p-5 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.12)]"
+                          style={{ borderColor: `${accent}38` }}
+                        >
+                          <PlatformIconTile color={accent} size="md">
+                            <ClinicProIcon name={p.icon} size={18} />
+                          </PlatformIconTile>
+                          <div>
+                            <h3 className="font-display text-[15.5px] font-bold text-[#0F172A] dark:text-white">
+                              {p.title}
+                            </h3>
+                            <p className="mt-0.5 text-[13px] text-[#475569] dark:text-slate-300">
+                              {p.detail}
+                            </p>
+                          </div>
+                        </motion.div>
+                      );
+                    })}
+                  </div>
+                </div>
               </motion.div>
             ) : (
               <motion.div
@@ -156,133 +164,108 @@ export default function MultiBranchArchitectureDesktop() {
                 initial={reducedMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.25 }}
-                className="rounded-2xl border border-[#E1E9F5] bg-[#F7FAFE] p-8 dark:border-slate-800 dark:bg-slate-900/75"
+                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
               >
-                <div className="relative grid grid-cols-[minmax(0,1fr)_240px_minmax(0,1fr)] items-center gap-8">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 1000 240"
-                    preserveAspectRatio="none"
-                    className="pointer-events-none absolute inset-0 h-full w-full"
-                  >
-                    {[40, 120, 200].map((y, idx) => {
-                      const lActive = activeNodeId === leftNodes[idx].id;
-                      const rActive = activeNodeId === rightNodes[idx].id;
-                      return (
-                        <g key={y}>
-                          <path
-                            d={`M355,${y} C405,${y} 415,120 445,120`}
-                            fill="none"
-                            stroke={lActive ? "#1D4ED8" : "#CBD9EC"}
-                            strokeWidth={lActive ? "2.4" : "1.4"}
-                            strokeDasharray={lActive ? "none" : "4 5"}
-                          />
-                          <path
-                            d={`M645,${y} C595,${y} 585,120 555,120`}
-                            fill="none"
-                            stroke={rActive ? "#0F766E" : "#CBD9EC"}
-                            strokeWidth={rActive ? "2.4" : "1.4"}
-                            strokeDasharray={rActive ? "none" : "4 5"}
-                          />
-                        </g>
-                      );
-                    })}
-                  </svg>
-
-                  <div className="relative z-10 space-y-3">
+                <div className="grid grid-cols-[1fr_240px_1fr] items-center gap-8">
+                  <div className="space-y-3">
                     {leftNodes.map((node) => {
-                      const isSel = activeNodeId === node.id;
+                      const isSelected = node.id === activeNodeId;
                       return (
-                        <button
+                        <motion.button
                           key={node.id}
                           type="button"
                           onMouseEnter={() => setActiveNodeId(node.id)}
                           onClick={() => setActiveNodeId(node.id)}
-                          className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left transition-all ${
-                            isSel
-                              ? "border-[#1D4ED8] bg-white shadow-sm dark:border-sky-400 dark:bg-slate-900"
-                              : "border-[#E1E9F5] bg-white/85 dark:border-slate-800 dark:bg-slate-900/70"
-                          }`}
+                          whileHover={reducedMotion ? undefined : { x: 3 }}
+                          className="flex w-full cursor-pointer items-center gap-3 rounded-[14px] border bg-[var(--surface-solid)] px-4 py-3.5 text-left transition-all"
+                          style={{
+                            borderColor: isSelected ? node.color : `${node.color}38`,
+                            boxShadow: isSelected
+                              ? `0 12px 26px -10px ${node.color}42, 0 0 0 1px ${node.color}`
+                              : "0 6px 18px -6px rgba(15,23,42,0.08)",
+                          }}
                         >
+                          <PlatformIconTile color={node.color} size="sm">
+                            <ClinicProIcon name={node.icon} size={15} />
+                          </PlatformIconTile>
                           <span className="font-display text-[14px] font-bold text-[#0F172A] dark:text-white">
                             {node.label}
                           </span>
-                          <span
-                            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-white"
-                            style={{ backgroundColor: node.color }}
-                          >
-                            <ClinicProIcon name={node.icon} size={17} />
-                          </span>
-                        </button>
+                        </motion.button>
                       );
                     })}
                   </div>
 
-                  <div className="relative z-10 flex justify-center">
-                    <div className="relative grid h-[196px] w-[196px] place-items-center rounded-full bg-[linear-gradient(135deg,#0B2545_0%,#1D4ED8_55%,#0F766E_100%)] text-center text-white shadow-[0_20px_44px_-14px_rgba(29,78,216,0.48)]">
-                      <motion.div
-                        aria-hidden="true"
-                        animate={reducedMotion ? undefined : { rotate: 360 }}
-                        transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-                        className="pointer-events-none absolute -inset-3 rounded-full border-2 border-dashed border-[#1D4ED8]/35"
-                      />
-                      <div>
-                        <div className="font-display text-[22px] font-bold tracking-tight">
-                          ClinicPro
-                        </div>
-                        <div className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#5EEAD4]">
-                          Connected Core
-                        </div>
+                  <div className="flex justify-center">
+                    <div className="relative flex h-[200px] w-[200px] flex-col items-center justify-center rounded-full border-4 border-white bg-[linear-gradient(145deg,#0B2545_0%,#1D4ED8_55%,#0F766E_100%)] text-center text-white shadow-[0_24px_56px_-14px_rgba(29,78,216,0.48)] dark:border-slate-800">
+                      <PlatformIconTile color="#0F766E" size="md">
+                        <ClinicProIcon name="hospital" size={18} />
+                      </PlatformIconTile>
+                      <div className="mt-2 font-display text-[18px] font-extrabold">
+                        ClinicPro
+                      </div>
+                      <div className="text-[11px] font-semibold text-sky-100">
+                        Unified Clinic Core
                       </div>
                     </div>
                   </div>
 
-                  <div className="relative z-10 space-y-3">
+                  <div className="space-y-3">
                     {rightNodes.map((node) => {
-                      const isSel = activeNodeId === node.id;
+                      const isSelected = node.id === activeNodeId;
                       return (
-                        <button
+                        <motion.button
                           key={node.id}
                           type="button"
                           onMouseEnter={() => setActiveNodeId(node.id)}
                           onClick={() => setActiveNodeId(node.id)}
-                          className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-4 py-3.5 text-left transition-all ${
-                            isSel
-                              ? "border-[#0F766E] bg-white shadow-sm dark:border-teal-400 dark:bg-slate-900"
-                              : "border-[#E1E9F5] bg-white/85 dark:border-slate-800 dark:bg-slate-900/70"
-                          }`}
+                          whileHover={reducedMotion ? undefined : { x: -3 }}
+                          className="flex w-full cursor-pointer items-center gap-3 rounded-[14px] border bg-[var(--surface-solid)] px-4 py-3.5 text-left transition-all"
+                          style={{
+                            borderColor: isSelected ? node.color : `${node.color}38`,
+                            boxShadow: isSelected
+                              ? `0 12px 26px -10px ${node.color}42, 0 0 0 1px ${node.color}`
+                              : "0 6px 18px -6px rgba(15,23,42,0.08)",
+                          }}
                         >
-                          <span
-                            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-white"
-                            style={{ backgroundColor: node.color }}
-                          >
-                            <ClinicProIcon name={node.icon} size={17} />
-                          </span>
+                          <PlatformIconTile color={node.color} size="sm">
+                            <ClinicProIcon name={node.icon} size={15} />
+                          </PlatformIconTile>
                           <span className="font-display text-[14px] font-bold text-[#0F172A] dark:text-white">
                             {node.label}
                           </span>
-                        </button>
+                        </motion.button>
                       );
                     })}
                   </div>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between gap-4 rounded-xl border border-[#E1E9F5] bg-white px-5 py-3.5 dark:border-slate-800 dark:bg-slate-900">
-                  <div className="flex items-center gap-3">
-                    <span
-                      className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-white"
-                      style={{ backgroundColor: activeNode.color }}
+                <div
+                  className="mt-6 rounded-[14px] border bg-[var(--surface-solid)] px-6 py-4 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.12)]"
+                  style={{ borderColor: `${activeNode.color}38` }}
+                >
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeNode.id}
+                      initial={reducedMotion ? false : { opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reducedMotion ? undefined : { opacity: 0, y: -4 }}
+                      transition={{ duration: 0.18 }}
+                      className="flex items-center gap-3"
                     >
-                      <ClinicProIcon name={activeNode.icon} size={17} />
-                    </span>
-                    <div className="text-[13.5px] text-[#334155] dark:text-slate-200">
-                      <strong className="text-[#0F172A] dark:text-white">
-                        {activeNode.label}:
-                      </strong>{" "}
-                      {activeNode.detail}
-                    </div>
-                  </div>
+                      <PlatformIconTile color={activeNode.color} size="sm">
+                        <ClinicProIcon name={activeNode.icon} size={15} />
+                      </PlatformIconTile>
+                      <div>
+                        <span className="font-display text-[14.5px] font-bold text-[#0F172A] dark:text-white">
+                          {activeNode.label}:
+                        </span>{" "}
+                        <span className="text-[13px] text-[#475569] dark:text-slate-300">
+                          {activeNode.detail}
+                        </span>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
               </motion.div>
             )}

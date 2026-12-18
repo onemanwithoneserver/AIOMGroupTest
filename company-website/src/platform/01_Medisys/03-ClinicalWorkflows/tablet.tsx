@@ -1,6 +1,9 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import MedicalServicesOutlinedIcon from "@mui/icons-material/MedicalServicesOutlined";
 import { assetUrl } from "../../../components/data/siteData";
-import { MedisysIcon } from "../shared";
+import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
+import { MedisysIconBadge, MedisysSegmentedTabs } from "../shared";
 import {
   diagnosticsData,
   specialtiesData,
@@ -9,145 +12,164 @@ import {
 
 type ClinicalTab = "specialties" | "diagnostics" | "traceability";
 
+const CLINICAL_TABS: readonly { id: ClinicalTab; label: string }[] = [
+  { id: "specialties", label: "Hospital Specialties" },
+  { id: "diagnostics", label: "Diagnostics Pipeline" },
+  { id: "traceability", label: "Lab, Pharmacy & Inventory" },
+];
+
 export default function ClinicalWorkflowsTablet() {
+  const reducedMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState<ClinicalTab>("specialties");
 
   return (
     <section
       id="medisys-workflows"
-      className="relative scroll-mt-[72px] border-b border-[#E1E9F5] bg-white py-16 dark:border-slate-800 dark:bg-[var(--bg)]"
+      className="relative scroll-mt-[72px] border-t border-[#CBD5E1]/65 bg-[var(--bg)] py-16 dark:border-slate-800/80"
     >
       <div className="mx-auto max-w-[960px] px-7">
-        <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
-          CLINICAL OPERATIONS
-        </div>
-        <h2 className="mt-2 font-display text-[32px] font-bold leading-[1.12] text-[#0F172A] dark:text-white">
-          Department Workflows,{" "}
-          <span className="text-[#1D4ED8] dark:text-sky-400">Built to Connect</span>
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-[var(--surface-solid)] px-3.5 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.1em] text-[#0F172A] shadow-xs dark:border-slate-700 dark:text-slate-100">
+          <MedicalServicesOutlinedIcon
+            sx={{ fontSize: 15, color: "#0F766E" }}
+            aria-hidden="true"
+          />
+          <span>{specialtiesData.eyebrow}</span>
+        </span>
+        <h2 className="mt-3 font-display text-[32px] font-extrabold leading-[1.12] text-[#0F172A] dark:text-white">
+          {specialtiesData.titleLead}{" "}
+          <span className="bg-[linear-gradient(90deg,#1D4ED8,#0F766E)] bg-clip-text text-transparent">
+            {specialtiesData.titleAccent}
+          </span>
         </h2>
 
-        <div className="medisys-pathway-options mt-5" role="group" aria-label="Clinical workflow views">
-          {([
-            { id: "specialties", label: "Hospital Specialties" },
-            { id: "diagnostics", label: "Diagnostics Pipeline" },
-            { id: "traceability", label: "Lab, Pharmacy & Inventory" },
-          ] as const).map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              aria-pressed={activeTab === tab.id}
-              aria-controls="medisys-clinical-content"
-              onClick={() => setActiveTab(tab.id)}
-              className="medisys-pathway-tab"
-            >
-              {tab.label}
-            </button>
-          ))}
+        <div className="mt-5">
+          <MedisysSegmentedTabs
+            tabs={CLINICAL_TABS}
+            activeId={activeTab}
+            onChange={setActiveTab}
+            layoutId="medisysClinicalTabTablet"
+            ariaLabel="Clinical workflow views"
+          />
         </div>
 
-        <div id="medisys-clinical-content" className="mt-7">
-          {activeTab === "specialties" && (
-            <div className="grid grid-cols-2 gap-4">
-              {specialtiesData.cards.map((card) => (
-                <div
-                  key={card.title}
-                  className={`rounded-2xl border p-5 ${
-                    card.highlight
-                      ? "border-transparent bg-[#0B2545] text-white"
-                      : "border-[#E1E9F5] bg-white dark:border-slate-800 dark:bg-slate-900"
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={`grid h-9 w-9 place-items-center rounded-xl text-white ${
-                        card.highlight ? "bg-[#0F766E]" : "bg-[#1D4ED8]"
-                      }`}
-                    >
-                      <MedisysIcon name={card.icon} size={18} />
-                    </span>
-                    <h3
-                      className={`font-display text-[15px] font-bold ${
-                        card.highlight ? "text-white" : "text-[#0F172A] dark:text-white"
-                      }`}
-                    >
-                      {card.title}
-                    </h3>
-                  </div>
-                  <p
-                    className={`mt-2.5 text-[12.5px] leading-[1.58] ${
-                      card.highlight ? "text-slate-200" : "text-[#475569] dark:text-slate-300"
-                    }`}
-                  >
-                    {card.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {activeTab === "diagnostics" && (
-            <div className="rounded-2xl border border-[#E1E9F5] bg-[#F7FAFE] p-6 dark:border-slate-800 dark:bg-slate-900">
-              <img
-                src={assetUrl(diagnosticsData.heroImage)}
-                alt={diagnosticsData.heroAlt}
-                loading="lazy"
-                className="aspect-[16/8] w-full rounded-xl object-cover"
-              />
-              <div className="mt-5 grid grid-cols-3 gap-3">
-                {diagnosticsData.steps.map((step, idx) => (
+        <div className="mt-7">
+          <AnimatePresence mode="wait">
+            {activeTab === "specialties" && (
+              <motion.div
+                key="specialties"
+                initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reducedMotion ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="grid grid-cols-2 gap-4"
+              >
+                {specialtiesData.cards.map((card) => (
                   <div
-                    key={step.label}
-                    className={`flex items-center gap-2.5 rounded-xl border p-3 ${
-                      step.tone === "teal"
-                        ? "border-transparent bg-[#0F766E] text-white"
-                        : "border-[#E1E9F5] bg-white text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    key={card.title}
+                    className={`rounded-[14px] p-5 ${
+                      card.highlight
+                        ? "bg-[linear-gradient(145deg,#0B2545_0%,#123C69_55%,#0F766E_100%)] text-white shadow-md"
+                        : "border bg-[var(--surface-solid)] shadow-[0_12px_30px_-12px_rgba(15,23,42,0.12)]"
                     }`}
+                    style={card.highlight ? undefined : { borderColor: `${card.accent}38` }}
                   >
-                    <span
-                      className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg text-white ${
-                        step.tone === "teal" ? "bg-[#0B2545]" : "bg-[#1D4ED8]"
+                    <div className="flex items-center gap-3">
+                      <MedisysIconBadge icon={card.icon} color={card.accent} size="sm" />
+                      <h3
+                        className={`font-display text-[15px] font-bold ${
+                          card.highlight ? "text-white" : "text-[#0F172A] dark:text-white"
+                        }`}
+                      >
+                        {card.title}
+                      </h3>
+                    </div>
+                    <p
+                      className={`mt-2.5 text-[13px] leading-relaxed ${
+                        card.highlight ? "text-sky-100/90" : "text-[#475569] dark:text-slate-300"
                       }`}
                     >
-                      <MedisysIcon name={step.icon} size={16} />
-                    </span>
-                    <span className="font-display text-[11.5px] font-bold">
-                      0{idx + 1} · {step.label}
-                    </span>
+                      {card.description}
+                    </p>
                   </div>
                 ))}
-              </div>
-            </div>
-          )}
+              </motion.div>
+            )}
 
-          {activeTab === "traceability" && (
-            <div className="grid grid-cols-3 gap-4">
-              {traceabilityData.columns.map((col) => (
-                <div
-                  key={col.num}
-                  className="rounded-2xl border border-[#E1E9F5] bg-[#F7FAFE] p-4 dark:border-slate-800 dark:bg-slate-900"
-                >
-                  <h3 className="font-display text-[15px] font-bold text-[#1D4ED8] dark:text-sky-300">
-                    {col.title}
-                  </h3>
-                  <div className="mt-3 space-y-2">
-                    {col.rows.map((r) => (
-                      <div
-                        key={r.title}
-                        className="rounded-lg border border-[#E1E9F5] bg-white p-2.5 dark:border-slate-800 dark:bg-slate-800/70"
-                      >
-                        <div className="font-display text-[12px] font-bold text-[#0F172A] dark:text-white">
-                          {r.title}
+            {activeTab === "diagnostics" && (
+              <motion.div
+                key="diagnostics"
+                initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reducedMotion ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="rounded-[14px] bg-[var(--bg-subtle)] p-6"
+              >
+                <img
+                  src={assetUrl(diagnosticsData.heroImage)}
+                  alt={diagnosticsData.heroAlt}
+                  loading="lazy"
+                  className="aspect-[16/8] w-full rounded-[10px] object-cover shadow-xs"
+                />
+                <div className="mt-5 grid grid-cols-3 gap-3">
+                  {diagnosticsData.steps.map((step, idx) => (
+                    <div
+                      key={step.label}
+                      className="flex items-center gap-2.5 rounded-[10px] bg-[var(--surface-solid)] p-3 shadow-xs"
+                    >
+                      <MedisysIconBadge icon={step.icon} color={step.accent} size="sm" />
+                      <div className="min-w-0">
+                        <div className="font-mono text-[10px] font-bold" style={{ color: step.accent }}>
+                          0{idx + 1}
                         </div>
-                        <div className="text-[11px] text-[#475569] dark:text-slate-300">
-                          {r.detail}
+                        <div className="truncate font-display text-[12px] font-bold text-[#0F172A] dark:text-white">
+                          {step.label}
                         </div>
                       </div>
-                    ))}
-                  </div>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          )}
+              </motion.div>
+            )}
+
+            {activeTab === "traceability" && (
+              <motion.div
+                key="traceability"
+                initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reducedMotion ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="grid grid-cols-3 gap-4"
+              >
+                {traceabilityData.columns.map((col) => (
+                  <div
+                    key={col.num}
+                    className="rounded-[14px] border bg-[var(--surface-solid)] p-4 shadow-[0_12px_30px_-12px_rgba(15,23,42,0.12)]"
+                    style={{ borderColor: `${col.accent}38` }}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <MedisysIconBadge icon={col.icon} color={col.accent} size="sm" />
+                      <div>
+                        <div className="font-display text-[15px] font-bold text-[#0F172A] dark:text-white">
+                          {col.title}
+                        </div>
+                        <div className="text-[11px] text-[#64748B] dark:text-slate-400">
+                          {col.subtitle}
+                        </div>
+                      </div>
+                    </div>
+                    <ul className="mt-3.5 space-y-2 border-t border-[var(--border)] pt-3">
+                      {col.rows.map((r) => (
+                        <li key={r.title} className="text-[12px]">
+                          <div className="font-bold text-[#0F172A] dark:text-white">{r.title}</div>
+                          <div className="text-[11px] text-[#64748B] dark:text-slate-400">{r.detail}</div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </section>

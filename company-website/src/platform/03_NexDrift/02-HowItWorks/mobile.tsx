@@ -1,106 +1,69 @@
-import { useState } from "react";
-import CheckIcon from "@mui/icons-material/Check";
-import CloseIcon from "@mui/icons-material/Close";
+import TimelineOutlinedIcon from "@mui/icons-material/TimelineOutlined";
+import { assetUrl } from "../../../components/data/siteData";
+import {
+  PlatformEyebrowPill,
+  PlatformIconTile,
+} from "../../_shared/PlatformPrimitives";
 import { NexDriftIcon } from "../shared";
 import { howItWorksData } from "./data";
 
-export default function HowItWorksMobile() {
-  const [activeTab, setActiveTab] = useState<"flow" | "compare">("flow");
+const STEP_ACCENTS = ["#1D4ED8", "#0F766E", "#0369A1", "#6D28D9", "#C2410C"];
 
+export default function HowItWorksMobile() {
   return (
     <section
       id="nexdrift-how"
-      className="scroll-mt-20 border-b border-[#E1E9F5] bg-[#F7FAFE] py-12 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
+      className="relative scroll-mt-[68px] border-t border-[#CBD5E1]/65 bg-[var(--bg-subtle)] py-12 dark:border-slate-800/80"
     >
       <div className="mx-auto w-full px-5">
-        <div className="text-[11px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-          {howItWorksData.eyebrow}
-        </div>
-        <h2 className="mt-1.5 font-display text-[26px] leading-[1.14] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+        <PlatformEyebrowPill
+          compact
+          icon={
+            <TimelineOutlinedIcon
+              sx={{ fontSize: 14, color: "#1D4ED8" }}
+              aria-hidden="true"
+            />
+          }
+          label={howItWorksData.eyebrow}
+        />
+        <h2 className="mt-2.5 font-display text-[25px] leading-[1.14] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white">
           {howItWorksData.titleStart}
-          <span className="text-[#1D4ED8]">{howItWorksData.titleAccent}</span>
+          <span className="bg-[linear-gradient(90deg,#1D4ED8,#0F766E)] bg-clip-text text-transparent">
+            {howItWorksData.titleAccent}
+          </span>
         </h2>
 
-        <div className="mt-4 grid grid-cols-2 gap-1.5 rounded-full border border-[#E1E9F5] bg-white p-1 dark:border-[var(--border)] dark:bg-[var(--bg)]">
-          <button
-            type="button"
-            onClick={() => setActiveTab("flow")}
-            className={`rounded-full py-2 text-[12px] font-semibold ${
-              activeTab === "flow"
-                ? "bg-[#1D4ED8] text-white"
-                : "text-[#475569] dark:text-[var(--text-muted)]"
-            }`}
-          >
-            5-Step Flow
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("compare")}
-            className={`rounded-full py-2 text-[12px] font-semibold ${
-              activeTab === "compare"
-                ? "bg-[#0F766E] text-white"
-                : "text-[#475569] dark:text-[var(--text-muted)]"
-            }`}
-          >
-            Before & After
-          </button>
-        </div>
+        <img
+          src={assetUrl("/images/nexdrift/datacenter-ops.jpg")}
+          alt="NexDrift sovereign infrastructure"
+          loading="lazy"
+          className="mt-4 aspect-[16/9] w-full rounded-[14px] border border-[#CBD5E1]/75 object-cover dark:border-slate-700/80"
+        />
 
-        {activeTab === "flow" ? (
-          <div className="mt-5 space-y-3">
-            {howItWorksData.steps.map((step) => (
+        <div className="mt-4 space-y-2.5">
+          {howItWorksData.steps.map((step, idx) => {
+            const accent = STEP_ACCENTS[idx % STEP_ACCENTS.length];
+            return (
               <div
                 key={step.num}
-                className="flex items-start gap-3 rounded-xl border border-[#E1E9F5] bg-white p-3.5 dark:border-[var(--border)] dark:bg-[var(--bg)]"
+                className="flex items-start gap-3 rounded-[14px] border bg-[var(--surface-solid)] p-3.5 shadow-xs"
+                style={{ borderColor: `${accent}38` }}
               >
-                <span
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white"
-                  style={{ backgroundColor: step.accent }}
-                >
-                  <NexDriftIcon name={step.icon} size={17} />
-                </span>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-[11px] font-bold text-[#0F766E]">
-                      {step.num}
-                    </span>
-                    <span className="font-display text-[14.5px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                      {step.title}
-                    </span>
+                <PlatformIconTile color={accent} size="sm">
+                  <NexDriftIcon name={step.icon} size={14} />
+                </PlatformIconTile>
+                <div>
+                  <div className="font-display text-[13.5px] font-bold text-[#0F172A] dark:text-white">
+                    {step.num} · {step.title}
                   </div>
-                  <p className="mt-1 text-[12.5px] leading-snug text-[#475569] dark:text-[var(--text-muted)]">
+                  <p className="mt-0.5 text-[12px] text-[#475569] dark:text-slate-300">
                     {step.shortDesc}
                   </p>
                 </div>
               </div>
-            ))}
-          </div>
-        ) : (
-          <div className="mt-5 space-y-3">
-            {howItWorksData.comparisons.map((row) => (
-              <div
-                key={row.challenge}
-                className="rounded-xl border border-[#E1E9F5] bg-white p-3.5 dark:border-[var(--border)] dark:bg-[var(--bg)]"
-              >
-                <div className="text-[13px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                  {row.challenge}
-                </div>
-                <div className="mt-2 flex items-start gap-2 text-[12px] text-[#475569] dark:text-[var(--text-muted)]">
-                  <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#DC2626] text-white">
-                    <CloseIcon sx={{ fontSize: 11 }} />
-                  </span>
-                  <span>{row.withoutText}</span>
-                </div>
-                <div className="mt-1.5 flex items-start gap-2 text-[12px] font-semibold text-[#0F172A] dark:text-white">
-                  <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#0F766E] text-white">
-                    <CheckIcon sx={{ fontSize: 11 }} />
-                  </span>
-                  <span>{row.withText}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+            );
+          })}
+        </div>
       </div>
     </section>
   );

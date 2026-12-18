@@ -1,126 +1,107 @@
 import { useState } from "react";
+import DnsOutlinedIcon from "@mui/icons-material/DnsOutlined";
+import {
+  PlatformEyebrowPill,
+  PlatformIconTile,
+  PlatformSegmentedTabs,
+} from "../../_shared/PlatformPrimitives";
 import { NexDriftIcon } from "../shared";
 import { estateModulesData } from "./data";
 
+type EstateTab = "domains" | "workspaces";
+
+const ESTATE_TABS: readonly { id: EstateTab; label: string }[] = [
+  { id: "domains", label: "Estate Coverage" },
+  { id: "workspaces", label: "Workspaces" },
+];
+
+const CARD_ACCENTS = ["#1D4ED8", "#0F766E", "#0369A1", "#6D28D9", "#C2410C", "#BE123C", "#1D4ED8", "#0F766E"];
+
 export default function EstateModulesTablet() {
-  const [activeTab, setActiveTab] = useState<"coverage" | "workspaces">("coverage");
+  const [activeTab, setActiveTab] = useState<EstateTab>("domains");
 
   return (
     <section
       id="nexdrift-estate"
-      className="scroll-mt-20 border-b border-[#E1E9F5] bg-white py-14 dark:border-[var(--border)] dark:bg-[var(--bg)]"
+      className="relative scroll-mt-[72px] border-t border-[#CBD5E1]/65 bg-[var(--bg)] py-16 dark:border-slate-800/80"
     >
-      <div className="mx-auto w-full max-w-[960px] px-7">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-[540px]">
-            <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-              {estateModulesData.eyebrow}
-            </div>
-            <h2 className="mt-2 font-display text-[32px] leading-[1.12] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
-              {estateModulesData.titleStart}
-              <span className="text-[#1D4ED8]">{estateModulesData.titleAccent}</span>
-            </h2>
-          </div>
+      <div className="mx-auto max-w-[960px] px-7">
+        <PlatformEyebrowPill
+          icon={<DnsOutlinedIcon sx={{ fontSize: 15, color: "#0F766E" }} aria-hidden="true" />}
+          label={estateModulesData.eyebrow}
+        />
+        <h2 className="mt-3 font-display text-[32px] leading-[1.12] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white">
+          {estateModulesData.titleStart}
+          <span className="bg-[linear-gradient(90deg,#1D4ED8,#0F766E)] bg-clip-text text-transparent">
+            {estateModulesData.titleAccent}
+          </span>
+        </h2>
 
-          <div className="inline-flex rounded-full border border-[#E1E9F5] bg-[#F7FAFE] p-1 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]">
-            {[
-              { id: "coverage" as const, label: "Estate Coverage", accent: "#1D4ED8" },
-              { id: "workspaces" as const, label: "Eight Workspaces", accent: "#0F766E" },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold ${
-                  activeTab === tab.id
-                    ? "text-white"
-                    : "text-[#475569] dark:text-[var(--text-muted)]"
-                }`}
-                style={activeTab === tab.id ? { backgroundColor: tab.accent } : undefined}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+        <div className="mt-5">
+          <PlatformSegmentedTabs
+            tabs={ESTATE_TABS}
+            activeId={activeTab}
+            onChange={setActiveTab}
+            layoutId="nexDriftEstateTabTablet"
+            ariaLabel="Estate coverage and workspaces"
+            compact
+          />
         </div>
 
-        {activeTab === "coverage" ? (
-          <div className="mt-6 space-y-4">
-            <div className="grid grid-cols-3 gap-3">
-              {estateModulesData.stats.map((stat) => (
-                <div
-                  key={stat.value}
-                  className="rounded-xl border border-[#E1E9F5] bg-[#F7FAFE] p-4 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
-                >
+        <div className="mt-6 grid grid-cols-2 gap-3.5">
+          {activeTab === "domains"
+            ? estateModulesData.domains.map((dom, idx) => {
+                const accent = CARD_ACCENTS[idx % CARD_ACCENTS.length];
+                return (
                   <div
-                    className="font-display text-[32px] leading-none font-bold"
-                    style={{ color: stat.accent }}
+                    key={dom.title}
+                    className="rounded-[14px] border bg-[var(--surface-solid)] p-4 shadow-xs"
+                    style={{ borderColor: `${accent}38` }}
                   >
-                    {stat.value}
-                  </div>
-                  <p className="mt-1.5 text-[12px] text-[#475569] dark:text-[var(--text-muted)]">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-2 gap-3.5">
-              {estateModulesData.domains.map((domain) => (
-                <div
-                  key={domain.title}
-                  className="flex items-start gap-3 rounded-xl border border-[#E1E9F5] bg-white p-4 dark:border-[var(--border)] dark:bg-[var(--bg)]"
-                >
-                  <span
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white"
-                    style={{ backgroundColor: domain.accent }}
-                  >
-                    <NexDriftIcon name={domain.icon} size={18} />
-                  </span>
-                  <div className="min-w-0">
-                    <div className="font-display text-[14.5px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                      {domain.title}
+                    <div className="flex items-center gap-2.5">
+                      <PlatformIconTile color={accent} size="sm">
+                        <NexDriftIcon name={dom.icon} size={14} />
+                      </PlatformIconTile>
+                      <div className="font-display text-[14px] font-bold text-[#0F172A] dark:text-white">
+                        {dom.title}
+                      </div>
                     </div>
-                    <p className="mt-1 text-[12px] leading-relaxed text-[#475569] dark:text-[var(--text-muted)]">
-                      {domain.items.join(" · ")}
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {dom.items.map((item) => (
+                        <span
+                          key={item}
+                          className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] font-semibold text-[#334155] dark:text-slate-200"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })
+            : estateModulesData.workspaces.map((ws, idx) => {
+                const accent = CARD_ACCENTS[idx % CARD_ACCENTS.length];
+                return (
+                  <div
+                    key={ws.title}
+                    className="rounded-[14px] border bg-[var(--surface-solid)] p-4 shadow-xs"
+                    style={{ borderColor: `${accent}38` }}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <PlatformIconTile color={accent} size="sm">
+                        <NexDriftIcon name={ws.icon} size={14} />
+                      </PlatformIconTile>
+                      <div className="font-display text-[14px] font-bold text-[#0F172A] dark:text-white">
+                        {ws.title}
+                      </div>
+                    </div>
+                    <p className="mt-2 text-[12px] text-[#475569] dark:text-slate-300">
+                      {ws.bullets.join(" · ")}
                     </p>
                   </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <div className="mt-6 grid grid-cols-2 gap-3.5">
-            {estateModulesData.workspaces.map((ws) => (
-              <div
-                key={ws.title}
-                className="rounded-xl border border-[#E1E9F5] bg-[#F7FAFE]/75 p-4 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
-              >
-                <div className="flex items-center gap-3">
-                  <span
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white"
-                    style={{ backgroundColor: ws.accent }}
-                  >
-                    <NexDriftIcon name={ws.icon} size={18} />
-                  </span>
-                  <div className="font-display text-[15px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                    {ws.title}
-                  </div>
-                </div>
-                <ul className="mt-2.5 space-y-1">
-                  {ws.bullets.map((b) => (
-                    <li
-                      key={b}
-                      className="text-[12.5px] text-[#475569] dark:text-[var(--text-muted)]"
-                    >
-                      • {b}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        )}
+                );
+              })}
+        </div>
       </div>
     </section>
   );

@@ -1,72 +1,81 @@
 import { useState } from "react";
+import AgricultureOutlinedIcon from "@mui/icons-material/AgricultureOutlined";
+import { assetUrl } from "../../../components/data/siteData";
+import {
+  PlatformEyebrowPill,
+  PlatformIconTile,
+  PlatformSegmentedTabs,
+} from "../../_shared/PlatformPrimitives";
 import { OrganNestIcon } from "../shared";
 import { ecosystemData } from "./data";
 
+type RoleTab = "farmers" | "consumers";
+
+const ROLE_TABS: readonly { id: RoleTab; label: string; accent: string }[] = [
+  { id: "farmers", label: "Farmers", accent: "#0F766E" },
+  { id: "consumers", label: "Consumers", accent: "#1D4ED8" },
+];
+
 export default function EcosystemMobile() {
-  const [role, setRole] = useState<"farmers" | "consumers">("farmers");
-  const list =
-    role === "farmers"
-      ? ecosystemData.farmerCapabilities
-      : ecosystemData.consumerCapabilities;
-  const accent = role === "farmers" ? "#0F766E" : "#1D4ED8";
+  const [role, setRole] = useState<RoleTab>("farmers");
+  const isFarmers = role === "farmers";
+  const accent = isFarmers ? "#0F766E" : "#1D4ED8";
+  const items = isFarmers ? ecosystemData.farmerCapabilities : ecosystemData.consumerCapabilities;
+  const photo = isFarmers ? "/images/organnest/fresh-harvest.jpg" : "/images/organnest/farm-produce.jpg";
 
   return (
     <section
       id="organnest-ecosystem"
-      className="scroll-mt-20 border-b border-[#E1E9F5] bg-[#F7FAFE] py-12 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
+      className="relative scroll-mt-[68px] border-t border-[#CBD5E1]/65 bg-[var(--bg-subtle)] py-12 dark:border-slate-800/80"
     >
       <div className="mx-auto w-full px-5">
-        <div className="text-[11px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-          {ecosystemData.eyebrow}
-        </div>
-        <h2 className="mt-1.5 font-display text-[26px] leading-[1.14] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+        <PlatformEyebrowPill
+          compact
+          icon={<AgricultureOutlinedIcon sx={{ fontSize: 14, color: "#0F766E" }} aria-hidden="true" />}
+          label={ecosystemData.eyebrow}
+        />
+        <h2 className="mt-2.5 font-display text-[25px] leading-[1.14] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white">
           {ecosystemData.titleStart}
-          <span className="text-[#1D4ED8]">{ecosystemData.titleAccent}</span>
+          <span className="bg-[linear-gradient(90deg,#0F766E,#1D4ED8)] bg-clip-text text-transparent">
+            {ecosystemData.titleAccent}
+          </span>
         </h2>
 
-        <div className="mt-4 grid grid-cols-2 gap-1 rounded-full border border-[#E1E9F5] bg-white p-1 dark:border-[var(--border)] dark:bg-[var(--bg)]">
-          <button
-            type="button"
-            onClick={() => setRole("farmers")}
-            className={`rounded-full py-2 text-[12px] font-semibold ${
-              role === "farmers"
-                ? "bg-[#0F766E] text-white"
-                : "text-[#475569] dark:text-[var(--text-muted)]"
-            }`}
-          >
-            For Farmers
-          </button>
-          <button
-            type="button"
-            onClick={() => setRole("consumers")}
-            className={`rounded-full py-2 text-[12px] font-semibold ${
-              role === "consumers"
-                ? "bg-[#1D4ED8] text-white"
-                : "text-[#475569] dark:text-[var(--text-muted)]"
-            }`}
-          >
-            For Consumers
-          </button>
+        <div className="mt-4">
+          <PlatformSegmentedTabs
+            tabs={ROLE_TABS}
+            activeId={role}
+            onChange={setRole}
+            layoutId="organNestRoleTabMobile"
+            ariaLabel="OrganNest audience views"
+            compact
+          />
         </div>
 
+        <img
+          src={assetUrl(photo)}
+          alt={isFarmers ? ecosystemData.farmersTitle : ecosystemData.consumersTitle}
+          loading="lazy"
+          className="mt-4 aspect-[16/9] w-full rounded-[14px] border object-cover"
+          style={{ borderColor: `${accent}38` }}
+        />
+
         <div className="mt-4 space-y-2.5">
-          {list.map((cap) => (
+          {items.map((item) => (
             <div
-              key={cap.title}
-              className="flex items-start gap-3 rounded-xl border border-[#E1E9F5] bg-white p-3.5 dark:border-[var(--border)] dark:bg-[var(--bg)]"
+              key={item.title}
+              className="flex items-start gap-3 rounded-[14px] border bg-[var(--surface-solid)] p-3.5 shadow-xs"
+              style={{ borderColor: `${accent}38` }}
             >
-              <span
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white"
-                style={{ backgroundColor: accent }}
-              >
-                <OrganNestIcon name={cap.icon} size={16} />
-              </span>
+              <PlatformIconTile color={accent} size="sm">
+                <OrganNestIcon name={item.icon} size={14} />
+              </PlatformIconTile>
               <div>
-                <div className="font-display text-[14px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                  {cap.title}
+                <div className="font-display text-[13.5px] font-bold text-[#0F172A] dark:text-white">
+                  {item.title}
                 </div>
-                <p className="mt-0.5 text-[12px] text-[#475569] dark:text-[var(--text-muted)]">
-                  {cap.desc}
+                <p className="mt-0.5 text-[12px] text-[#475569] dark:text-slate-300">
+                  {item.desc}
                 </p>
               </div>
             </div>

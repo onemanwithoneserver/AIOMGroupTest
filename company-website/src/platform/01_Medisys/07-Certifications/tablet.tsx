@@ -1,5 +1,6 @@
+import { motion } from "motion/react";
 import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
-import ScrollReveal from "../../../components/animations/ScrollReveal";
+import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
 import { MedisysCertificationCard } from "../shared";
 import {
   medisysCertificationsHeader,
@@ -7,47 +8,55 @@ import {
 } from "./data";
 
 export default function MedisysCertificationsTablet() {
+  const reducedMotion = useReducedMotion();
+
   return (
     <section
       id="medisys-certifications"
-      className="relative scroll-mt-[72px] border-b border-[var(--border)] bg-[var(--bg)] py-16"
+      className="relative scroll-mt-[72px] border-t border-[#CBD5E1]/65 bg-[var(--bg-subtle)] py-16 dark:border-slate-800/80"
     >
       <div className="mx-auto max-w-[960px] px-7">
-        <ScrollReveal>
-          <div className="inline-flex items-center gap-2 rounded-full bg-[var(--surface-solid)] px-3.5 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.09em] text-[#0F172A] shadow-xs dark:text-slate-100">
-            <VerifiedUserOutlinedIcon
-              sx={{ fontSize: 15, color: "#0D9488" }}
-              aria-hidden="true"
-            />
-            <span>{medisysCertificationsHeader.badge}</span>
-          </div>
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1]/70 bg-[var(--surface-solid)] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#0F172A] shadow-xs dark:border-slate-700 dark:text-slate-100">
+          <VerifiedUserOutlinedIcon
+            sx={{ fontSize: 15, color: "#0F766E" }}
+            aria-hidden="true"
+          />
+          <span>{medisysCertificationsHeader.badge}</span>
+        </div>
 
-          <h2 className="mt-3.5 font-display text-[32px] font-bold leading-[1.12] text-[#0F172A] dark:text-white">
-            {medisysCertificationsHeader.headlineLead}{" "}
-            <span className="bg-[linear-gradient(90deg,#1D4ED8,#0D9488)] bg-clip-text text-transparent">
-              {medisysCertificationsHeader.headlineAccent}
-            </span>
-          </h2>
+        <h2 className="mt-3 font-display text-[32px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#0F172A] dark:text-white">
+          {medisysCertificationsHeader.headlineLead}{" "}
+          <span className="bg-[linear-gradient(90deg,#1D4ED8,#0F766E)] bg-clip-text text-transparent">
+            {medisysCertificationsHeader.headlineAccent}
+          </span>
+        </h2>
 
-          <p className="mt-2.5 text-[14.5px] leading-[1.65] text-[#475569] dark:text-slate-300">
-            {medisysCertificationsHeader.subtitle}
-          </p>
-
-          <div className="mt-4 flex flex-wrap gap-2">
-            {medisysCertificationsHeader.summaryPills.map((pill) => (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {medisysCertificationsHeader.summaryPills.map((pill) => (
+            <span
+              key={pill.label}
+              className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full bg-[var(--surface-solid)] px-3.5 text-[12px] font-bold text-[#0F172A] shadow-xs ring-1 ring-slate-200/70 dark:text-slate-100 dark:ring-slate-800"
+            >
               <span
-                key={pill}
-                className="inline-flex min-h-[32px] items-center rounded-full bg-[var(--surface-solid)] px-3.5 text-[12px] font-bold text-[#0F766E] shadow-xs dark:text-teal-300"
-              >
-                {pill}
-              </span>
-            ))}
-          </div>
-        </ScrollReveal>
+                className="h-2 w-2 rounded-full"
+                style={{ backgroundColor: pill.accent }}
+              />
+              {pill.label}
+            </span>
+          ))}
+        </div>
 
         <div className="mt-7 grid grid-cols-2 gap-5">
-          {medisysCertificationsList.map((cert) => (
-            <MedisysCertificationCard key={cert.id} cert={cert} />
+          {medisysCertificationsList.map((cert, idx) => (
+            <motion.div
+              key={cert.id}
+              initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.36, delay: idx * 0.06 }}
+            >
+              <MedisysCertificationCard cert={cert} />
+            </motion.div>
           ))}
         </div>
       </div>

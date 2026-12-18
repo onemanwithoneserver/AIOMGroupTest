@@ -4,13 +4,15 @@ export interface SpecialtyCard {
   title: string;
   description: string;
   icon: MedisysIconKey;
+  accent: string;
   highlight?: boolean;
 }
 
 export interface DiagnosticStep {
   label: string;
+  detail: string;
   icon: MedisysIconKey;
-  tone: "navy" | "blue" | "teal";
+  accent: string;
 }
 
 export interface TraceabilityRow {
@@ -26,70 +28,77 @@ export interface TraceabilityColumn {
   subtitle: string;
   icon: MedisysIconKey;
   image: string;
-  headerGradient: string;
-  badgeBg: string;
+  accent: string;
   rows: TraceabilityRow[];
 }
 
 export const specialtiesData = {
   eyebrow: "CLINICAL OPERATIONS",
-  titleLead: "Configurable Workflows for",
-  titleAccent: "Hospital Specialties",
+  titleLead: "Department Workflows,",
+  titleAccent: "Built to Connect",
   subtitle:
-    "Specialized clinical workflows tailored to each department, within a unified platform.",
+    "Specialty modules, diagnostic pipelines, and pharmacy traceability running off a single real-time clinical backbone.",
   cards: [
     {
       title: "Cardiology",
       description:
         "Consult, ECG/echo and lab orders tracked to results; cardiac admissions linked to ICU notes.",
       icon: "heart",
+      accent: "#BE123C",
     },
     {
       title: "Critical Care",
       description:
-        "ICU nursing charts, medication administration and handovers in one patient timeline.",
+        "ICU nursing charts, medication administration and handovers in one live patient timeline.",
       icon: "monitor",
+      accent: "#1D4ED8",
     },
     {
-      title: "Neurology & Neurosurgery",
+      title: "Neurology & Surgery",
       description:
         "Specialist referrals, imaging requests and post-op neuro observations on a shared record.",
       icon: "brain",
+      accent: "#6D28D9",
     },
     {
       title: "Obstetrics & Gynecology",
       description:
         "Antenatal visits, delivery admission and newborn registration linked to the mother's record.",
       icon: "maternity",
+      accent: "#0F766E",
     },
     {
-      title: "Orthopedics & Surgery",
+      title: "Orthopedics & OT",
       description:
         "Pre-op checks, theatre scheduling, implant/consumable capture and post-op follow-up.",
       icon: "ortho",
+      accent: "#C2410C",
     },
     {
-      title: "Emergency",
+      title: "Emergency & Trauma",
       description:
         "Fast registration, triage level, escalation to ICU/theatre, charges captured at point of care.",
       icon: "emergency",
+      accent: "#BE123C",
     },
     {
       title: "Lab & Radiology",
       description:
-        "Electronic orders, sample/study status and results returned to the ordering clinician.",
+        "Electronic orders, sample/study status and verified results returned directly to the clinician.",
       icon: "lab",
+      accent: "#0369A1",
     },
     {
       title: "One record, every role",
       description:
-        "Doctors, nurses, lab, radiology, pharmacy and billing teams see the same current patient information, with access by role.",
+        "Doctors, nurses, lab, radiology, pharmacy and billing teams see the same live patient record — governed by role.",
       icon: "storage",
+      accent: "#0F766E",
       highlight: true,
     },
   ] satisfies SpecialtyCard[],
   footerNote:
-    "WORKFLOW EXAMPLES — SPECIALTY-SPECIFIC CLINICAL FUNCTIONALITY TO BE VALIDATED IN DISCOVERY",
+    "Workflow examples — specialty-specific clinical functionality is validated during hospital discovery.",
 };
 
 export const diagnosticsData = {
@@ -97,23 +106,53 @@ export const diagnosticsData = {
   titleLead: "Connecting Diagnostic Workflows to",
   titleAccent: "Clinical Care",
   subtitle:
-    "From test request to verified result — with visibility across the patient journey.",
+    "From electronic clinician order to barcode tracking, analyzer results, and bedside reporting in one continuous loop.",
   heroImage: "/images/medisys/lab-diagnostics.jpg",
   heroAlt: "Modern hospital diagnostic laboratory with automated analyzers and clinical monitors",
   steps: [
-    { label: "TEST ORDER", icon: "document", tone: "navy" },
-    { label: "SAMPLE", icon: "science", tone: "blue" },
-    { label: "PROCESSING", icon: "settings", tone: "navy" },
-    { label: "VERIFICATION", icon: "audit", tone: "navy" },
-    { label: "REPORT", icon: "reports", tone: "navy" },
-    { label: "CLINICAL REVIEW", icon: "doctor", tone: "teal" },
+    {
+      label: "Test Order",
+      detail: "Ordered electronically from OPD, IPD, or ER encounters.",
+      icon: "document",
+      accent: "#1D4ED8",
+    },
+    {
+      label: "Sample Intake",
+      detail: "Barcode-labelled specimen collection & chain of custody.",
+      icon: "science",
+      accent: "#0369A1",
+    },
+    {
+      label: "Processing",
+      detail: "Automated analyzer queue with real-time run status.",
+      icon: "settings",
+      accent: "#6D28D9",
+    },
+    {
+      label: "Verification",
+      detail: "Pathologist / radiologist sign-off & critical-value flags.",
+      icon: "audit",
+      accent: "#C2410C",
+    },
+    {
+      label: "Report Dispatch",
+      detail: "Structured report published instantly to patient EMR.",
+      icon: "reports",
+      accent: "#1D4ED8",
+    },
+    {
+      label: "Clinical Review",
+      detail: "Ordering physician reviews results & updates treatment.",
+      icon: "doctor",
+      accent: "#0F766E",
+    },
   ] satisfies DiagnosticStep[],
   footerTags: [
-    "Test ordering",
-    "Sample tracking",
-    "Result entry",
-    "Reporting",
-    "Configured hospital integration",
+    "Electronic ordering",
+    "Barcode tracking",
+    "Analyzer interfacing",
+    "Critical alerts",
+    "Instant EMR publish",
   ],
 };
 
@@ -130,33 +169,31 @@ export const traceabilityData = {
       subtitle: "From Test Order to Result",
       icon: "lab",
       image: "/images/medisys/lab-diagnostics.jpg",
-      headerGradient:
-        "linear-gradient(110deg, rgba(0,112,210,0.94) 0%, rgba(11,76,158,0.82) 60%, rgba(11,30,71,0.52) 100%)",
-      badgeBg: "#0B1E47",
+      accent: "#1D4ED8",
       rows: [
         {
           title: "Doctor's electronic order",
-          detail: "Test ordered from OPD/IPD/EMR",
+          detail: "Test ordered directly from OPD/IPD/EMR",
           icon: "document",
         },
         {
           title: "Sample collection & labelling",
-          detail: "Barcode-based sample tracking",
+          detail: "Barcode-based specimen tracking",
           icon: "science",
         },
         {
           title: "Processing & result entry",
-          detail: "Analyzer integration, result capture",
+          detail: "Analyzer integration & structured capture",
           icon: "workflow",
         },
         {
           title: "Verification & release",
-          detail: "Authorized review and report dispatch",
+          detail: "Authorized sign-off and report dispatch",
           icon: "check",
         },
         {
           title: "Analyzer interfacing",
-          detail: "Auto result capture and data validation",
+          detail: "Auto result capture & validation",
           icon: "settings",
           advanced: true,
         },
@@ -168,33 +205,31 @@ export const traceabilityData = {
       subtitle: "From Prescription to Dispensing",
       icon: "pill",
       image: "/images/medisys/pharmacy-banner.jpg",
-      headerGradient:
-        "linear-gradient(110deg, rgba(234,107,31,0.95) 0%, rgba(217,92,22,0.84) 60%, rgba(124,45,18,0.48) 100%)",
-      badgeBg: "#EA6B1F",
+      accent: "#C2410C",
       rows: [
         {
-          title: "Prescription received from OPD/IPD",
-          detail: "Electronic prescription and clinical validation",
+          title: "e-Prescription received",
+          detail: "Electronic prescription & clinical validation",
           icon: "document",
         },
         {
-          title: "Dispensing against prescription",
-          detail: "Stock check, drug interaction and approval",
+          title: "Dispensing against Rx",
+          detail: "Stock check, interaction alerts & approval",
           icon: "pill",
         },
         {
           title: "Pharmacy billing",
-          detail: "OP/IP/OT/Emergency billing",
+          detail: "Consolidated OP/IP/OT/ER billing",
           icon: "billing",
         },
         {
           title: "Consumption reporting",
-          detail: "Drug usage and controlled substance tracking",
+          detail: "Drug usage & controlled-substance logs",
           icon: "trending",
         },
         {
           title: "Batch & expiry tracking",
-          detail: "Batch-wise dispensing and expiry alerts",
+          detail: "Batch-wise dispensing & near-expiry alerts",
           icon: "inventory",
           advanced: true,
         },
@@ -206,33 +241,31 @@ export const traceabilityData = {
       subtitle: "From Procurement to Usage",
       icon: "inventory",
       image: "/images/medisys/inventory-banner.jpg",
-      headerGradient:
-        "linear-gradient(110deg, rgba(11,30,71,0.95) 0%, rgba(16,54,117,0.86) 60%, rgba(11,30,71,0.55) 100%)",
-      badgeBg: "#0B1E47",
+      accent: "#0F766E",
       rows: [
         {
           title: "Purchase orders",
-          detail: "Indent to PO approval workflow",
+          detail: "Department indent to PO approval workflow",
           icon: "cart",
         },
         {
           title: "Goods receipt (GRN)",
-          detail: "Stock received and verified",
+          detail: "Received stock inspected & posted",
           icon: "receipt",
         },
         {
           title: "Stock issues & returns",
-          detail: "Department issues, patient returns, adjustments",
+          detail: "Ward issues, patient returns & adjustments",
           icon: "swap",
         },
         {
           title: "Vendor & stock reports",
-          detail: "Vendor performance and stock analytics",
+          detail: "Supplier performance & valuation analytics",
           icon: "groups",
         },
         {
-          title: "Reorder alerts / multi-store",
-          detail: "Minimum stock alerts and multi-location support",
+          title: "Reorder & multi-store",
+          detail: "Minimum stock alerts across locations",
           icon: "bell",
           advanced: true,
         },
@@ -240,12 +273,13 @@ export const traceabilityData = {
     },
   ] satisfies TraceabilityColumn[],
   ribbon: [
-    { num: 1, title: "Order", detail: "Test / Prescription / Purchase Request", icon: "document" as const },
-    { num: 2, title: "Process", detail: "Sample / Dispense / Receive Stock", icon: "lab" as const },
-    { num: 3, title: "Stock Update", detail: "Real-time inventory movement", icon: "storage" as const },
-    { num: 4, title: "Billing", detail: "Patient / Department / Insurance", icon: "billing" as const },
-    { num: 5, title: "Reports", detail: "Usage, consumption & financial reporting", icon: "reports" as const },
+    { num: 1, title: "Order", detail: "Test / Rx / Indent", icon: "document" as const },
+    { num: 2, title: "Process", detail: "Sample / Dispense / GRN", icon: "lab" as const },
+    { num: 3, title: "Stock Sync", detail: "Live inventory ledger", icon: "storage" as const },
+    { num: 4, title: "Billing", detail: "Patient / TPA / Dept", icon: "billing" as const },
+    { num: 5, title: "Analytics", detail: "Usage & financial reports", icon: "reports" as const },
   ],
-  advancedNote: "Advanced integration — to be confirmed during product verification.",
-  outcomeNote: "every test, dispensed item and stock movement traceable to a patient, user and bill.",
+  advancedNote: "Advanced integrations validated during hospital discovery.",
+  outcomeNote:
+    "Every test, dispensed item and stock movement traceable to a patient, user and bill.",
 };

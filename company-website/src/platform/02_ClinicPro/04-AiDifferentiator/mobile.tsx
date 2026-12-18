@@ -1,50 +1,85 @@
+import { useState } from "react";
+import AutoAwesomeOutlinedIcon from "@mui/icons-material/AutoAwesomeOutlined";
+import { assetUrl } from "../../../components/data/siteData";
+import {
+  PlatformEyebrowPill,
+  PlatformIconTile,
+} from "../../_shared/PlatformPrimitives";
 import { ClinicProIcon } from "../shared";
 import { aiDifferentiatorData } from "./data";
 
 export default function AiDifferentiatorMobile() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const active = aiDifferentiatorData.capabilities[activeIdx];
+
   return (
     <section
       id="clinicpro-ai"
-      className="relative scroll-mt-[72px] border-b border-[#E1E9F5] bg-[#F7FAFE] py-14 dark:border-slate-800 dark:bg-[var(--bg-subtle)]"
+      className="relative scroll-mt-[68px] border-t border-[#CBD5E1]/65 bg-[var(--bg-subtle)] py-12 dark:border-slate-800/80"
     >
       <div className="mx-auto w-full px-5">
-        <div className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
-          {aiDifferentiatorData.eyebrow}
-        </div>
-        <h2 className="mt-2 font-display text-[25px] font-bold leading-[1.15] text-[#0F172A] dark:text-white">
+        <PlatformEyebrowPill
+          compact
+          icon={
+            <AutoAwesomeOutlinedIcon
+              sx={{ fontSize: 14, color: "#6D28D9" }}
+              aria-hidden="true"
+            />
+          }
+          label={aiDifferentiatorData.eyebrow}
+        />
+        <h2 className="mt-2.5 font-display text-[25px] leading-[1.14] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white">
           {aiDifferentiatorData.titleLead}{" "}
-          <span className="text-[#1D4ED8] dark:text-sky-400">
+          <span className="bg-[linear-gradient(90deg,#1D4ED8,#0F766E)] bg-clip-text text-transparent">
             {aiDifferentiatorData.titleAccent}
           </span>
         </h2>
 
-        <div className="mt-5 space-y-3">
-          {aiDifferentiatorData.capabilities.map((cap) => (
-            <div
-              key={cap.id}
-              className="flex items-start gap-3 rounded-xl border border-[#E1E9F5] bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
-            >
-              <span
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-white"
-                style={{ backgroundColor: cap.accent }}
-              >
-                <ClinicProIcon name={cap.icon} size={18} />
-              </span>
-              <div>
-                <div className="font-display text-[14.5px] font-bold text-[#0F172A] dark:text-white">
-                  {cap.title}
-                </div>
-                <p className="mt-1 text-[12px] leading-[1.55] text-[#475569] dark:text-slate-300">
-                  {cap.description}
-                </p>
-              </div>
+        <div className="mt-4 overflow-hidden rounded-[14px] border border-white/15 bg-[linear-gradient(155deg,#0B2545_0%,#123C69_100%)] text-white shadow-md">
+          <img
+            src={assetUrl("/images/clinicpro/ai-scribe.jpg")}
+            alt="ClinicPro AI clinical documentation copilot"
+            loading="lazy"
+            className="aspect-[16/9] w-full object-cover"
+          />
+          <div className="p-4">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-[#5EEAD4]">
+              {active.previewBadge}
             </div>
-          ))}
+            <p className="mt-1.5 text-[12px] text-slate-200">{active.previewPrompt}</p>
+            <p className="mt-2 rounded-[8px] bg-[#0F766E]/30 p-2.5 text-[12px] text-white">
+              {active.previewOutput}
+            </p>
+          </div>
         </div>
 
-        <p className="mt-4 text-[11.5px] text-[#64748B] dark:text-slate-400">
-          {aiDifferentiatorData.disclaimer}
-        </p>
+        <div className="mt-4 space-y-2.5">
+          {aiDifferentiatorData.capabilities.map((cap, idx) => {
+            const isSelected = idx === activeIdx;
+            const accent = idx === 0 ? "#1D4ED8" : idx === 1 ? "#0F766E" : "#6D28D9";
+            return (
+              <button
+                key={cap.id}
+                type="button"
+                onClick={() => setActiveIdx(idx)}
+                className="flex w-full cursor-pointer items-start gap-3 rounded-[14px] border bg-[var(--surface-solid)] p-3.5 text-left shadow-xs"
+                style={{ borderColor: isSelected ? accent : `${accent}35` }}
+              >
+                <PlatformIconTile color={accent} size="sm">
+                  <ClinicProIcon name={cap.icon} size={14} />
+                </PlatformIconTile>
+                <div>
+                  <div className="font-display text-[13.5px] font-bold text-[#0F172A] dark:text-white">
+                    {cap.title}
+                  </div>
+                  <p className="mt-0.5 text-[12px] text-[#475569] dark:text-slate-300">
+                    {cap.description}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

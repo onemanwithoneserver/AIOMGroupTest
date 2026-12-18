@@ -1,11 +1,19 @@
-import { HoverArrow } from "../../../components/ui/HoverArrow";
+import GroupsOutlinedIcon from "@mui/icons-material/GroupsOutlined";
+import { assetUrl } from "../../../components/data/siteData";
+import {
+  PlatformEyebrowPill,
+  PlatformIconTile,
+} from "../../_shared/PlatformPrimitives";
 import { OrganNestIcon } from "../shared";
 import { communityMissionData, type CommunityMissionProps } from "./data";
 
-export default function CommunityMissionMobile({
-  onNavigate,
-}: CommunityMissionProps) {
-  function handleContactClick(e: React.MouseEvent<HTMLAnchorElement>) {
+const CARD_PHOTOS = [
+  "/images/organnest/fresh-harvest.jpg",
+  "/images/organnest/farm-produce.jpg",
+];
+
+export default function CommunityMissionMobile({ onNavigate }: CommunityMissionProps) {
+  function handleCta(e: React.MouseEvent<HTMLAnchorElement>) {
     if (!onNavigate) return;
     e.preventDefault();
     onNavigate("contact");
@@ -14,46 +22,58 @@ export default function CommunityMissionMobile({
   return (
     <section
       id="organnest-community"
-      className="scroll-mt-20 border-b border-[#E1E9F5] bg-white py-12 dark:border-[var(--border)] dark:bg-[var(--bg)]"
+      className="relative scroll-mt-[68px] border-t border-[#CBD5E1]/65 bg-[var(--bg)] py-12 dark:border-slate-800/80"
     >
       <div className="mx-auto w-full px-5">
-        <div className="text-[11px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-          {communityMissionData.eyebrow}
-        </div>
-        <h2 className="mt-1.5 font-display text-[26px] leading-[1.14] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+        <PlatformEyebrowPill
+          compact
+          icon={<GroupsOutlinedIcon sx={{ fontSize: 14, color: "#6D28D9" }} aria-hidden="true" />}
+          label={communityMissionData.eyebrow}
+        />
+        <h2 className="mt-2.5 font-display text-[25px] leading-[1.14] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white">
           {communityMissionData.titleStart}
-          <span className="text-[#1D4ED8]">{communityMissionData.titleAccent}</span>
+          <span className="bg-[linear-gradient(90deg,#0F766E,#1D4ED8)] bg-clip-text text-transparent">
+            {communityMissionData.titleAccent}
+          </span>
         </h2>
 
-        <div className="mt-5 space-y-3.5">
-          {communityMissionData.cards.map((card) => (
+        <div className="mt-4 space-y-4">
+          {communityMissionData.cards.map((card, idx) => (
             <div
               key={card.audience}
-              className="rounded-xl border border-[#E1E9F5] bg-[#F7FAFE] p-4 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
+              className="overflow-hidden rounded-[14px] border bg-[var(--surface-solid)] shadow-xs"
+              style={{ borderColor: `${card.accent}38` }}
             >
-              <div className="flex items-center gap-3">
-                <span
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white"
+              <img
+                src={assetUrl(CARD_PHOTOS[idx])}
+                alt={card.audience}
+                loading="lazy"
+                className="aspect-[16/9] w-full object-cover"
+              />
+              <div className="p-4">
+                <div className="flex items-center gap-2">
+                  <PlatformIconTile color={card.accent} size="sm">
+                    <OrganNestIcon name={card.icon} size={14} />
+                  </PlatformIconTile>
+                  <span className="font-display text-[11.5px] font-bold uppercase" style={{ color: card.accent }}>
+                    {card.audience}
+                  </span>
+                </div>
+                <h3 className="mt-2 font-display text-[16px] font-bold text-[#0F172A] dark:text-white">
+                  {card.headline}
+                </h3>
+                <p className="mt-1 text-[12px] text-[#475569] dark:text-slate-300">
+                  {card.desc}
+                </p>
+                <a
+                  href="/contact"
+                  onClick={handleCta}
+                  className="mt-3.5 inline-flex min-h-[36px] items-center rounded-full px-4 font-display text-[12px] font-bold text-white"
                   style={{ backgroundColor: card.accent }}
                 >
-                  <OrganNestIcon name={card.icon} size={18} />
-                </span>
-                <div className="font-display text-[16px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                  {card.headline}
-                </div>
+                  {card.cta}
+                </a>
               </div>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-[#475569] dark:text-[var(--text-muted)]">
-                {card.desc}
-              </p>
-              <a
-                href="/contact"
-                onClick={handleContactClick}
-                className="group mt-4 inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 font-display text-[13px] font-bold text-white"
-                style={{ backgroundColor: card.accent }}
-              >
-                <span>{card.cta}</span>
-                <HoverArrow size={14} />
-              </a>
             </div>
           ))}
         </div>

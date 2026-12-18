@@ -1,7 +1,9 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import ViewInArOutlinedIcon from "@mui/icons-material/ViewInArOutlined";
 import DashboardCustomizeOutlinedIcon from "@mui/icons-material/DashboardCustomizeOutlined";
+import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
+import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { useReducedMotion } from "../../components/hooks/useReducedMotion";
 import type { PageView } from "../../components/store/useAppStore";
 import Platform3DScene from "./Platform3DScene";
@@ -238,7 +240,130 @@ const PLATFORM_SUITE_ITEMS: PlatformProductEntry[] = [
 ];
 
 /**
- * Cohesive Closing CTA + Peer Platform Directory (restraint-aligned, crisp white explorer cards).
+ * Home & MEDISYS-matched eyebrow pill with unique leading outlined icon.
+ */
+export function PlatformEyebrowPill({
+  icon,
+  label,
+  compact = false,
+  className = "",
+}: {
+  icon: React.ReactNode;
+  label: string;
+  compact?: boolean;
+  className?: string;
+}) {
+  return (
+    <span
+      className={`inline-flex items-center rounded-full border border-[#CBD5E1]/70 bg-[var(--surface-solid)] font-bold uppercase tracking-[0.1em] text-[#0F172A] shadow-xs dark:border-slate-700 dark:text-slate-100 ${
+        compact
+          ? "gap-1.5 px-3 py-1 text-[10.5px]"
+          : "gap-2 px-3.5 py-1.5 text-[11.5px]"
+      } ${className}`}
+    >
+      {icon}
+      <span>{label}</span>
+    </span>
+  );
+}
+
+/**
+ * Tactile glossy gradient icon tile matching MedisysHeroVisual & MedisysIconBadge.
+ */
+export function PlatformIconTile({
+  children,
+  color,
+  size = "md",
+  className = "",
+}: {
+  children: React.ReactNode;
+  color: string;
+  size?: "sm" | "md" | "lg";
+  className?: string;
+}) {
+  const dims =
+    size === "sm"
+      ? "h-7 w-7 rounded-[8px]"
+      : size === "lg"
+        ? "h-10 w-10 rounded-[10px]"
+        : "h-9 w-9 rounded-[9px]";
+
+  return (
+    <span
+      className={`grid shrink-0 place-items-center text-white ${dims} ${className}`}
+      style={{
+        background: `linear-gradient(145deg, ${color} 0%, ${color}DC 100%)`,
+        boxShadow: `0 6px 14px -4px ${color}55, inset 0 1.5px 1px rgba(255,255,255,0.42), inset 0 -2px 4px rgba(0,0,0,0.18)`,
+      }}
+    >
+      {children}
+    </span>
+  );
+}
+
+/**
+ * Spring-animated segmented pill tab bar matching MedisysSegmentedTabs.
+ */
+export function PlatformSegmentedTabs<T extends string>({
+  tabs,
+  activeId,
+  onChange,
+  layoutId,
+  ariaLabel,
+  compact = false,
+}: {
+  tabs: readonly { id: T; label: string; accent?: string }[];
+  activeId: T;
+  onChange: (id: T) => void;
+  layoutId: string;
+  ariaLabel: string;
+  compact?: boolean;
+}) {
+  return (
+    <div
+      role="tablist"
+      aria-label={ariaLabel}
+      className="inline-flex flex-wrap items-center gap-1 rounded-full border border-[#CBD5E1]/75 bg-[var(--surface-solid)] p-1 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.10)] dark:border-slate-700/80 dark:shadow-[0_6px_20px_-6px_rgba(0,0,0,0.5)]"
+    >
+      {tabs.map((tab) => {
+        const isSelected = activeId === tab.id;
+        return (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={isSelected}
+            onClick={() => onChange(tab.id)}
+            className={`relative cursor-pointer rounded-full font-display font-bold transition-colors ${
+              compact ? "px-3 py-1.5 text-[11.5px]" : "px-4 py-2 text-[12.5px]"
+            } ${
+              isSelected
+                ? "text-white"
+                : "text-[#475569] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
+            }`}
+          >
+            {isSelected && (
+              <motion.span
+                layoutId={layoutId}
+                transition={{ type: "spring", stiffness: 380, damping: 28 }}
+                className="absolute inset-0 rounded-full shadow-xs"
+                style={{
+                  background: tab.accent
+                    ? `linear-gradient(135deg, ${tab.accent} 0%, ${tab.accent}DD 100%)`
+                    : "linear-gradient(90deg, #1D4ED8 0%, #0F766E 100%)",
+                }}
+              />
+            )}
+            <span className="relative z-10">{tab.label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * Cohesive Closing CTA with an interactive liquid-glass product explorer dropdown.
  */
 export function PlatformClosingSuite({
   currentPage,
@@ -255,7 +380,28 @@ export function PlatformClosingSuite({
   secondaryCta?: string;
   onNavigate?: (page: PageView, hash?: string) => void;
 }) {
+  const reducedMotion = useReducedMotion();
+  const [exploreOpen, setExploreOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const peerPlatforms = PLATFORM_SUITE_ITEMS.filter((item) => item.page !== currentPage);
+
+  useEffect(() => {
+    if (!exploreOpen) return;
+    function handlePointerDown(e: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setExploreOpen(false);
+      }
+    }
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setExploreOpen(false);
+    }
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [exploreOpen]);
 
   function handleContactClick(e: React.MouseEvent<HTMLAnchorElement>) {
     if (!onNavigate) return;
@@ -263,65 +409,17 @@ export function PlatformClosingSuite({
     onNavigate("contact");
   }
 
-  function handleExploreProductsClick(e: React.MouseEvent<HTMLAnchorElement>) {
-    if (!onNavigate) return;
-    e.preventDefault();
-    onNavigate("home", "#pulseneX");
-  }
-
   return (
-    <section className="relative bg-white py-14 dark:bg-[var(--bg)]">
-      <div className="mx-auto w-full max-w-[1320px] space-y-8 px-[clamp(20px,3.5vw,48px)]">
-        {/* Peer Platforms Directory */}
-        <div>
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="font-display text-[17px] font-bold text-[#0F172A] dark:text-white">
-              AIOM Platform Ecosystem
-            </h3>
-            <span className="text-[12.5px] font-medium text-[#475569] dark:text-slate-400">
-              5 enterprise and industry platforms
-            </span>
-          </div>
-
-          <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {peerPlatforms.map((item) => (
-              <a
-                key={item.page}
-                href={item.href}
-                onClick={(e) => {
-                  if (!onNavigate) return;
-                  e.preventDefault();
-                  onNavigate(item.page);
-                }}
-                className="group flex flex-col justify-between rounded-xl border border-[#E1E9F5] bg-[#F7FAFE]/75 p-4 transition-colors duration-200 hover:border-[#1D4ED8]/45 hover:bg-white dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-400/45"
-              >
-                <div>
-                  <span
-                    className="inline-block rounded-md px-2 py-0.5 text-[11px] font-semibold text-white"
-                    style={{ backgroundColor: item.accent }}
-                  >
-                    {item.badge}
-                  </span>
-                  <div className="mt-2.5 font-display text-[16px] font-bold text-[#0F172A] transition-colors group-hover:text-[#1D4ED8] dark:text-white dark:group-hover:text-sky-300">
-                    {item.name}
-                  </div>
-                  <p className="mt-1 text-[13px] leading-snug text-[#475569] dark:text-slate-300">
-                    {item.tagline}
-                  </p>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* Clean Dark Conversion Banner */}
-        <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[linear-gradient(135deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] px-6 py-7 text-white shadow-xl sm:px-9">
-          <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+    <section className="relative border-t border-[#CBD5E1]/65 bg-white py-14 dark:border-slate-800/80 dark:bg-[var(--bg)]">
+      <div className="mx-auto w-full max-w-[1320px] px-[clamp(20px,3.5vw,48px)]">
+        {/* Clean Dark Conversion Banner (overflow visible for liquid-glass dropdown) */}
+        <div className="relative rounded-[14px] border border-white/15 bg-[linear-gradient(135deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] px-6 py-7 text-white shadow-xl">
+          <div className="relative z-20 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="min-w-0 flex-1">
               <div className="text-[12.5px] font-semibold text-[#5EEAD4]">
                 {eyebrow}
               </div>
-              <h2 className="mt-1 font-display text-[clamp(24px,2.7vw,34px)] leading-[1.15] font-bold tracking-[-0.025em] text-white">
+              <h2 className="mt-1 font-display text-[clamp(20px,2.05vw,28px)] leading-[1.15] font-bold tracking-[-0.025em] text-white lg:whitespace-nowrap">
                 {title}
               </h2>
             </div>
@@ -334,13 +432,95 @@ export function PlatformClosingSuite({
               >
                 {primaryCta}
               </a>
-              <a
-                href="/#pulseneX"
-                onClick={handleExploreProductsClick}
-                className="platform-dark-glass inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/30 bg-white/10 px-5 text-[13.5px] font-semibold whitespace-nowrap text-white backdrop-blur-md transition-colors hover:border-white/55 hover:bg-white/20"
-              >
-                {secondaryCta}
-              </a>
+
+              <div ref={dropdownRef} className="relative">
+                <button
+                  type="button"
+                  aria-expanded={exploreOpen}
+                  aria-haspopup="menu"
+                  onClick={() => setExploreOpen((prev) => !prev)}
+                  className="platform-dark-glass inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-5 text-[13.5px] font-semibold whitespace-nowrap text-white backdrop-blur-md transition-all hover:border-white/55 hover:bg-white/20 sm:w-auto"
+                >
+                  <span>{secondaryCta}</span>
+                  <ExpandMoreRoundedIcon
+                    sx={{ fontSize: 18 }}
+                    className={`transition-transform duration-200 ${
+                      exploreOpen ? "rotate-180" : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                <AnimatePresence>
+                  {exploreOpen && (
+                    <motion.div
+                      role="menu"
+                      aria-label="AIOM Platform Products"
+                      initial={
+                        reducedMotion
+                          ? false
+                          : { opacity: 0, y: 10, scale: 0.96 }
+                      }
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={
+                        reducedMotion
+                          ? undefined
+                          : { opacity: 0, y: 8, scale: 0.97 }
+                      }
+                      transition={{ duration: 0.2, ease: "easeOut" }}
+                      className="absolute right-0 bottom-full left-0 z-50 mb-3 overflow-hidden rounded-[14px] border border-white/65 bg-white/82 p-3 text-[#0F172A] shadow-[0_28px_68px_-16px_rgba(11,37,69,0.42),inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-2xl backdrop-saturate-150 sm:left-auto sm:w-[460px] dark:border-white/18 dark:bg-slate-900/82 dark:text-white dark:shadow-[0_28px_68px_-16px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.14)]"
+                    >
+                      <div className="mb-2 flex items-center justify-between px-2 pt-0.5">
+                        <span className="font-display text-[12px] font-bold uppercase tracking-[0.1em] text-[#0F766E] dark:text-teal-300">
+                          AIOM Platform Ecosystem
+                        </span>
+                        <span className="text-[11px] font-medium text-[#64748B] dark:text-slate-400">
+                          {peerPlatforms.length} products
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        {peerPlatforms.map((item) => (
+                          <a
+                            key={item.page}
+                            role="menuitem"
+                            href={item.href}
+                            onClick={(e) => {
+                              setExploreOpen(false);
+                              if (!onNavigate) return;
+                              e.preventDefault();
+                              onNavigate(item.page);
+                            }}
+                            className="group flex flex-col justify-between rounded-xl border border-white/60 bg-white/60 p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1D4ED8]/35 hover:bg-white/95 hover:shadow-sm dark:border-white/10 dark:bg-white/[0.06] dark:hover:border-sky-400/40 dark:hover:bg-white/[0.12]"
+                          >
+                            <div>
+                              <div className="flex items-center justify-between gap-2">
+                                <span
+                                  className="inline-block rounded-md px-2 py-0.5 text-[10px] font-bold text-white"
+                                  style={{ backgroundColor: item.accent }}
+                                >
+                                  {item.badge}
+                                </span>
+                                <ArrowForwardRoundedIcon
+                                  sx={{ fontSize: 14 }}
+                                  className="text-[#94A3B8] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#1D4ED8] dark:group-hover:text-sky-300"
+                                  aria-hidden="true"
+                                />
+                              </div>
+                              <div className="mt-2 font-display text-[14px] font-bold text-[#0F172A] transition-colors group-hover:text-[#1D4ED8] dark:text-white dark:group-hover:text-sky-300">
+                                {item.name}
+                              </div>
+                              <p className="mt-0.5 text-[11.5px] leading-snug text-[#475569] dark:text-slate-300">
+                                {item.tagline}
+                              </p>
+                            </div>
+                          </a>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
           </div>
         </div>

@@ -7,10 +7,10 @@ export const medisysCertificationsHeader = {
   subtitle:
     "MEDISYS™ is engineered around national digital health registries, open clinical interoperability APIs, and cross-border patient data privacy regulations.",
   summaryPills: [
-    "ABHA / ABDM",
-    "HL7 / FHIR",
-    "GDPR & PDPA",
-    "HIPAA",
+    { label: "ABHA / ABDM", accent: "#1D4ED8" },
+    { label: "HL7 / FHIR", accent: "#0F766E" },
+    { label: "GDPR & PDPA", accent: "#0369A1" },
+    { label: "HIPAA", accent: "#6D28D9" },
   ],
 };
 
@@ -34,7 +34,7 @@ export const medisysCertificationsList: MedisysCertificationCardItem[] = [
     status: "Supported",
     desc: "Native HL7 v2/v3 messaging and FHIR R4 API contracts connecting hospital departments with laboratory analyzers (LIS), PACS/RIS imaging, and TPA insurers.",
     icon: "network",
-    accent: "#0D9488",
+    accent: "#0F766E",
     tags: ["HL7 v2 / v3", "FHIR R4 APIs", "LIMS & PACS"],
   },
   {
@@ -45,7 +45,7 @@ export const medisysCertificationsList: MedisysCertificationCardItem[] = [
     status: "Aligned",
     desc: "Privacy-first stewardship aligned with Malaysia PDPA, European GDPR, and India's DPDP Act 2023 — enforcing granular patient consent and localized data residency.",
     icon: "government",
-    accent: "#0891B2",
+    accent: "#0369A1",
     tags: ["PDPA Malaysia", "GDPR Aligned", "DPDP Act 2023"],
   },
   {
@@ -56,7 +56,7 @@ export const medisysCertificationsList: MedisysCertificationCardItem[] = [
     status: "Aligned",
     desc: "Role-based clinical permissions, tamper-evident audit logs, and AES-256 encryption protecting Protected Health Information (PHI) from registration to discharge.",
     icon: "heart",
-    accent: "#7C3AED",
+    accent: "#6D28D9",
     tags: ["PHI Safeguards", "Clinical RBAC", "Audit Trails"],
   },
 ];

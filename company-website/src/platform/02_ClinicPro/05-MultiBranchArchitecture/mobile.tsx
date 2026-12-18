@@ -1,3 +1,9 @@
+import AccountTreeOutlinedIcon from "@mui/icons-material/AccountTreeOutlined";
+import { assetUrl } from "../../../components/data/siteData";
+import {
+  PlatformEyebrowPill,
+  PlatformIconTile,
+} from "../../_shared/PlatformPrimitives";
 import { ClinicProIcon } from "../shared";
 import { multiBranchData } from "./data";
 
@@ -5,56 +11,56 @@ export default function MultiBranchArchitectureMobile() {
   return (
     <section
       id="clinicpro-multibranch"
-      className="relative scroll-mt-[72px] border-b border-[#E1E9F5] bg-white py-14 dark:border-slate-800 dark:bg-[var(--bg)]"
+      className="relative scroll-mt-[68px] border-t border-[#CBD5E1]/65 bg-[var(--bg)] py-12 dark:border-slate-800/80"
     >
       <div className="mx-auto w-full px-5">
-        <div className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
-          {multiBranchData.eyebrow}
-        </div>
-        <h2 className="mt-2 font-display text-[25px] font-bold leading-[1.15] text-[#0F172A] dark:text-white">
+        <PlatformEyebrowPill
+          compact
+          icon={
+            <AccountTreeOutlinedIcon
+              sx={{ fontSize: 14, color: "#0369A1" }}
+              aria-hidden="true"
+            />
+          }
+          label={multiBranchData.eyebrow}
+        />
+        <h2 className="mt-2.5 font-display text-[25px] leading-[1.14] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white">
           {multiBranchData.titleLead}{" "}
-          <span className="text-[#1D4ED8] dark:text-sky-400">
+          <span className="bg-[linear-gradient(90deg,#1D4ED8,#0F766E)] bg-clip-text text-transparent">
             {multiBranchData.titleAccent}
           </span>
         </h2>
 
-        <div className="mt-4 grid grid-cols-2 gap-2">
-          {multiBranchData.hierarchy.map((tier) => (
-            <div
-              key={tier.label}
-              className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-white"
-              style={{ backgroundColor: tier.color }}
-            >
-              <ClinicProIcon name={tier.icon} size={15} />
-              <span className="font-display text-[12px] font-bold">
-                {tier.label}
-              </span>
-            </div>
-          ))}
-        </div>
+        <img
+          src={assetUrl("/images/clinicpro/multi-branch-clinic.jpg")}
+          alt="Multi-branch outpatient clinic reception"
+          loading="lazy"
+          className="mt-4 aspect-[16/9] w-full rounded-[14px] border border-[#CBD5E1]/75 object-cover dark:border-slate-700/80"
+        />
 
-        <div className="mt-5 space-y-3">
-          {multiBranchData.pillars.map((pillar) => (
-            <div
-              key={pillar.title}
-              className="flex items-start gap-3 rounded-xl border border-[#E1E9F5] bg-[#F7FAFE] p-4 dark:border-slate-800 dark:bg-slate-900"
-            >
-              <span
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-white"
-                style={{ backgroundColor: pillar.accent }}
+        <div className="mt-4 space-y-2.5">
+          {multiBranchData.pillars.map((p, idx) => {
+            const accent = idx === 0 ? "#0F766E" : idx === 1 ? "#0369A1" : "#1D4ED8";
+            return (
+              <div
+                key={p.title}
+                className="flex items-start gap-3 rounded-[14px] border bg-[var(--surface-solid)] p-3.5 shadow-xs"
+                style={{ borderColor: `${accent}38` }}
               >
-                <ClinicProIcon name={pillar.icon} size={17} />
-              </span>
-              <div>
-                <div className="font-display text-[14px] font-bold text-[#0F172A] dark:text-white">
-                  {pillar.title}
+                <PlatformIconTile color={accent} size="sm">
+                  <ClinicProIcon name={p.icon} size={14} />
+                </PlatformIconTile>
+                <div>
+                  <h3 className="font-display text-[13.5px] font-bold text-[#0F172A] dark:text-white">
+                    {p.title}
+                  </h3>
+                  <p className="mt-0.5 text-[12px] text-[#475569] dark:text-slate-300">
+                    {p.detail}
+                  </p>
                 </div>
-                <p className="mt-0.5 text-[12px] text-[#475569] dark:text-slate-300">
-                  {pillar.detail}
-                </p>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

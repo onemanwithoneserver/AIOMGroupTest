@@ -1,49 +1,60 @@
+import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
+import { assetUrl } from "../../../components/data/siteData";
+import {
+  PlatformEyebrowPill,
+  PlatformIconTile,
+} from "../../_shared/PlatformPrimitives";
 import { OrganNestIcon } from "../shared";
 import { howOrganNestData } from "./data";
 
-export default function HowOrganNestTablet() {
+const STEP_ACCENTS = ["#0F766E", "#1D4ED8", "#0369A1", "#6D28D9", "#C2410C"];
+
+export default function HowItWorksTablet() {
   return (
     <section
       id="organnest-how"
-      className="scroll-mt-20 border-b border-[#E1E9F5] bg-white py-14 dark:border-[var(--border)] dark:bg-[var(--bg)]"
+      className="relative scroll-mt-[72px] border-t border-[#CBD5E1]/65 bg-[var(--bg)] py-16 dark:border-slate-800/80"
     >
-      <div className="mx-auto w-full max-w-[960px] px-7">
-        <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-          {howOrganNestData.eyebrow}
-        </div>
-        <h2 className="mt-2 font-display text-[32px] leading-[1.12] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+      <div className="mx-auto max-w-[960px] px-7">
+        <PlatformEyebrowPill
+          icon={<LocalShippingOutlinedIcon sx={{ fontSize: 15, color: "#1D4ED8" }} aria-hidden="true" />}
+          label={howOrganNestData.eyebrow}
+        />
+        <h2 className="mt-3 font-display text-[32px] leading-[1.12] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white">
           {howOrganNestData.titleStart}
-          <span className="text-[#1D4ED8]">{howOrganNestData.titleAccent}</span>
+          <span className="bg-[linear-gradient(90deg,#0F766E,#1D4ED8)] bg-clip-text text-transparent">
+            {howOrganNestData.titleAccent}
+          </span>
         </h2>
 
-        <div className="mt-6 grid grid-cols-2 gap-3.5">
-          {howOrganNestData.steps.map((step) => (
-            <div
-              key={step.num}
-              className="rounded-xl border border-[#E1E9F5] bg-[#F7FAFE] p-4 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
-            >
-              <div className="flex items-center justify-between">
-                <span
-                  className="flex h-9 w-9 items-center justify-center rounded-lg text-white"
-                  style={{ backgroundColor: step.accent }}
-                >
-                  <OrganNestIcon name={step.icon} size={18} />
-                </span>
-                <span
-                  className="font-mono text-[12px] font-bold"
-                  style={{ color: step.accent }}
-                >
-                  {step.num}
-                </span>
+        <img
+          src={assetUrl("/images/organnest/farm-delivery.jpg")}
+          alt="Direct farm-to-home delivery"
+          loading="lazy"
+          className="mt-5 aspect-[16/7] w-full rounded-[14px] border border-[#CBD5E1]/75 object-cover dark:border-slate-700/80"
+        />
+
+        <div className="mt-5 grid grid-cols-5 gap-3">
+          {howOrganNestData.steps.map((step, idx) => {
+            const accent = STEP_ACCENTS[idx % STEP_ACCENTS.length];
+            return (
+              <div
+                key={step.num}
+                className="rounded-[14px] border bg-[var(--surface-solid)] p-3.5 shadow-xs"
+                style={{ borderColor: `${accent}38` }}
+              >
+                <PlatformIconTile color={accent} size="sm">
+                  <OrganNestIcon name={step.icon} size={14} />
+                </PlatformIconTile>
+                <div className="mt-2 font-display text-[13px] font-bold text-[#0F172A] dark:text-white">
+                  {step.num} · {step.title}
+                </div>
+                <p className="mt-1 text-[11px] leading-snug text-[#475569] dark:text-slate-300">
+                  {step.desc}
+                </p>
               </div>
-              <div className="mt-3 font-display text-[15px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                {step.title}
-              </div>
-              <p className="mt-1 text-[12.5px] leading-relaxed text-[#475569] dark:text-[var(--text-muted)]">
-                {step.desc}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

@@ -695,26 +695,22 @@ export function MedisysCertificationCard({
   compact?: boolean;
 }) {
   return (
-    <article
-      className={`group flex h-full flex-col rounded-[8px] bg-[var(--surface-solid)] shadow-[0_8px_28px_-10px_rgba(15,23,42,0.10),0_2px_8px_-2px_rgba(15,23,42,0.04)] transition-shadow hover:shadow-[0_14px_34px_-10px_rgba(15,23,42,0.15)] dark:shadow-[0_10px_28px_-8px_rgba(0,0,0,0.45)] ${
+    <motion.article
+      whileHover={{ y: -4 }}
+      transition={{ type: "spring", stiffness: 320, damping: 24 }}
+      className={`group flex h-full flex-col rounded-[14px] border bg-[var(--surface-solid)] shadow-[0_14px_34px_-12px_rgba(15,23,42,0.13),0_2px_8px_-2px_rgba(15,23,42,0.05)] transition-shadow hover:shadow-[0_18px_40px_-12px_rgba(15,23,42,0.18)] dark:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.52)] ${
         compact ? "p-5" : "p-6"
       }`}
       style={{
-        borderWidth: "1px",
-        borderStyle: "solid",
-        borderTopWidth: "2px",
-        borderTopColor: cert.accent,
-        borderRightColor: `${cert.accent}38`,
-        borderBottomColor: `${cert.accent}38`,
-        borderLeftColor: `${cert.accent}38`,
+        borderColor: `${cert.accent}38`,
       }}
     >
       <div className="flex items-start justify-between gap-3">
-        <Icon3D name={cert.icon} size={compact ? 36 : 42} bgGradient={cert.accent} flat />
+        <Icon3D name={cert.icon} size={compact ? 38 : 44} bgGradient={cert.accent} flat />
         <span
-          className="rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.06em]"
+          className="rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.06em]"
           style={{
-            backgroundColor: `${cert.accent}16`,
+            backgroundColor: `${cert.accent}18`,
             color: cert.accent,
           }}
         >
@@ -722,23 +718,23 @@ export function MedisysCertificationCard({
         </span>
       </div>
 
-      <div className="mt-3.5 flex items-center justify-between gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--text-muted)]">
+      <div className="mt-4 flex items-center justify-between gap-2">
+        <span className="text-[11px] font-bold uppercase tracking-[0.11em] text-[var(--text-muted)]">
           {cert.category}
         </span>
-        <span className="rounded-full bg-[var(--bg-subtle)] px-2 py-0.5 text-[10px] font-bold text-[#0F766E] dark:text-[#5EEAD4]">
+        <span className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[10.5px] font-bold text-[#0F766E] dark:text-[#5EEAD4]">
           {cert.status}
         </span>
       </div>
 
       <h3
-        className={`mt-1 font-display font-bold text-[#0F172A] dark:text-white ${
-          compact ? "text-[17px]" : "text-[18px]"
+        className={`mt-1.5 font-display font-bold tracking-[-0.015em] text-[#0F172A] dark:text-white ${
+          compact ? "text-[17px]" : "text-[18.5px]"
         }`}
       >
         {cert.title}
       </h3>
-      <p className="mt-2 text-[13.5px] leading-[1.6] text-[#475569] dark:text-slate-300">
+      <p className="mt-2 text-[13.5px] leading-[1.64] text-[#334155] dark:text-slate-300">
         {cert.desc}
       </p>
 
@@ -752,6 +748,100 @@ export function MedisysCertificationCard({
           </span>
         ))}
       </div>
-    </article>
+    </motion.article>
+  );
+}
+
+/** Tactile glossy icon tile matching MedisysHeroVisual */
+export function MedisysIconBadge({
+  icon,
+  color,
+  size = "md",
+  className = "",
+}: {
+  icon: MedisysIconKey;
+  color: string;
+  size?: "sm" | "md" | "lg";
+  className?: string;
+}) {
+  const dims =
+    size === "sm"
+      ? "h-7 w-7 rounded-[8px]"
+      : size === "lg"
+        ? "h-10 w-10 rounded-[10px]"
+        : "h-9 w-9 rounded-[9px]";
+  const glyph = size === "sm" ? 15 : size === "lg" ? 20 : 18;
+
+  return (
+    <span
+      className={`grid shrink-0 place-items-center text-white ${dims} ${className}`}
+      style={{
+        background: `linear-gradient(145deg, ${color} 0%, ${color}DC 100%)`,
+        boxShadow: `0 6px 14px -4px ${color}55, inset 0 1.5px 1px rgba(255,255,255,0.42), inset 0 -2px 4px rgba(0,0,0,0.2)`,
+      }}
+    >
+      <MedisysIcon name={icon} size={glyph} />
+    </span>
+  );
+}
+
+/** Shared spring-animated segmented pill tab switcher */
+export function MedisysSegmentedTabs<T extends string>({
+  tabs,
+  activeId,
+  onChange,
+  layoutId,
+  ariaLabel,
+  compact = false,
+}: {
+  tabs: readonly { id: T; label: string; accent?: string }[];
+  activeId: T;
+  onChange: (id: T) => void;
+  layoutId: string;
+  ariaLabel: string;
+  compact?: boolean;
+}) {
+  return (
+    <div
+      role="tablist"
+      aria-label={ariaLabel}
+      className={`inline-flex flex-wrap items-center gap-1 rounded-full bg-[var(--surface-solid)] p-1 shadow-[0_6px_22px_-8px_rgba(15,23,42,0.12),0_1px_4px_rgba(15,23,42,0.06)] dark:shadow-[0_8px_24px_-6px_rgba(0,0,0,0.5)] ${
+        compact ? "w-full justify-start" : ""
+      }`}
+    >
+      {tabs.map((tab) => {
+        const isSelected = tab.id === activeId;
+        return (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={isSelected}
+            onClick={() => onChange(tab.id)}
+            className={`relative cursor-pointer rounded-full font-display font-bold transition-colors ${
+              compact ? "px-3.5 py-1.5 text-[12px]" : "px-4 py-2 text-[12.5px]"
+            } ${
+              isSelected
+                ? "text-white"
+                : "text-[#475569] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white"
+            }`}
+          >
+            {isSelected && (
+              <motion.span
+                layoutId={layoutId}
+                transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                className="absolute inset-0 rounded-full shadow-xs"
+                style={{
+                  background: tab.accent
+                    ? `linear-gradient(135deg, ${tab.accent} 0%, ${tab.accent}DD 100%)`
+                    : "linear-gradient(90deg, #1D4ED8 0%, #0F766E 100%)",
+                }}
+              />
+            )}
+            <span className="relative z-10 whitespace-nowrap">{tab.label}</span>
+          </button>
+        );
+      })}
+    </div>
   );
 }

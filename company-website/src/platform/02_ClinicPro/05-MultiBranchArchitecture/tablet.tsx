@@ -1,3 +1,9 @@
+import AccountTreeOutlinedIcon from "@mui/icons-material/AccountTreeOutlined";
+import { assetUrl } from "../../../components/data/siteData";
+import {
+  PlatformEyebrowPill,
+  PlatformIconTile,
+} from "../../_shared/PlatformPrimitives";
 import { ClinicProIcon } from "../shared";
 import { multiBranchData } from "./data";
 
@@ -5,56 +11,58 @@ export default function MultiBranchArchitectureTablet() {
   return (
     <section
       id="clinicpro-multibranch"
-      className="relative scroll-mt-[72px] border-b border-[#E1E9F5] bg-white py-16 dark:border-slate-800 dark:bg-[var(--bg)]"
+      className="relative scroll-mt-[72px] border-t border-[#CBD5E1]/65 bg-[var(--bg)] py-16 dark:border-slate-800/80"
     >
       <div className="mx-auto max-w-[960px] px-7">
-        <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#0F766E] dark:text-teal-300">
-          {multiBranchData.eyebrow}
-        </div>
-        <h2 className="mt-2 font-display text-[32px] font-bold leading-[1.12] text-[#0F172A] dark:text-white">
+        <PlatformEyebrowPill
+          icon={
+            <AccountTreeOutlinedIcon
+              sx={{ fontSize: 15, color: "#0369A1" }}
+              aria-hidden="true"
+            />
+          }
+          label={multiBranchData.eyebrow}
+        />
+        <h2 className="mt-3 font-display text-[32px] leading-[1.12] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white">
           {multiBranchData.titleLead}{" "}
-          <span className="text-[#1D4ED8] dark:text-sky-400">
+          <span className="bg-[linear-gradient(90deg,#1D4ED8,#0F766E)] bg-clip-text text-transparent">
             {multiBranchData.titleAccent}
           </span>
         </h2>
 
-        <div className="mt-6 grid grid-cols-3 gap-3">
-          {multiBranchData.hierarchy.map((tier) => (
-            <div
-              key={tier.label}
-              className="flex items-center gap-2.5 rounded-xl px-3.5 py-3 text-white"
-              style={{ backgroundColor: tier.color }}
-            >
-              <span className="grid h-7 w-7 place-items-center rounded-lg bg-white/18">
-                <ClinicProIcon name={tier.icon} size={16} />
-              </span>
-              <span className="font-display text-[13px] font-bold">
-                {tier.label}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-6 grid grid-cols-3 gap-4">
-          {multiBranchData.pillars.map((pillar) => (
-            <div
-              key={pillar.title}
-              className="rounded-xl border border-[#E1E9F5] bg-[#F7FAFE] p-5 dark:border-slate-800 dark:bg-slate-900"
-            >
-              <span
-                className="grid h-9 w-9 place-items-center rounded-xl text-white"
-                style={{ backgroundColor: pillar.accent }}
-              >
-                <ClinicProIcon name={pillar.icon} size={18} />
-              </span>
-              <div className="mt-3 font-display text-[15px] font-bold text-[#0F172A] dark:text-white">
-                {pillar.title}
-              </div>
-              <p className="mt-1 text-[12.5px] text-[#475569] dark:text-slate-300">
-                {pillar.detail}
-              </p>
-            </div>
-          ))}
+        <div className="mt-6 grid grid-cols-12 gap-5">
+          <div className="col-span-5 overflow-hidden rounded-[14px] border border-[#CBD5E1]/75 dark:border-slate-700/80">
+            <img
+              src={assetUrl("/images/clinicpro/multi-branch-clinic.jpg")}
+              alt="Multi-branch outpatient clinic reception"
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div className="col-span-7 space-y-3">
+            {multiBranchData.pillars.map((p, idx) => {
+              const accent = idx === 0 ? "#0F766E" : idx === 1 ? "#0369A1" : "#1D4ED8";
+              return (
+                <div
+                  key={p.title}
+                  className="flex items-start gap-3 rounded-[14px] border bg-[var(--surface-solid)] p-4 shadow-xs"
+                  style={{ borderColor: `${accent}38` }}
+                >
+                  <PlatformIconTile color={accent} size="sm">
+                    <ClinicProIcon name={p.icon} size={15} />
+                  </PlatformIconTile>
+                  <div>
+                    <h3 className="font-display text-[14.5px] font-bold text-[#0F172A] dark:text-white">
+                      {p.title}
+                    </h3>
+                    <p className="mt-0.5 text-[12.5px] text-[#475569] dark:text-slate-300">
+                      {p.detail}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

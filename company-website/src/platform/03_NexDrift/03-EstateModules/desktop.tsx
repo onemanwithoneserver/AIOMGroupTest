@@ -1,174 +1,201 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import DnsOutlinedIcon from "@mui/icons-material/DnsOutlined";
+import CheckIcon from "@mui/icons-material/Check";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
+import {
+  PlatformEyebrowPill,
+  PlatformIconTile,
+  PlatformSegmentedTabs,
+} from "../../_shared/PlatformPrimitives";
 import { NexDriftIcon } from "../shared";
 import { estateModulesData } from "./data";
 
-type EstateTab = "coverage" | "workspaces";
+type EstateTab = "domains" | "workspaces";
+
+const ESTATE_TABS: readonly { id: EstateTab; label: string }[] = [
+  { id: "domains", label: "Estate Coverage" },
+  { id: "workspaces", label: "8 Operational Workspaces" },
+];
+
+const CARD_ACCENTS = [
+  "#1D4ED8",
+  "#0F766E",
+  "#0369A1",
+  "#6D28D9",
+  "#C2410C",
+  "#BE123C",
+  "#1D4ED8",
+  "#0F766E",
+];
 
 export default function EstateModulesDesktop() {
   const reducedMotion = useReducedMotion();
-  const [activeTab, setActiveTab] = useState<EstateTab>("coverage");
-
-  const tabs: { id: EstateTab; label: string; accent: string }[] = [
-    { id: "coverage", label: "Estate Coverage (39 Collectors)", accent: "#1D4ED8" },
-    { id: "workspaces", label: "Eight Workspaces", accent: "#0F766E" },
-  ];
+  const [activeTab, setActiveTab] = useState<EstateTab>("domains");
 
   return (
     <section
       id="nexdrift-estate"
-      className="scroll-mt-20 border-b border-[#E1E9F5] bg-white py-16 dark:border-[var(--border)] dark:bg-[var(--bg)]"
+      className="relative scroll-mt-[68px] border-t border-[#CBD5E1]/65 bg-[var(--bg)] py-20 dark:border-slate-800/80"
     >
-      <div className="mx-auto w-full max-w-[1320px] px-[clamp(24px,3.5vw,48px)]">
-        {/* Header + Tab Switcher */}
+      <div className="mx-auto w-full max-w-[1280px] px-[clamp(24px,3.5vw,48px)]">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-[660px]">
-            <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
-              Coverage and workspaces
-            </div>
-            <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+            <PlatformEyebrowPill
+              icon={
+                <DnsOutlinedIcon
+                  sx={{ fontSize: 15, color: "#0F766E" }}
+                  aria-hidden="true"
+                />
+              }
+              label={estateModulesData.eyebrow}
+            />
+            <h2 className="mt-3 font-display text-[clamp(30px,3.1vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
               {estateModulesData.titleStart}
-              {estateModulesData.titleAccent}
+              <span className="bg-[linear-gradient(90deg,#1D4ED8,#0F766E)] bg-clip-text text-transparent">
+                {estateModulesData.titleAccent}
+              </span>
             </h2>
-            <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569] dark:text-[var(--text-muted)]">
-              {estateModulesData.subtitle}
-            </p>
           </div>
 
-          <div className="inline-flex rounded-full border border-[#E1E9F5] bg-[#F7FAFE] p-1 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]">
-            {tabs.map((tab) => {
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`relative cursor-pointer rounded-full px-4 py-2 text-[13px] font-semibold transition-colors ${
-                    isActive
-                      ? "text-white"
-                      : "text-[#475569] hover:text-[#0F172A] dark:text-[var(--text-muted)] dark:hover:text-[var(--text)]"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nexdriftEstateTab"
-                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-full"
-                      style={{ backgroundColor: tab.accent }}
-                    />
-                  )}
-                  <span className="relative z-10">{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
+          <PlatformSegmentedTabs
+            tabs={ESTATE_TABS}
+            activeId={activeTab}
+            onChange={setActiveTab}
+            layoutId="nexDriftEstateTabPill"
+            ariaLabel="Estate coverage and workspaces"
+          />
         </div>
 
-        <AnimatePresence mode="wait">
-          {activeTab === "coverage" ? (
-            <motion.div
-              key="coverage"
-              initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.24 }}
-              className="mt-8 grid grid-cols-[270px_1fr] items-start gap-6"
-            >
-              {/* Left 3 Headline Metrics Column */}
-              <div className="flex flex-col gap-3.5">
-                {estateModulesData.stats.map((stat) => (
-                  <div
-                    key={stat.value}
-                    className="rounded-xl border border-[#E1E9F5] bg-[#F7FAFE] p-5 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
-                  >
-                    <div
-                      className="font-display text-[42px] leading-none font-bold tracking-[-0.03em]"
-                      style={{ color: stat.accent }}
-                    >
-                      {stat.value}
-                    </div>
-                    <p className="mt-2 text-[13.5px] leading-[1.45] font-medium text-[#475569] dark:text-[var(--text-muted)]">
-                      {stat.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
+        {/* 3 Hero Metric Cards */}
+        <div className="mt-8 grid grid-cols-3 gap-4">
+          {estateModulesData.stats.map((st, idx) => {
+            const accent = idx === 0 ? "#0F766E" : idx === 1 ? "#1D4ED8" : "#6D28D9";
+            return (
+              <motion.div
+                key={st.label}
+                whileHover={reducedMotion ? undefined : { y: -3 }}
+                className="flex items-center gap-4 rounded-[14px] border bg-[var(--surface-solid)] p-5 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.12)]"
+                style={{ borderColor: `${accent}38` }}
+              >
+                <div
+                  className="font-display text-[32px] font-extrabold leading-none"
+                  style={{ color: accent }}
+                >
+                  {st.value}
+                </div>
+                <div className="text-[13px] font-semibold leading-snug text-[#334155] dark:text-slate-200">
+                  {st.label}
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
 
-              {/* Right 8 Coverage Domain Rows */}
-              <div className="grid grid-cols-2 gap-3.5">
-                {estateModulesData.domains.map((domain) => (
-                  <div
-                    key={domain.title}
-                    className="flex items-start gap-3.5 rounded-xl border border-[#E1E9F5] bg-white p-4 transition-colors hover:border-[#1D4ED8]/40 dark:border-[var(--border)] dark:bg-[var(--bg)]"
-                  >
-                    <span
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white shadow-xs"
-                      style={{ backgroundColor: domain.accent }}
+        <div className="mt-6">
+          <AnimatePresence mode="wait">
+            {activeTab === "domains" ? (
+              <motion.div
+                key="domains"
+                role="tabpanel"
+                initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-4 gap-4"
+              >
+                {estateModulesData.domains.map((dom, idx) => {
+                  const accent = CARD_ACCENTS[idx % CARD_ACCENTS.length];
+                  return (
+                    <motion.div
+                      key={dom.title}
+                      initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      whileHover={reducedMotion ? undefined : { y: -4 }}
+                      transition={{
+                        opacity: { duration: 0.28, delay: idx * 0.035 },
+                        y: { type: "spring", stiffness: 320, damping: 24 },
+                      }}
+                      className="rounded-[14px] border bg-[var(--surface-solid)] p-5 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.12)] transition-shadow hover:shadow-[0_18px_40px_-12px_rgba(15,23,42,0.18)]"
+                      style={{ borderColor: `${accent}38` }}
                     >
-                      <NexDriftIcon name={domain.icon} size={19} />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="font-display text-[15px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                        {domain.title}
-                      </h3>
-                      <div className="mt-2 flex flex-wrap gap-1.5">
-                        {domain.items.map((item) => (
+                      <div className="flex items-center gap-3">
+                        <PlatformIconTile color={accent} size="sm">
+                          <NexDriftIcon name={dom.icon} size={15} />
+                        </PlatformIconTile>
+                        <h3 className="font-display text-[14.5px] font-bold text-[#0F172A] dark:text-white">
+                          {dom.title}
+                        </h3>
+                      </div>
+                      <div className="mt-3.5 flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-3">
+                        {dom.items.map((item) => (
                           <span
                             key={item}
-                            className="rounded-md border border-[#E1E9F5] bg-[#F7FAFE] px-2 py-0.5 text-[11.5px] font-medium text-[#475569] dark:border-[var(--border)] dark:bg-[var(--bg-soft)] dark:text-[var(--text-muted)]"
+                            className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] font-semibold text-[#334155] dark:text-slate-200"
                           >
                             {item}
                           </span>
                         ))}
                       </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          ) : (
-            <motion.div
-              key="workspaces"
-              initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.24 }}
-              className="mt-8 grid grid-cols-4 gap-4"
-            >
-              {estateModulesData.workspaces.map((ws) => (
-                <div
-                  key={ws.title}
-                  className="flex flex-col rounded-xl border border-[#E1E9F5] bg-[#F7FAFE]/75 p-5 transition-colors hover:border-[#1D4ED8]/40 hover:bg-white dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
-                >
-                  <span
-                    className="flex h-10 w-10 items-center justify-center rounded-lg text-white shadow-xs"
-                    style={{ backgroundColor: ws.accent }}
-                  >
-                    <NexDriftIcon name={ws.icon} size={20} />
-                  </span>
-                  <h3 className="mt-3.5 font-display text-[16px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                    {ws.title}
-                  </h3>
-                  <ul className="mt-2.5 space-y-1.5">
-                    {ws.bullets.map((b) => (
-                      <li
-                        key={b}
-                        className="flex items-start gap-2 text-[13px] leading-snug text-[#475569] dark:text-[var(--text-muted)]"
-                      >
-                        <span
-                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
-                          style={{ backgroundColor: ws.accent }}
-                        />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
+                    </motion.div>
+                  );
+                })}
+              </motion.div>
+            ) : (
+              <motion.div
+                key="workspaces"
+                role="tabpanel"
+                initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-4 gap-4"
+              >
+                {estateModulesData.workspaces.map((ws, idx) => {
+                  const accent = CARD_ACCENTS[idx % CARD_ACCENTS.length];
+                  return (
+                    <motion.div
+                      key={ws.title}
+                      initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      whileHover={reducedMotion ? undefined : { y: -4 }}
+                      transition={{
+                        opacity: { duration: 0.28, delay: idx * 0.035 },
+                        y: { type: "spring", stiffness: 320, damping: 24 },
+                      }}
+                      className="rounded-[14px] border bg-[var(--surface-solid)] p-5 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.12)] transition-shadow hover:shadow-[0_18px_40px_-12px_rgba(15,23,42,0.18)]"
+                      style={{ borderColor: `${accent}38` }}
+                    >
+                      <div className="flex items-center gap-3">
+                        <PlatformIconTile color={accent} size="sm">
+                          <NexDriftIcon name={ws.icon} size={15} />
+                        </PlatformIconTile>
+                        <h3 className="font-display text-[14.5px] font-bold text-[#0F172A] dark:text-white">
+                          {ws.title}
+                        </h3>
+                      </div>
+                      <ul className="mt-3.5 space-y-1.5 border-t border-[var(--border)] pt-3">
+                        {ws.bullets.map((b) => (
+                          <li
+                            key={b}
+                            className="flex items-start gap-1.5 text-[12px] text-[#475569] dark:text-slate-300"
+                          >
+                            <CheckIcon
+                              sx={{ fontSize: 13, color: accent }}
+                              className="mt-0.5 shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  );
+                })}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
     </section>
   );

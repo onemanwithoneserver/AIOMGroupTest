@@ -1,206 +1,153 @@
-import { useLayoutEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import AgricultureOutlinedIcon from "@mui/icons-material/AgricultureOutlined";
+import { assetUrl } from "../../../components/data/siteData";
 import { useReducedMotion } from "../../../components/hooks/useReducedMotion";
-import { ensureGsapRegistered, Flip } from "../../../components/lib/gsap";
+import {
+  PlatformEyebrowPill,
+  PlatformIconTile,
+  PlatformSegmentedTabs,
+} from "../../_shared/PlatformPrimitives";
 import { OrganNestIcon } from "../shared";
 import { ecosystemData } from "./data";
 
-type RoleFilter = "both" | "farmers" | "consumers";
+type RoleTab = "farmers" | "consumers";
+
+const ROLE_TABS: readonly { id: RoleTab; label: string; accent: string }[] = [
+  { id: "farmers", label: "For Farmers", accent: "#0F766E" },
+  { id: "consumers", label: "For Consumers", accent: "#1D4ED8" },
+];
 
 export default function EcosystemDesktop() {
   const reducedMotion = useReducedMotion();
-  const [roleFilter, setRoleFilter] = useState<RoleFilter>("both");
-  const gridRef = useRef<HTMLDivElement>(null);
-  const flipStateRef = useRef<Flip.FlipState | null>(null);
+  const [role, setRole] = useState<RoleTab>("farmers");
 
-  function switchRoleFilter(next: RoleFilter) {
-    if (!reducedMotion && gridRef.current) {
-      ensureGsapRegistered();
-      flipStateRef.current = Flip.getState(
-        gridRef.current.querySelectorAll(".organnest-flip-card")
-      );
-    }
-    setRoleFilter(next);
-  }
-
-  useLayoutEffect(() => {
-    const state = flipStateRef.current;
-    if (!state || reducedMotion) return;
-    flipStateRef.current = null;
-    Flip.from(state, {
-      duration: 0.42,
-      ease: "power2.out",
-      simple: true,
-      nested: true,
-    });
-  }, [roleFilter, reducedMotion]);
-
-  const tabs: { id: RoleFilter; label: string; accent: string }[] = [
-    { id: "both", label: "Full Ecosystem", accent: "#0B2545" },
-    { id: "farmers", label: "For Farmers", accent: "#0F766E" },
-    { id: "consumers", label: "For Consumers", accent: "#1D4ED8" },
-  ];
+  const isFarmers = role === "farmers";
+  const accent = isFarmers ? "#0F766E" : "#1D4ED8";
+  const items = isFarmers
+    ? ecosystemData.farmerCapabilities
+    : ecosystemData.consumerCapabilities;
+  const photo = isFarmers
+    ? "/images/organnest/fresh-harvest.jpg"
+    : "/images/organnest/farm-produce.jpg";
+  const photoTitle = isFarmers ? ecosystemData.farmersTitle : ecosystemData.consumersTitle;
+  const photoSub = isFarmers ? ecosystemData.farmersSubtitle : ecosystemData.consumersSubtitle;
 
   return (
-    <>
-      <section
-        id="organnest-ecosystem"
-        className="scroll-mt-20 border-b border-[#E1E9F5] bg-[#F7FAFE] py-16 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
-      >
-        <div className="mx-auto w-full max-w-[1320px] px-[clamp(24px,3.5vw,48px)]">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-[660px]">
-              <div className="text-[13px] font-semibold text-[#0F766E] dark:text-teal-300">
-                Dual-sided marketplace
-              </div>
-              <h2 className="mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
-                {ecosystemData.titleStart}
+    <section
+      id="organnest-ecosystem"
+      className="relative scroll-mt-[68px] border-t border-[#CBD5E1]/65 bg-[var(--bg-subtle)] py-20 dark:border-slate-800/80"
+    >
+      <div className="mx-auto w-full max-w-[1280px] px-[clamp(24px,3.5vw,48px)]">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-[660px]">
+            <PlatformEyebrowPill
+              icon={
+                <AgricultureOutlinedIcon
+                  sx={{ fontSize: 15, color: "#0F766E" }}
+                  aria-hidden="true"
+                />
+              }
+              label={ecosystemData.eyebrow}
+            />
+            <h2 className="mt-3 font-display text-[clamp(30px,3.1vw,42px)] leading-[1.1] font-extrabold tracking-[-0.025em] text-[#0F172A] dark:text-white">
+              {ecosystemData.titleStart}
+              <span className="bg-[linear-gradient(90deg,#0F766E,#1D4ED8)] bg-clip-text text-transparent">
                 {ecosystemData.titleAccent}
-              </h2>
-              <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569] dark:text-[var(--text-muted)]">
-                {ecosystemData.subtitle}
-              </p>
-            </div>
+              </span>
+            </h2>
+          </div>
 
-            <div className="inline-flex rounded-full border border-[#E1E9F5] bg-white p-1 shadow-xs dark:border-[var(--border)] dark:bg-[var(--bg)]">
-              {tabs.map((tab) => {
-                const isActive = roleFilter === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => switchRoleFilter(tab.id)}
-                    className={`relative cursor-pointer rounded-full px-4 py-2 text-[13px] font-semibold transition-colors ${
-                      isActive
-                        ? "text-white"
-                        : "text-[#475569] hover:text-[#0F172A] dark:text-[var(--text-muted)] dark:hover:text-[var(--text)]"
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="organNestRoleTab"
-                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 rounded-full"
-                        style={{ backgroundColor: tab.accent }}
-                      />
-                    )}
-                    <span className="relative z-10">{tab.label}</span>
-                  </button>
-                );
-              })}
+          <PlatformSegmentedTabs
+            tabs={ROLE_TABS}
+            activeId={role}
+            onChange={setRole}
+            layoutId="organNestRoleTabPill"
+            ariaLabel="OrganNest audience views"
+          />
+        </div>
+
+        <div className="mt-9 grid grid-cols-12 items-stretch gap-6">
+          {/* Synchronized Editorial Farm Photo Card */}
+          <div
+            className="col-span-5 overflow-hidden rounded-[14px] border bg-slate-900 shadow-[0_18px_42px_-16px_rgba(15,23,42,0.24)] transition-colors duration-300"
+            style={{ borderColor: `${accent}45` }}
+          >
+            <div className="relative h-full min-h-[340px] w-full overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={role}
+                  initial={reducedMotion ? false : { opacity: 0, scale: 1.07 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={reducedMotion ? undefined : { opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0"
+                >
+                  <img
+                    src={assetUrl(photo)}
+                    alt={photoTitle}
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B2545]/88 via-[#0B2545]/25 to-transparent" />
+                  <div className="absolute right-5 bottom-5 left-5 text-white">
+                    <span
+                      className="inline-flex rounded-full px-3 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-white"
+                      style={{ backgroundColor: accent }}
+                    >
+                      {photoTitle}
+                    </span>
+                    <div className="mt-2 font-display text-[18px] font-extrabold leading-snug">
+                      {photoSub}
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
 
-          <div
-            ref={gridRef}
-            className={`mt-8 grid gap-6 ${
-              roleFilter === "both" ? "grid-cols-2" : "grid-cols-1"
-            }`}
-          >
-            {(roleFilter === "both" || roleFilter === "farmers") && (
-              <div
-                data-flip-id="farmers-panel"
-                className="organnest-flip-card rounded-2xl border border-[#E1E9F5] bg-white p-6 shadow-xs dark:border-[var(--border)] dark:bg-[var(--bg)]"
+          {/* 6 Capability Cards */}
+          <div className="col-span-7">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={role}
+                role="tabpanel"
+                initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className="grid h-full grid-cols-2 gap-4"
               >
-                <div className="flex items-center justify-between border-b border-[#E1E9F5] pb-4 dark:border-[var(--border)]">
-                  <div className="flex items-center gap-3.5">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0F766E] text-white shadow-xs">
-                      <OrganNestIcon name="farm" size={22} />
-                    </span>
-                    <div>
-                      <h3 className="font-display text-[20px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                        {ecosystemData.farmersTitle}
+                {items.map((item, idx) => (
+                  <motion.div
+                    key={item.title}
+                    initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    whileHover={reducedMotion ? undefined : { y: -3 }}
+                    transition={{
+                      opacity: { duration: 0.25, delay: idx * 0.04 },
+                      y: { type: "spring", stiffness: 320, damping: 24 },
+                    }}
+                    className="flex flex-col justify-center rounded-[14px] border bg-[var(--surface-solid)] p-5 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.12)] transition-shadow hover:shadow-[0_18px_40px_-12px_rgba(15,23,42,0.18)]"
+                    style={{ borderColor: `${accent}38` }}
+                  >
+                    <div className="flex items-center gap-3">
+                      <PlatformIconTile color={accent} size="sm">
+                        <OrganNestIcon name={item.icon} size={15} />
+                      </PlatformIconTile>
+                      <h3 className="font-display text-[14.5px] font-bold text-[#0F172A] dark:text-white">
+                        {item.title}
                       </h3>
-                      <p className="text-[13px] text-[#475569] dark:text-[var(--text-muted)]">
-                        {ecosystemData.farmersSubtitle}
-                      </p>
                     </div>
-                  </div>
-                  <span className="rounded-full bg-[#0F766E] px-3 py-1 text-[11px] font-semibold text-white">
-                    Growers
-                  </span>
-                </div>
-
-                <div
-                  className={`mt-5 grid gap-4 ${
-                    roleFilter === "farmers" ? "grid-cols-3" : "grid-cols-2"
-                  }`}
-                >
-                  {ecosystemData.farmerCapabilities.map((cap) => (
-                    <div
-                      key={cap.title}
-                      className="flex items-start gap-3 rounded-xl border border-[#E1E9F5] bg-[#F7FAFE]/75 p-3.5 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
-                    >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0F766E] text-white">
-                        <OrganNestIcon name={cap.icon} size={16} />
-                      </span>
-                      <div className="min-w-0">
-                        <div className="font-display text-[14px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                          {cap.title}
-                        </div>
-                        <p className="mt-0.5 text-[12.5px] leading-[1.45] text-[#475569] dark:text-[var(--text-muted)]">
-                          {cap.desc}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {(roleFilter === "both" || roleFilter === "consumers") && (
-              <div
-                data-flip-id="consumers-panel"
-                className="organnest-flip-card rounded-2xl border border-[#E1E9F5] bg-white p-6 shadow-xs dark:border-[var(--border)] dark:bg-[var(--bg)]"
-              >
-                <div className="flex items-center justify-between border-b border-[#E1E9F5] pb-4 dark:border-[var(--border)]">
-                  <div className="flex items-center gap-3.5">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1D4ED8] text-white shadow-xs">
-                      <OrganNestIcon name="basket" size={22} />
-                    </span>
-                    <div>
-                      <h3 className="font-display text-[20px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                        {ecosystemData.consumersTitle}
-                      </h3>
-                      <p className="text-[13px] text-[#475569] dark:text-[var(--text-muted)]">
-                        {ecosystemData.consumersSubtitle}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="rounded-full bg-[#1D4ED8] px-3 py-1 text-[11px] font-semibold text-white">
-                    Households
-                  </span>
-                </div>
-
-                <div
-                  className={`mt-5 grid gap-4 ${
-                    roleFilter === "consumers" ? "grid-cols-3" : "grid-cols-2"
-                  }`}
-                >
-                  {ecosystemData.consumerCapabilities.map((cap) => (
-                    <div
-                      key={cap.title}
-                      className="flex items-start gap-3 rounded-xl border border-[#E1E9F5] bg-[#F7FAFE]/75 p-3.5 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
-                    >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1D4ED8] text-white">
-                        <OrganNestIcon name={cap.icon} size={16} />
-                      </span>
-                      <div className="min-w-0">
-                        <div className="font-display text-[14px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                          {cap.title}
-                        </div>
-                        <p className="mt-0.5 text-[12.5px] leading-[1.45] text-[#475569] dark:text-[var(--text-muted)]">
-                          {cap.desc}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+                    <p className="mt-2 text-[12.5px] leading-relaxed text-[#475569] dark:text-slate-300">
+                      {item.desc}
+                    </p>
+                  </motion.div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

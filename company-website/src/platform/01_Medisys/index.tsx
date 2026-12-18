@@ -3,7 +3,6 @@ import PatientJourney from "./02-PatientJourney";
 import ClinicalWorkflows from "./03-ClinicalWorkflows";
 import HospitalEcosystem from "./04-HospitalEcosystem";
 import ConnectedExtensions from "./05-ConnectedExtensions";
-import IntelligenceGovernance from "./06-IntelligenceGovernance";
 import MedisysCertifications from "./07-Certifications";
 import MedisysClosing from "./07-ClosingCTA";
 import type { PageView } from "../../components/store/useAppStore";
@@ -15,7 +14,6 @@ export {
   ClinicalWorkflows,
   HospitalEcosystem,
   ConnectedExtensions,
-  IntelligenceGovernance,
   MedisysCertifications,
   MedisysClosing,
 };
@@ -33,7 +31,6 @@ export function MedisysPage({ onNavigate }: MedisysPageProps) {
         <ClinicalWorkflows />
         <HospitalEcosystem onNavigate={onNavigate} />
         <ConnectedExtensions />
-        <IntelligenceGovernance />
         <MedisysCertifications />
         <MedisysClosing onNavigate={onNavigate} />
       </div>

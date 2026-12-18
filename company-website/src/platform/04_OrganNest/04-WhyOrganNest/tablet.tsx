@@ -1,43 +1,54 @@
+import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
+import {
+  PlatformEyebrowPill,
+  PlatformIconTile,
+} from "../../_shared/PlatformPrimitives";
 import { OrganNestIcon } from "../shared";
 import { whyOrganNestData } from "./data";
+
+const ACCENTS = ["#0F766E", "#1D4ED8", "#0369A1", "#6D28D9", "#C2410C", "#BE123C"];
 
 export default function WhyOrganNestTablet() {
   return (
     <section
       id="organnest-why"
-      className="scroll-mt-20 border-b border-[#E1E9F5] bg-[#F7FAFE] py-14 dark:border-[var(--border)] dark:bg-[var(--bg-soft)]"
+      className="relative scroll-mt-[72px] border-t border-[#CBD5E1]/65 bg-[var(--bg-subtle)] py-16 dark:border-slate-800/80"
     >
-      <div className="mx-auto w-full max-w-[960px] px-7">
-        <div className="text-[12px] font-bold tracking-[0.12em] text-[#0F766E] uppercase">
-          {whyOrganNestData.eyebrow}
-        </div>
-        <h2 className="mt-2 font-display text-[32px] leading-[1.12] font-bold tracking-[-0.025em] text-[#0F172A] dark:text-[var(--text)]">
+      <div className="mx-auto max-w-[960px] px-7">
+        <PlatformEyebrowPill
+          icon={<VerifiedOutlinedIcon sx={{ fontSize: 15, color: "#C2410C" }} aria-hidden="true" />}
+          label={whyOrganNestData.eyebrow}
+        />
+        <h2 className="mt-3 font-display text-[32px] leading-[1.12] font-extrabold tracking-[-0.02em] text-[#0F172A] dark:text-white">
           {whyOrganNestData.titleStart}
-          <span className="text-[#1D4ED8]">{whyOrganNestData.titleAccent}</span>
+          <span className="bg-[linear-gradient(90deg,#0F766E,#1D4ED8)] bg-clip-text text-transparent">
+            {whyOrganNestData.titleAccent}
+          </span>
         </h2>
 
-        <div className="mt-6 grid grid-cols-2 gap-3.5">
-          {whyOrganNestData.benefits.map((item) => (
-            <div
-              key={item.title}
-              className="flex items-start gap-3 rounded-xl border border-[#E1E9F5] bg-white p-4 dark:border-[var(--border)] dark:bg-[var(--bg)]"
-            >
-              <span
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white"
-                style={{ backgroundColor: item.accent }}
+        <div className="mt-6 grid grid-cols-2 gap-4">
+          {whyOrganNestData.benefits.map((b, idx) => {
+            const accent = ACCENTS[idx % ACCENTS.length];
+            return (
+              <div
+                key={b.title}
+                className="flex items-start gap-3 rounded-[14px] border bg-[var(--surface-solid)] p-4 shadow-xs"
+                style={{ borderColor: `${accent}38` }}
               >
-                <OrganNestIcon name={item.icon} size={18} />
-              </span>
-              <div>
-                <div className="font-display text-[15px] font-bold text-[#0F172A] dark:text-[var(--text)]">
-                  {item.title}
+                <PlatformIconTile color={accent} size="sm">
+                  <OrganNestIcon name={b.icon} size={15} />
+                </PlatformIconTile>
+                <div>
+                  <h3 className="font-display text-[14.5px] font-bold text-[#0F172A] dark:text-white">
+                    {b.title}
+                  </h3>
+                  <p className="mt-0.5 text-[12.5px] text-[#475569] dark:text-slate-300">
+                    {b.desc}
+                  </p>
                 </div>
-                <p className="mt-1 text-[12.5px] text-[#475569] dark:text-[var(--text-muted)]">
-                  {item.desc}
-                </p>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

@@ -7,6 +7,7 @@ export interface ClinicSpecialty {
   summary: string;
   accent: string;
   icon: ClinicProIconKey;
+  image: string;
   features: string[];
 }
 
@@ -32,6 +33,7 @@ export const clinicTypesData = {
         "Consultations, prescriptions, lab requests, medical certificates, and referrals in one streamlined visit flow.",
       accent: "#1D4ED8",
       icon: "doctor",
+      image: "/images/clinicpro/gp-clinic.jpg",
       features: [
         "Registration and medical history",
         "Appointments and walk-ins",
@@ -52,6 +54,7 @@ export const clinicTypesData = {
         "Tooth charting, multi-visit treatment plans, packages, materials inventory, and external dental lab coordination.",
       accent: "#0F766E",
       icon: "dental",
+      image: "/images/clinicpro/dental-clinic.jpg",
       features: [
         "Registration and treatment planning",
         "Tooth charting and odontogram",
@@ -70,8 +73,9 @@ export const clinicTypesData = {
       tagline: "Programmes & Memberships",
       summary:
         "Health assessments, preventive care programmes, memberships, supplements, and longitudinal patient progress tracking.",
-      accent: "#16A34A",
+      accent: "#6D28D9",
       icon: "wellness",
+      image: "/images/medisys/physiotherapy.jpg",
       features: [
         "Consultations & health assessments",
         "Preventive care programmes",
@@ -102,25 +106,25 @@ export const clinicTypesData = {
       title: "Queue and follow-up gaps",
       detail: "Inefficient queues and weak treatment continuity.",
       icon: "bell",
-      accent: "#16A34A",
+      accent: "#6D28D9",
     },
     {
       title: "Billing and stock",
       detail: "Complex reconciliation and poor medicine stock visibility.",
       icon: "billing",
-      accent: "#1D4ED8",
+      accent: "#0369A1",
     },
     {
       title: "Outsourced work",
       detail: "Hard to track dental procedures, lab orders and partners.",
       icon: "sync",
-      accent: "#0F766E",
+      accent: "#C2410C",
     },
     {
       title: "Limited visibility",
       detail: "No real-time branch intelligence, and little AI in daily admin.",
       icon: "reports",
-      accent: "#16A34A",
+      accent: "#BE123C",
     },
   ] satisfies ClinicChallenge[],
 };
