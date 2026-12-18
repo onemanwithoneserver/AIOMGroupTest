@@ -745,3 +745,37 @@ section {
 [data-theme="dark"] .location-map-button svg {
   color: #93c5fd !important;
 }
+
+/* Global scroll-triggered reveal across all pages */
+[data-sr-state="hidden"] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  will-change: opacity, transform;
+}
+
+[data-sr-state="hidden"][data-sr-fade-only="true"] {
+  transform: none;
+  will-change: opacity;
+}
+
+[data-sr-state="visible"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms);
+}
+
+[data-sr-state="visible"][data-sr-fade-only="true"] {
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-sr-state="hidden"],
+  [data-sr-state="visible"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}

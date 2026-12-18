@@ -212,7 +212,7 @@ export default function ConnectedExtensionsDesktop() {
                   key={b.num}
                   initial={reducedMotion ? false : { opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
+                  viewport={{ once: false, amount: 0.15 }}
                   transition={{ duration: 0.35, delay: idx * 0.05 }}
                   whileHover={reducedMotion ? undefined : { y: -3 }}
                   className="rounded-[14px] border bg-[var(--surface-solid)] p-4 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.13),0_2px_8px_-2px_rgba(15,23,42,0.05)] transition-shadow hover:shadow-[0_18px_40px_-12px_rgba(15,23,42,0.18)] dark:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.52)]"

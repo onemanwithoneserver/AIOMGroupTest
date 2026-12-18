@@ -50,7 +50,7 @@ export default function ConnectedEcosystemDesktop() {
                   key={p.title}
                   initial={reducedMotion ? false : { opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
+                  viewport={{ once: false, amount: 0.15 }}
                   whileHover={reducedMotion ? undefined : { y: -4 }}
                   transition={{
                     opacity: { duration: 0.3, delay: idx * 0.04 },

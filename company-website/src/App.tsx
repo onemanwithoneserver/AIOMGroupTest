@@ -14,6 +14,7 @@ import NexDriftPage from "./platform/03_NexDrift";
 import OrganNestPage from "./platform/04_OrganNest";
 import BioGatePage from "./platform/05_BioGate";
 import { useAppStore, type PageView } from "./components/store/useAppStore";
+import { useGlobalScrollReveal } from "./components/hooks/useGlobalScrollReveal";
 import { ScrollTrigger } from "./components/lib/gsap";
 import { useLenis } from "lenis/react";
 
@@ -54,6 +55,8 @@ export default function App() {
   const setActiveSection = useAppStore((s) => s.setActiveSection);
   const lenis = useLenis();
   const pendingServiceHash = useRef<string | null>(null);
+
+  useGlobalScrollReveal(page);
 
   const resetNativeScroll = useCallback(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });

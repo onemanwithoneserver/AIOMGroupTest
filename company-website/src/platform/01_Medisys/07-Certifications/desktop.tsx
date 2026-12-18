@@ -28,7 +28,7 @@ export default function MedisysCertificationsDesktop() {
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.4 }}
           className="flex flex-wrap items-end justify-between gap-8"
         >
@@ -73,7 +73,7 @@ export default function MedisysCertificationsDesktop() {
               key={cert.id}
               initial={reducedMotion ? false : { opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: false, amount: 0.15 }}
               transition={{ duration: 0.42, delay: idx * 0.07, ease: "easeOut" }}
             >
               <MedisysCertificationCard cert={cert} />

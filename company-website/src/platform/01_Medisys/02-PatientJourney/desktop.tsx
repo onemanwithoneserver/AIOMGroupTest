@@ -108,7 +108,7 @@ export default function PatientJourneyDesktop() {
                   }}
                   initial={reducedMotion ? false : { opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: false, amount: 0.15 }}
                   animate={{
                     y: !reducedMotion && isFocused ? -6 : 0,
                     opacity: included ? 1 : 0.36,

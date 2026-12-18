@@ -36,8 +36,9 @@ export default function ScrollReveal({
           clearProps: "transform",
           scrollTrigger: {
             trigger: containerRef.current,
-            start: "top 90%",
-            once: true,
+            start: "top 92%",
+            end: "bottom 4%",
+            toggleActions: "restart reset restart reset",
           },
         }
       );
@@ -46,7 +47,7 @@ export default function ScrollReveal({
   );
 
   return (
-    <div ref={containerRef} className={className}>
+    <div ref={containerRef} data-sr-skip="true" className={className}>
       {children}
     </div>
   );

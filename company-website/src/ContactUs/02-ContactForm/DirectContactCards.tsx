@@ -39,7 +39,7 @@ function InteractiveContactCard({
       onMouseMove={handleMouseMove}
       initial={reducedMotion ? false : { opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: false, amount: 0.15 }}
       transition={{
         duration: 0.38,
         delay: index * 0.06,
