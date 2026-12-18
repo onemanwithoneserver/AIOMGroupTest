@@ -4,7 +4,7 @@
 
 @theme inline {
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-display: "Outfit", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 :root {
@@ -133,7 +133,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: "Outfit", system-ui, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   letter-spacing: -0.03em;
 }
 
@@ -364,6 +364,10 @@ section {
 
 .hero-surface {
   background: var(--gradient-hero);
+}
+
+.hero-surface h1 {
+  line-height: 1.28;
 }
 
 .hero-grid {
