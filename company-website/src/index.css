@@ -779,3 +779,10 @@ section {
     will-change: auto !important;
   }
 }
+
+/* Smooth blacked radial eclipse transition for theme switching */
+html[data-theme-transition]::view-transition-old(root),
+html[data-theme-transition]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

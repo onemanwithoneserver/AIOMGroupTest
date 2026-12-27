@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import ViewInArOutlinedIcon from "@mui/icons-material/ViewInArOutlined";
 import DashboardCustomizeOutlinedIcon from "@mui/icons-material/DashboardCustomizeOutlined";
 import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
+import { assetUrl } from "../../components/data/siteData";
 import { useReducedMotion } from "../../components/hooks/useReducedMotion";
 import type { PageView } from "../../components/store/useAppStore";
 import Platform3DScene from "./Platform3DScene";
@@ -398,11 +399,43 @@ export function PlatformClosingSuite({
 }) {
   const reducedMotion = useReducedMotion();
   const [exploreOpen, setExploreOpen] = useState(false);
+  const [placement, setPlacement] = useState<"top" | "bottom">("top");
+  const [menuMaxHeight, setMenuMaxHeight] = useState<number>(460);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const peerPlatforms = PLATFORM_SUITE_ITEMS.filter((item) => item.page !== currentPage);
 
+  const computePlacement = useCallback(() => {
+    const el = dropdownRef.current;
+    if (!el || typeof window === "undefined") return;
+    const rect = el.getBoundingClientRect();
+    const navbarClearance = 84;
+    const bottomClearance = 16;
+    const spaceAbove = Math.max(0, rect.top - navbarClearance);
+    const spaceBelow = Math.max(0, window.innerHeight - rect.bottom - bottomClearance);
+    const desiredHeight = window.innerWidth < 640 ? 420 : 340;
+
+    if (spaceBelow >= desiredHeight || (spaceBelow > spaceAbove && spaceAbove < 300)) {
+      setPlacement("bottom");
+      setMenuMaxHeight(Math.max(220, Math.min(480, spaceBelow)));
+    } else {
+      setPlacement("top");
+      setMenuMaxHeight(Math.max(220, Math.min(480, spaceAbove)));
+    }
+  }, []);
+
   useEffect(() => {
     if (!exploreOpen) return;
+    computePlacement();
+
+    let rafId = 0;
+    const onViewportChange = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        computePlacement();
+      });
+    };
+
     function handlePointerDown(e: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setExploreOpen(false);
@@ -411,13 +444,19 @@ export function PlatformClosingSuite({
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") setExploreOpen(false);
     }
+
+    window.addEventListener("scroll", onViewportChange, { passive: true });
+    window.addEventListener("resize", onViewportChange, { passive: true });
     document.addEventListener("mousedown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onViewportChange);
+      window.removeEventListener("resize", onViewportChange);
       document.removeEventListener("mousedown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [exploreOpen]);
+  }, [exploreOpen, computePlacement]);
 
   function handleContactClick(e: React.MouseEvent<HTMLAnchorElement>) {
     if (!onNavigate) return;
@@ -426,7 +465,12 @@ export function PlatformClosingSuite({
   }
 
   return (
-    <section className="relative border-t border-[#CBD5E1]/65 bg-white py-14 dark:border-slate-800/80 dark:bg-[var(--bg)]">
+    <section
+      data-sr-skip="true"
+      className={`relative border-t border-[#CBD5E1]/65 bg-white py-14 dark:border-slate-800/80 dark:bg-[var(--bg)] ${
+        exploreOpen ? "z-40" : "z-10"
+      }`}
+    >
       <div className="mx-auto w-full max-w-[1320px] px-[clamp(20px,3.5vw,48px)]">
         {/* Clean Dark Conversion Banner (overflow visible for liquid-glass dropdown) */}
         <div className="relative rounded-[14px] border border-white/15 bg-[linear-gradient(135deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] px-6 py-7 text-white shadow-xl">
@@ -442,7 +486,7 @@ export function PlatformClosingSuite({
 
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
               <a
-                href="/contact"
+                href={assetUrl("/contact")}
                 onClick={handleContactClick}
                 className="platform-keep-white inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-6 font-display text-[14px] font-bold whitespace-nowrap text-[#0B2545] shadow-md transition-colors hover:bg-slate-100"
               >
@@ -454,7 +498,10 @@ export function PlatformClosingSuite({
                   type="button"
                   aria-expanded={exploreOpen}
                   aria-haspopup="menu"
-                  onClick={() => setExploreOpen((prev) => !prev)}
+                  onClick={() => {
+                    if (!exploreOpen) computePlacement();
+                    setExploreOpen((prev) => !prev);
+                  }}
                   className="platform-dark-glass inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-5 text-[13.5px] font-semibold whitespace-nowrap text-white backdrop-blur-md transition-all hover:border-white/55 hover:bg-white/20 sm:w-auto"
                 >
                   <span>{secondaryCta}</span>
@@ -475,16 +522,29 @@ export function PlatformClosingSuite({
                       initial={
                         reducedMotion
                           ? false
-                          : { opacity: 0, y: 10, scale: 0.96 }
+                          : {
+                              opacity: 0,
+                              y: placement === "top" ? 10 : -10,
+                              scale: 0.96,
+                            }
                       }
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={
                         reducedMotion
                           ? undefined
-                          : { opacity: 0, y: 8, scale: 0.97 }
+                          : {
+                              opacity: 0,
+                              y: placement === "top" ? 8 : -8,
+                              scale: 0.97,
+                            }
                       }
                       transition={{ duration: 0.2, ease: "easeOut" }}
-                      className="absolute right-0 bottom-full left-0 z-50 mb-3 overflow-hidden rounded-[14px] border border-white/65 bg-white/82 p-3 text-[#0F172A] shadow-[0_28px_68px_-16px_rgba(11,37,69,0.42),inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-2xl backdrop-saturate-150 sm:left-auto sm:w-[460px] dark:border-white/18 dark:bg-slate-900/82 dark:text-white dark:shadow-[0_28px_68px_-16px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.14)]"
+                      style={{ maxHeight: menuMaxHeight }}
+                      className={`absolute right-0 left-0 z-50 overflow-y-auto rounded-[14px] border border-white/65 bg-white/88 p-3 text-[#0F172A] shadow-[0_28px_68px_-16px_rgba(11,37,69,0.42),inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-2xl backdrop-saturate-150 sm:left-auto sm:w-[460px] dark:border-white/18 dark:bg-slate-900/88 dark:text-white dark:shadow-[0_28px_68px_-16px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.14)] ${
+                        placement === "top"
+                          ? "bottom-full mb-3 origin-bottom"
+                          : "top-full mt-3 origin-top"
+                      }`}
                     >
                       <div className="mb-2 flex items-center justify-between px-2 pt-0.5">
                         <span className="font-display text-[12px] font-bold uppercase tracking-[0.1em] text-[#0F766E] dark:text-teal-300">
@@ -500,7 +560,7 @@ export function PlatformClosingSuite({
                           <a
                             key={item.page}
                             role="menuitem"
-                            href={item.href}
+                            href={assetUrl(item.href)}
                             onClick={(e) => {
                               setExploreOpen(false);
                               if (!onNavigate) return;

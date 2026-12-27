@@ -363,6 +363,7 @@ export const enterpriseProducts: EnterpriseProduct[] = [
     name: "Emplos",
     tagline: "Intelligent Employee Lifecycle & Workforce Platform.",
     logo: "/images/products/Emplos.png",
+    logoOnDark: true,
     domainBadge: "Workforce OS",
     accent: "#e11d48",
     summary:

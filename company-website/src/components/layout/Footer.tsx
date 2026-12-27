@@ -96,7 +96,7 @@ export default function Footer({ onNavigate }: FooterProps) {
   return (
     <footer
       role="contentinfo"
-      className="site-footer relative overflow-hidden border-t border-white/12 bg-[linear-gradient(160deg,#060F22_0%,#08172E_55%,#071F28_100%)] pt-20 pb-6 text-[#f8fafc]"
+      className="site-footer relative z-10 overflow-hidden border-t border-white/12 bg-[linear-gradient(160deg,#060F22_0%,#08172E_55%,#071F28_100%)] pt-20 pb-6 text-[#f8fafc]"
     >
       <div
         aria-hidden="true"

@@ -387,7 +387,7 @@ export default function App() {
 
       <Navbar onNavigate={handleNavigate} />
 
-      <main id="main-content">
+      <main id="main-content" className="relative z-20">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={page}

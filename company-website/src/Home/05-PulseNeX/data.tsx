@@ -127,6 +127,8 @@ export const pulsenexData = {
       name: "ClinicPro",
       tag: "Clinic OS",
       desc: "AI-ready outpatient & specialty clinic management uniting digital patient queues, e-prescriptions, and automated claims billing.",
+      image: "/images/products/clinicpro-dashboard.jpg",
+      imageAlt: "ClinicPro outpatient clinic operations dashboard showing live smart patient queues, e-prescriptions, and automated claims sync",
       highlights: ["Smart Queues", "E-Prescribe", "Claims Sync"],
       borderColor: "rgba(163, 230, 53, 0.34)",
       topBarGradient:
@@ -139,6 +141,8 @@ export const pulsenexData = {
       name: "Organest",
       tag: "Org Hub",
       desc: "Centralized organizational governance for multi-entity operations, cross-department approvals, and real-time resource coordination.",
+      image: "/images/products/organest-dashboard.jpg",
+      imageAlt: "Organest multi-entity governance dashboard showing cross-department approvals and real-time resource coordination",
       highlights: ["Multi-Entity", "Approvals", "Governance"],
       borderColor: "rgba(250, 204, 21, 0.34)",
       topBarGradient:
@@ -151,6 +155,8 @@ export const pulsenexData = {
       name: "Emplos",
       tag: "Workforce OS",
       desc: "Intelligent employee lifecycle and workforce platform for shift rostering, attendance intelligence, onboarding, and payroll sync.",
+      image: "/images/products/emplos-dashboard.jpg",
+      imageAlt: "Emplos workforce operations dashboard showing weekly shift roster, attendance metrics, and MY/IN statutory payroll sync",
       highlights: ["Shift Roster", "Attendance", "Payroll Sync"],
       borderColor: "rgba(251, 113, 133, 0.34)",
       topBarGradient:

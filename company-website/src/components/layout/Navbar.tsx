@@ -23,6 +23,7 @@ import {
   type ProductFilter,
   type ServiceId,
 } from "../store/useAppStore";
+import { transitionTheme } from "../lib/themeTransition";
 
 interface NavbarProps {
   onNavigate: (page: PageView, hash?: string) => void;
@@ -55,10 +56,10 @@ function ProductThumb({
 
   if (!logo || failed) {
     return (
-      <div className="grid h-11 w-11 shrink-0 place-items-center rounded-[8px] border border-[#CBD5E1]/70 bg-[#F8FBFF] dark:border-slate-700 dark:bg-slate-800">
+      <div className="grid h-11 w-[74px] shrink-0 place-items-center">
         <Icon3D
           name={PRODUCT_FALLBACK_ICON[name] ?? "code"}
-          size={32}
+          size={34}
           bgGradient={accent}
         />
       </div>
@@ -67,18 +68,19 @@ function ProductThumb({
 
   return (
     <div
-      className={`grid h-11 w-14 shrink-0 place-items-center overflow-hidden rounded-[8px] px-1.5 py-1 transition-transform duration-200 group-hover:scale-[1.03] ${logoOnDark
-          ? "border border-slate-800 bg-[#050810] shadow-xs"
-          : "border border-[#CBD5E1]/75 bg-white shadow-2xs"
-        }`}
+      className={`grid h-11 w-[74px] shrink-0 place-items-center overflow-hidden rounded-[8px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] ${
+        logoOnDark
+          ? "bg-[#0B1220] px-2 py-1.5"
+          : "bg-transparent px-1 py-1 dark:bg-white/95 dark:px-2 dark:py-1.5"
+      }`}
     >
       <img
         src={assetUrl(logo)}
         alt={name}
-        width={52}
-        height={28}
+        width={68}
+        height={32}
         onError={() => setFailed(true)}
-        className="max-h-6 w-auto max-w-full object-contain"
+        className="max-h-7 w-auto max-w-full object-contain"
       />
     </div>
   );
@@ -86,7 +88,7 @@ function ProductThumb({
 
 export default function Navbar({ onNavigate }: NavbarProps) {
   const theme = useAppStore((s) => s.theme);
-  const toggleTheme = useAppStore((s) => s.toggleTheme);
+  const setTheme = useAppStore((s) => s.setTheme);
   const page = useAppStore((s) => s.page);
   const activeSection = useAppStore((s) => s.activeSection);
   const setActiveSection = useAppStore((s) => s.setActiveSection);
@@ -736,22 +738,38 @@ export default function Navbar({ onNavigate }: NavbarProps) {
           <motion.button
             type="button"
             whileHover={{ scale: 1.06 }}
-            whileTap={{ scale: 0.94 }}
-            onClick={toggleTheme}
+            whileTap={{ scale: 0.92 }}
+            onClick={(e) => {
+              const nextTheme = theme === "dark" ? "light" : "dark";
+              transitionTheme(nextTheme, setTheme, e.currentTarget, {
+                clientX: e.clientX,
+                clientY: e.clientY,
+              });
+            }}
             aria-label={
               theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
             }
             aria-pressed={theme === "dark"}
-            className="liquid-glass-chip grid h-9 w-9 cursor-pointer place-items-center rounded-full text-[var(--text-secondary)] transition-colors hover:text-[#1D4ED8]"
+            className="liquid-glass-chip relative grid h-9 w-9 cursor-pointer place-items-center overflow-hidden rounded-full text-[var(--text-secondary)] transition-colors hover:text-[#1D4ED8]"
           >
-            {theme === "dark" ? (
+            <span className="relative grid h-5 w-5 place-items-center" aria-hidden="true">
               <LightModeIcon
                 sx={{ fontSize: 17, color: "#fbbf24" }}
-                aria-hidden="true"
+                className={`absolute transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  theme === "dark"
+                    ? "scale-100 rotate-0 opacity-100"
+                    : "scale-0 -rotate-90 opacity-0"
+                }`}
               />
-            ) : (
-              <DarkModeIcon sx={{ fontSize: 17 }} aria-hidden="true" />
-            )}
+              <DarkModeIcon
+                sx={{ fontSize: 17 }}
+                className={`absolute transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  theme === "dark"
+                    ? "scale-0 rotate-90 opacity-0"
+                    : "scale-100 rotate-0 opacity-100"
+                }`}
+              />
+            </span>
           </motion.button>
 
           <motion.a
@@ -895,7 +913,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 ))}
               </div>
             ) : (
-              <div className="grid grid-cols-[0.82fr_1.35fr] items-stretch gap-4">
+              <div className="grid grid-cols-[0.8fr_1.4fr] items-stretch gap-5">
 
                 <a
                   href={assetUrl("/platform/medisys")}
@@ -904,7 +922,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                     e.preventDefault();
                     handleNavClick("medisys", "/platform/medisys");
                   }}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-[8px] border border-emerald-500/25 bg-[linear-gradient(145deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] p-5 text-white shadow-lg transition-all hover:-translate-y-0.5 hover:border-teal-300/50 hover:shadow-xl"
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-[14px] border border-emerald-500/25 bg-[linear-gradient(145deg,#0B2545_0%,#0F3D5E_52%,#0F766E_100%)] p-5 text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-300/50 hover:shadow-xl"
                 >
                   <div
                     aria-hidden="true"
@@ -966,78 +984,97 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                 </a>
 
 
-                <div className="grid grid-cols-2 gap-2">
-                  {enterpriseProducts.map((prod) => {
-                    const domainBadge = prod.domainBadge ?? "Enterprise";
-                    const lowerName = prod.name.toLowerCase();
-                    const productPage =
-                      lowerName === "clinicpro" ? "clinicpro"
-                        : lowerName === "nexdrift" ? "nexdrift"
-                          : lowerName === "organnest" || lowerName === "organest" ? "organnest"
-                            : lowerName === "biogate" ? "biogate"
-                              : lowerName === "campus-x" || lowerName === "campusx" ? "campusx"
-                                : lowerName === "emplos" || lowerName === "emplos™" ? "emplos"
-                                  : undefined;
-                    const cardClassName = "flex min-h-[96px] min-w-0 items-start gap-3 rounded-xl border border-transparent p-4";
-                    const cardContent = (
-                      <>
-                        <ProductThumb
-                          logo={prod.logo}
-                          name={prod.name}
-                          logoOnDark={prod.logoOnDark}
-                          accent={prod.accent}
-                        />
+                <div className="flex flex-col justify-between">
+                  <div className="mb-2.5 flex items-center justify-between px-0.5">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#64748B] dark:text-slate-400">
+                      Enterprise &amp; Industry Platforms
+                    </span>
+                    <span className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#475569] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                      {enterpriseProducts.length} Platforms
+                    </span>
+                  </div>
 
-                        <div className="min-w-0 flex-1 pt-0.5">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="font-display text-[13px] font-bold leading-snug text-[#0F172A] dark:text-white">
-                              {prod.name}
-                            </span>
-                            <span
-                              className="rounded-full px-2 py-0.5 text-[9.5px] font-bold"
-                              style={{
-                                backgroundColor: `${prod.accent}15`,
-                                color: prod.accent,
-                              }}
-                            >
-                              {domainBadge}
-                            </span>
-                          </div>
-                          <p className="mt-1.5 text-[11.5px] leading-snug text-[#64748B] dark:text-slate-400">
-                            {prod.tagline}
-                          </p>
-                        </div>
-                        {productPage && (
-                          <HoverArrow
-                            size={14}
-                            className="mt-1 shrink-0 text-[#94A3B8] transition-colors group-hover:text-[#1D4ED8] dark:group-hover:text-sky-300"
+                  <div className="grid flex-1 grid-cols-2 gap-2.5">
+                    {enterpriseProducts.map((prod) => {
+                      const domainBadge = prod.domainBadge ?? "Enterprise";
+                      const lowerName = prod.name.toLowerCase();
+                      const productPage =
+                        lowerName === "clinicpro" ? "clinicpro"
+                          : lowerName === "nexdrift" ? "nexdrift"
+                            : lowerName === "organnest" || lowerName === "organest" ? "organnest"
+                              : lowerName === "biogate" ? "biogate"
+                                : lowerName === "campus-x" || lowerName === "campusx" ? "campusx"
+                                  : lowerName === "emplos" || lowerName === "emplos™" ? "emplos"
+                                    : undefined;
+                      const cardClassName =
+                        "relative flex min-h-[100px] min-w-0 items-center gap-3.5 overflow-hidden rounded-[12px] border border-[#E2E8F0]/90 bg-[#F8FAFC]/80 p-3.5 dark:border-slate-700/70 dark:bg-slate-800/45";
+                      const cardContent = (
+                        <>
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-y-3 left-0 w-[3px] rounded-r-full opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                            style={{ backgroundColor: prod.accent }}
                           />
-                        )}
-                      </>
-                    );
-                    if (!productPage) {
-                      return (
-                        <div key={prod.name} className={cardClassName}>
-                          {cardContent}
-                        </div>
+
+                          <ProductThumb
+                            logo={prod.logo}
+                            name={prod.name}
+                            logoOnDark={prod.logoOnDark}
+                            accent={prod.accent}
+                          />
+
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5">
+                              <span className="truncate font-display text-[13.5px] font-bold leading-snug text-[#0F172A] transition-colors group-hover:text-[#1D4ED8] dark:text-white dark:group-hover:text-sky-300">
+                                {prod.name}
+                              </span>
+                              <span
+                                className="shrink-0 rounded-full px-2 py-0.5 text-[9.5px] font-bold"
+                                style={{
+                                  backgroundColor: `${prod.accent}18`,
+                                  color: prod.accent,
+                                }}
+                              >
+                                {domainBadge}
+                              </span>
+                            </div>
+                            <p className="mt-1 line-clamp-2 text-[11.5px] leading-[1.45] text-[#64748B] dark:text-slate-400">
+                              {prod.tagline}
+                            </p>
+                          </div>
+
+                          {productPage && (
+                            <HoverArrow
+                              size={14}
+                              className="shrink-0 text-[#94A3B8] transition-colors duration-200 group-hover:text-[#1D4ED8] dark:text-slate-400 dark:group-hover:text-sky-300"
+                            />
+                          )}
+                        </>
                       );
-                    }
-                    const productPath = `/platform/${productPage}`;
-                    return (
-                      <a
-                        key={prod.name}
-                        href={assetUrl(productPath)}
-                        onClick={(e) => {
-                          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                          e.preventDefault();
-                          handleNavClick(productPage, productPath);
-                        }}
-                        className={`group ${cardClassName} transition-all duration-200 hover:border-[#D8E5F6] hover:bg-[#F5F9FF] hover:shadow-[0_8px_24px_-16px_rgba(37,99,235,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] dark:hover:border-slate-700 dark:hover:bg-slate-800`}
-                      >
-                        {cardContent}
-                      </a>
-                    );
-                  })}
+                      if (!productPage) {
+                        return (
+                          <div key={prod.name} className={cardClassName}>
+                            {cardContent}
+                          </div>
+                        );
+                      }
+                      const productPath = `/platform/${productPage}`;
+                      return (
+                        <a
+                          key={prod.name}
+                          href={assetUrl(productPath)}
+                          onClick={(e) => {
+                            if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                            e.preventDefault();
+                            handleNavClick(productPage, productPath);
+                          }}
+                          className={`group ${cardClassName} transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CBD5E1] hover:bg-white hover:shadow-[0_12px_28px_-14px_rgba(15,23,42,0.14)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] dark:hover:border-slate-600 dark:hover:bg-slate-800/90`}
+                        >
+                          {cardContent}
+                        </a>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             )}
@@ -1230,7 +1267,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
                                             : isEmplOS
                                               ? handleNavClick(
                                                 "emplos",
-                                                "company-website/dist/images/products/Emplos.png"  
+                                                "/platform/emplos"
                                               )
                                               : handleNavClick(
                                                 "products",
